@@ -147,6 +147,7 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 La inclusión de Compras, POS u otros módulos en el mapa no significa que estén aprobados para la primera versión.
 
 | Empresas, sucursales y unidades de negocio | Entidades legales, grupo, establecimientos, unidades operativas, centros de costo/beneficio, asignaciones y consolidación | Propuesta de estudio; criterios documentados en la sección 6X |
+| Datos maestros y catálogos compartidos | Identidades, roles, terceros, productos, servicios, unidades, conversiones, clasificaciones, deduplicación e historial | Propuesta de estudio; criterios documentados en la sección 6Y |
 
 ## 6. Flujos transversales que el diseño debe cubrir
 
@@ -1869,6 +1870,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Servicios, atención al cliente y posventa | Expediente único de atención, órdenes y visitas trazables, cobertura contractual y efectos operativos/financieros en módulos propietarios | Propuesta de estudio; alcance inicial y separación funcional pendientes |
 | Gestión comercial, canales y distribución | Pedido único multicanal, condiciones comerciales versionadas, disponibilidad compartida y entregas trazables | Propuesta de estudio; canales, reglas de precios y alcance inicial pendientes |
 | Estructura empresarial y organizativa | Entidad legal como propietaria contable; sucursales y unidades de negocio como dimensiones coordinadas; operaciones intercompañía y consolidación explícitas | Propuesta de estudio; alcance multiempresa pendiente |
+| Datos maestros y catálogos | Identidad compartida, roles múltiples, unidades normalizadas, historial de atributos y fusiones auditables | Propuesta de estudio; gobierno de datos pendiente |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -5197,6 +5199,124 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 - Qué permisos y aprobaciones se limitarán por entidad y establecimiento.
 - Qué reglas de moneda, impuestos, cierres y series documentales serán configurables.
 - Qué capacidades se reservarán para una futura edición multiempresa.
+
+
+
+## 6Y. Diseño integrado de Datos Maestros, Catálogos y Referencias Compartidas
+
+**Estado: propuesta de diseño transversal; catálogo inicial, obligatoriedad y gobierno de datos pendientes.** Los módulos deben consultar y referenciar entidades comunes. Un módulo puede mantener atributos especializados, pero no crear una copia independiente de la identidad compartida.
+
+### 6Y.1. Objetivo y alcance
+- Establecer identidades estables para personas, organizaciones, clientes, proveedores, trabajadores, contactos, productos, servicios, unidades, monedas, impuestos, cuentas, ubicaciones y activos.
+- Diferenciar datos maestros, documentos transaccionales, saldos derivados, catálogos de referencia y preferencias.
+- Definir quién crea, modifica, valida, fusiona, inactiva y consulta cada tipo de dato.
+- Mantener identificadores internos estables; códigos comerciales, nombres, teléfonos, correos y documentos legales son atributos y no claves universales.
+- Evitar que la integración se base en copiar filas o intercambiar archivos entre módulos.
+
+### 6Y.2. Personas, organizaciones y terceros
+- Una identidad común podrá desempeñar varios roles: cliente, proveedor, trabajador, propietario, arrendatario, contacto, representante, contratista o transportista.
+- Una persona podrá relacionarse con varias organizaciones y una organización podrá tener múltiples contactos con funciones y vigencias distintas.
+- Separar persona natural, persona jurídica, unidad institucional y contacto; conservar nombres legales, comerciales e identificadores fiscales según su naturaleza.
+- Los roles comerciales y financieros no implican automáticamente que toda persona sea cliente o proveedor.
+- Las relaciones entre empresas vinculadas, sucursales, representantes y grupos de decisión serán explícitas y fechadas.
+
+### 6Y.3. Productos, servicios y catálogo comercial
+- Mantener identidad única de producto o servicio con códigos internos, SKU, códigos alternativos, códigos de barras, descripción, categoría, estado y atributos.
+- Separar producto genérico, variante, presentación, empaque y unidad de medida.
+- Una variante podrá tener SKU, código de barras, costo, precio, lote y existencia propios, vinculados a una familia.
+- Kits, paquetes comerciales, fórmulas de producción y listas de materiales no deben confundirse: representan reglas distintas.
+- El catálogo de servicios podrá compartirse entre Ventas, CRM, Proyectos y Servicios, sin duplicar tarifas históricas de contratos u órdenes.
+
+### 6Y.4. Unidades de medida y conversiones
+- Definir unidades por magnitud y dimensión: masa, volumen, longitud, superficie, tiempo, cantidad, energía y otras necesarias.
+- Distinguir unidad base, unidad de compra, almacenamiento, venta y consumo.
+- Las conversiones serán explícitas, válidas por producto cuando corresponda y conservarán cantidad y unidad aplicadas en cada documento.
+- No convertir magnitudes incompatibles ni asumir que todas las conversiones son exactas.
+- Los productos contables por unidad pueden requerir cantidades enteras; los productos medidos admiten decimales con precisión configurable.
+- Las conversiones de empaque, peso variable, rendimiento, humedad y producción conservarán la regla utilizada.
+
+### 6Y.5. Catálogos de referencia y clasificación
+- Centralizar monedas, países, territorios, idiomas, calendarios, tipos de documento, estados, motivos, formas de pago, bancos, unidades, categorías, métodos de valoración y otros catálogos.
+- Permitir catálogos configurables por entidad y jurisdicción cuando no sean universales.
+- Separar código técnico estable, etiqueta visible, descripción, orden, vigencia y traducciones.
+- No borrar valores usados históricamente: inactivar, sustituir o marcar como obsoletos conservando referencias.
+- Evitar listas de texto libre para estados, unidades, impuestos y métodos donde la consistencia afecte cálculos o informes.
+
+### 6Y.6. Precios, costos y atributos históricos
+- El dato maestro no debe sobrescribir el precio, costo, descripción, impuesto, unidad o cuenta aplicados a un documento emitido.
+- Listas de precios, acuerdos, costos estándar, tarifas y condiciones tendrán moneda, entidad, vigencia, unidad, ámbito y fuente.
+- Distinguir costo de adquisición, promedio/FIFO, costo estándar, costo de reposición, precio de venta, precio de lista y tarifa facturable.
+- Las modificaciones que afecten transacciones crearán historial o snapshots, no reescribirán documentos cerrados.
+- Las reglas fiscales, cuentas por defecto, categorías y conversiones aplicadas deberán reconstruirse a fecha de operación.
+
+### 6Y.7. Calidad, duplicados y fusión
+- Detectar posibles duplicados por varios atributos y mostrar coincidencias para revisión; no fusionar automáticamente por nombre parecido.
+- Priorizar identificadores oficiales cuando existan y sean confiables; correo, teléfono y código comercial pueden repetirse o cambiar.
+- La fusión seleccionará identidad superviviente, trasladará referencias, resolverá conflictos campo a campo, preservará alias y registrará autorización.
+- La fusión no cambiará el tercero de documentos históricos ni combinará saldos de entidades distintas sin operación formal.
+- Importaciones ofrecerán vista previa, mapeo, detección de duplicados, decisiones por registro y resultado verificable.
+
+### 6Y.8. Propiedad, permisos y ciclo de vida
+- Cada entidad maestra tendrá propietario funcional y reglas de acceso; los datos compartidos podrán estar disponibles en varias entidades legales con restricciones.
+- Diferenciar activo, inactivo, bloqueado, archivado, fusionado y eliminado de forma recuperable.
+- Las bajas no romperán referencias históricas ni impedirán informes antiguos.
+- Registrar origen de alta, fecha, usuario, fuente de importación y motivo de cambios críticos.
+- Los datos personales y fiscales se limitarán a lo necesario, con acceso según función y conservación.
+
+### 6Y.9. Integración con los módulos
+- Contabilidad consulta terceros, cuentas, monedas, impuestos y dimensiones; conserva snapshots y referencias contables.
+- Compras, Ventas, Inventario y Producción comparten productos, servicios, unidades, proveedores, clientes, lotes y almacenes, pero mantienen sus documentos y reglas.
+- CRM, Help Desk, Servicios y Contratos comparten identidades y relaciones, sin duplicar expedientes financieros.
+- Personal, Nóminas, Mantenimiento y Proyectos comparten trabajadores, activos, ubicaciones y centros, con datos privados protegidos.
+- Informes utiliza definiciones y catálogos comunes para no sumar categorías con significados distintos.
+
+### 6Y.10. Hallazgos de la auditoría de Everything
+
+**Contacts**
+- El modelo separa nombre, alias, empresa, puesto, múltiples correos, teléfonos, direcciones estructuradas, URL, cumpleaños, etiquetas, foto y notas.
+- Normaliza direcciones antiguas y entradas; valida correo; detecta duplicados por correo, nombre+teléfono y, en último término, nombre.
+- La libreta se almacena como registros individuales en Puter KV; AppConnection permite que otras apps consulten o creen contactos dentro del ecosistema Puter.
+- Es referencia para contacto y normalización, no un maestro empresarial de clientes/proveedores ni una identidad compartida local-first.
+
+**Accounting, Inventory, Invoicing y POS**
+- Cada aplicación conserva catálogos propios de contactos, artículos, unidades, precios, impuestos y clientes/productos; sus estructuras y reglas no son intercambiables.
+- Inventory aporta SKU, variantes, códigos de barras, kits, unidades, costos, proveedores y ubicaciones.
+- Accounting separa contactos, artículos, cuentas, impuestos y tasas; congela valores antiguos cuando cambian cuentas o tasas.
+- POS mantiene catálogo, impuestos, descuentos y clientes propios, con límites de tamaño en colecciones calientes.
+- La separación confirma que ContaMovil ++ necesita contratos de datos comunes, no replicar los catálogos de cada app.
+
+**CRM, Contracts, Fleet, Projects y Property Management**
+- CRM distingue personas, empresas, contactos y grupos de decisión; Contracts relaciona contrapartes con acuerdos y obligaciones.
+- Fleet añade roles y datos especializados de contactos, como licencias y tarifas laborales.
+- Projects maneja miembros y etiquetas locales por proyecto; Property Management distingue propietarios, inquilinos, proveedores y unidades.
+- Estas relaciones deben convertirse en roles y extensiones sobre identidades comunes, no en registros duplicados.
+
+**Conclusión:** Everything ofrece modelos parciales y patrones de normalización, deduplicación, etiquetas y relaciones, pero no un registro maestro común y autónomo entre sus aplicaciones. ContaMovil ++ deberá definir una capa transversal con identidad, roles, propiedad, vigencia, permisos e historial.
+
+### 6Y.11. Criterios de diseño para ContaMovil ++
+1. Cada entidad compartida tendrá identificador interno estable y una única fuente de verdad.
+2. Los roles se asignarán a identidades existentes; no crear contactos paralelos por módulo.
+3. Los documentos históricos conservarán snapshots de los datos relevantes.
+4. Los códigos externos y alias serán múltiples y podrán tener vigencia.
+5. Las unidades y conversiones respetarán magnitudes, precisión y reglas del producto.
+6. Los catálogos compartidos permitirán configuración por entidad y jurisdicción cuando proceda.
+7. Duplicados y fusiones serán revisables, auditables y reversibles cuando sea posible.
+8. Las bajas no borrarán referencias ni datos necesarios para reconstruir operaciones.
+9. Los módulos podrán añadir extensiones propias sin apropiarse de atributos de otros dominios.
+10. Las importaciones preservarán origen, mapeo, conflictos y resultados.
+11. Las pruebas cubrirán referencias cruzadas, fusiones, cambios de código, unidades, precios históricos y permisos.
+
+### 6Y.12. Decisiones pendientes
+- Qué entidades maestras serán obligatorias desde la primera versión.
+- Si cliente y proveedor serán roles de una entidad común o perfiles con extensiones específicas.
+- Qué identificadores oficiales se admitirán por jurisdicción.
+- Cómo se resolverán duplicados y quién autoriza fusiones.
+- Qué unidades y conversiones serán configurables por producto.
+- Qué catálogos serán globales, por entidad o por usuario.
+- Cómo se versionarán precios, costos, tasas, impuestos y atributos.
+- Qué atributos personales se almacenarán y durante cuánto tiempo.
+- Qué extensiones podrán definir los módulos sin duplicar la identidad.
+- Qué herramientas de importación y limpieza se incluirán inicialmente.
 
 
 ## 14. Mantenimiento del documento
