@@ -6532,3 +6532,35 @@ La identidad local de la cuenta no deberá depender de un ID numérico interno d
 - Mantener un formato versionado y documentado para ContaMovil ++, sin impedir la lectura de variantes compatibles futuras.
 
 **Estado:** requisito funcional definido; formato exacto, reglas de correspondencia y experiencia de importación/exportación pendientes de análisis. No implica implementar ahora la función ni aprobar un nomenclador cubano único para todas las entidades.
+
+
+### 15.10. Segmentación preliminar del marco contable cubano por tipo de entidad
+
+**Estado: investigación preliminar; requiere validación jurídica y delimitación del público inicial.** El producto no debe asumir que todas las organizaciones cubanas comparten un único nomenclador o el mismo conjunto de obligaciones.
+
+| Segmento / régimen | Referencia normativa identificada | Implicación preliminar para ContaMovil ++ |
+|---|---|---|
+| Actividad empresarial y sector cooperativo agropecuario/no agropecuario | Resolución 494/2016, modificada por la Resolución 407/2019 | Es una base de referencia para el perfil empresarial cubano, sujeta a comprobar modificaciones y ámbito vigente antes de publicar un catálogo normativo dentro de la app. |
+| MIPYMES | Resolución 351/2021, que remite a las NCIF y al nomenclador de la actividad empresarial y autoriza el uso de la cuenta 600 Patrimonio para determinados movimientos de aportaciones de socios | Requiere un perfil que contemple sus particularidades y la evolución posterior de su marco legal; no basta con asumir que toda entidad no estatal tiene idéntico régimen. |
+| Trabajadores por cuenta propia | Resolución 272/2024, que diferencia obligaciones según ingresos anuales y deroga la Resolución 346/2021 | No se debe asignar automáticamente el nomenclador empresarial. El diseño deberá contemplar un régimen basado en registros de ingresos y gastos para los casos previstos y un tratamiento contable sujeto a las especificidades aplicables para los demás. |
+| Unidades presupuestadas y contabilidad gubernamental | Sección VI del Manual de NCIF y disposiciones específicas, incluida la Resolución 39/2023 sobre Clasificador por Objeto del Gasto | Mantener separados el nomenclador de cuentas y los clasificadores presupuestarios; no mezclarlos en un único catálogo de cuentas empresariales. |
+| Otros sectores y regímenes especiales | Disposiciones sectoriales y excepciones propias | No incorporar plantillas hasta identificar usuarios, normas, autorizaciones y alcance real. |
+
+#### Consecuencias para el diseño
+
+- La configuración inicial deberá identificar la naturaleza y el régimen de la entidad antes de proponer un nomenclador, reglas de contabilización o informes.
+- Los perfiles normativos serán seleccionables y versionados; una plantilla no se presentará como legalmente válida para una entidad sin comprobar su ámbito.
+- El usuario podrá importar su propio nomenclador y adaptar las cuentas permitidas, manteniendo controles y trazabilidad.
+- Las reglas obligatorias, cuentas de uso restringido, subcuentas obligatorias y formatos de informes deberán distinguirse de las cuentas auxiliares que la entidad puede abrir.
+- Los clasificadores presupuestarios, centros de costo y dimensiones analíticas no deben confundirse con el código de cuenta contable.
+- La aplicación no debe certificar por sí sola el cumplimiento normativo ni afirmar que un sistema está certificado cuando no exista evidencia de esa certificación.
+
+#### Fuentes iniciales para continuar la validación
+
+- Resolución 494/2016, GOC-2016-977-EX39: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
+- Resolución 407/2019, GOC-2019-871-O78: https://www.cibercuba.com/s/gacetaoficial/resolucion-407-de-2019-de-ministerio-de-finanzas-y-precios
+- Resolución 351/2021, GOC-2021-794-O94: https://www.cibercuba.com/s/gacetaoficial/resolucion-351-de-2021-de-ministerio-de-finanzas-y-precios
+- Resolución 272/2024, GOC-2024-454-O78: https://www.cibercuba.com/s/gacetaoficial/resolucion-272-de-2024-de-ministerio-de-finanzas-y-precios
+- Resolución 39/2023, GOC-2023-270-EX20: https://www.cibercuba.com/s/gacetaoficial/resolucion-39-de-2023-de-ministerio-de-finanzas-y-precios
+
+Estas referencias permiten orientar la investigación, pero antes de convertirlas en reglas de producto se debe verificar el texto íntegro, las modificaciones posteriores, la vigencia, el ámbito subjetivo y las disposiciones complementarias en la Gaceta Oficial y, cuando proceda, mediante criterio de la autoridad competente.
