@@ -136,6 +136,7 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 | Contratos | Obligaciones periódicas, vencimientos, renovaciones e historial | Futuro |
 | CRM y seguimiento | Historial de clientes, actividades, tareas y recordatorios | Futuro |
 | Control de costos y proyectos | Centros de costo, presupuestos y seguimiento por actividad | Futuro / pendiente de análisis |
+| Personal y Nóminas | Expedientes, asistencia, tiempo, remuneraciones, obligaciones y costo laboral | Futuro / pendiente de análisis |
 | Gestión especializada | Flotas, servicios, inmuebles u otras áreas según utilidad real | Futuro |
 
 La inclusión de Compras, POS u otros módulos en el mapa no significa que estén aprobados para la primera versión.
@@ -1443,6 +1444,186 @@ Los tres planos deben compartir identificadores y trazabilidad, pero conservar s
 - Informes mínimos y criterios de conciliación.
 - Qué capacidades pertenecen a la primera versión y cuáles se reservan para ampliaciones.
 
+
+## 6I. Diseño integrado de Personal, Tiempo de Trabajo, Nóminas y Mano de Obra
+
+### Objetivo y separación funcional
+
+El sistema debe permitir identificar a las personas que trabajan para la organización, conservar sus condiciones laborales, registrar el tiempo y las incidencias, calcular las remuneraciones y distribuir el costo de la mano de obra a las actividades que lo originan. Estas funciones están relacionadas, pero no son equivalentes ni deben confundirse en un único registro.
+
+Se distinguen cuatro ámbitos:
+
+- **Gestión de personal:** expediente, relación laboral o contractual, puesto, área, centro, vigencia, condiciones y documentación.
+- **Organización del trabajo:** jornadas, turnos, calendarios, disponibilidad, asignaciones, ausencias y asistencia.
+- **Tiempo y actividad:** horas ordinarias y extraordinarias, partes de trabajo, tareas, proyectos, órdenes de servicio o producción y tiempo no productivo.
+- **Nóminas y obligaciones laborales:** períodos de pago, conceptos remunerativos y deducciones, cálculo, revisión, aprobación, pago y contabilización.
+
+La inclusión de cada ámbito en una versión deberá decidirse por separado. No se presupone que ContaMovil ++ vaya a convertirse desde su primera versión en un sistema completo de recursos humanos.
+
+### Hallazgos de la auditoría de Everything
+
+**Shifts**
+
+- Mantiene empleados, roles, turnos, disponibilidad, ausencias, intercambios, asistencia y configuración.
+- Registra por turno presencia, tardanza o ausencia, con horas de entrada y salida; calcula tardanzas, duración trabajada y resuelve turnos que cruzan la medianoche.
+- Permite objetivos y máximos de horas semanales, límites de descanso, horas diarias y días consecutivos, con advertencias.
+- Calcula costo laboral previsto a partir de minutos netos, tarifa horaria y descansos no remunerados; admite una regla opcional de umbral y multiplicador de horas extra.
+- Desglosa costos y horas por día, rol y empleado; compara el costo proyectado con un presupuesto semanal y muestra cuándo faltan tarifas para completar el cálculo.
+- Exporta hojas de tiempo con datos de asistencia y columnas preparadas para nómina, y genera informes de horas programadas frente a trabajadas, pagos estimados, costos por rol y tardanzas.
+- **Límites:** las tarifas son números simples y los cálculos monetarios utilizan aritmética numérica común; el presupuesto es principalmente semanal y de costo laboral previsto. No se identificó un motor completo de nóminas, reglas fiscales/laborales, liquidaciones, obligaciones ni asientos integrados. La aplicación usa Puter como backend y conserva sus propias colecciones de empleados y turnos.
+
+**Time Tracking (Hourly)**
+
+- Registra tiempo mediante cronómetro o entradas manuales, con cliente, proyecto y tarea.
+- Permite hojas semanales y mensuales, informes por período y exportación.
+- Las tarifas pueden heredarse desde la configuración general, cliente o proyecto, o definirse en una entrada concreta.
+- Distingue horas facturables y no facturables; aplica redondeos, mínimos facturables y reglas por cliente.
+- Mantiene presupuestos de proyectos y anticipos mensuales, con indicadores de consumo y avisos por umbrales.
+- Convierte tiempo pendiente de facturar en líneas de factura y conserva tarifas y datos de marca en la factura emitida.
+- **Límites:** su finalidad es facturación de servicios y control de tiempo, no remuneración laboral. La tarifa facturable al cliente no es el salario ni el costo patronal del trabajador. Los datos se almacenan mediante Puter y archivos mensuales; no constituyen un registro laboral integrado con Contabilidad.
+
+**Field Service**
+
+- Los partes de horas registran persona, trabajo, inicio, fin, pausas y duración; también admiten minutos introducidos directamente.
+- Las horas alimentan la rentabilidad de trabajos y se combinan con materiales y gastos asociados.
+- Aporta un modelo útil para vincular el tiempo con una orden o servicio, pero no gestiona por sí solo una nómina general ni sus obligaciones.
+
+**Fleet**
+
+- Los contactos y técnicos pueden tener funciones, datos de licencia y tarifas de mano de obra.
+- Las órdenes de trabajo separan tareas, horas por tarifa o costo fijo, piezas, descuentos e impuestos.
+- Al completar la orden se conserva el servicio, se actualizan incidencias y recordatorios y se descuentan piezas.
+- Los costos se analizan por vehículo, tipo de servicio y período.
+- **Límites:** la tarifa de un técnico en una orden es un componente de costo operativo, no una liquidación salarial. No debe duplicarse como pago al trabajador ni como gasto independiente.
+
+**Hiring**
+
+- Gestiona puestos vacantes, candidatos, entrevistas, evaluaciones, ofertas y aceptación.
+- La aceptación de una oferta puede iniciar una lista de incorporación.
+- Es una referencia para el proceso previo al ingreso, pero no sustituye el expediente del trabajador activo, el control de asistencia ni las nóminas.
+
+**Conclusión de la auditoría:** Everything ofrece buenas referencias para turnos, asistencia, partes de horas, costos por trabajo y control de presupuestos laborales. No se encontró en los módulos revisados un ciclo completo e integrado de expediente laboral, cálculo de nómina, deducciones, obligaciones, pago, contabilización y distribución de costos. ContaMovil ++ deberá diseñar esa integración sin copiar los almacenes independientes ni las dependencias de nube.
+
+### Modelo propuesto para ContaMovil ++
+
+**1. Identidad y expediente del trabajador**
+
+- Utilizar una identidad única de persona, que pueda relacionarse con el expediente laboral y con otras relaciones legítimas sin duplicar sus datos generales.
+- Mantener ficha laboral con código interno, datos de contacto necesarios, estado, fecha de ingreso y, cuando corresponda, fecha de salida.
+- Registrar puesto, función, departamento, centro de costo, responsable, lugar de trabajo y asignaciones con períodos de vigencia.
+- Conservar contratos, nombramientos, cambios de condiciones, documentos y observaciones con acceso controlado.
+- Diferenciar trabajador, contratista, proveedor de servicios y otros terceros. No todo pago a una persona constituye salario.
+- Conservar historial de cambios de puesto, tarifa, jornada, centro y condiciones; las modificaciones no deben reescribir nóminas ya cerradas.
+- Evitar almacenar datos personales que no sean necesarios para las funciones aprobadas.
+
+**2. Organización del trabajo y asistencia**
+
+- Configurar calendarios laborales, jornadas, turnos, descansos, días festivos y períodos de trabajo.
+- Registrar asignaciones y cambios de turno, ausencias, permisos, licencias, vacaciones y otras incidencias, según el alcance que se apruebe.
+- Capturar entrada y salida reales, pausas y correcciones autorizadas; diferenciar horario planificado de tiempo efectivamente trabajado.
+- Admitir turnos nocturnos, jornadas que cruzan fechas, trabajo por turnos y períodos incompletos.
+- Mantener estados como planificado, iniciado, completado, pendiente de revisión y corregido.
+- Definir tolerancias, reglas de tardanza, descansos y límites de jornada como políticas configurables, no como constantes universales.
+- Permitir correcciones justificadas de asistencia sin borrar la marca original, conservando quién corrigió, cuándo y por qué.
+- Las advertencias de exceso de jornada o descanso insuficiente deben poder configurarse según la política y el marco aplicable.
+
+**3. Partes de tiempo y asignación de mano de obra**
+
+- Permitir partes de tiempo por trabajador, fecha, actividad, proyecto, orden de trabajo, orden de producción o centro de costo.
+- Diferenciar horas ordinarias, extraordinarias, nocturnas, festivas, productivas, improductivas, de capacitación, espera y otras categorías configurables.
+- Distinguir tiempo de asistencia de tiempo imputado a una actividad: una persona puede estar presente y distribuir su jornada entre varios objetos de costo.
+- Permitir distribuir una jornada entre varios trabajos o centros, conservando el total de minutos y evitando imputaciones duplicadas.
+- Mantener tarifas internas de costo laboral separadas de tarifas de venta o facturación al cliente.
+- Admitir costo por hora, costo fijo o costo por unidad/actividad cuando proceda, con vigencia y versión histórica.
+- Vincular el parte aprobado con la nómina y con Costos y Presupuestos; el mismo tiempo no debe pagarse ni costearse dos veces.
+- Los tiempos de proyectos y servicios pueden alimentar facturación cuando corresponda, pero las horas no facturables también deben poder formar parte del costo.
+
+**4. Componentes y ciclo de nómina**
+
+- Definir períodos de nómina y calendarios de corte, cálculo, revisión, aprobación y pago.
+- Mantener conceptos configurables de remuneración: salario base, jornal, horas extra, recargos, incentivos, comisiones, bonificaciones, pagos en especie u otros conceptos permitidos.
+- Separar deducciones del trabajador, retenciones, aportes u obligaciones del empleador, anticipos, préstamos, embargos u otros conceptos solo cuando sean aplicables y estén autorizados.
+- Cada concepto debe definir su naturaleza, base de cálculo, signo, tratamiento contable, tratamiento fiscal/laboral y vigencia; no se deben codificar porcentajes legales como valores universales.
+- Calcular importes desde las condiciones vigentes, tiempo aprobado, incidencias y reglas aplicables al período.
+- Conservar el detalle del cálculo: base, tasa, cantidad, fórmula o regla, redondeo, versión y origen de cada componente.
+- Permitir ajustes manuales justificados, sujetos a permisos y trazabilidad.
+- Generar un borrador, detectar incidencias, revisar diferencias y obtener aprobación antes de confirmar la nómina.
+- Una nómina confirmada debe quedar congelada como versión histórica. Los cambios posteriores deben realizarse mediante ajustes, complementarias o reversos autorizados.
+- Emitir recibos individuales y resúmenes de nómina, con acceso restringido.
+- Diferenciar importe devengado, deducciones, neto a pagar, obligaciones pendientes y pagos efectivamente realizados.
+
+**5. Pagos, obligaciones y contabilización**
+
+- La nómina aprobada puede generar obligaciones por pagar al personal y obligaciones frente a terceros u organismos, según los conceptos configurados.
+- El pago puede realizarse en efectivo, banco u otro medio admitido, total o parcialmente, con referencias y comprobantes.
+- Un pago debe aplicarse a la obligación correcta y actualizar su saldo sin volver a generar el gasto reconocido al calcular la nómina.
+- La contabilización debe separar, según política, gasto de remuneraciones, obligaciones por pagar, deducciones, aportes patronales y pagos.
+- La fecha del período trabajado, la fecha de cálculo, la fecha de contabilización y la fecha de pago deben conservarse por separado.
+- Las nóminas y sus pagos deben respetar cierres contables; una corrección posterior al cierre debe utilizar el procedimiento autorizado.
+- Los asientos deben poder rastrearse hasta la nómina, trabajador y concepto, con controles de acceso para evitar exponer información salarial en informes generales.
+
+**6. Integración con Costos y Presupuestos**
+
+- El costo laboral debe poder analizarse por trabajador, puesto, centro, actividad, proyecto, orden, servicio, producto o período.
+- Distinguir salario bruto, neto pagado y costo total para la organización; no son magnitudes intercambiables.
+- Incorporar, cuando corresponda, los costos patronales y beneficios atribuibles, sin duplicar obligaciones ni gastos.
+- Distribuir costos compartidos con bases documentadas, como horas aprobadas, jornadas, unidades producidas o reglas específicas.
+- Comparar costo previsto, comprometido, devengado y pagado; explicar diferencias por horas, tarifas, ausencias, horas extra y cambios de asignación.
+- Las tarifas internas de costo deben poder diferir de las tarifas comerciales utilizadas en facturación.
+- Los informes de rentabilidad de servicios y proyectos deben sumar el costo de mano de obra de origen, no crear un gasto ficticio adicional.
+- La imputación analítica de la nómina debe conciliar con las cuentas del mayor y con el total de nómina confirmado.
+
+**7. Integración transversal**
+
+- **Contabilidad General:** recibe los asientos derivados de nóminas y pagos; no calcula de nuevo el salario ni duplica gastos.
+- **Caja y Bancos / Cobros y Pagos:** ejecuta y aplica pagos; conserva medio, fecha, referencia y saldo pendiente.
+- **Costos y Presupuestos:** recibe horas y costos por dimensiones, compromisos y ejecución.
+- **Proyectos, Facturación y Field Service:** relacionan tiempo con trabajos y servicios; distinguen costo interno de precio facturado.
+- **Inventarios y Producción:** relacionan mano de obra con consumos, órdenes, productos y cantidades producidas.
+- **Activos Fijos y Mantenimiento:** permiten atribuir horas de técnicos a activos u órdenes, y evaluar si el trabajo es mantenimiento o una mejora capitalizable según política.
+- **Compras y Proveedores:** mantienen separados los servicios contratados de la remuneración de empleados.
+- **Auditoría y Cierres:** registran cambios de condiciones, correcciones, aprobaciones, cálculos, pagos y reaperturas.
+
+**8. Informes y controles**
+
+- Nómina por período, trabajador, departamento y concepto, con totales y obligaciones pendientes.
+- Resumen de asistencia, horas planificadas y reales, ausencias, tardanzas y horas extra.
+- Costo laboral por centro, actividad, proyecto, orden y producto/servicio.
+- Diferencias entre costo previsto, devengado y pagado.
+- Partes de tiempo pendientes de aprobación, incompletos o duplicados.
+- Conciliación de nómina, pagos, obligaciones y mayor contable.
+- Historial de cambios de tarifa, jornada, asignación y condiciones.
+- Acceso restringido a salarios, deducciones y datos personales; los informes operativos generales deben mostrar solo la información necesaria.
+
+### Reglas de integridad y criterios de aceptación
+
+- Una persona mantiene una identidad común y no se duplica al aparecer en varios módulos.
+- Asistencia, tiempo imputado, nómina, obligación y pago son registros distintos, vinculados por referencias.
+- La tarifa facturable no se utiliza como salario ni como costo laboral sin una regla explícita.
+- Un parte de tiempo aprobado no puede imputarse dos veces a nómina, proyecto u objeto de costo.
+- Una nómina confirmada conserva las condiciones y reglas que se utilizaron para calcularla.
+- Un pago reduce una obligación existente y no vuelve a reconocer el gasto.
+- Las distribuciones de mano de obra deben conciliar con el total de costo de origen; los residuos de redondeo se asignan de forma determinista.
+- Los períodos cerrados, las correcciones y los cambios de condiciones conservan su historia y autorización.
+- Los datos personales y salariales requieren permisos específicos, copias cifradas y protección equivalente a la del resto de la base.
+- Las reglas laborales, fiscales, de aportes y retenciones deben configurarse según la jurisdicción y la organización; no se asumirá una legislación universal.
+
+### Pendientes de definición
+
+- Si Personal, Asistencia, Partes de Tiempo y Nóminas serán módulos independientes o áreas coordinadas, y qué alcance tendrá cada uno.
+- Tipos de relación laboral y contrataciones que se admitirán.
+- Datos mínimos del expediente y políticas de conservación documental.
+- Calendarios, jornadas, turnos, descansos, vacaciones, licencias y ausencias.
+- Métodos de captura y aprobación de asistencia y partes de tiempo.
+- Conceptos salariales, deducciones, aportes, retenciones y reglas de cálculo aplicables.
+- Frecuencia de nómina, cortes, pagos parciales, anticipos, ajustes y liquidaciones.
+- Tratamiento de moneda, precisión, redondeos y cambios de tasa.
+- Reglas de distribución de mano de obra y costos patronales.
+- Permisos, segregación de funciones y protección de datos salariales.
+- Integración normativa y contable con la jurisdicción que finalmente se defina.
+- Capacidades que pertenecen a la primera versión y cuáles se reservan para ampliaciones.
+
+
 ## 11. Etapas de trabajo propuestas
 
 El orden es orientativo; las etapas y su alcance deberán revisarse al terminar la investigación.
@@ -1467,6 +1648,7 @@ La auditoría funcional debe continuar, como mínimo, con:
 - Cierres y períodos contables: definir restricciones, correcciones, ajustes y trazabilidad de períodos cerrados.
 - Activos Fijos y Depreciación: primera ronda documentada en la sección 6G; siguen pendientes las políticas contables y fiscales, métodos, umbrales, componentes, arrendamientos, deterioros, revaluaciones y alcance inicial.
 - Contabilidad de Costos y Presupuestos: primera ronda documentada en la sección 6H; siguen pendientes la estructura de centros de costos, reglas de distribución, costeo de producción, versiones presupuestarias, controles y alcance inicial.
+- Personal, Tiempo de Trabajo, Nóminas y Mano de Obra: primera ronda documentada en la sección 6I; siguen pendientes el alcance por módulo, reglas laborales y salariales, permisos, integración normativa, cálculos y distribución de costos.
 - Caja, Bancos y Conciliación: primera ronda documentada en la sección 6F; siguen pendientes las políticas de sesiones, depósitos en tránsito, liquidaciones, autorizaciones, formatos bancarios y recuperación offline.
 - Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
 - Revisión de licencias y dependencias de cada componente que se considere reutilizar.
@@ -1490,6 +1672,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Precisión decimal | No imponer dos decimales globales; precisión según el dato | Definido |
 | Compras | Evaluar como módulo, sin asumir su inclusión inicial | Pendiente de análisis |
 | Costos y presupuestos | Modelo integrado de costos, dimensiones analíticas y presupuestos por definir | Propuesto como diseño; alcance pendiente |
+| Personal y Nóminas | Gestión de personal, asistencia, tiempo, nómina y costos laborales coordinados | Propuesto como diseño; alcance pendiente |
 
 ## 14. Mantenimiento del documento
 
