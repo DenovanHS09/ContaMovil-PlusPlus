@@ -6355,9 +6355,9 @@ El objetivo sería entregar una solución Android local que permita administrar 
 
 | Área | Capacidades mínimas propuestas | Dependencias y límites iniciales |
 |---|---|---|
-| Fundación y configuración | Inicio, configuración general, identidad de la entidad, preferencias regionales y parámetros básicos | Una configuración inicial sencilla; multiempresa y consolidación no se presuponen |
+| Fundación y configuración | Inicio, configuración general, identidad de la entidad, estructura interna y parámetros básicos | Una entidad legal inicial con unidades organizativas/UEB configurables; multiempresa legal no se presume |
 | Datos maestros | Terceros con roles de cliente/proveedor, productos y servicios, unidades, cuentas, categorías y medios de pago | Identidad compartida; evitar catálogos independientes por módulo |
-| Contabilidad General | Plan de cuentas, comprobantes, asientos, partida doble, diario, mayor, balance de comprobación y estados básicos | Fuente oficial de saldos contables; reglas y reportes sujetos a validación de jurisdicción |
+| Contabilidad General | Plan de cuentas, comprobantes, asientos, partida doble, diario, mayor, balance de comprobación y estados básicos | Fuente oficial de saldos contables; nomenclador, políticas, estados y reportes sujetos a validación del perfil de entidad |
 | Períodos y control | Fechas contables, períodos, bloqueo básico de períodos cerrados, ajustes y reversos trazables | Cierre avanzado, expedientes y doble aprobación quedan para una ampliación |
 | Ventas y facturación | Clientes, documentos de venta, líneas, descuentos, impuestos configurables básicos, vencimientos y estados | No implica POS ni gestión multicanal avanzada |
 | Cuentas por cobrar | Saldos, cobros parciales, aplicaciones a documentos, anticipos y créditos no aplicados | Un cobro debe afectar documento, tesorería y contabilidad sin duplicarse |
@@ -6443,7 +6443,6 @@ Antes de congelar el alcance inicial deben resolverse explícitamente:
 - Alcance mínimo de devoluciones, anulaciones, ajustes y cierres.
 - Qué datos y saldos históricos deben poder migrarse.
 - Necesidad real de impresión, PDF, escáner, lector de códigos y periféricos en la primera entrega.
-- Necesidad real de impresión, PDF, escáner, lector de códigos y periféricos en la primera entrega.
 - Criterios medibles de rendimiento y aceptación en el dispositivo de referencia.
 
 No se debe resolver ninguno de estos puntos mediante supuestos ocultos. Si una decisión depende de normativa local, se documentará y validará antes de implementarla.
@@ -6456,9 +6455,10 @@ La matriz solo podrá convertirse en alcance aprobado cuando:
 2. Se validen los documentos, perfiles de entidad y políticas contables, fiscales y operativas esenciales aplicables en Cuba.
 3. Se revisen los flujos completos de venta, compra/recepción, cobro, pago, gasto, devolución y cierre.
 4. Se compruebe que cada flujo tiene propietario de datos, efectos, referencias y reglas de reversión.
-5. Se establezcan las capacidades obligatorias de seguridad, respaldo y recuperación.
-6. Se estimen las dependencias y el tamaño de cada entrega.
-7. El usuario apruebe expresamente la clasificación definitiva.
+5. Se determine la ruta de certificación aplicable y se resuelva el requisito de trabajo multiusuario en red local antes de cerrar la arquitectura.
+6. Se establezcan las capacidades obligatorias de seguridad, respaldo y recuperación.
+7. Se estimen las dependencias y el tamaño de cada entrega.
+8. El usuario apruebe expresamente la clasificación definitiva.
 
 Hasta superar estas puertas, las tablas de esta sección deben leerse como una recomendación estructurada para decidir, no como una promesa de implementación ni como autorización para empezar todos los módulos.
 
