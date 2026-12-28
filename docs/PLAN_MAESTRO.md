@@ -1874,6 +1874,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
 | Mantenimiento de activos y equipos | Solicitudes, inspecciones, planes preventivos, averías, órdenes de trabajo, repuestos, costos y ciclo de vida | Propuesta de estudio; alcance y prioridad pendientes |
 | Gestión de calidad y control de procesos | Inspecciones, criterios de aceptación, no conformidades, acciones correctivas, trazabilidad y mejora continua | Propuesta de estudio; alcance y prioridad pendientes |
+| Gestión documental y archivo empresarial | Expedientes, documentos, versiones, evidencias, búsqueda, conservación y trazabilidad transversal | Propuesta de estudio; alcance y prioridad pendientes |
 | Gestión de Proyectos y Contratos | Proyectos, fases, tareas, hitos, entregables, presupuestos, recursos, contratos, obligaciones, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
 | Gestión de proyectos y contratos | Proyectos, fases, hitos, contratos, recursos, presupuestos, compromisos, avances, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
 
@@ -3366,6 +3367,318 @@ Una no conformidad podrá bloquear una operación o iniciar una acción en otro 
 - Funcionamiento offline, sincronización, recuperación y respaldo de fotografías.
 - Precisión numérica y reglas de redondeo por tipo de medición.
 - Qué capacidades estadísticas y automatizaciones se reservan para el futuro.
+
+
+
+## 6Q. Diseño integrado de Gestión Documental y Archivo Empresarial
+
+**Estado: propuesta de diseño; alcance y prioridad pendientes de análisis.** Esta sección no aprueba por sí sola un gestor documental completo para la primera versión. La gestión de archivos debe comenzar como una capacidad transversal del núcleo y crecer según las necesidades reales de los módulos.
+
+### 6Q.1. Propósito y principios
+
+La Gestión Documental deberá permitir crear, recibir, clasificar, consultar, relacionar, conservar y recuperar documentos y evidencias de la actividad empresarial. Su función no será sustituir los módulos propietarios ni duplicar sus registros económicos, sino proporcionar una forma común de localizar y proteger los archivos que respaldan sus operaciones.
+
+Principios:
+
+1. Un archivo podrá estar relacionado con una o varias entidades mediante referencias explícitas, sin copiar innecesariamente sus bytes.
+2. La factura, el asiento, el movimiento de inventario, el contrato y la inspección conservarán su identidad y fuente de verdad en el módulo que los administra.
+3. El documento y su archivo binario serán conceptos distintos: un registro documental puede tener una o varias versiones y cada versión podrá apuntar a un archivo concreto.
+4. Las relaciones documentales deberán sobrevivir a cambios de nombre, número, estado o ubicación de las entidades.
+5. El acceso, modificación, descarga, sustitución y eliminación deberán respetar permisos y dejar trazabilidad cuando corresponda.
+6. El funcionamiento esencial será local y offline; no dependerá de Puter, almacenamiento externo ni servicios de IA.
+7. La captura móvil, el consumo de almacenamiento y la búsqueda deberán ser adecuados para dispositivos modestos.
+
+### 6Q.2. Modelo conceptual: documento, archivo, versión y expediente
+
+Se estudiarán entidades diferenciadas:
+
+- **Documento:** registro lógico con título, tipo, clasificación, fechas, emisor, referencia, estado y metadatos.
+- **Archivo:** contenido binario asociado a una versión, con formato, tamaño, ubicación interna e identificador de integridad.
+- **Versión:** revisión inmutable de un documento, con fecha, autor, motivo y archivo asociado. Una nueva versión no sobrescribirá silenciosamente la anterior.
+- **Expediente:** conjunto organizado de documentos y referencias vinculados a un asunto, operación, proyecto, cliente, proveedor, trabajador, activo o período.
+- **Adjunto:** relación de un archivo o documento con una entidad propietaria. No será necesariamente un expediente independiente.
+- **Evidencia:** documento o archivo que respalda una inspección, autorización, entrega, recepción, pago, reclamación, auditoría o decisión.
+- **Firma y aprobación:** actos identificables, con responsable, fecha, alcance y evidencia. La imagen de una firma no se considerará por sí sola una firma electrónica jurídicamente válida.
+- **Referencia externa:** enlace o identificador a un archivo que no reside dentro del almacenamiento administrado por la aplicación. Su disponibilidad deberá poder verificarse y no se tratará como copia local.
+
+Los metadatos no deberán confundirse con el contenido binario. La eliminación de una relación no deberá destruir un archivo que siga siendo utilizado por otro documento o expediente.
+
+### 6Q.3. Clasificación y taxonomía documental
+
+Se propone una clasificación configurable, con categorías iniciales como:
+
+- Contabilidad: comprobantes, justificantes, asientos respaldados, cierres, conciliaciones y estados.
+- Ventas: ofertas, pedidos, facturas, recibos, notas de crédito, entregas y reclamaciones.
+- Compras: solicitudes, órdenes, recepciones, facturas de proveedores, devoluciones y garantías.
+- Tesorería: comprobantes de cobro y pago, extractos, transferencias y conciliaciones.
+- Personal: expedientes laborales, contratos, asistencia, formación y nóminas, con permisos reforzados.
+- Activos y mantenimiento: fichas, garantías, manuales, inspecciones, certificados y órdenes de trabajo.
+- Inventario, producción y calidad: fichas técnicas, lotes, controles, resultados, no conformidades y liberaciones.
+- Proyectos y contratos: contratos, adendas, presupuestos, entregables, certificaciones y actas.
+- Administración general: licencias, registros, correspondencia, políticas y documentación institucional.
+
+Cada documento podrá tener tipo, categoría, etiquetas, palabras clave, entidad emisora, contraparte, número o referencia, fecha de emisión, fecha de recepción, vigencia, vencimiento, idioma, confidencialidad y estado. Las categorías y campos obligatorios deberán poder adaptarse sin alterar los documentos históricos.
+
+### 6Q.4. Expedientes y relaciones con el sistema integrado
+
+Los expedientes podrán organizarse por ejercicio, operación, tercero, proyecto, contrato, activo, proceso, lote o asunto. Un expediente podrá contener documentos propios y referencias a documentos ya existentes.
+
+Se estudiarán relaciones como:
+
+- Una factura enlazada con su oferta, pedido, entrega, cobros, nota de crédito y comprobantes.
+- Una compra enlazada con solicitud, orden, recepciones, factura del proveedor, pagos y documentos de transporte.
+- Un expediente de personal con contrato, modificaciones, formación, asistencia y documentos de nómina, sujeto a acceso restringido.
+- Un activo con factura de adquisición, garantía, manual, inspecciones, mantenimiento y baja.
+- Un lote con certificados del proveedor, recepción, controles de calidad, transformaciones y destino.
+- Un proyecto con contrato, presupuesto, órdenes, avances, certificaciones, actas y cierre.
+- Un período contable con conciliaciones, comprobantes, autorizaciones y expediente de cierre.
+
+La relación documental no creará una segunda factura, pago o movimiento. Cuando un documento sea generado por un módulo, ese módulo conservará su registro original y el archivo documental se vinculará mediante su identificador.
+
+### 6Q.5. Incorporación y captura de documentos
+
+Se contemplan varias vías de entrada:
+
+- Selección de archivos desde el dispositivo.
+- Captura con cámara y digitalización de documentos en Android.
+- Incorporación de fotografías, imágenes, PDF y formatos ofimáticos habituales.
+- Generación interna de PDF desde facturas, recibos, informes y comprobantes.
+- Importación por lotes con revisión previa de nombres, tipos, tamaños y posibles duplicados.
+- Incorporación de documentos recibidos por medios externos cuando el usuario los seleccione.
+- Vinculación de archivos ya existentes dentro del repositorio documental.
+
+La captura móvil deberá permitir recortar, girar, corregir perspectiva, ordenar páginas y generar un PDF cuando resulte necesario. El procesamiento de imágenes será opcional y ajustable para no consumir excesiva memoria o batería.
+
+La aplicación deberá validar tipo real, tamaño y nombre seguro; no confiar únicamente en la extensión declarada. Los archivos potencialmente ejecutables o formatos no admitidos se tratarán con restricciones y nunca se abrirán automáticamente.
+
+### 6Q.6. Versionado, revisión y vigencia
+
+Se deberá distinguir entre:
+
+- Documento en preparación.
+- Documento recibido o incorporado.
+- Pendiente de revisión.
+- Revisado o validado.
+- Aprobado, cuando exista un flujo de autorización.
+- Vigente.
+- Sustituido por una versión posterior.
+- Vencido, cuando exista una fecha de vigencia.
+- Anulado o archivado.
+
+La sustitución de un documento conservará la versión anterior y permitirá conocer cuál estaba vigente en una fecha determinada. Las versiones deberán registrar autor, fecha, motivo, origen y, cuando proceda, aprobador.
+
+Los documentos controlados —procedimientos, formularios, especificaciones, contratos y políticas— podrán requerir revisión y aprobación antes de entrar en vigor. No se permitirá que un cambio de archivo modifique retroactivamente la evidencia utilizada en una operación ya confirmada.
+
+### 6Q.7. Búsqueda, filtros e indexación
+
+Se propone una búsqueda común por:
+
+- Título, nombre de archivo y número documental.
+- Tipo, categoría y etiquetas.
+- Tercero, proyecto, contrato, activo, lote u otra entidad relacionada.
+- Fechas de emisión, recepción, carga, vigencia y vencimiento.
+- Estado, autor, responsable y nivel de confidencialidad.
+- Contenido textual indexado cuando esté disponible y permitido.
+
+La búsqueda deberá mostrar el contexto de cada resultado: expediente, módulo de origen, entidad relacionada, versión, fecha y estado. Los resultados respetarán los permisos; no se revelará ni siquiera el nombre de un documento confidencial a usuarios sin autorización.
+
+La indexación se realizará de forma progresiva y recuperable. Los archivos grandes o numerosos no deberán cargarse íntegramente en memoria para realizar una búsqueda. Se estudiarán índices locales que puedan reconstruirse después de una restauración.
+
+### 6Q.8. Lectura, OCR y extracción asistida
+
+Se priorizará la lectura directa de PDF con capa de texto y formatos que puedan procesarse localmente. Para imágenes o PDF escaneados se podrá ofrecer OCR local si su tamaño y rendimiento son adecuados.
+
+La extracción de datos podrá sugerir número, fecha, emisor, importe, moneda, vencimiento o contenido relevante, pero:
+
+- El resultado será una propuesta, nunca un registro confirmado automáticamente.
+- El usuario deberá revisar los datos antes de incorporarlos a una operación.
+- Se conservará el archivo original y se distinguirá el texto extraído del contenido fuente.
+- Se indicará cuándo el texto procede de OCR y podrá requerirse una advertencia de menor fiabilidad.
+- No se enviarán documentos a servicios externos ni a modelos de IA sin una acción explícita, información clara y consentimiento.
+- Los datos sensibles de personal, finanzas, clientes y proveedores no se utilizarán para entrenar ni alimentar servicios externos por defecto.
+
+OCR avanzado, clasificación automática y extracción inteligente quedarán como capacidades posteriores, no como requisitos para el funcionamiento básico.
+
+### 6Q.9. Integridad, duplicados y conservación
+
+Cada archivo incorporado deberá contar con un identificador estable y una huella criptográfica calculada sobre sus bytes. La huella permitirá detectar duplicados exactos y comprobar integridad, pero no sustituirá controles de acceso ni una firma digital.
+
+Se estudiarán:
+
+- Detección de archivos idénticos antes de almacenar otra copia.
+- Detección de posibles duplicados por nombre, tamaño, fecha y contenido, sin eliminarlos automáticamente.
+- Verificación de integridad al leer, copiar, exportar y restaurar.
+- Registro de archivos ausentes, dañados o con referencias rotas.
+- Políticas de retención por tipo documental, entidad y jurisdicción.
+- Bloqueo de eliminación cuando existan obligaciones legales, cierres, auditorías o dependencias activas.
+- Archivo histórico y conservación de documentos sustituidos.
+- Eliminación definitiva autorizada, con registro de la decisión y revisión de referencias compartidas.
+
+La papelera será un mecanismo de recuperación temporal, no un archivo histórico ni una garantía de conservación legal. Los plazos de retención deberán configurarse según el tipo de documento y la normativa aplicable; no se impondrá un plazo universal.
+
+### 6Q.10. Seguridad, privacidad y permisos
+
+Los permisos se definirán por acción y alcance: consultar metadatos, abrir, descargar, incorporar, modificar, crear versiones, aprobar, compartir, archivar y eliminar.
+
+Se contemplarán restricciones por módulo, expediente, categoría, entidad, sucursal, período y nivel de confidencialidad. Los expedientes laborales, nóminas, datos financieros sensibles, contratos y documentación legal requerirán controles específicos.
+
+La base cifrada y el almacenamiento de archivos deberán protegerse conjuntamente. La seguridad de la base de datos no implica que los archivos externos o exportados estén cifrados automáticamente. Se evaluará cifrado de archivos en reposo, gestión de claves, acceso temporal y protección de copias de seguridad.
+
+Toda exportación o transferencia de documentos sensibles deberá ser explícita y quedar registrada cuando corresponda. No se expondrán rutas internas, claves ni ubicaciones privadas en enlaces públicos.
+
+### 6Q.11. Firma, aprobación y validez jurídica
+
+Se diferenciarán la firma manuscrita digitalizada, la confirmación interna de aprobación, la firma electrónica y la firma digital basada en certificados.
+
+El sistema podrá registrar quién aprobó un documento, cuándo, qué versión y con qué alcance. La captura de una rúbrica o imagen no demostrará por sí sola identidad, integridad ni validez jurídica.
+
+La integración con proveedores de firma electrónica, certificados, sellado de tiempo o validación legal será opcional y futura. Antes de ofrecer validez jurídica se deberán estudiar las leyes, autoridades certificadoras y requisitos de cada jurisdicción.
+
+### 6Q.12. Generación documental y plantillas
+
+Los módulos podrán generar documentos a partir de plantillas controladas: facturas, ofertas, recibos, órdenes, actas, informes, certificados, estados de cuenta y reportes.
+
+Se conservarán los datos y reglas utilizados en la generación, junto con la versión de plantilla y la fecha. Una nueva plantilla no alterará PDF históricos ya emitidos.
+
+Se estudiarán formatos imprimibles y exportables, con identidad visual, numeración, paginación, firmas, anexos y metadatos. La generación de documentos oficiales deberá respetar los requisitos de cada tipo y jurisdicción.
+
+### 6Q.13. Respaldo, restauración y continuidad offline
+
+El respaldo deberá incluir de forma coherente metadatos, relaciones, versiones y archivos binarios. No bastará con guardar un JSON que contenga referencias a archivos que no se copiaron.
+
+Se requieren:
+
+- Inventario de archivos incluidos, tamaño y huella de integridad.
+- Manifiesto de versiones y relaciones.
+- Verificación antes de restaurar.
+- Restauración completa o cancelación sin dejar expedientes parcialmente recuperados.
+- Detección de referencias rotas y archivos huérfanos.
+- Compatibilidad entre versiones del esquema y migraciones.
+- Exportación selectiva por expediente, módulo, período o entidad, cuando sea seguro.
+- Copias locales cifradas y medios externos elegidos por el usuario.
+
+El trabajo offline permitirá consultar documentos disponibles localmente, incorporar nuevos archivos y mantener operaciones pendientes de forma segura. Las sincronizaciones futuras, si se habilitan, deberán resolver conflictos sin sobrescribir versiones ni duplicar relaciones. No se asumirá sincronización en nube como requisito de la primera versión.
+
+### 6Q.14. Integración transversal y responsabilidades
+
+- **Contabilidad General:** comprobantes, justificantes, asientos, conciliaciones, cierres e informes; el libro mayor seguirá siendo la fuente contable.
+- **Ventas y Facturación:** PDF emitidos, ofertas, pedidos, entregas, recibos, notas de crédito y evidencias; la factura seguirá perteneciendo a Facturación.
+- **Compras y Proveedores:** solicitudes, órdenes, recepciones, facturas, reclamaciones y certificados.
+- **Caja y Bancos:** comprobantes de cobro/pago, extractos, transferencias y conciliaciones.
+- **Personal y Nóminas:** expedientes, contratos, formación y nóminas con acceso restringido.
+- **Inventario, Producción y Calidad:** fichas técnicas, lotes, controles, resultados, certificados y liberaciones.
+- **Activos y Mantenimiento:** facturas de adquisición, garantías, manuales, inspecciones y órdenes.
+- **Proyectos y Contratos:** acuerdos, adendas, presupuestos, actas, entregables y certificaciones.
+- **Logística y Comercio Exterior:** documentos de transporte, embarque, aduanas, seguros y entrega.
+- **Auditoría y Cierres:** evidencia de autorizaciones, correcciones, cierres, restauraciones y conservación.
+
+Cada módulo será responsable de sus datos de negocio y solicitará al núcleo documental la incorporación, relación, consulta o conservación de los archivos correspondientes. El núcleo documental no deberá modificar por su cuenta saldos, estados económicos ni cantidades de inventario.
+
+### 6Q.15. Hallazgos de la auditoría de Everything
+
+**Records**
+- Ofrece campos de adjuntos, registros enlazados bidireccionalmente, vistas, comentarios, historial de cambios, búsqueda rápida e importación/exportación CSV, TSV y JSON.
+- Almacena archivos y miniaturas en un directorio de adjuntos y conserva referencias en los registros.
+- Divide los registros en bloques, limita escrituras, utiliza un diario local IndexedDB y recupera cambios pendientes al volver a abrir la base.
+- Puede inspirar relaciones, metadatos, vistas y recuperación de cambios.
+- Sus límites: funciona sobre Puter y su modelo de bases/tablas configurables no sustituye entidades de dominio ni un archivo empresarial con control formal de versiones, retención, permisos documentales y relaciones transaccionales.
+
+**Contracts**
+- Adjunta acuerdos firmados y modificaciones a contratos; permite leer PDF, imágenes y texto dentro de la aplicación.
+- Extrae texto de PDF y usa OCR para escaneos, solicitando consentimiento cuando se necesita.
+- Conserva archivos en un directorio separado y referencias en los metadatos del contrato.
+- Tiene papelera recuperable por 30 días que conserva los archivos durante el período de recuperación.
+- Su búsqueda se concentra en contratos, contactos, etiquetas, notas y obligaciones; no es una búsqueda documental transversal.
+
+**CRM**
+- Mantiene adjuntos relacionados con contactos, empresas y oportunidades, con metadatos separados de los bytes.
+- Valida rutas para impedir que una importación o un dato manipulado apunte a archivos ajenos al área de la aplicación.
+- Incorpora papelera, recuperación temporal y limpieza de adjuntos huérfanos.
+- Es una referencia útil para referencias seguras y ciclo de vida de archivos, pero sus adjuntos no se comparten como servicio común con otros módulos.
+
+**Field Service**
+- Adjunta fotos, recibos y documentos a clientes, solicitudes, ofertas, trabajos, facturas y gastos.
+- Redimensiona imágenes grandes, limita tamaños, permite vista previa, descarga y eliminación, y mantiene referencias de archivo en los registros.
+- Tiene almacenamiento de demostración en memoria y rutas alternativas para Puter o negocios compartidos.
+- No proporciona un expediente corporativo, versionado formal ni retención común.
+
+**Fleet**
+- Reúne en una vista los documentos y fotografías asociados a vehículos, incidencias, servicios, órdenes de trabajo, inspecciones, combustible, gastos, contactos, proveedores, piezas y órdenes de compra.
+- Permite filtrar por origen y vehículo, buscar por nombre y entidad relacionada y abrir archivos desde su registro propietario.
+- Demuestra el valor de una vista documental agregada, aunque su ámbito se limita a Fleet y su almacenamiento sigue siendo independiente.
+
+**Property Management**
+- Adjunta archivos y fotografías a propiedades, contratos de alquiler, inquilinos, órdenes de trabajo y otros registros.
+- Optimiza imágenes, ofrece vista previa y carga múltiple, y guarda referencias pequeñas junto a los registros.
+- No establece un archivo empresarial transversal ni un control completo de versiones y retención.
+
+**Invoicing**
+- Genera PDF con texto seleccionable, conserva adjuntos junto a ofertas y facturas y permite ofrecerlos en páginas compartidas o enviarlos por correo.
+- Incorpora importación CSV con asignación de columnas, vista previa y validación de filas, además de respaldo y restauración.
+- Conserva documentos por año y archivos adjuntos en rutas separadas; su papelera mantiene documentos recuperables durante un plazo definido.
+- Los documentos emitidos siguen siendo parte del módulo de facturación y no un expediente general.
+
+**Accounting**
+- Permite adjuntar archivos a transacciones y ofrece búsqueda general, informes, exportación, auditoría y respaldo/restauración.
+- Su diseño separa archivos de los registros contables y utiliza almacenamiento local del usuario, caché y cola de cambios.
+- No constituye por sí solo un archivo documental con taxonomía, versionado y retención transversal.
+
+**Expense**
+- Conserva recibos como archivos separados de los registros de gastos y permite OCR para extraer datos sugeridos.
+- El OCR puede utilizar visión o texto reconocido y requiere revisión de los datos extraídos.
+- Los recibos están ligados al gasto; no existe un archivo corporativo compartido.
+
+**Projects**
+- Adjunta archivos a tareas y permite enlazar archivos del Drive en vez de duplicarlos.
+- Incluye exportación de proyectos a Markdown y CSV, respaldos ZIP con adjuntos y puntos de restauración.
+- Mantiene documentos y adjuntos por proyecto, con papelera y restauración; no ofrece taxonomía documental común a toda la empresa.
+
+**Conclusión de la auditoría:** Everything aporta patrones útiles de adjuntos, vista previa, OCR, búsqueda, exportación, papelera, respaldo, optimización de imágenes y relaciones con registros. Sin embargo, cada aplicación administra sus propios archivos y referencias. No se encontró un servicio común que reúna expedientes, versiones controladas, conservación, permisos, integridad y búsqueda transversal para toda la organización. Además, buena parte de las implementaciones depende de Puter y no debe trasladarse como arquitectura a ContaMovil ++.
+
+### 6Q.16. Criterios de diseño para ContaMovil ++
+
+1. Mantener separados documento lógico, archivo binario, versión, expediente, adjunto, evidencia y firma.
+2. Utilizar identificadores estables y relaciones explícitas con entidades propietarias.
+3. Evitar copias innecesarias y conservar una sola fuente de verdad para cada documento económico.
+4. Permitir que un archivo se relacione con varios registros sin que eliminar una relación destruya otras.
+5. Mantener versiones históricas y conocer qué versión estaba vigente en una fecha.
+6. Registrar origen, autor, fechas, motivo, estado y aprobaciones.
+7. Verificar integridad mediante huellas y controles de lectura/restauración.
+8. Detectar duplicados sin eliminar automáticamente archivos.
+9. Aplicar permisos por acción, módulo, expediente y confidencialidad.
+10. No revelar metadatos de documentos restringidos en resultados de búsqueda.
+11. Separar papelera temporal de archivo histórico y retención legal.
+12. Evitar apertura automática de formatos peligrosos y validar contenido y rutas.
+13. Permitir captura móvil eficiente, carga progresiva y miniaturas sin consumir memoria excesiva.
+14. Mantener operación local/offline y recuperación de cargas interrumpidas.
+15. Respaldar conjuntamente metadatos, relaciones, versiones y archivos.
+16. No permitir que OCR o extracción automática confirmen operaciones sin revisión humana.
+17. Diferenciar aprobación interna de firma electrónica jurídicamente válida.
+18. Conservar documentos emitidos con su plantilla y datos de generación.
+19. Coordinar los efectos documentales multi-módulo con trazabilidad e idempotencia.
+20. Comenzar con adjuntos seguros, expedientes básicos, consulta, exportación y respaldo; reservar OCR avanzado, firma externa, retención automatizada y flujos complejos para etapas posteriores.
+
+### 6Q.17. Decisiones pendientes
+
+- Tipos documentales y categorías prioritarias para el primer alcance.
+- Si el núcleo documental se presenta inicialmente como servicio transversal, pantalla propia o ambas opciones.
+- Formatos admitidos y límites de tamaño por tipo.
+- Almacenamiento interno, cifrado de archivos y gestión de claves.
+- Estructura de expedientes, metadatos obligatorios y etiquetas.
+- Política de versiones y documentos controlados.
+- Reglas para adjuntos compartidos, referencias externas y archivos duplicados.
+- OCR local disponible, formatos de lectura y límites de procesamiento.
+- Búsqueda por metadatos y contenido, e idiomas de indexación.
+- Permisos por módulo, expediente, categoría, entidad y confidencialidad.
+- Retención, archivo histórico, bloqueo legal y eliminación definitiva según jurisdicción.
+- Aprobaciones, firmas internas y eventual integración de firma electrónica.
+- Plantillas, PDF, numeración y conservación de documentos emitidos.
+- Captura con cámara, escaneo multipágina y optimización de imágenes.
+- Respaldo, restauración, exportación selectiva y verificación de integridad.
+- Acceso offline, recuperación de cargas y futuras reglas de sincronización.
+- Relación con auditoría, cierres, calidad, proyectos y contratos.
+- Capacidad de almacenamiento y controles de rendimiento para el dispositivo de referencia.
+- Qué capacidades serán esenciales, posteriores o futuras y qué requisitos legales deberán validarse antes de implementarlas.
 
 
 ## 14. Mantenimiento del documento
