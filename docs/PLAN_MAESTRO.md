@@ -137,6 +137,7 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 | Punto de Venta (POS) | Ventas rápidas, pagos divididos, caja, devoluciones e integración con inventario | Futuro / pendiente de análisis |
 | Contratos | Obligaciones periódicas, vencimientos, renovaciones e historial | Futuro |
 | CRM y seguimiento comercial | Prospectos, clientes, organizaciones, oportunidades, embudo, actividades, tareas, retención y previsiones comerciales | Propuesta de estudio; criterios funcionales documentados en la sección 6U |
+| Gestión de servicios, atención al cliente y posventa | Casos, solicitudes, SLA, ofertas, órdenes, visitas, intervenciones, partes, garantías, reclamaciones y seguimiento | Propuesta de estudio; criterios funcionales documentados en la sección 6V |
 | Control de costos y proyectos | Centros de costo, presupuestos y seguimiento por actividad | Futuro / pendiente de análisis |
 | Personal y Nóminas | Expedientes, asistencia, tiempo, remuneraciones, obligaciones y costo laboral | Futuro / pendiente de análisis |
 | Impuestos y obligaciones fiscales | Catálogo fiscal, cálculo, créditos, retenciones, declaraciones, pagos y conciliación | Futuro / pendiente de análisis |
@@ -1862,6 +1863,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Informes y análisis empresarial | Catálogo común, estados financieros, paneles, indicadores operativos, comparativos, previsiones, filtros y exportaciones trazables | Núcleo contable definido; consolidación transversal propuesta y pendiente de especificación |
 | Integración, intercambio y migración | Formatos versionados, importación revisada, portabilidad, respaldos verificables y operación local independiente | Propuesta de estudio; alcance y formatos iniciales pendientes |
 | CRM y seguimiento comercial | Identidad compartida, oportunidades trazables, actividades, seguimiento y previsiones separadas de los resultados contables | Propuesta de estudio; alcance inicial pendiente |
+| Servicios, atención al cliente y posventa | Expediente único de atención, órdenes y visitas trazables, cobertura contractual y efectos operativos/financieros en módulos propietarios | Propuesta de estudio; alcance inicial y separación funcional pendientes |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -4617,6 +4619,211 @@ Los datos de contacto, preferencias, consentimientos y restricciones de comunica
 - Escala esperada de registros y rendimiento de búsquedas e informes.
 - Prioridad, etapas de desarrollo y criterios de aceptación.
 
+
+
+## 6V. Diseño integrado de Gestión de Servicios, Atención al Cliente y Posventa
+
+### 6V.1. Propósito y límites funcionales
+
+Esta área organizará la atención de solicitudes de clientes y la prestación de servicios, desde el primer contacto operativo hasta la resolución, entrega, facturación cuando corresponda y seguimiento posterior. Su finalidad será ofrecer continuidad y trazabilidad sin crear una segunda fuente de verdad para clientes, contratos, inventarios, documentos o movimientos financieros.
+
+Se distinguirán, al menos, los siguientes conceptos:
+- **Consulta:** pregunta o petición de información que puede resolverse sin intervención técnica.
+- **Solicitud de servicio:** petición de una prestación, visita, reparación, instalación, evaluación u otro trabajo.
+- **Caso de atención:** expediente que agrupa comunicaciones, análisis, decisiones, tareas y resolución de una necesidad del cliente.
+- **Incidencia:** hecho que afecta un producto, servicio, instalación, equipo o compromiso y requiere evaluación o respuesta.
+- **Reclamación:** manifestación formal de inconformidad, daño, incumplimiento o desacuerdo.
+- **Oferta de servicio:** propuesta económica y de alcance que debe aceptarse antes de ejecutar cuando corresponda.
+- **Orden de servicio:** autorización y planificación del trabajo que debe realizarse.
+- **Visita e intervención:** actividad ejecutada en un lugar, instalación o entorno del cliente.
+- **Parte de trabajo:** registro de tareas, tiempos, materiales, gastos, resultados y evidencias de una intervención.
+- **Entrega y conformidad:** constancia del resultado presentado y, cuando proceda, aceptación del cliente.
+- **Posventa:** seguimiento posterior, garantía, satisfacción, renovación, asistencia o nueva necesidad.
+
+Un caso de atención no será automáticamente una orden de trabajo, una incidencia de calidad, una orden de mantenimiento ni una factura. Podrá originar o relacionarse con esos registros mediante referencias explícitas.
+
+### 6V.2. Registro único de casos y solicitudes
+
+Cada caso tendrá identificador propio, número legible, fecha de apertura, canal de entrada, tercero y contacto relacionados, asunto, descripción, categoría, prioridad, responsable, equipo asignado, ubicación y estado. Podrá relacionarse con productos, servicios, documentos, contratos, activos, lotes, proyectos, facturas y operaciones existentes.
+
+Los canales podrán incluir atención presencial, teléfono, correo, mensajería, formulario, visita técnica y registro interno. La disponibilidad de cada canal dependerá de las capacidades aprobadas; el sistema no supondrá que dispone de integración automática con servicios externos.
+
+El caso conservará su historial de cambios, comunicaciones, asignaciones, plazos, decisiones, adjuntos y vínculos. Una misma necesidad no deberá registrarse varias veces solo porque pase de atención comercial a soporte técnico o a una intervención. Se permitirán casos relacionados o derivados cuando existan problemas distintos, conservando la referencia al expediente principal.
+
+### 6V.3. Clasificación, asignación y ciclo de atención
+
+Las categorías, subcategorías y motivos podrán configurarse según la actividad de la entidad. La prioridad considerará urgencia, impacto, seguridad, alcance y compromisos contractuales; no dependerá únicamente de la opinión del solicitante.
+
+El flujo podrá contemplar estados como recibido, pendiente de clasificación, asignado, en análisis, esperando al cliente, esperando materiales o tercero, autorizado, programado, en ejecución, resuelto, pendiente de conformidad, cerrado y reabierto. No todos los casos necesitarán todos los estados.
+
+Se registrarán responsable actual, equipo, reasignaciones, motivo de transferencia, fecha de cada transición y próxima acción. Las colas de trabajo mostrarán casos vencidos, sin responsable, bloqueados o próximos a incumplir compromisos. El cierre exigirá una causa o resultado y no borrará el historial.
+
+### 6V.4. Niveles de servicio, plazos y escalamiento
+
+Cuando existan contratos o políticas de atención, podrán definirse niveles de servicio (SLA) con tiempos de primera respuesta, diagnóstico, actualización y resolución, horarios de cobertura, calendarios, prioridades y reglas de pausa.
+
+El cálculo distinguirá tiempo natural y tiempo laborable, zona horaria, feriados, horario de atención y períodos en espera que estén autorizados para detener el reloj. Se conservarán los valores y reglas aplicados al caso, aunque el contrato o la política cambien posteriormente.
+
+Los avisos y escalados podrán activarse por vencimiento próximo, incumplimiento, inactividad, prioridad crítica o falta de asignación. Una alerta no resolverá ni cerrará automáticamente el caso. Las excepciones, pausas, cambios de prioridad y reinicios del plazo requerirán motivo y trazabilidad.
+
+### 6V.5. Diagnóstico, evaluación y autorización
+
+El análisis podrá incluir preguntas, síntomas, pruebas, diagnóstico, causa probable, riesgos, recursos necesarios y recomendación. Se diferenciará lo confirmado de lo estimado o pendiente de verificar.
+
+Antes de ejecutar un trabajo sujeto a aprobación se podrá generar una oferta con alcance, exclusiones, materiales, horas, visitas, impuestos, condiciones, vigencia y precio. La aceptación, rechazo o solicitud de cambios quedará registrada con fecha y evidencia disponible.
+
+La autorización podrá provenir del cliente, responsable interno, contrato, garantía o política aprobada. No se considerará que el silencio equivale a aceptación. Los trabajos adicionales requerirán autorización cuando excedan el alcance, costo o riesgo permitido. La urgencia podrá habilitar excepciones configurables, siempre con justificación y revisión posterior.
+
+### 6V.6. Órdenes de servicio y planificación de visitas
+
+Una solicitud aceptada podrá originar una orden de servicio vinculada al caso, o asociarse a una orden ya existente si corresponde. La orden incluirá alcance aprobado, ubicación, fechas previstas, prioridad, responsables, equipo de trabajo, requisitos, tareas y condiciones de finalización.
+
+La agenda podrá considerar disponibilidad de técnicos, turnos, habilidades, certificaciones, zonas, duración estimada, desplazamiento, herramientas, equipos y materiales. Se distinguirán visita planificada, visita confirmada, visita iniciada, visita completada, reprogramada y fallida.
+
+Las visitas podrán ser presenciales o remotas. Una orden podrá requerir varias visitas y una visita podrá ejecutar varias tareas relacionadas, sin duplicar la identidad de cada intervención. Las cancelaciones, ausencias y reprogramaciones conservarán motivo, autor y efecto sobre plazos y compromisos.
+
+### 6V.7. Ejecución, partes de trabajo y evidencias
+
+Cada intervención podrá registrar:
+- Personal participante, funciones y tiempos de trabajo.
+- Tareas ejecutadas, resultados, lecturas y observaciones.
+- Materiales, repuestos y servicios consumidos.
+- Herramientas, equipos y activos utilizados.
+- Gastos atribuibles, desplazamientos y viáticos.
+- Fotografías, archivos, mediciones, documentos y firmas.
+- Incidencias encontradas, recomendaciones y trabajo pendiente.
+
+Los tiempos reales no se confundirán con duración planificada ni con horas facturables. El consumo de materiales deberá proceder del Inventario compartido y producir un único movimiento confirmado. Los gastos y servicios externos se vincularán a sus registros propietarios.
+
+El parte podrá guardarse como borrador, enviarse a revisión, aprobarse y cerrarse. Las correcciones posteriores se realizarán mediante cambios trazables o registros compensatorios, sin sobrescribir silenciosamente una intervención aprobada. La evidencia conservará autoría, fecha y vínculo con la orden, visita y caso.
+
+### 6V.8. Contratos, garantías y modalidades de cobertura
+
+Un servicio podrá estar cubierto por contrato, garantía, mantenimiento contratado, paquete de servicios, cortesía autorizada o modalidad facturable. Se consultarán las condiciones desde Contratos y los datos del producto, activo o documento original, sin crear copias editables de esas condiciones.
+
+La evaluación de cobertura considerará vigencia, tercero beneficiario, producto o activo, alcance, exclusiones, límites, franquicias, cantidades, visitas, horas, materiales, territorio y requisitos de autorización. La cobertura se resolverá para cada prestación y quedará congelada como evidencia de la decisión aplicada.
+
+Se distinguirán servicio cubierto, parcialmente cubierto y no cubierto. La parte no cubierta podrá requerir oferta y aceptación. Una garantía no implicará automáticamente que todo gasto sea gratuito ni que toda reclamación sea válida; la evaluación deberá conservar motivo y evidencia.
+
+### 6V.9. Facturación, cobros y rentabilidad del servicio
+
+La facturación podrá basarse en horas, visita, desplazamiento, materiales, tarifa fija, paquete, hito, contrato o combinación de conceptos. La regla dependerá de la oferta aceptada, contrato, política comercial y configuración fiscal.
+
+El sistema distinguirá importes estimados, autorizados, ejecutados, facturables, facturados, cobrados y pendientes. Los materiales, horas y gastos se podrán revisar antes de generar el documento. La factura será creada y mantenida por Facturación; el caso y la orden conservarán referencias, no una factura paralela.
+
+Los anticipos, pagos parciales, saldos, notas de crédito, reembolsos y cuentas por cobrar utilizarán los módulos financieros propietarios. Los trabajos cubiertos por garantía o contrato podrán tener costo interno aunque no generen factura al cliente. La rentabilidad considerará ingresos reconocidos según las reglas contables y costos reales vinculados, sin tratar previsiones como resultados.
+
+### 6V.10. Reclamaciones, retrabajos y cierre de la atención
+
+Una reclamación podrá originar un caso nuevo o relacionarse con el expediente y servicio original. Se registrarán motivo, producto o prestación afectada, alcance, evidencia, impacto, respuesta, responsable y decisión.
+
+El retrabajo se vinculará a la intervención anterior y distinguirá corrección sin cargo, trabajo adicional autorizado, garantía, error interno o nueva prestación. Si existe una no conformidad, Calidad será responsable de su evaluación y acciones correctivas; Atención al Cliente conservará la comunicación y seguimiento del caso.
+
+El cierre podrá requerir solución documentada, comunicación al cliente, conformidad cuando aplique, pendientes transferidos y clasificación final. La reapertura conservará el cierre anterior y exigirá motivo. Los casos no se eliminarán por haber sido convertidos en órdenes, facturas o reclamaciones.
+
+### 6V.11. Posventa, satisfacción y continuidad de la relación
+
+Después de la entrega podrán programarse comprobaciones de satisfacción, instrucciones de uso, recomendaciones, mantenimiento futuro, renovaciones o seguimiento de incidencias recurrentes.
+
+Se podrán registrar evaluaciones y comentarios del cliente, siempre diferenciando opinión subjetiva, resultado técnico y aceptación formal. Los indicadores de satisfacción no sustituirán la evidencia de calidad ni demostrarán por sí solos que un servicio cumplió sus especificaciones.
+
+Las oportunidades comerciales derivadas de una interacción se remitirán al CRM. Las renovaciones y obligaciones contractuales se gestionarán en Contratos. La posventa podrá detectar necesidades, pero no modificará automáticamente oportunidades, contratos o documentos financieros.
+
+### 6V.12. Integración transversal y propiedad de los datos
+
+- **Datos maestros y CRM:** identidad única de terceros y contactos; historial comercial y actividades en CRM; casos y solicitudes en el área de servicios.
+- **Contratos:** cobertura, obligaciones, garantías, niveles de servicio, límites y vigencias.
+- **Field Service / órdenes de servicio:** planificación, visitas, asignaciones, ejecución y partes de trabajo, como capacidades del flujo integrado y no como almacenamiento independiente.
+- **Mantenimiento:** activos, planes, averías, órdenes de mantenimiento y disponibilidad de bienes mantenibles.
+- **Calidad:** inspecciones, ensayos, no conformidades, cuarentenas y acciones correctivas.
+- **Inventario y Compras:** disponibilidad, reservas, consumos, devoluciones, repuestos y adquisiciones necesarias.
+- **Personal y Nóminas:** identidad del trabajador, turnos, competencias, asistencia, horas y costo laboral.
+- **Proyectos y Costos:** imputación de recursos, presupuestos, compromisos y costos por proyecto o centro.
+- **Facturación, Cuentas por Cobrar, Caja/Bancos y Contabilidad:** documentos, obligaciones, aplicaciones, cobros y resultados financieros.
+- **Gestión documental:** expedientes, fotografías, firmas, informes, ofertas, autorizaciones y evidencias.
+- **Informes y Auditoría:** indicadores derivados de fuentes propietarias y trazabilidad de cada cambio.
+
+Cada operación conservará identificador, origen y relaciones. La creación de una orden, reserva de materiales, consumo, factura o cobro deberá ser idempotente y coordinada para evitar duplicaciones. Una falla parcial no podrá dejar al usuario con un caso cerrado y sus efectos económicos u operativos incompletos.
+
+### 6V.13. Hallazgos de la auditoría de Everything
+
+**Field Service**
+- `src/field-service/README.md` describe un flujo operativo amplio: solicitudes, evaluaciones, ofertas, trabajos, visitas, facturas, pagos, tiempos, gastos, adjuntos, agenda, equipos y reportes.
+- Las solicitudes admiten fechas preferidas y evaluación en sitio; pueden convertirse en oferta o trabajo. Las ofertas contemplan líneas, adicionales, descuentos, impuestos, depósitos, términos y aceptación antes de convertirse en trabajo.
+- Los trabajos pueden ser recurrentes, asignarse a equipos y registrar visitas. La facturación puede originarse por trabajo completo o por visita.
+- Los pagos se aplican a facturas; las hojas de tiempo, gastos y materiales relacionados permiten estimar rentabilidad. Los clientes reúnen historial de trabajo, visitas, facturación, saldo y archivos.
+- El flujo funcional es una referencia directa para el ciclo de servicio, pero su backend, almacenamiento y sincronización dependen de Puter y no constituyen una base local integrada con los demás módulos.
+
+**CRM**
+- `src/crm/README.md` reúne empresas, contactos, oportunidades, actividades, reuniones, llamadas, correos, tareas, seguimientos y previsiones. Es útil para la relación comercial y el historial de contacto.
+- No gestiona ejecución técnica ni genera por sí mismo órdenes, facturas o asientos. Sus oportunidades ganadas son estados comerciales, no ingresos confirmados.
+
+**Fleet**
+- `src/fleet/README.md` aporta incidencias, asignaciones, inspecciones, recordatorios, órdenes de trabajo, técnicos, proveedores, mano de obra, repuestos, costos e historial de servicio.
+- Una inspección fallida puede generar una incidencia; una orden completada actualiza el historial, resuelve incidencias relacionadas y descuenta repuestos. Es un patrón útil para servicios técnicos, pero está especializado en flotas y mantiene inventario propio.
+
+**Property Management**
+- `src/property-management/README.md` incorpora solicitudes de residentes, tareas, actualizaciones, órdenes de mantenimiento, inspecciones, proveedores, comunicaciones y facturación de trabajos.
+- Reúne comunicación y mantenimiento alrededor de propiedades y unidades, pero no constituye un sistema general de atención multiactividad ni una coordinación transaccional común con otros módulos.
+
+**Contracts**
+- `src/contracts/README.md` registra contrapartes, términos, obligaciones, fechas de renovación, avisos, documentos y decisiones sobre renovación. Puede orientar la consulta de cobertura y compromisos contractuales.
+- No ejecuta órdenes de servicio ni calcula por sí mismo la prestación real y su rentabilidad.
+
+**Projects y Time Tracking**
+- `src/projects/README.md` ofrece tareas, hitos, responsables, comentarios, adjuntos, prioridades, fechas y vistas de planificación.
+- `src/time-tracking/README.md` registra tiempos por cliente, proyecto o tarea, tarifas heredadas, horas facturables, presupuestos, gastos y facturación del tiempo.
+- Ambos aportan patrones para planificar y medir trabajo, pero no sustituyen un expediente de servicio ni una orden operativa integrada.
+
+**Invoicing, Contacts y Calendar**
+- `src/invoicing/README.md` cubre ofertas, facturas, recordatorios, recibos, reembolsos, pagos parciales, saldos y adjuntos; sus documentos deben seguir siendo propiedad de Facturación.
+- `src/contacts/README.md` proporciona agenda general y datos de contacto; no debe convertirse en una segunda identidad de clientes y proveedores.
+- `src/calendar/README.md` ofrece eventos, recurrencias, recordatorios e invitaciones; es una referencia de agenda, no un sistema de asignación y control de órdenes.
+- La exploración del árbol del repositorio no identificó un módulo general independiente de Help Desk o ticketing. Las capacidades de atención aparecen distribuidas entre Field Service, CRM, Fleet y Property Management.
+
+**Conclusión:** Everything aporta patrones útiles para solicitudes, ofertas, visitas, órdenes, tiempos, gastos, evidencia, reclamaciones y seguimiento. Sus aplicaciones permanecen separadas y varias dependen de Puter; ContaMovil ++ deberá reunir los procesos bajo identidades, operaciones, documentos y módulos propietarios compartidos, sin copiar esa fragmentación ni su infraestructura.
+
+### 6V.14. Criterios de diseño para ContaMovil ++
+
+1. El caso será el expediente de atención y conservará su historial completo.
+2. Solicitud, incidencia, reclamación, oferta, orden, visita, intervención, parte, entrega, factura y cobro serán conceptos diferenciados.
+3. Cada entidad tendrá un identificador y módulo propietario; las relaciones no crearán copias editables de los registros originales.
+4. El CRM conservará la relación comercial; el área de servicios administrará casos y seguimiento operativo.
+5. Contratos determinará condiciones, garantías y SLA; la cobertura aplicada quedará documentada en el caso.
+6. Mantenimiento y Calidad conservarán sus propios ciclos técnicos y de control.
+7. La orden de servicio no será una orden de mantenimiento salvo que exista relación explícita con un activo mantenible.
+8. Los tiempos planificados, reales, laborales y facturables se distinguirán.
+9. Los consumos de materiales y gastos producirán efectos únicos y trazables.
+10. La autorización del cliente y los cambios de alcance se registrarán antes de ejecutar, salvo excepciones expresamente configuradas.
+11. La facturación, los cobros y la contabilidad permanecerán en sus módulos propietarios.
+12. La cobertura contractual no ocultará costos internos ni convertirá automáticamente prestaciones en gratuitas.
+13. El cierre y la reapertura conservarán versiones, motivos, responsables y evidencias.
+14. La comunicación externa respetará permisos, privacidad y consentimiento cuando corresponda.
+15. Las operaciones entre módulos serán idempotentes, recuperables y coherentes ante fallos.
+16. El flujo básico deberá ser útil sin conexión; la sincronización futura no podrá sobrescribir silenciosamente cambios.
+17. La interfaz priorizará bandeja de casos, vencimientos, próxima acción, agenda y acceso al expediente relacionado.
+18. Las pruebas cubrirán duplicados, reasignaciones, SLA, aceptación, cambios de alcance, visitas múltiples, consumos, cobertura, facturación parcial, reclamaciones, reaperturas y recuperación.
+
+### 6V.15. Decisiones pendientes
+
+- Si la atención de clientes y la gestión de servicios se incorporarán como un módulo común o como capacidades separadas dentro de un mismo flujo.
+- Qué tipos de casos y solicitudes son necesarios en la primera etapa.
+- Qué canales de entrada se admitirán y cuáles requerirán integración externa.
+- Cómo se distinguirán consultas, incidencias, reclamaciones y solicitudes de servicio.
+- Qué categorías, prioridades, colas, equipos y reglas de asignación se necesitan.
+- Qué niveles de servicio, calendarios, pausas y escalados serán configurables.
+- Qué autorizaciones y límites se aplicarán a ofertas y trabajos adicionales.
+- Cómo se planificarán técnicos, visitas, zonas, desplazamientos y disponibilidad.
+- Qué formularios, partes, evidencias y firmas serán obligatorios.
+- Cómo se definirán tarifas, cobertura, garantías, contratos y modalidades de facturación.
+- Qué reglas se utilizarán para materiales, gastos, horas y rentabilidad.
+- Cómo se gestionarán reclamaciones, retrabajos, conformidad y reaperturas.
+- Qué encuestas e indicadores de satisfacción se necesitan.
+- Qué datos personales, adjuntos y comunicaciones estarán sujetos a permisos especiales.
+- Qué integración de correo, teléfono, mensajería y calendario se justifica.
+- Qué funciones deberán operar completamente offline y cómo se recuperarán conflictos.
+- Qué informes, métricas de SLA y análisis de rentabilidad serán prioritarios.
+- Qué capacidades pertenecen a la primera versión y cuáles deben reservarse para etapas posteriores.
 
 ## 14. Mantenimiento del documento
 
