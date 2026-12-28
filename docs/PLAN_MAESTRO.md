@@ -1872,6 +1872,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Comercio exterior | Importaciones/exportaciones, monedas, tipos de cambio y costos puestos en almacén | Propuesta de estudio; necesidad y alcance pendientes |
 | Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
 | Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
+| Mantenimiento de activos y equipos | Solicitudes, inspecciones, planes preventivos, averías, órdenes de trabajo, repuestos, costos y ciclo de vida | Propuesta de estudio; alcance y prioridad pendientes |
 
 
 ## 6K. Diseño integrado de Comercio Exterior, Importaciones y Exportaciones
@@ -2224,6 +2225,225 @@ Los eventos deberán conservar la orden de producción y el origen de cada movim
 - Indicadores logísticos y nivel de informes necesarios.
 - Integraciones externas y formatos de etiquetas/documentos.
 - Prioridad y alcance inicial frente a las demás áreas del Plan Maestro.
+
+
+## 6N. Diseño integrado de Mantenimiento de Activos, Equipos e Instalaciones
+
+**Estado: propuesta de diseño; alcance, prioridad y profundidad funcional pendientes de análisis.** El mantenimiento debe gestionar la conservación y disponibilidad de los bienes durante su vida útil. No es simplemente un listado de reparaciones: incluye planificación preventiva, detección de fallos, inspecciones, órdenes de trabajo, personal y proveedores, repuestos, tiempos de parada, costos y evaluación del estado de los activos. Debe servir tanto a equipos móviles como a maquinaria, herramientas, edificios e instalaciones, sin forzar a todos los bienes a utilizar los mismos formularios o calendarios.
+
+### 6N.1. Alcance y conceptos fundamentales
+
+- **Activo mantenible:** bien o componente que requiere inspecciones, conservación, reparación o seguimiento técnico. Puede ser un activo fijo, equipo arrendado, bien recibido en custodia o instalación compartida.
+- **Ficha técnica:** identidad, clasificación, fabricante, modelo, número de serie, características, documentación, ubicación, responsable y condición.
+- **Mantenimiento:** conjunto de acciones para conservar o recuperar la capacidad funcional del activo.
+- **Solicitud:** aviso de necesidad, avería, anomalía o servicio requerido. No es todavía una orden autorizada ni una reparación ejecutada.
+- **Inspección:** evaluación planificada o extraordinaria de condiciones, mediciones y cumplimiento. Puede detectar incidencias, pero no debe modificar por sí sola el estado contable del activo.
+- **Orden de trabajo (OT):** autorización y expediente de ejecución que agrupa tareas, recursos, responsables, repuestos, tiempos, riesgos, costos y resultados.
+- **Intervención/parte de trabajo:** actividad realmente realizada, con fecha, técnico, duración, lecturas, materiales y evidencias.
+- **Plan preventivo:** reglas y calendario de tareas repetitivas aplicables a uno o varios activos.
+- **Historial técnico:** secuencia trazable de inspecciones, fallos, intervenciones, cambios, costos y resultados del activo.
+- **Disponibilidad:** condición operativa del activo para cumplir su función. No equivale a que esté físicamente presente ni a que figure activo en el registro contable.
+
+### 6N.2. Catálogo y ficha de activos mantenibles
+
+- Identidad única y relación con el registro de Activos Fijos cuando el bien sea propiedad de la organización y esté reconocido como activo.
+- Admitir también bienes arrendados, cedidos, en comodato, bajo custodia o de terceros; su mantenimiento no implica que la empresa sea propietaria.
+- Clasificación por familia y función: vehículos, maquinaria agrícola o industrial, equipos eléctricos, herramientas, informática, refrigeración, instalaciones, edificios y componentes.
+- Datos técnicos configurables según categoría: fabricante, modelo, serie, capacidad, potencia, voltaje, combustible, dimensiones, especificaciones y documentación.
+- Fecha de adquisición o incorporación, puesta en servicio, garantía, proveedor, contrato, vida útil estimada, condición y criticidad operativa.
+- Ubicación física, sucursal, almacén, área, centro de trabajo y responsable/custodio, con historial de traslados.
+- Medidores acumulativos o de uso: kilometraje, horas de funcionamiento, ciclos, producción, consumo u otros contadores apropiados al equipo.
+- Relaciones entre activo principal, componentes, accesorios, conjuntos y sistemas. Una reparación de un componente debe poder identificarse sin perder la referencia al equipo principal.
+- Estados operativos configurables: disponible, en servicio, en observación, limitado, fuera de servicio, en mantenimiento, retirado o pendiente de evaluación.
+- Adjuntos: manuales, planos, certificados, garantías, fotografías, informes, contratos y comprobantes.
+- No duplicar la ficha del activo fijo: Mantenimiento utilizará la identidad común y aportará su historial técnico y operativo.
+
+### 6N.3. Solicitudes, averías e incidencias
+
+- Registro desde operadores, custodios, inspecciones, sensores o responsables de mantenimiento.
+- Identificación del activo, ubicación, fecha, solicitante, síntoma, descripción, fotografías, lecturas y condiciones en que ocurrió el problema.
+- Clasificación por tipo, causa aparente, seguridad, impacto, prioridad y urgencia.
+- Evaluación de impacto: riesgo para personas, daño adicional, interrupción de producción/servicio, calidad, medio ambiente y costo.
+- Estados diferenciados: recibida, evaluada, aprobada, planificada, en ejecución, pendiente de repuesto, resuelta, verificada, rechazada o cancelada.
+- Distinguir incidencia informativa, anomalía, avería confirmada, solicitud de servicio y trabajo programado.
+- Posibilidad de agrupar incidencias relacionadas en una sola orden de trabajo, conservando cada origen.
+- Reapertura o generación de una nueva incidencia si el problema persiste o reaparece; no borrar el historial anterior.
+- Reglas para declarar un activo restringido o fuera de servicio cuando la seguridad o el daño lo requiera.
+- Vincular las incidencias detectadas durante inspecciones con su formulario, resultado, evidencia y elemento evaluado.
+
+### 6N.4. Estrategias y planes de mantenimiento
+
+- **Preventivo por tiempo:** tareas según días, semanas, meses, años o calendario operativo.
+- **Preventivo por uso:** intervalos de kilometraje, horas, ciclos, unidades producidas u otro medidor.
+- **Regla combinada:** ejecutar cuando se alcance el primero de varios límites (por ejemplo, fecha o horas de uso).
+- **Correctivo:** intervención originada por una avería o anomalía.
+- **Predictivo/por condición:** futura ampliación basada en mediciones, tendencias, vibración, temperatura, consumo, desgaste u otras señales; no asumir sensores ni servicios conectados en la primera etapa.
+- Planes reutilizables por categoría, modelo, familia o activo individual, con tareas, frecuencias, instrucciones, recursos y criterios de aceptación.
+- Aplicación de planes a múltiples activos con excepciones y parámetros individuales; los cambios de un plan deben conservar la versión que utilizó cada orden ya creada.
+- Calendarios, temporadas, horas de operación, días no laborables y ventanas de parada.
+- Tolerancias y avisos de vencimiento próximo, vencido o excedido por uso.
+- Historial de cumplimiento: tareas previstas, realizadas, omitidas, reprogramadas, atrasadas y su justificación.
+- Posponer una tarea no debe hacerla aparecer como realizada ni reiniciar falsamente su intervalo.
+- Planes de inspección reglamentaria, calibración, lubricación, limpieza, ajustes, sustitución de consumibles y pruebas funcionales.
+- Planes de parada general, mantenimiento estacional y revisiones mayores, cuando la actividad lo requiera.
+
+### 6N.5. Inspecciones, revisiones y mediciones
+
+- Formularios configurables por tipo de activo, operación, etapa o normativa aplicable.
+- Preguntas de aprobado/reprobado, opciones, valores numéricos, rangos, medidores, texto, fecha, fotografías, firma y observaciones.
+- Listas de comprobación de seguridad, condición física, funcionamiento, limpieza, lubricación, conexiones, fugas, desgaste y calibración.
+- Inspecciones de rutina, preoperacionales, periódicas, posteriores a reparación, recepción y devolución.
+- Programación por fecha, uso, turno o evento.
+- Registro de inspector, responsable, fecha/hora, ubicación, lecturas, resultados y evidencia.
+- Comparación con inspecciones anteriores y detección de deterioro o tendencias.
+- Hallazgos con criticidad, recomendación, plazo y relación con una solicitud u orden de trabajo.
+- Aprobación, rechazo y liberación del activo por personal autorizado cuando el riesgo o regulación lo requiera.
+- Mantener el resultado original de una inspección; una corrección posterior debe quedar identificada y justificada.
+- Certificados y calibraciones con vigencia, tolerancia, proveedor y evidencia.
+
+### 6N.6. Órdenes de trabajo y ejecución
+
+- Creación desde planes preventivos, incidencias, inspecciones, solicitudes, proyectos o instrucciones autorizadas.
+- Identificación de activo, ubicación, alcance, prioridad, responsable, fechas objetivo, restricciones, causa, diagnóstico y procedimiento.
+- Clases de trabajo: inspección, preventivo, correctivo, emergencia, instalación, modificación, calibración, mejora y parada mayor.
+- Estados explícitos: borrador, pendiente de aprobación, planificada, asignada, en curso, en espera, completada, verificada, cerrada y cancelada.
+- Tareas y subtareas con secuencia, duración prevista, especialidad, instrucciones, criterios de aceptación y responsable.
+- Asignación de técnicos internos, cuadrillas, supervisores y contratistas; calendario y carga de trabajo.
+- Registro de inicio, pausa, espera, reanudación y terminación, con motivos de parada y tiempos reales.
+- Partes de trabajo por persona, tarea, turno, equipo y proyecto; diferenciar horas normales, extraordinarias, desplazamiento y tiempo improductivo cuando corresponda.
+- Diagnóstico, causa raíz, acciones ejecutadas, piezas sustituidas, mediciones antes/después, pruebas y recomendaciones.
+- Trabajo realizado parcialmente, pendiente de materiales, subcontratado o rechazado, sin marcar como terminado todo el expediente.
+- Revisión técnica y conformidad del solicitante/operador antes del cierre cuando aplique.
+- Órdenes repetitivas o trabajos relacionados deben mantener referencias y evitar duplicación de actividades.
+- Reapertura controlada si la reparación falla; conservar la fecha y resultado de la intervención anterior.
+
+### 6N.7. Seguridad, permisos y control de riesgos
+
+- Evaluación de riesgos previa al trabajo según tipo de activo, tarea, ubicación y entorno.
+- Permisos de trabajo para actividades que lo requieran: electricidad, altura, espacios confinados, soldadura, excavación, sustancias peligrosas u otras categorías configurables.
+- Aislamiento de energías, bloqueo y etiquetado (LOTO) cuando corresponda, con responsable, puntos de aislamiento, verificación y liberación.
+- Equipos de protección, herramientas especiales, certificaciones y competencias requeridas.
+- Coordinación de trabajos simultáneos, contratistas, áreas ocupadas y operación de equipos próximos.
+- Suspensión de la orden cuando existan condiciones inseguras o permisos vencidos.
+- Registro de incidentes, casi accidentes, daños, exposición y acciones preventivas.
+- No sustituir con el software los procedimientos de seguridad ni la validación técnica exigida por la normativa aplicable.
+
+### 6N.8. Repuestos, materiales, herramientas y servicios externos
+
+- Solicitud y reserva de repuestos por orden, con identificación de artículo, unidad, cantidad y prioridad.
+- Consulta de existencias disponibles, ubicación, lote/serie, estado y plazo de reposición en el Inventario común.
+- Entrega de materiales al técnico o centro de trabajo y registro de devolución de sobrantes.
+- Consumo real vinculado a la orden, equipo y tarea; no descontar existencias al crear una solicitud ni al aprobar un presupuesto.
+- Repuestos reparables, intercambiables, recuperados, sustituidos y enviados a reparación externa.
+- Herramientas y equipos de medición asignados, disponibilidad, calibración y devolución.
+- Compras de repuestos y servicios coordinadas con Compras, recepción y Proveedores; evitar catálogos o existencias paralelos.
+- Contratistas y talleres externos, contratos, tarifas, alcance, garantías de reparación, evaluaciones y documentos.
+- Servicios subcontratados, órdenes externas, entregas parciales, conformidad y factura vinculada.
+- Umbrales de stock mínimo, criticidad de repuestos, tiempos de suministro y alternativas autorizadas.
+- Los repuestos usados deben mantener trazabilidad de lote/serie cuando sea relevante y registrar el activo donde fueron instalados.
+
+### 6N.9. Costos, presupuesto y tratamiento contable
+
+- Presupuesto de orden por mano de obra, materiales, repuestos, servicios externos, transporte, consumibles, energía y otros conceptos.
+- Comparación de costo estimado, comprometido y real, con explicación de desviaciones.
+- Costos directos e indirectos asignables al activo, orden, centro de costo, proyecto, sucursal o actividad.
+- Integración con Personal y Nóminas para el costo laboral real, sin volver a registrar horas o salarios como si fueran movimientos independientes.
+- Integración con Inventario para costo de repuestos consumidos, devoluciones y ajustes.
+- Integración con Compras y Cuentas por Pagar para servicios y facturas de terceros.
+- Distinguir reparación/conservación que constituye gasto del período de una mejora o sustitución que pudiera capitalizarse conforme a la política contable aplicable.
+- La capitalización no se decidirá por el nombre de la orden ni por un umbral universal: requiere reglas contables y autorización.
+- Si una intervención capitalizable modifica el valor, vida útil o componentes del activo, coordinar con Activos Fijos y conservar el detalle técnico y documental.
+- Registrar provisiones, garantías, recuperaciones o compensaciones solo cuando existan reglas y soporte adecuados.
+- Informes de costo por activo, familia, ubicación, tipo de mantenimiento, proveedor, orden y período.
+- Indicadores de costo de mantenimiento por hora, kilómetro, ciclo, unidad producida o período, según corresponda.
+
+### 6N.10. Disponibilidad, paradas y desempeño operativo
+
+- Calendario de disponibilidad del activo y períodos planificados de mantenimiento.
+- Registro de inicio y fin de parada, causa, alcance y efecto operativo.
+- Diferenciar parada planificada, avería, espera de repuesto, falta de personal, proveedor, inspección y otras causas.
+- Tiempo medio entre fallos (MTBF), tiempo medio de reparación (MTTR), disponibilidad, cumplimiento preventivo y recurrencia de averías.
+- Indicadores de órdenes pendientes, vencidas, en espera, duración, costo y porcentaje de trabajos urgentes.
+- Análisis de activos críticos, fallos repetidos, componentes de mayor costo y causas raíz.
+- Planificación de recursos y ventanas de mantenimiento para reducir interrupciones.
+- Los indicadores deben usar definiciones consistentes y datos verificables; no mezclar horas calendario, horas operativas y horas de trabajo.
+
+### 6N.11. Garantías, contratos y ciclo de vida
+
+- Garantías de fabricante, proveedor, repuesto o intervención, con cobertura, vigencia, límites y documentos.
+- Avisos antes del vencimiento y validación de cobertura antes de aprobar una reparación pagada.
+- Contratos de mantenimiento preventivo/correctivo, SLA, tiempos de respuesta, visitas incluidas, exclusiones y renovaciones.
+- Historial de servicios prestados y compromisos del proveedor.
+- Evaluación de reparación frente a sustitución, costo acumulado, edad, disponibilidad, criticidad y valor residual.
+- Alta en servicio, cambios de ubicación, modernización, sustitución de componentes, transferencia, retiro y baja.
+- Recomendación de renovación basada en evidencia operativa y económica, no solo en la antigüedad.
+- Cierre técnico de vida útil con inspección, destino, piezas recuperables, residuos, documentación y coordinación con Activos Fijos.
+- Distinguir retiro operativo, disposición física y baja contable; son decisiones vinculadas pero no necesariamente simultáneas.
+
+### 6N.12. Integración transversal con ContaMovil ++
+
+- **Activos Fijos:** comparte identidad, clasificación, componentes, ubicación, custodio y estado. Mantenimiento aporta intervenciones, condición, costos y evidencia; Activos Fijos conserva valores, depreciación y disposición contable.
+- **Inventario y Logística:** comparte artículos, repuestos, almacenes, ubicaciones, lotes, reservas, entregas, devoluciones y movimientos.
+- **Compras y Proveedores:** solicitudes, órdenes, servicios externos, repuestos, contratos, recepción y facturas.
+- **Personal y Nóminas:** técnicos, competencias, turnos, asignaciones, horas y costo laboral, sin duplicar la nómina.
+- **Proyectos y Costos:** trabajos de instalación, modernización, paradas y mejoras, con presupuesto, centro de costo y liquidación.
+- **Contabilidad General:** gasto de mantenimiento, consumo de materiales, servicios recibidos, obligaciones y capitalización autorizada, una sola vez.
+- **Caja y Bancos / Cuentas por Pagar:** pagos y obligaciones se originan en los documentos financieros correspondientes, no en el simple cierre técnico de una orden.
+- **Producción:** disponibilidad de equipos, paradas, órdenes, consumo de materiales y costos de mantenimiento por centro de trabajo.
+- **Calidad y Auditoría:** inspecciones, certificados, hallazgos, permisos, evidencias, autorizaciones y trazabilidad.
+- **Logística:** traslados a taller, equipos en reparación externa, repuestos en tránsito y recepción de equipos reparados.
+- Cada solicitud, inspección, orden, intervención, consumo, factura y movimiento debe tener identificadores y relaciones de origen comunes, sin duplicar datos maestros ni efectos económicos.
+
+### 6N.13. Hallazgos de la auditoría de Everything
+
+- **Fleet:** es la referencia funcional más amplia para vehículos y equipos móviles. Incluye fichas, kilometraje/medidores, asignaciones, inspecciones configurables, formularios preoperacionales, fallos que generan incidencias, recordatorios por fecha o medidor, programas reutilizables, órdenes de trabajo, técnicos, proveedores, tareas, mano de obra, repuestos, compras, combustible, gastos, historial, garantías/renovaciones e informes de costos y cumplimiento.
+- **Fleet / recordatorios:** calcula vencimientos por fecha o medidor y permite combinar ambos, aplicando el límite que ocurra primero. Conserva historial de cumplimiento y puede vincular la finalización a una entrada de servicio.
+- **Fleet / órdenes de trabajo:** contempla estados, prioridad, técnico, proveedor, líneas de trabajo, horas y tarifas, repuestos, descuentos e impuestos. Al completar crea/actualiza la entrada de servicio, resuelve incidencias y recordatorios vinculados y descuenta los repuestos. Al reabrir y modificar una orden calcula diferencias de consumo para no descontar dos veces el mismo uso.
+- **Fleet / inspecciones:** permite formularios con opciones, rangos, lecturas, notas, fotos y firma. Los elementos fallidos pueden crear incidencias relacionadas con la inspección y el activo.
+- **Fleet / repuestos y compras:** mantiene existencias por ubicación, pasillo y punto de reposición; órdenes de compra con recepción parcial; el consumo de repuestos se refleja al completar la orden. Sin embargo, este inventario es propio de Fleet y no comparte el modelo de Inventory.
+- **Fleet / costos:** informa combustible, servicio y otros gastos, costo por vehículo y tareas, pero sus importes usan centavos enteros y el modelo no reemplaza el núcleo contable ni el costeo integrado que necesita ContaMovil ++.
+- **Fleet / persistencia:** su store aplica cambios localmente, conserva caché offline y sincroniza colecciones por separado. El propio flujo de escritura indica que cada bucket se escribe individualmente; si una operación modifica orden, servicio, incidencias, recordatorios y repuestos, no hay garantía de atomicidad durable entre todas esas colecciones. La sincronización y el backend dependen de Puter.
+- **Property Management:** aporta solicitudes y órdenes de mantenimiento para propiedades y unidades, ubicación concreta, solicitante, acceso al inmueble, prioridad, vencimiento, técnico, proveedor, piezas y mano de obra. También incluye inspecciones por áreas con fotografías, comparación con la inspección anterior y creación de órdenes desde hallazgos.
+- **Property Management / límites:** permite convertir una orden en factura de proveedor y enlazarla, pero la orden y la factura siguen siendo registros distintos; su flujo no equivale a un mantenimiento industrial completo ni a una integración transaccional con el inventario común.
+- **Field Service:** aporta agenda de trabajos y visitas, asignación de personal, tiempos, gastos, materiales, tareas y facturación por trabajo/visita. Es útil para la ejecución de servicios internos o externos, pero no es un registro de activos, mantenimiento preventivo ni gestión de repuestos.
+- Las tres aplicaciones tienen modelos y persistencias independientes, con dependencia de Puter. Se estudian sus reglas y experiencias; no se traslada esa fragmentación, su stack web ni sus dependencias al proyecto Android.
+
+### 6N.14. Criterios de diseño para ContaMovil ++
+
+1. Mantener una identidad común para cada activo mantenible y relacionarla con Activos Fijos cuando corresponda, sin exigir propiedad para poder gestionar su mantenimiento.
+2. Diferenciar solicitud, incidencia, inspección, plan, orden, intervención, consumo, factura y pago.
+3. No considerar realizada una tarea preventiva por posponerla, cerrarla administrativamente o cambiar su fecha.
+4. Las frecuencias por tiempo y uso deben calcularse con lecturas confiables y reglas versionadas.
+5. Las órdenes deben conservar la versión de plan, instrucciones, materiales previstos y criterios vigentes al ser autorizadas.
+6. La existencia de repuestos debe consultarse en el Inventario común; reservar, entregar, consumir y devolver son hechos diferentes.
+7. Los consumos se registran cuando ocurren y deben poder revertirse o corregirse con trazabilidad, no mediante ajustes silenciosos.
+8. Una orden puede incluir varias intervenciones y una intervención puede tener resultados parciales; el estado final debe derivarse de condiciones verificables.
+9. Separar diagnóstico técnico, autorización, ejecución, verificación y cierre cuando el riesgo o costo lo justifique.
+10. La mano de obra, materiales y servicios se reconocen una sola vez en sus módulos de origen y se relacionan con la orden.
+11. Distinguir costo de reparación, gasto del período y mejora capitalizable; esta última requiere reglas y autorización contable.
+12. Seguridad, competencias, permisos y evidencias deben ser configurables según el tipo de actividad y jurisdicción.
+13. Las correcciones y reaperturas conservan la historia original y generan eventos trazables.
+14. Las operaciones que afecten orden, inventario, servicio, activo y contabilidad deben coordinarse mediante el núcleo común, con idempotencia, atomicidad lógica y recuperación ante fallos.
+15. La primera etapa puede cubrir fichas, solicitudes, órdenes, tareas, repuestos y preventivo básico; análisis predictivo, sensores, optimización y mantenimiento industrial avanzado pueden incorporarse después.
+16. La interfaz debe permitir registrar y consultar trabajos con rapidez en dispositivos modestos, sin cargar grandes historiales o paneles innecesarios.
+
+### 6N.15. Decisiones pendientes
+
+- Tipos de activos y actividades de mantenimiento que se necesitan realmente en la primera versión.
+- Relación entre el registro de Activos Fijos y activos arrendados, cedidos o de terceros.
+- Campos técnicos por categoría, componentes y medidores admitidos.
+- Tipos de mantenimiento, frecuencias, calendarios, tolerancias y reglas por uso.
+- Profundidad del constructor de planes y formularios de inspección.
+- Flujo de solicitudes, prioridades, aprobaciones y órdenes.
+- Gestión de cuadrillas, técnicos, competencias, turnos, tiempos y contratistas.
+- Alcance de permisos de seguridad, aislamiento y certificaciones.
+- Reglas de reserva, entrega, consumo y devolución de repuestos.
+- Costos, presupuestos, garantías, contratos y tratamiento contable de mejoras.
+- Gestión de paradas, criticidad, indicadores y análisis de fallos.
+- Requisitos de operación offline, concurrencia, recuperación y auditoría.
+- Alcance inicial para vehículos, maquinaria, instalaciones, herramientas y equipos informáticos.
+- Integración con proyectos, producción, calidad y logística.
+- Qué funciones avanzadas —sensores, mantenimiento predictivo y optimización— quedan fuera de la primera etapa.
 
 ## 14. Mantenimiento del documento
 
