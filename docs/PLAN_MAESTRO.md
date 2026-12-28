@@ -6582,7 +6582,7 @@ Estas referencias permiten orientar la investigación, pero antes de convertirla
 
 #### Preguntas de investigación pendientes
 
-1. ¿La entidad operará en ContaMovil ++ como una sola entidad contable con varias UEB, o existirán casos en que cada unidad mantenga registros contables separados?
+1. ¿Qué alcance de registros auxiliares o contabilidad descentralizada puede asignarse a cada UEB sin confundirla con una persona jurídica ni presumir que emite estados financieros propios? La posibilidad y sus límites deben validarse con las normas contables vigentes.
 2. ¿Qué operaciones puede iniciar, aprobar, contabilizar o anular cada UEB y cuáles requieren autorización central?
 3. ¿Cómo se identifican los documentos: numeración única empresarial, series por unidad o combinación configurable?
 4. ¿Qué cuentas y subcuentas son comunes y cuáles se habilitan según actividad, unidad o necesidad de análisis?
@@ -6601,3 +6601,57 @@ Estas referencias permiten orientar la investigación, pero antes de convertirla
 - La arquitectura no debe exigir conectividad permanente ni asumir sincronización multiusuario antes de que se estudien sus riesgos y necesidades.
 
 **Estado:** caso de referencia seleccionado para la siguiente fase de investigación. Modelo organizativo, reglas normativas, alcance multi-UEB y prioridad definitiva de lanzamiento continúan pendientes de validación.
+
+### 15.12. Actualización normativa del sistema empresarial estatal cubano (corte: 28/12/2026)
+
+**Hallazgo normativo de alta prioridad:** la investigación identificó el Decreto-Ley 120/2026 “Del Sistema Empresarial Estatal Cubano”, publicado en la Gaceta Oficial No. 72 Ordinaria de 2 de septiembre de 2026 (GOC-2026-479-O72). Entró en vigor a los siete días de su publicación y derogó expresamente el Decreto-Ley 34/2021, además de otras disposiciones anteriores del sistema empresarial. Por tanto, el Decreto-Ley 34/2021 no debe tratarse como marco vigente para definir la organización de las empresas estatales y sus UEB.
+
+#### Implicaciones organizativas para el modelo del producto
+
+- La empresa es el sujeto con personalidad jurídica propia, adquirida mediante la inscripción correspondiente, y responde por sus obligaciones con su patrimonio conforme a la legislación.
+- La empresa puede crear unidades empresariales de base como unidades organizativas internas sin personalidad jurídica propia.
+- La empresa determina las funciones, facultades y límites de actuación de cada UEB.
+- El sistema debe representar la empresa como entidad jurídica y las UEB como unidades organizativas subordinadas, sin convertirlas automáticamente en empresas, sucursales jurídicas o contribuyentes independientes.
+- Se podrán estudiar registros auxiliares, centros de responsabilidad, almacenes, cajas, presupuestos y dimensiones por UEB, pero no se presumirá que una UEB tiene contabilidad legal independiente, emite estados financieros propios o cumple obligaciones tributarias separadas.
+- Las empresas y grupos empresariales deben poder representarse sin confundir grupo empresarial, empresa, filial, sociedad mercantil y unidad organizativa sin personalidad jurídica.
+- El artículo 39 exige a la empresa garantizar su contabilidad, registrar las operaciones económicas y financieras, emitir estados financieros conforme a las NCIF, conservar documentos primarios y registros contables y entregar la información exigida.
+
+#### Normativa complementaria identificada en la misma Gaceta
+
+La Gaceta Oficial No. 72 Ordinaria de 2 de septiembre de 2026 incluye, además del Decreto-Ley 120/2026:
+
+- **Resolución 170/2026 del Ministerio de Finanzas y Precios (GOC-2026-480-O72):** aprueba el procedimiento financiero y tributario para el sistema empresarial estatal. Su ámbito comprende empresas estatales, filiales, sociedades mercantiles, MIPYMES estatales y grupos empresariales.
+- **Resolución 1/2026 del Instituto Nacional de Activos Empresariales Estatales (GOC-2026-481-O72):** regula movimientos organizativos y objeto social en el sistema empresarial estatal.
+- **Resolución 2/2026 del mismo Instituto (GOC-2026-482-O72):** regula el sistema de relaciones financieras del sistema empresarial estatal con el Estado.
+- **Resolución 3/2026 (GOC-2026-483-O72):** debe analizarse íntegramente para determinar su alcance y relación con la configuración organizativa y financiera del sistema.
+
+La Resolución 170/2026 establece, entre otros asuntos, provisiones obligatorias y voluntarias, provisión para cuentas incobrables, reserva para pérdidas y contingencias, aportes por rendimiento de la inversión estatal, dividendos, financiamiento de inversiones, política de depreciación y amortización y declaración jurada de ingresos no tributarios. Estas reglas requieren traducirse en capacidades y controles configurables, no en cálculos dispersos dentro de módulos.
+
+**Vigencia diferenciada:** la Resolución 170/2026 entra en vigor el 1 de enero de 2027. La propia norma establece un tratamiento transitorio para el cierre de las operaciones fiscales del año 2026, que se realiza conforme al procedimiento anterior indicado en su disposición transitoria. ContaMovil ++ deberá poder distinguir la versión normativa aplicable al período y evitar aplicar anticipadamente la nueva regla a períodos anteriores.
+
+#### Relación con la contabilidad descentralizada y las UEB
+
+La Norma Cubana de Contabilidad No. 11 “Estados Financieros Consolidados”, aprobada por la Resolución 120/2021, contempla empresas estatales y sociedades mercantiles de capital 100 % cubano que hayan optado por descentralizar su contabilidad hacia UEB subordinadas, así como OSDE con UEB subordinadas y contabilidad descentralizada. La norma incluye requisitos para consolidación y eliminación de operaciones recíprocas.
+
+El nuevo Decreto-Ley 120/2026 modifica el marco organizativo y deroga el Decreto-Ley 34/2021. Por ello, antes de reutilizar sin cambios las reglas de la NCC No. 11, debe verificarse su vigencia, compatibilidad y aplicación tras la reforma de 2026, especialmente en cuanto a la autorización de las UEB para emitir estados financieros y a la transición de unidades que tenían facultades concedidas bajo el régimen anterior.
+
+La disposición transitoria tercera del Decreto-Ley 120/2026 establece un plazo de 180 días, contado desde su entrada en vigor, para que las empresas que poseen unidades organizativas sin personalidad jurídica autorizadas a pagar impuesto sobre utilidades y distribuir utilidades las transformen en empresa filial o MIPYME; una vez transcurrido el plazo, quedan sin efecto las facultades concedidas en virtud del Decreto-Ley 34/2021. No se debe extrapolar esta regla a todas las UEB: su supuesto es específico y debe comprobarse caso por caso.
+
+#### Consecuencias funcionales para ContaMovil ++
+
+1. Incorporar una estructura organizativa jerárquica: grupo empresarial (cuando corresponda) → empresa → UEB y otras unidades internas.
+2. Separar claramente identidad jurídica, unidad organizativa, centro de costo/responsabilidad, almacén, caja, cuenta bancaria y establecimiento.
+3. Permitir asignar operaciones a una UEB y consultar resultados por unidad, manteniendo la titularidad legal y contable de la empresa cuando corresponda.
+4. Configurar facultades delegadas y límites de autorización por unidad, usuario, importe, tipo de operación y período.
+5. Mantener trazabilidad de operaciones internas entre unidades y distinguirlas de operaciones con terceros.
+6. Diseñar informes por UEB y consolidados a nivel de empresa, con reglas de conciliación y eliminación de operaciones recíprocas cuando sean legalmente aplicables.
+7. Versionar las reglas financieras y tributarias por fecha de vigencia, entidad y régimen.
+8. Mantener como pendiente el modelo exacto de contabilidad descentralizada y emisión de estados financieros por UEB hasta validar las normas complementarias.
+
+#### Fuentes normativas para la siguiente revisión
+
+- Gaceta Oficial No. 72 Ordinaria, 2 de septiembre de 2026, que contiene el Decreto-Ley 120/2026 y las Resoluciones 170/2026, 1/2026, 2/2026 y 3/2026: https://www.cibercuba.com/s/gacetaoficial/pdf/goc-2026-o72.pdf
+- Decreto-Ley 120/2026, ficha y texto: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
+- Resolución 120/2021, Norma Cubana de Contabilidad No. 11: https://www.cibercuba.com/s/gacetaoficial/resolucion-120-de-2021-de-ministerio-de-finanzas-y-precios
+
+**Estado:** el Decreto-Ley 120/2026 y la Resolución 170/2026 han sido localizados y revisados en el texto de la Gaceta Oficial. La Resolución 170/2026 tiene vigencia desde el 1 de enero de 2027. La compatibilidad de las normas contables previas, especialmente la NCC No. 11, las disposiciones complementarias posteriores y los detalles de los clasificadores y nomencladores contables continúan pendientes de validación. Este estudio no constituye dictamen jurídico ni certificación de cumplimiento.
