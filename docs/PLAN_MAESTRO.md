@@ -11795,6 +11795,12 @@ La Resolución 351/2021 MFP reafirma expresamente la certificación para sistema
 
 **Decisión de arquitectura pendiente y prioritaria:** confirmar con la autoridad competente y asesoría jurídica el alcance de la certificación para el modelo de distribución previsto y definir cómo se ofrecerá trabajo multiusuario en red sin Internet. Una aplicación estrictamente monodispositivo no demuestra por sí sola el cumplimiento del requisito de trabajo en red y multiusuario. Se recomienda conservar un modo local individual para operación desconectada y diseñar la capacidad de red local como una modalidad explícita, con autoridad de datos y transacciones seguras, siempre que la validación técnica y normativa confirme que satisface el requisito. No se autoriza por ello nube pública, sincronización remota ni servidor externo.
 
+**Relación con la fundación Android actual:** la base técnica inicial utiliza persistencia local Room/SQLCipher y protege la base de datos en reposo. Esa fundación sirve como modalidad local individual, pero no implementa por sí sola autenticación multiusuario en red, autoridad central ni concurrencia entre dispositivos. No debe presentarse como certificada ni como cumplimiento del Anexo No. 1. La decisión de despliegue debe resolverse antes de cerrar contratos y persistencia de los módulos funcionales.
+
+**Criterio técnico recomendado para evaluar:** una red local multiusuario debe utilizar un servicio de aplicación autenticado y una fuente de datos autoritativa, no compartir el archivo SQLite directamente entre dispositivos ni sincronizar bases completas mediante sobrescritura. El nodo autoritativo ejecutaría las transacciones confirmadas; los clientes consultarían y solicitarían operaciones mediante contratos versionados. Si un cliente pierde la conexión, podrá conservar borradores o solicitudes pendientes, pero no deberá presentar como confirmadas operaciones de dinero, inventario o contabilidad que no hayan sido aceptadas por la autoridad, salvo que se diseñe y valide expresamente un protocolo de concurrencia y reconciliación.
+
+La posibilidad de alojar el nodo autoritativo en un dispositivo Android, mantenerlo activo bajo restricciones del sistema operativo, soportar varios clientes y operar con el hardware ARM32 de referencia deberá probarse antes de adoptarla. La topología (Android anfitrión, equipo local dedicado u otra variante) permanece abierta.
+
 ### 17.2. Empresa estatal y UEB: personalidad jurídica frente a contabilidad descentralizada
 
 El Decreto-Ley 120/2026 establece que la empresa posee personalidad jurídica y que las UEB son unidades organizativas internas sin personalidad jurídica propia, con funciones y facultades delegadas por la empresa y límites definidos por esta.
@@ -11929,7 +11935,7 @@ A falta de aprobación definitiva, se recomienda utilizar la siguiente base de d
 2. No incluir multiempresa legal ni consolidación entre empresas como requisito inicial; preparar el modelo para una ampliación posterior. La consolidación dentro de una empresa con UEB se habilitará cuando corresponda a su estructura y autorización contable.
 3. Núcleo inicial: configuración de entidad y UEB, datos maestros, nomenclador contable, Contabilidad General, períodos, ventas/facturación, CxC, caja/bancos, inventario esencial, CxP y el flujo mínimo de recepción de abastecimiento que resulte necesario.
 4. Mantener gastos, activos, impuestos avanzados, POS, nóminas, producción, logística avanzada, mantenimiento especializado y otros verticales fuera del compromiso inicial, salvo que el diagnóstico del piloto demuestre que alguno es indispensable.
-5. Diseñar desde ahora una modalidad multiusuario en red, sin Internet, si la ruta de certificación de la Resolución 166/2017 resulta aplicable al producto y a su modo de distribución. La topología y el servidor de autoridad no están aprobados.
+5. Diseñar desde ahora una modalidad multiusuario en red local, sin Internet, si la ruta de certificación de la Resolución 166/2017 resulta aplicable. Evaluar un nodo autoritativo con servicio de aplicación autenticado y clientes Android; no compartir archivos SQLite ni asumir sincronización libre entre bases. La topología y el servidor de autoridad no están aprobados.
 6. Mantener un modo individual local como modalidad de uso, sin confundirlo con el cumplimiento del requisito de red y multiusuario.
 7. No implementar servicios cloud, almacenamiento remoto ni sincronización por Internet como condición de funcionamiento.
 
@@ -11940,7 +11946,7 @@ La propuesta de una entidad legal por instalación es una simplificación recome
 - Público del primer piloto y del primer lanzamiento: empresa estatal/UEB exclusivamente, o incluir desde el inicio otro perfil cubano como MIPYMES/cooperativas.
 - Alcance real de la primera versión y prioridad entre los flujos propuestos.
 - Una entidad legal por instalación como regla inicial o necesidad de varias entidades legales desde la primera entrega.
-- Modalidad multiusuario en red local: nodo coordinador, dispositivos cliente, autoridad de datos, respaldo y recuperación.
+- Modalidad multiusuario en red local: ubicación del nodo autoritativo, servicio de aplicación, dispositivos cliente, operación ante desconexión, respaldo, recuperación y pruebas de carga en ARM32.
 - Si la distribución inicial será una versión de desarrollo/piloto no certificada o si se planificará la primera versión para someterla a certificación antes de su explotación por personas jurídicas.
 
 ### 18.4. Validaciones externas que no puede sustituir el diseño
