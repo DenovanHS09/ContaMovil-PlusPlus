@@ -2825,9 +2825,9 @@ El cierre operativo del proyecto no sustituye el cierre contable del período ni
 
 
 
-## 6O. Diseño integrado de Gestión de Proyectos y Contratos
+## 6O-A. Profundización del Diseño de Gestión de Proyectos y Contratos
 
-### 6O.1. Alcance y propósito
+### 6O-A.1. Alcance y propósito
 
 La Gestión de Proyectos y Contratos debe permitir planificar, ejecutar, controlar y cerrar iniciativas temporales o compromisos contractuales, relacionando sus dimensiones operativas, documentales, humanas y económicas. No debe limitarse a un tablero de tareas ni convertirse en una contabilidad paralela.
 
@@ -2841,7 +2841,7 @@ El diseño debe servir para distintos escenarios:
 
 El alcance funcional se estudiará de forma gradual. La existencia de una capacidad en Everything no significa que deba incorporarse automáticamente a la primera versión.
 
-### 6O.2. Entidades que deben mantenerse diferenciadas
+### 6O-A.2. Entidades que deben mantenerse diferenciadas
 
 1. **Proyecto:** iniciativa con objetivo, alcance, responsable, período, estado y resultado esperado. Puede existir sin contrato y puede relacionarse con varios contratos.
 2. **Programa o cartera:** agrupación de proyectos que comparten objetivos, recursos o prioridades. Es una ampliación avanzada, no un requisito inicial.
@@ -2857,7 +2857,7 @@ El alcance funcional se estudiará de forma gradual. La existencia de una capaci
 
 Las relaciones deben permitir cardinalidades reales: un contrato puede cubrir varios proyectos; un proyecto puede depender de contratos diferentes; una tarea puede producir varios consumos o entregables; un hito puede relacionarse con una certificación y una factura sin convertirse en ellas.
 
-### 6O.3. Ficha y ciclo de vida del proyecto
+### 6O-A.3. Ficha y ciclo de vida del proyecto
 
 Cada proyecto podrá disponer, según su tipo, de:
 - Código interno único, nombre, descripción y objetivo.
@@ -2874,7 +2874,7 @@ Cada proyecto podrá disponer, según su tipo, de:
 
 La ficha debe conservar versiones de los datos relevantes. Cambiar el responsable, las fechas o el alcance no debe borrar quién tomó la decisión ni los valores anteriores cuando estos afecten el control del proyecto.
 
-### 6O.4. Alcance, fases, actividades y dependencias
+### 6O-A.4. Alcance, fases, actividades y dependencias
 
 - Descomponer el proyecto en fases, paquetes de trabajo, actividades y entregables mediante una EDT configurable.
 - Permitir distintos niveles de detalle según el tamaño del proyecto, sin obligar a usar una estructura compleja en trabajos sencillos.
@@ -2886,7 +2886,7 @@ La ficha debe conservar versiones de los datos relevantes. Cambiar el responsabl
 - Permitir reprogramaciones sin perder la fecha y el plan aprobados anteriormente.
 - Mantener tareas, órdenes de trabajo y visitas de servicio enlazadas, sin duplicar sus registros.
 
-### 6O.5. Hitos, entregables, certificaciones y aceptación
+### 6O-A.5. Hitos, entregables, certificaciones y aceptación
 
 - Definir hitos con fecha prevista, responsable, descripción, criterios verificables, estado y evidencias.
 - Relacionar hitos con actividades, fases, entregables y condiciones contractuales.
@@ -2897,7 +2897,7 @@ La ficha debe conservar versiones de los datos relevantes. Cambiar el responsabl
 - Un hito completado no debe generar automáticamente una factura o un asiento si faltan validaciones comerciales, fiscales o contables.
 - Las retenciones, garantías, anticipos y liberaciones se tratarán como condiciones financieras relacionadas con el contrato y los documentos que correspondan.
 
-### 6O.6. Presupuesto, estimaciones y control económico
+### 6O-A.6. Presupuesto, estimaciones y control económico
 
 El presupuesto debe poder estructurarse por fase, paquete de trabajo, actividad, recurso, cuenta, centro de costo, período y moneda, según el nivel requerido.
 
@@ -2918,7 +2918,7 @@ Debe contemplar:
 
 El sistema deberá distinguir presupuesto aprobado, presupuesto revisado, comprometido, ejecutado, facturado, pagado y estimado al cierre. Estos conceptos no son intercambiables. El control presupuestario no debe crear movimientos contables por sí mismo.
 
-### 6O.7. Recursos, asignaciones y seguimiento de ejecución
+### 6O-A.7. Recursos, asignaciones y seguimiento de ejecución
 
 - Asignar trabajadores, equipos, vehículos, instalaciones, materiales, herramientas y servicios a proyectos, fases o actividades.
 - Consultar disponibilidad y reservas en los módulos responsables, sin crear una segunda existencia de inventario ni una ficha laboral duplicada.
@@ -2931,7 +2931,7 @@ El sistema deberá distinguir presupuesto aprobado, presupuesto revisado, compro
 - Controlar responsables, carga de trabajo, asignaciones simultáneas y conflictos de disponibilidad.
 - Registrar avances, incidencias, riesgos, decisiones, cambios, reuniones y observaciones.
 
-### 6O.8. Gestión de contratos y obligaciones
+### 6O-A.8. Gestión de contratos y obligaciones
 
 La ficha contractual debe contemplar:
 - Número o código, título, tipo, contraparte y contactos autorizados.
@@ -2948,7 +2948,7 @@ Las obligaciones pueden ser pagos, entregables, servicios, informes, avisos, gar
 
 Los avisos de vencimiento y renovación deben calcularse con fechas de vigencia, períodos de preaviso y reglas del contrato. Una decisión de renovar, no renovar, notificar o terminar debe quedar registrada con fecha, responsable y evidencia. La renovación crea un nuevo período o versión contractual; no sobrescribe la historia anterior.
 
-### 6O.9. Certificaciones, facturación, cobros y pagos
+### 6O-A.9. Certificaciones, facturación, cobros y pagos
 
 - Relacionar contratos y proyectos con ofertas, pedidos, facturas, certificaciones, notas de crédito y documentos de proveedores.
 - Permitir facturación por anticipo, hito, avance certificado, entrega, período, visita, unidad de obra o precio global, según el contrato.
@@ -2959,7 +2959,7 @@ Los avisos de vencimiento y renovación deben calcularse con fechas de vigencia,
 - Los contratos de precio fijo, por tiempo y materiales, por tarifa periódica, por unidad, por hitos o mixtos deben poder modelarse sin forzar todos al mismo esquema.
 - Las diferencias de alcance y trabajos adicionales requieren autorización, presupuesto revisado y, cuando corresponda, adenda contractual antes de generar obligaciones o facturación.
 
-### 6O.10. Gestión de cambios, riesgos y control documental
+### 6O-A.10. Gestión de cambios, riesgos y control documental
 
 - Registrar solicitudes de cambio de alcance, plazo, costo, calidad o recursos.
 - Evaluar impacto en cronograma, presupuesto, contratos, riesgos y entregables.
@@ -2971,7 +2971,7 @@ Los avisos de vencimiento y renovación deben calcularse con fechas de vigencia,
 - Mantener enlaces a archivos comunes cuando el documento ya exista en otro módulo, evitando copias divergentes.
 - Proteger información contractual, laboral, financiera y de clientes mediante permisos específicos y auditoría de consulta o modificación cuando sea necesario.
 
-### 6O.11. Informes y análisis
+### 6O-A.11. Informes y análisis
 
 El módulo deberá permitir consultas e informes como:
 - Cartera de proyectos por estado, responsable, prioridad, cliente, unidad y período.
@@ -2989,7 +2989,7 @@ El módulo deberá permitir consultas e informes como:
 
 Los informes deben poder reconstruirse a una fecha de corte y distinguir datos originales, revisiones aprobadas, valores reales y estimaciones.
 
-### 6O.12. Integración transversal con ContaMovil ++
+### 6O-A.12. Integración transversal con ContaMovil ++
 
 - **Datos maestros:** clientes, proveedores, trabajadores, productos, servicios, unidades, almacenes, activos y cuentas conservan identidad única.
 - **Ventas y Facturación:** contratos, ofertas, pedidos, entregas, certificaciones, facturas y notas de crédito comparten referencias y evitan duplicar ingresos o cantidades.
@@ -3006,7 +3006,7 @@ Los informes deben poder reconstruirse a una fecha de corte y distinguir datos o
 
 Cada efecto debe conservar su identificador de origen y una referencia al proyecto o contrato. La atribución a varios proyectos debe definirse mediante distribución explícita y verificable; no se debe copiar un gasto o movimiento para que aparezca en cada proyecto.
 
-### 6O.13. Hallazgos de la auditoría de Everything
+### 6O-A.13. Hallazgos de la auditoría de Everything
 
 - **Projects:** es una referencia funcional de gestión ligera. Incluye proyectos, tableros Kanban, columnas configurables, tareas, prioridades, etiquetas, responsables, listas de comprobación, comentarios, archivos, vistas guardadas, búsqueda entre proyectos, agenda Today, tareas recurrentes, hitos con fechas y progreso, y cronograma tipo Gantt con reprogramación. El proyecto admite un resumen/brief, plantillas, duplicación, archivo, papelera, puntos de restauración, historial de deshacer/rehacer y exportación de calendario.
 - **Projects / límites:** el propio README lo caracteriza como una herramienta ligera tipo Trello/Asana, no como gestión empresarial avanzada. No aporta por sí solo un modelo completo de contratos, EDT formal, línea base de costos y plazos, recursos valorizados, compromisos de compra, certificaciones, facturación por hitos, control de cambios formal ni rentabilidad contable. Su persistencia depende de Puter y sus documentos de proyecto son independientes.
@@ -3020,7 +3020,7 @@ Cada efecto debe conservar su identificador de origen y una referencia al proyec
 - **Accounting y Expense:** ofrecen patrones de clasificación de transacciones, cuentas, gastos, presupuestos e informes. No proporcionan una dimensión de proyecto común a todas las aplicaciones ni una asignación integral de costos y compromisos a proyectos.
 - Las aplicaciones citadas utilizan estructuras y persistencias independientes y dependen de Puter. Se deben estudiar sus reglas funcionales, no trasladar esa separación de datos, el stack web, las dependencias ni los mecanismos de nube a ContaMovil ++.
 
-### 6O.14. Criterios de diseño para ContaMovil ++
+### 6O-A.14. Criterios de diseño para ContaMovil ++
 
 1. Mantener proyecto, programa, contrato, presupuesto, centro de costo, tarea, hito, entregable, orden de trabajo y documento financiero como entidades diferenciadas y relacionadas.
 2. Permitir proyectos sin contrato y contratos sin proyecto; no forzar relaciones que no correspondan al negocio.
@@ -3043,7 +3043,7 @@ Cada efecto debe conservar su identificador de origen y una referencia al proyec
 19. Los informes deben respetar moneda, fecha de corte, versiones presupuestarias y estados de cada documento.
 20. La primera implementación no debe abarcar automáticamente todas las funciones descritas; la prioridad y el alcance se decidirán tras el análisis global de módulos.
 
-### 6O.15. Decisiones pendientes
+### 6O-A.15. Decisiones pendientes
 
 - Qué tipos de proyectos se necesitan inicialmente y cuáles se reservarán para etapas posteriores.
 - Si la primera versión requiere únicamente ficha, tareas, responsables, hitos y presupuesto básico, o también EDT y cronograma avanzado.
