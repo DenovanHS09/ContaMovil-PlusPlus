@@ -6430,7 +6430,8 @@ La secuencia de implementación debe respetar, como mínimo, estas relaciones:
 
 Antes de congelar el alcance inicial deben resolverse explícitamente:
 
-- Jurisdicción y marco contable/fiscal de la primera implantación.
+- **Jurisdicción inicial definida:** Cuba. La primera versión se orientará a la actividad económica y empresarial cubana; las normas contables, fiscales, documentales y operativas concretas deberán investigarse y validarse antes de implementarse.
+- **Expansión futura:** otros países y jurisdicciones podrán incorporarse posteriormente, sin asumir que sus reglas son equivalentes a las cubanas.
 - Si la primera versión atenderá una sola entidad legal o varias.
 - Si se necesita operar con sucursales desde la primera entrega o basta con preparar el modelo para incorporarlas después.
 - Qué documentos de venta, compra y cobro son obligatorios y qué numeraciones requieren.
@@ -6449,7 +6450,7 @@ No se debe resolver ninguno de estos puntos mediante supuestos ocultos. Si una d
 
 La matriz solo podrá convertirse en alcance aprobado cuando:
 
-1. Se confirme el público y tipo de entidad al que se dirige la primera versión.
+1. Se confirme el público y tipo de entidad al que se dirige la primera versión, tomando Cuba como jurisdicción inicial ya definida.
 2. Se acuerden jurisdicción, documentos y políticas contables esenciales.
 3. Se revisen los flujos completos de venta, compra/recepción, cobro, pago, gasto, devolución y cierre.
 4. Se compruebe que cada flujo tiene propietario de datos, efectos, referencias y reglas de reversión.
@@ -6458,3 +6459,19 @@ La matriz solo podrá convertirse en alcance aprobado cuando:
 7. El usuario apruebe expresamente la clasificación definitiva.
 
 Hasta superar estas puertas, las tablas de esta sección deben leerse como una recomendación estructurada para decidir, no como una promesa de implementación ni como autorización para empezar todos los módulos.
+
+### 15.8. Enfoque jurisdiccional: Cuba primero, expansión posterior
+
+**Definido:** la primera etapa comercial y funcional estará enfocada en la actividad económica y empresarial en Cuba. La expansión a otros países se contempla como una etapa posterior, no como parte del alcance inmediato.
+
+Este enfoque debe reflejarse en el producto de la siguiente manera:
+
+- **Adaptación inicial a Cuba:** investigar y documentar el marco contable, tributario, laboral, monetario, documental y de funcionamiento empresarial aplicable al público objetivo. No se incorporarán reglas legales por intuición ni se tratarán ejemplos como normas oficiales.
+- **Validación normativa:** antes de implementar cálculos, libros, declaraciones, numeraciones o documentos con efectos legales, verificar las disposiciones vigentes y sus fuentes oficiales, registrar fecha de consulta, ámbito de aplicación y versión normativa.
+- **Núcleo común separado de las reglas locales:** mantener las operaciones, identidades, saldos, trazabilidad y coordinación entre módulos en un modelo común; las particularidades de cada jurisdicción deben residir en reglas y configuraciones identificables, no dispersarse como condiciones rígidas por toda la aplicación.
+- **Perfil jurisdiccional:** preparar una estructura versionada para parámetros locales, como moneda y precisión, calendario y períodos, impuestos, documentos y numeraciones, cuentas/reglas contables, reportes y formatos. Su contenido inicial se definirá con el estudio de Cuba.
+- **Sin anticipar complejidad innecesaria:** diseñar puntos de extensión y evitar dependencias rígidas de una sola jurisdicción, pero no desarrollar ahora paquetes fiscales de otros países ni retrasar la primera versión por requisitos internacionales todavía desconocidos.
+- **Expansión controlada:** cada nuevo país requerirá un estudio propio, fuentes oficiales, reglas versionadas, pruebas específicas y validación de sus documentos e informes. No se copiará automáticamente la configuración cubana ni se mezclará la normativa de distintas jurisdicciones.
+- **Compatibilidad histórica:** los documentos y operaciones confirmados deberán conservar el perfil y la versión de reglas con que fueron registrados, para que una actualización normativa no altere silenciosamente los resultados históricos.
+
+La arquitectura debe ser suficientemente flexible para crecer, pero la primera entrega debe resolver de forma fiable el contexto cubano definido como objetivo inicial.
