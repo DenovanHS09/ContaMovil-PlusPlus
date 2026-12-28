@@ -12006,3 +12006,8 @@ La fase de diseño funcional podrá declararse cerrada cuando se cumplan conjunt
 
 El cierre de esta fase no significa que el producto esté implementado, certificado, probado en una entidad real ni autorizado para explotación regulada. Significa que existe un diseño funcional aprobado, trazable y suficientemente completo para especificar e implementar la siguiente etapa sin decisiones ocultas.
 
+
+
+## 20. Plan específico de arquitectura de red local
+
+El estudio técnico de la modalidad multiusuario se desarrolla en el documento complementario [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md). Allí se comparan las topologías de servidor, la comunicación entre Android y Windows, las tecnologías candidatas, la persistencia, la seguridad, el trabajo sin conexión, la concurrencia, los respaldos y las pruebas necesarias. Sus alternativas siguen pendientes de evaluación y aprobación; no constituyen todavía una decisión de implementación.
