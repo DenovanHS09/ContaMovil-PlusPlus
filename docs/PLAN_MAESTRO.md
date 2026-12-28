@@ -11743,6 +11743,13 @@ La Resolución 166/2017 fija una vigencia de dos años para la autorización y e
 
 La ruta de certificación requiere dictámenes favorables de seguridad, calidad y adaptación a las Normas Contables Cubanas, y la entrega del paquete ejecutable, manual de explotación con relaciones de la base de datos y manual de usuario. El procedimiento público de CubaTrámite detalla etapas y requisitos, pero se conserva como fuente auxiliar: cualquier diferencia entre plazos o vigencias descritos en el trámite y el texto de la resolución debe aclararse con la autoridad competente.
 
+**No confundir certificación contable con inscripción y evaluación general de software:**
+
+- La Resolución 125/2019 MINCOM (GOC-2019-552-O45) establece el Sistema de Inscripción de Programas y Aplicaciones Informáticas. Su artículo 5 obliga a desarrolladores y comercializadores a inscribir los productos antes de comercializarlos; su artículo 2 permite la inscripción voluntaria de programas no destinados a comercialización o de destino específico. Cada versión/modificación específica puede requerir su propia inscripción. La inscripción no constituye un derecho de propiedad intelectual ni sustituye la certificación contable de la Resolución 166/2017.
+- La Resolución 124/2019 MINCOM (GOC-2019-551-O45) establece reglas básicas para producir software y evaluar la calidad del proceso y de los productos. El artículo 6 exige a los desarrolladores implementar las reglas del Anexo 1 y conservar evidencia por proyecto. La evaluación de calidad del producto puede ser solicitada por un cliente, por el desarrollador/comercializador, por destino de exportación o cuando lo determine la Dirección General de Informática. Esta evaluación general no sustituye la certificación contable-financiera.
+- Para ContaMovil ++ se deben analizar por separado: cumplimiento del proceso de desarrollo, inscripción del producto si se comercializa, evaluación general de calidad cuando corresponda y certificación contable-financiera para su utilización por personas jurídicas.
+- Si la distribución se realiza como software libre y gratuito, debe obtenerse criterio jurídico sobre si el modelo concreto de publicación, soporte, servicios o distribución constituye comercialización a efectos de la Resolución 125/2019. No debe suponerse que la gratuidad resuelve automáticamente el deber de inscripción. La certificación de la Resolución 166/2017 se analiza de forma independiente por tratarse de un sistema contable-financiero utilizado por personas jurídicas.
+
 **Pendiente de cierre normativo:** confirmar la vigencia consolidada de la Resolución 166/2017 y si existen modificaciones, procedimientos posteriores o cambios institucionales en el organismo que tramita el certificado; obtener criterio jurídico sobre el ámbito de la Resolución 58/2022 respecto a una aplicación estrictamente local y sus posibles modalidades futuras; confirmar las disposiciones complementarias y tablas de retención aplicables a los documentos contables y empresariales; precisar el alcance de la Resolución 23/2022 para cada tipo de documento y entidad; verificar las normas contables complementarias afectadas por el nuevo marco empresarial. Los textos localizados sirven para orientar el diseño, pero no sustituyen un dictamen jurídico ni la confirmación de vigencia consolidada.
 
 Fuentes de localización y contraste:
@@ -11872,6 +11879,8 @@ El modelo de moneda debe distinguir moneda funcional, moneda para el registro co
 | Resolución 494/2016 MFP y modificaciones 371/2019 y 407/2019 | Nomenclador y uso/contenido de cuentas | Textos localizados; falta cotejo de todas las modificaciones vigentes |
 | Resolución 351/2021 MFP | Marco contable y certificación de sistemas para MIPYMES | Texto localizado; ámbito específico de MIPYMES |
 | Resolución 166/2017 MINCOM | Procedimiento y requisitos de certificación de sistemas contable-financieros TIC usados por personas jurídicas | Texto íntegro localizado; confirmar autoridad y procedimiento operativo actual |
+| Resolución 124/2019 MINCOM | Reglas de producción de software y evaluación de calidad de procesos/productos | Texto localizado; implementar evidencia de proceso y determinar si se requiere evaluación de producto | 
+| Resolución 125/2019 MINCOM | Inscripción de programas y aplicaciones informáticas antes de comercialización | Texto localizado; aclarar si el modelo de distribución gratuito/open source exige inscripción |
 | Resolución 373/2025 MFP | Modificación 1 de NEC 17, moneda extranjera y segmentos cambiarios | Texto localizado; aplicar desde 18/12/2025 y validar sujetos/operaciones |
 | Ley 149/2022 y Resolución 58/2022 MINCOM | Protección y seguridad de datos personales en soporte electrónico | Textos localizados; criterio jurídico sobre modalidades concretas de tratamiento pendiente |
 | Decreto-Ley 3/2020 y Decreto 7/2020 | Gestión documental, archivos, metadatos, retención y preservación | Textos localizados; tablas y aplicación por entidad pendientes |
@@ -11879,6 +11888,8 @@ El modelo de moneda debe distinguir moneda funcional, moneda para el registro co
 
 Fuentes de texto y contraste normativo:
 - Gaceta Oficial No. 72 Ordinaria de 2026, Decreto-Ley 120/2026 y Resoluciones 1/2026, 2/2026, 3/2026 INAEES y 170/2026 MFP: https://api-gaceta.eltoque.com/files/goc-2026-o72.pdf
+- Resolución 124/2019 MINCOM, GOC-2019-551-O45, Reglamento de producción y evaluación de calidad: https://www.cibercuba.com/sites/default/files/pdf/goc-2019-o45.pdf
+- Resolución 125/2019 MINCOM, GOC-2019-552-O45, Sistema de Inscripción de Programas y Aplicaciones: https://www.cibercuba.com/sites/default/files/pdf/goc-2019-o45.pdf
 - Resolución 166/2017 MINCOM, GOC-2017-541-EX40, texto íntegro: https://www.cibercuba.com/s/gacetaoficial/pdf/goc-2017-ex40.pdf
 - Resolución 117/2021 MFP, GOC-2021-466-O51: https://www.cibercuba.com/s/gacetaoficial/resolucion-117-de-2021-de-ministerio-de-finanzas-y-precios
 - Resolución 120/2021 MFP, GOC-2021-468-O51: https://www.cibercuba.com/s/gacetaoficial/resolucion-120-de-2021-de-ministerio-de-finanzas-y-precios
@@ -11956,7 +11967,7 @@ La propuesta de una entidad legal por instalación es una simplificación recome
 ### 18.4. Validaciones externas que no puede sustituir el diseño
 
 1. Especialista contable del perfil de entidad para validar nomenclador, políticas, estados financieros, cierres, valoración y reglas de contabilización.
-2. Asesoría jurídica/autoridad competente para confirmar certificación, ámbito de la Resolución 166/2017, modalidad de red aceptable y trámites actuales.
+2. Asesoría jurídica/autoridad competente para confirmar certificación de la Resolución 166/2017, inscripción de la Resolución 125/2019 según el modelo de distribución, aplicación de la Resolución 124/2019 y modalidad de red aceptable.
 3. Especialista fiscal para validar sujetos, segmentos, tasas, declaraciones, provisiones y reglas de la Resolución 170/2026.
 4. Responsable de gestión documental de la entidad para tablas de retención, expedientes, documentos y plazos de conservación.
 5. Entidad usuaria piloto para validar flujos reales, autorizaciones, estructura UEB, numeración, datos maestros, conectividad y rendimiento.
