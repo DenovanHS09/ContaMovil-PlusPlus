@@ -148,6 +148,9 @@ La inclusión de Compras, POS u otros módulos en el mapa no significa que esté
 
 | Empresas, sucursales y unidades de negocio | Entidades legales, grupo, establecimientos, unidades operativas, centros de costo/beneficio, asignaciones y consolidación | Propuesta de estudio; criterios documentados en la sección 6X |
 | Datos maestros y catálogos compartidos | Identidades, roles, terceros, productos, servicios, unidades, conversiones, clasificaciones, deduplicación e historial | Propuesta de estudio; criterios documentados en la sección 6Y |
+| Selección e incorporación de personal | Vacantes, candidatos, entrevistas, evaluaciones, ofertas, contratación e incorporación | Propuesta de estudio; alcance pendiente (sección 7A) |
+| Gobierno corporativo y participaciones | Socios, accionistas, participaciones, instrumentos de capital, eventos societarios y escenarios | Capacidad especializada futura; jurisdicción y necesidad pendientes (sección 7B) |
+| Gestión legal especializada | Expedientes jurídicos, conflictos, plazos, fondos fiduciarios y facturación profesional | Referencia sectorial; fuera del alcance general inicial (sección 7C) |
 
 ## 6. Flujos transversales que el diseño debe cubrir
 
@@ -1871,6 +1874,8 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Gestión comercial, canales y distribución | Pedido único multicanal, condiciones comerciales versionadas, disponibilidad compartida y entregas trazables | Propuesta de estudio; canales, reglas de precios y alcance inicial pendientes |
 | Estructura empresarial y organizativa | Entidad legal como propietaria contable; sucursales y unidades de negocio como dimensiones coordinadas; operaciones intercompañía y consolidación explícitas | Propuesta de estudio; alcance multiempresa pendiente |
 | Datos maestros y catálogos | Identidad compartida, roles múltiples, unidades normalizadas, historial de atributos y fusiones auditables | Propuesta de estudio; gobierno de datos pendiente |
+| Selección de personal | Proceso trazable desde vacante hasta oferta e incorporación, separado de nómina y expediente laboral | Propuesta de estudio; alcance pendiente |
+| Gobierno corporativo | Registro societario y de participaciones separado del patrimonio contable y de la consolidación | Capacidad futura; necesidad y jurisdicción pendientes |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -5317,6 +5322,126 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 - Qué atributos personales se almacenarán y durante cuánto tiempo.
 - Qué extensiones podrán definir los módulos sin duplicar la identidad.
 - Qué herramientas de importación y limpieza se incluirán inicialmente.
+
+
+
+## 7A. Diseño integrado de Selección, Contratación e Incorporación de Personal
+
+**Estado: propuesta de ampliación del ciclo de Personal; alcance y relación con el expediente laboral pendientes.** La selección precede a la relación laboral y no debe mezclarse con asistencia, nómina ni pagos.
+
+### 7A.1. Alcance
+- Registrar necesidades de personal, vacantes, puestos, departamentos, ubicación, modalidad, jornada, requisitos, rango de remuneración y aprobación de la plaza.
+- Gestionar candidatos, fuentes de captación, solicitudes, documentos, evaluaciones, entrevistas, referencias y decisiones.
+- Diferenciar candidato, postulante, empleado, contratista, proveedor y persona de contacto.
+- Convertir una oferta aceptada en proceso de incorporación, no en nómina ni pago automático.
+- Conservar candidatos rechazados o retirados según política de retención, privacidad y eliminación.
+
+### 7A.2. Flujo de selección
+- Estados configurables desde solicitud hasta publicación, recepción, preselección, entrevistas, evaluación, oferta, aceptación, rechazo, retiro y cierre.
+- Historial de cambios de etapa, responsables, motivos y comunicaciones.
+- Entrevistas con participantes, horarios, zona horaria, modalidad, notas y formularios de evaluación.
+- Scorecards estructurados con criterios y escalas comparables; comentarios subjetivos separados de evaluaciones verificables.
+- Evitar decisiones automáticas basadas únicamente en puntuaciones o datos sensibles.
+- Advertencias de conflictos de agenda sin bloquear injustificadamente reservas.
+
+### 7A.3. Oferta y contratación
+- Oferta versionada con puesto, remuneración, moneda, beneficios, jornada, ubicación, fecha prevista de inicio, expiración y condiciones.
+- Estados explícitos: borrador, aprobada, enviada, aceptada, rechazada, retirada, vencida y sustituida.
+- Firma y aceptación conservadas como evidencia, con versión exacta del documento y del consentimiento.
+- La aceptación inicia un expediente de incorporación; el alta laboral efectiva requiere validaciones y fecha de inicio.
+- Las condiciones aceptadas se transfieren al expediente laboral como snapshot y no se cambian retroactivamente.
+
+### 7A.4. Incorporación y salida
+- Plantillas de incorporación por puesto, departamento o entidad, con tareas responsables y vencimientos relativos a la fecha de ingreso.
+- Documentos, formación inicial, entrega de equipos, accesos, permisos y confirmaciones.
+- Checklist de salida: devolución de activos, revocación de accesos, cierre de anticipos, documentación y obligaciones pendientes.
+- La incorporación no sustituye la administración del personal activo ni el cálculo de nómina.
+
+### 7A.5. Privacidad, permisos y métricas
+- Restringir datos de candidatos, evaluaciones, salarios y documentos a usuarios autorizados.
+- Registrar acceso, cambios, exportaciones, decisiones y motivos.
+- Definir retención de expedientes no contratados y derecho de rectificación o eliminación conforme a la jurisdicción.
+- Medir tiempo de cobertura, conversión por etapa, fuentes, vacantes abiertas y aceptación de ofertas sin convertir pronósticos en gastos o compromisos contables.
+
+### 7A.6. Hallazgos de Everything
+- Hiring mantiene puestos, candidatos, etapas, fuentes, entrevistas, paneles, scorecards, ofertas y onboarding con plantillas y tareas relativas al inicio.
+- Las entrevistas contemplan zonas horarias, múltiples horarios propuestos, alertas de doble reserva y exportación iCalendar.
+- La oferta usa una máquina de estados validada; la firma registrada puede activar el plan de incorporación.
+- Sus colecciones de trabajos, candidatos, entrevistas, evaluaciones, ofertas y onboarding viven en el backend Puter del usuario, con respaldos propios; no están integradas con Personal/Nóminas ni con los datos maestros de ContaMovil ++.
+- El proceso ofrece patrones reutilizables, pero debe adaptarse a normas laborales locales y a los permisos definidos para el expediente personal.
+
+### 7A.7. Criterios y decisiones pendientes
+- La selección será una capacidad del módulo Personal o un módulo separado según volumen y necesidad.
+- Vacantes aprobadas, candidatos, entrevistas, ofertas y expediente laboral conservarán identidades y estados distintos.
+- No crear empleado activo ni obligación salarial antes de la fecha y validación correspondientes.
+- Definir quién autoriza plazas, ofertas, remuneraciones y contrataciones.
+- Determinar campos, documentos, evaluaciones, retención, permisos, integraciones y alcance inicial.
+
+## 7B. Diseño de Gobierno Corporativo, Participaciones y Capital Empresarial
+
+**Estado: capacidad especializada futura; no se propone como parte obligatoria del núcleo contable.** La propiedad de una empresa, sus participaciones y sus instrumentos de capital son distintos de las cuentas contables y de los saldos de terceros.
+
+### 7B.1. Alcance conceptual
+- Registrar socios, accionistas, titulares, clases de participación, aportaciones, porcentajes, derechos, restricciones y fechas de vigencia cuando la forma jurídica lo requiera.
+- Diferenciar capital autorizado, suscrito, emitido, pagado, pendiente de desembolso, reservas, primas y patrimonio contable.
+- Mantener libro histórico de emisiones, transferencias, cancelaciones, recompras, ampliaciones, reducciones y cambios de titular.
+- Distinguir titular legal, beneficiario efectivo, representante y custodio cuando la normativa lo requiera.
+- Asociar documentos de constitución, acuerdos, certificados, actas, valoraciones y aprobaciones.
+
+### 7B.2. Instrumentos y eventos
+- Si se aprueba un alcance avanzado, estudiar participaciones ordinarias/preferentes, opciones, incentivos, warrants, convertibles y acuerdos de inversión.
+- Conservar condiciones, derechos, vencimientos, calendarios de adquisición, restricciones y eventos de conversión.
+- Simular escenarios de financiación, dilución y salida sin confundir proyecciones con asientos o movimientos reales.
+- El cierre de una operación societaria deberá validar límites, autorizaciones, documentos y efectos sobre el registro de titularidad.
+
+### 7B.3. Relación con contabilidad y estructura empresarial
+- La contabilidad registrará los efectos económicos y patrimoniales que correspondan según el marco aplicable; el registro societario conservará titularidad y derechos.
+- Las participaciones en subsidiarias, asociadas o negocios conjuntos requieren clasificación contable y fiscal separada.
+- La consolidación financiera no se calcula a partir de porcentajes de propiedad de forma simplista: deben considerarse control, influencia, acuerdos y normas aplicables.
+- No equiparar participación accionarial, porcentaje de propiedad de un inmueble, saldo de capital ni porcentaje de distribución de utilidades.
+- La valoración de participaciones y empresas puede requerir peritos y criterios externos; la aplicación no debe presentarse como tasador certificado.
+
+### 7B.4. Hallazgos de Everything
+- CapTable administra titulares, clases, certificados, opciones, RSU, warrants, SAFEs, notas convertibles, vesting, planes de incentivos, rondas, escenarios de dilución, cascadas de salida e historial atribuido a actores.
+- Conserva fechas efectivas y de registro, snapshots históricos, operaciones durables recuperables y exportación; permite cerrar una ronda con múltiples registros relacionados en un único compromiso de escritura.
+- Registra valoraciones externas (por ejemplo, 409A en el contexto estadounidense), pero no calcula por sí mismo la valoración.
+- Sus reglas incluyen referencias específicas de legislación estadounidense (ISO/NSO, 83(b), Rule 701, ASC 718, formularios fiscales); no deben copiarse como reglas universales.
+- CapTable es una aplicación independiente sobre Puter, no un subregistro integrado con Accounting ni un modelo general de consolidación empresarial.
+
+### 7B.5. Criterios y decisiones pendientes
+- Determinar si ContaMovil ++ atenderá sociedades con participaciones simples o si este ámbito quedará fuera del producto general.
+- Identificar jurisdicciones y formas jurídicas que se desean soportar.
+- Separar libro societario, patrimonio contable, titularidad de activos y consolidación.
+- Definir permisos, evidencia, auditoría, fechas efectivas, importación y respaldo.
+- Mantener escenarios y proyecciones claramente separados de operaciones aprobadas.
+
+## 7C. Gestión Legal Especializada y Expedientes de Asuntos
+
+**Estado: referencia sectorial; no se propone como módulo general de primera línea.** Las funciones de asesoría jurídica, litigios y administración de despachos solo deben incorporarse si existe una necesidad empresarial concreta.
+
+### 7C.1. Capacidades observadas
+- Expedientes o asuntos numerados con cliente, responsables, equipo, área de práctica, etapa, estado, fechas y contactos relacionados.
+- Control de conflictos de interés entre clientes y partes vinculadas.
+- Registro de tiempo, gastos, tarifas, presupuestos y facturación por hora, tarifa fija o contingencia.
+- Cuentas fiduciarias o fondos de terceros con movimientos, saldos por asunto y conciliación específica.
+- Agenda de audiencias y plazos, tareas, comunicaciones, documentos, plantillas y reportes de productividad.
+
+### 7C.2. Límites y riesgos
+- Los fondos de clientes o fiduciarios no son caja empresarial disponible ni deben mezclarse con tesorería ordinaria.
+- Los asuntos legales requieren confidencialidad, segregación de acceso, retención y controles específicos.
+- Tarifas facturables y tiempos profesionales no son nómina ni costo laboral necesariamente.
+- Conflictos de interés, privilegio profesional y conservación documental dependen de normas y jurisdicción.
+- No trasladar automáticamente el modelo de despacho a contratos, reclamaciones, casos de soporte o proyectos generales.
+
+### 7C.3. Hallazgos de Everything
+- Legal reúne asuntos, contactos y partes relacionadas, control de conflictos, actividades, calendario, tiempo, gastos, facturación, cuentas fiduciarias, tareas, documentos, comunicaciones y reportes.
+- Incluye flujos de aprobación y roles de firma, pero se declara en etapa alpha para uso real de asuntos, fondos fiduciarios y facturación.
+- Su modelo y backend son propios y dependen de Puter; no es un ERP general ni debe copiarse como módulo transversal.
+
+### 7C.4. Criterios y decisiones pendientes
+- Priorizar contratos, obligaciones, reclamaciones, evidencias y aprobaciones empresariales ya cubiertos por otros dominios.
+- Evaluar un paquete legal sectorial solo si se define público objetivo y marco regulatorio.
+- Si se incorpora, aislar fondos de terceros, expedientes confidenciales y permisos especializados.
 
 
 ## 14. Mantenimiento del documento
