@@ -5819,11 +5819,11 @@ Audio Studio, Music Studio, Photo Studio, Video Studio, Vector Studio, Presentat
 - Datos Maestros es responsable de identidades, terceros, productos, servicios, unidades y catálogos compartidos.
 - Contabilidad General es responsable del plan de cuentas, asientos, apuntes, períodos y estados financieros.
 - Inventario es responsable de existencias, lotes, ubicaciones, reservas y movimientos físicos.
-- Compras es responsable de solicitudes, órdenes y recepción comercial/física; Proveedores y CxP conservan sus perfiles, documentos y saldos financieros.
+- Abastecimiento/Compras, si se aprueba como capacidad, es responsable de solicitudes, órdenes y condiciones comerciales con proveedores; Inventario es responsable de la recepción física aceptada, movimientos, lotes y ubicaciones. La recepción comercial/documental debe enlazarse con ambos dominios sin duplicar el hecho físico. CxP es responsable de obligaciones, aplicaciones y saldos financieros derivados de las facturas y notas de crédito.
 - Ventas/Facturación es responsable de ofertas, pedidos, entregas comerciales, facturas, notas de crédito y documentos de venta.
 - Caja/Bancos es responsable de cuentas financieras, sesiones, movimientos, extractos y conciliaciones.
 - Personal/Nóminas es responsable de expedientes laborales, asistencia, nóminas y obligaciones salariales.
-- Activos/Mantenimiento es responsable de fichas, intervenciones, lecturas, planes, órdenes y ciclo de vida operativo.
+- Activos Fijos es responsable del registro maestro del activo, costo, depreciación, deterioro, revaluación y baja contable; Mantenimiento es responsable de planes, solicitudes, inspecciones, órdenes de trabajo, intervenciones y lecturas operativas. Ambos comparten la identidad del activo mediante contratos, sin apropiarse de los registros del otro.
 - Los módulos CRM, Help Desk, Servicios, Proyectos, Calidad, Logística, Agricultura y otros conservarán sus expedientes especializados, referenciando identidades y efectos de los módulos propietarios.
 - Ningún módulo podrá modificar directamente colecciones o saldos pertenecientes a otro dominio; utilizará operaciones y contratos publicados por su propietario.
 
@@ -6013,7 +6013,7 @@ Cada operación coordinada deberá poder identificar:
 - Terceros, facturación y documentos de venta.
 - Cuentas por cobrar y cobros.
 - Caja, bancos y conciliación.
-- Compras, proveedores, cuentas por pagar y pagos.
+- Abastecimiento y recepción, proveedores, cuentas por pagar y pagos, solo en el alcance mínimo que se apruebe; no presupone un módulo independiente de Compras.
 - Inventario básico y movimientos coordinados.
 - Pruebas integrales de venta, cobro, compra, recepción, pago y devolución.
 
@@ -6233,7 +6233,7 @@ Cada etapa requiere criterios de aceptación, pruebas y autorización antes de p
 
 ## 12. Estado de la investigación y asuntos pendientes
 
-La auditoría funcional amplia de Everything y el diseño conceptual de áreas sin referencia directa han avanzado. Las áreas estudiadas se documentan en las secciones 6B–6Y y 7A–7R. Esto no significa que todas las funciones estén aprobadas para desarrollo ni que las reglas contables, fiscales o legales estén validadas.
+La auditoría funcional amplia de Everything y el diseño conceptual de áreas sin referencia directa han avanzado. Las áreas estudiadas se documentan en las secciones 6A–6Y (incluida la profundización 6O-A) y 7A–7R. Esto no significa que todas las funciones estén aprobadas para desarrollo ni que las reglas contables, fiscales o legales estén validadas.
 
 ### 12.1. Estudios funcionales documentados
 - Compras e Inventario, Ventas y Devoluciones, CxC/CxP, Cierres, Caja/Bancos, Activos, Costos, Personal/Nóminas e Impuestos.
@@ -6242,7 +6242,7 @@ La auditoría funcional amplia de Everything y el diseño conceptual de áreas s
 - Auditoría de cobertura del árbol de aplicaciones de Everything, clasificación de herramientas no empresariales y advertencias de licencias.
 
 ### 12.2. Validaciones y decisiones todavía necesarias
-1. Definir jurisdicción inicial y validar con especialistas las políticas contables, fiscales, laborales y documentales.
+1. Delimitar el primer perfil de entidad y validar con especialistas las políticas contables, fiscales, laborales y documentales aplicables en Cuba, jurisdicción inicial ya definida.
 2. Elegir métodos de valoración de inventario, costeo, depreciación y reconocimiento de ingresos.
 3. Definir escalas, precisión y redondeo por tipo de dato y operación.
 4. Determinar si la primera versión soportará una entidad legal o varias y qué dimensiones organizativas serán obligatorias.
@@ -6320,7 +6320,7 @@ La auditoría funcional amplia de Everything y el diseño conceptual de áreas s
 | Gestión de calidad y control de procesos | Inspecciones, criterios de aceptación, no conformidades, acciones correctivas, trazabilidad y mejora continua | Propuesta de estudio; alcance y prioridad pendientes |
 | Gestión documental y archivo empresarial | Expedientes, documentos, versiones, evidencias, búsqueda, conservación y trazabilidad transversal | Propuesta de estudio; alcance y prioridad pendientes |
 | Gestión de Proyectos y Contratos | Proyectos, fases, tareas, hitos, entregables, presupuestos, recursos, contratos, obligaciones, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
-| Gestión de proyectos y contratos | Proyectos, fases, hitos, contratos, recursos, presupuestos, compromisos, avances, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
+
 
 ## 14. Mantenimiento del documento
 
@@ -6360,7 +6360,7 @@ El objetivo sería entregar una solución Android local que permita administrar 
 | Ventas y facturación | Clientes, documentos de venta, líneas, descuentos, impuestos configurables básicos, vencimientos y estados | No implica POS ni gestión multicanal avanzada |
 | Cuentas por cobrar | Saldos, cobros parciales, aplicaciones a documentos, anticipos y créditos no aplicados | Un cobro debe afectar documento, tesorería y contabilidad sin duplicarse |
 | Inventario esencial | Catálogo de artículos inventariables, existencias por almacén, entradas, salidas, ajustes y consulta de movimientos | Sin WMS avanzado, planificación MRP ni producción industrial |
-| Compras y recepción esenciales | Registro de compras/recepciones y vínculo con proveedor, existencias, costo y obligación cuando corresponda | Se propone solo el flujo mínimo que haga coherente el abastecimiento; no aprobar todavía un módulo de Compras completo |
+| Abastecimiento y recepción (en evaluación) | Flujo mínimo de recepción y vínculo con proveedor, existencias, costo y obligación cuando corresponda | Propuesta no aprobada; no implica incorporar un módulo independiente de Compras a la primera versión |
 | Cuentas por pagar | Obligaciones de proveedor, vencimientos, pagos parciales y aplicaciones | Vinculadas a facturas y documentos de origen |
 | Caja y Bancos | Cuentas financieras, cobros, pagos, transferencias, movimientos y saldos | Arqueo avanzado, extractos automáticos y conciliación bancaria avanzada pueden esperar |
 | Gastos | Registro y clasificación de gastos, vínculo con medio de pago y cuenta contable | Flujos complejos de reembolso y aprobación para etapas posteriores |
@@ -6451,7 +6451,7 @@ No se debe resolver ninguno de estos puntos mediante supuestos ocultos. Si una d
 La matriz solo podrá convertirse en alcance aprobado cuando:
 
 1. Se confirme el público y tipo de entidad al que se dirige la primera versión, tomando Cuba como jurisdicción inicial ya definida.
-2. Se acuerden jurisdicción, documentos y políticas contables esenciales.
+2. Se validen los documentos, perfiles de entidad y políticas contables, fiscales y operativas esenciales aplicables en Cuba; la jurisdicción inicial ya está definida.
 3. Se revisen los flujos completos de venta, compra/recepción, cobro, pago, gasto, devolución y cierre.
 4. Se compruebe que cada flujo tiene propietario de datos, efectos, referencias y reglas de reversión.
 5. Se establezcan las capacidades obligatorias de seguridad, respaldo y recuperación.
@@ -11607,3 +11607,124 @@ No se declarará cerrada la etapa de diseño hasta que:
 El estudio funcional podrá declararse preparado para especificación técnica cuando no queden vacíos críticos desconocidos, las dependencias estén identificadas, los requisitos esenciales tengan criterios de aceptación y las cuestiones normativas de la primera versión estén verificadas o explícitamente bloqueadas.
 
 La conclusión será «diseño preparado para pasar a especificación técnica», no «producto terminado», «normativa completamente certificada» ni «alcance final aprobado». La aprobación de la primera versión corresponderá al usuario tras revisar las propuestas y sus implicaciones.
+
+
+## 16. Primera auditoría integral de cobertura y coherencia
+
+**Estado:** primera pasada de auditoría documental realizada sobre la versión del Plan Maestro identificada en la PR #2 el 28/12/2026. Se corrigieron inconsistencias concretas y se registran los asuntos que requieren evidencia, decisión o validación externa. Esta sección no declara terminado el estudio funcional ni autoriza por sí sola el inicio de todos los módulos.
+
+### 16.1. Alcance y método de revisión
+
+La revisión comprende la estructura del documento, la cobertura de las secciones 6A–6Y y 6O-A, los estudios 7A–7R, las matrices 15.1–15.35, el registro de decisiones, las dependencias del núcleo común y las referencias normativas cubanas de mayor impacto identificadas en esta etapa.
+
+Se verificaron la continuidad de la numeración de las 35 matrices funcionales, la existencia de las secciones principales y la correspondencia entre el estado de las decisiones y las instrucciones de alcance. También se revisaron los apartados 7N (propiedad y contratos), 7Q (secuencia de implementación), 7R (pruebas), 12 (pendientes), 13 (decisiones) y 15 (versiones).
+
+La auditoría es documental y de diseño. No sustituye revisión jurídica, dictamen contable, pruebas del producto ni validación con entidades usuarias.
+
+### 16.2. Resultado de cobertura estructural
+
+- Se encuentran documentadas las matrices 15.1–15.35, sin saltos en su numeración principal.
+- Se encuentran las líneas de estudio 6A–6Y, con una profundización adicional 6O-A, y los estudios 7A–7R.
+- La sección 7N contiene un modelo inicial de propiedad de datos, contratos, efectos, atomicidad, idempotencia y recuperación.
+- La sección 7Q propone una secuencia por dependencias, y 7R establece una estrategia de pruebas. Ambas siguen siendo propuestas sujetas a especificación y aprobación.
+- Las matrices de alcance 15.2–15.4 no constituyen una aprobación definitiva de versiones. Deben mantenerse como propuesta hasta que se superen las puertas de aprobación de 15.7.
+- La cobertura temática no equivale a profundidad suficiente: cada dominio necesitará especificaciones, reglas verificadas y escenarios de aceptación antes de su implementación.
+
+### 16.3. Correcciones de coherencia incorporadas
+
+1. Se actualizó la referencia de cobertura de la sección 12.1 para incluir 6A y la profundización 6O-A.
+2. Se eliminó una fila duplicada de Gestión de Proyectos y Contratos en el registro de decisiones.
+3. Se sustituyó la afirmación pendiente de definir la jurisdicción inicial por la tarea correcta: delimitar el perfil de entidad y validar las reglas aplicables en Cuba, que ya está definida como jurisdicción inicial.
+4. Se ajustó la puerta 15.7 para no volver a presentar la jurisdicción como una decisión abierta.
+5. Se aclaró que el flujo de abastecimiento y recepción no significa aprobar un módulo independiente de Compras para la primera versión.
+6. Se separó la responsabilidad de Compras/Abastecimiento, Inventario y Cuentas por Pagar: el dominio comercial/documental no debe apropiarse del movimiento físico ni del saldo financiero.
+7. Se separaron Activos Fijos y Mantenimiento, evitando que ambos módulos mantengan de forma independiente el mismo ciclo de vida o registro contable del activo.
+
+### 16.4. Mapa consolidado de propiedad de datos
+
+Este mapa expresa la responsabilidad propuesta para el diseño. No significa que todos estos módulos estén aprobados para la primera versión.
+
+| Dominio propietario | Registros oficiales bajo su responsabilidad | Límites de integración |
+|---|---|---|
+| Organización y Datos Maestros | Identidades de personas y organizaciones, terceros, productos, servicios, unidades, conversiones y catálogos compartidos | Los módulos especializados añaden datos propios, pero no crean identidades paralelas. |
+| Contabilidad General | Plan de cuentas adoptado, comprobantes, asientos, apuntes, períodos y saldos contables oficiales | Los módulos operativos solicitan contabilizaciones mediante reglas y contratos; no escriben directamente en el mayor. |
+| Ventas y Facturación | Ofertas, pedidos, entregas comerciales, facturas, notas de crédito y documentos de venta | No administra existencias, cobros ni el mayor como registros propios; enlaza los efectos de sus documentos con sus dominios propietarios. |
+| Inventario | Existencias, lotes, series, ubicaciones, reservas, conteos y movimientos físicos | La recepción física aceptada y cada salida/transferencia se registran aquí; las órdenes y facturas de proveedor permanecen en sus dominios. |
+| Abastecimiento/Compras (si se aprueba) | Solicitudes, órdenes, condiciones pactadas y relación comercial de abastecimiento | No se considera propietario de existencias, cuentas por pagar ni pagos. Su inclusión inicial requiere aprobación expresa. |
+| Cuentas por Cobrar | Obligaciones de clientes, vencimientos, aplicaciones, anticipos, créditos y saldos derivados | No crea un ingreso nuevo al registrar un cobro; se apoya en documentos de venta y movimientos financieros. |
+| Cuentas por Pagar | Obligaciones con proveedores, vencimientos, aplicaciones, anticipos, notas de crédito y saldos derivados | No vuelve a reconocer el costo o inventario al pagar; se apoya en facturas y documentos de recepción. |
+| Caja y Bancos | Cuentas financieras, sesiones, movimientos, extractos y conciliaciones | Un cobro o pago se registra una sola vez y se aplica a las obligaciones correspondientes. |
+| Activos Fijos | Ficha del activo, costo, componentes, depreciación, deterioro, revaluación y baja contable | Mantenimiento informa intervenciones y consumos, pero no duplica el registro maestro ni calcula por separado el valor contable oficial. |
+| Mantenimiento | Planes, solicitudes, inspecciones, lecturas, órdenes de trabajo e intervenciones | Repuestos, existencias, gastos, compras y capitalizaciones se ejecutan en los dominios propietarios correspondientes. |
+| Personal y Nóminas | Expedientes laborales, asistencia, tiempo, cálculo y aprobación de nómina y obligaciones laborales | El pago se ejecuta en Tesorería; el gasto, pasivo y costo laboral se reflejan en Contabilidad mediante reglas validadas. |
+| Fiscal y jurisdiccional | Perfiles normativos versionados, parámetros, vigencias, bases, tasas y reglas aplicables | No constituye un libro paralelo: los efectos se registran en los documentos, subregistros y asientos propietarios. Su contenido requiere validación especializada. |
+| Gestión Documental y Auditoría | Expedientes, archivos, versiones, evidencias y eventos de auditoría | Conserva referencias y evidencias; no sustituye los documentos económicos oficiales ni modifica sus saldos. |
+| Informes y Análisis | Consultas, indicadores y proyecciones derivados | No es propietario de cifras contables u operativas; toda cifra debe poder rastrearse al registro oficial y reconstruirse. |
+
+### 16.5. Reglas de integración que no deben negociarse por módulo
+
+1. Un dato maestro tiene una identidad común; cada dominio conserva sus atributos especializados.
+2. Una orden, una recepción, una factura, una obligación, un pago y un asiento son hechos distintos, relacionados mediante identificadores y referencias.
+3. La recepción física aceptada crea movimientos de Inventario; la factura de proveedor y la obligación corresponden a sus dominios documentales y financieros. No se deben registrar dos veces las cantidades recibidas.
+4. Un cobro o pago modifica la obligación mediante una aplicación y registra un movimiento de Tesorería; no reconoce nuevamente el ingreso, costo o inventario.
+5. Los asientos oficiales pertenecen a Contabilidad General. Las reglas de contabilización deben ser versionadas y producir referencias a la operación que las originó.
+6. Los informes pueden almacenar proyecciones para rendimiento, pero deben poder reconstruirse desde los registros propietarios.
+7. Las operaciones multi-dominio deben ser idempotentes, trazables y recuperables. Si no pueden confirmarse todos los efectos esenciales, no se debe informar que la operación terminó correctamente.
+8. Los cambios de reglas contables, fiscales o de valoración no deben reescribir documentos históricos; deben conservarse la fecha de vigencia y la versión utilizada.
+9. Las correcciones, anulaciones y devoluciones deben conservar el documento original y generar efectos compensatorios vinculados.
+10. La sincronización entre dispositivos sigue siendo una ampliación futura; no se debe introducir como dependencia de la primera arquitectura local.
+
+### 16.6. Registro priorizado de asuntos abiertos
+
+| Prioridad | Asunto | Situación y condición de cierre |
+|---|---|---|
+| Crítica | Perfil de entidad y responsabilidades organizativas | Cuba está definida como jurisdicción inicial y empresa estatal/UEB como primer perfil de referencia. Falta delimitar el público de lanzamiento y validar facultades, documentos y contabilidad descentralizada. |
+| Crítica | Modelo contable cubano | Requiere revisión de nomencladores, políticas, estados financieros, cuentas y reglas por tipo de entidad con especialista contable. |
+| Crítica | Certificación y marco de calidad | La Resolución 351/2021 y la Resolución 166/2017 deben analizarse por ámbito y procedimiento vigente. No declarar certificación ni comercialización autorizada sin evidencia formal. |
+| Crítica | Propiedad y coordinación de operaciones | El mapa conceptual está consolidado; faltan contratos detallados, límites transaccionales, estados, reversos, recuperación y pruebas por flujo. |
+| Alta | Valoración y costos | Método de inventario, costo de adquisición, costo de venta, depreciación y tratamiento de diferencias pendientes de aprobación. |
+| Alta | Tesorería y obligaciones | Falta especificar anticipos, aplicaciones, pagos parciales, conciliación, diferencias de cambio y cierres. |
+| Alta | Seguridad y control interno | El cifrado de base de datos está definido en la fundación; identidad, roles, segregación, aprobaciones, retención, auditoría y recuperación requieren especificación y validación. |
+| Alta | Respaldo, migración y continuidad | Falta cerrar formato, consistencia con WAL, custodia/recuperación de claves, pruebas de restauración, migraciones y objetivos de recuperación. |
+| Alta | Alcance de primera versión | La matriz 15.2 es una propuesta. Requiere decisión expresa del usuario; no se aprueban automáticamente Compras, multiempresa, sincronización, Windows ni módulos especializados. |
+| Media | UX, accesibilidad y rendimiento | Falta validar flujos con usuarios, medir rendimiento en el dispositivo físico y establecer umbrales con datos representativos. |
+| Media | Everything y licencias | Antes de reutilizar código o componentes, revisar licencia concreta, avisos, dependencias y procedencia de cada elemento. |
+| Media | Implantación y soporte | Plantillas, migración real, capacitación y soporte offline se validarán cuando exista una versión funcional y datos de prueba no confidenciales. |
+
+### 16.7. Actualización del registro normativo de referencia
+
+La Gaceta Oficial No. 72 Ordinaria de 2 de septiembre de 2026 contiene el Decreto-Ley 120/2026 (GOC-2026-479-O72) y la Resolución 170/2026 del MFP (GOC-2026-480-O72), además de las Resoluciones 1/2026, 2/2026 y 3/2026 del Instituto Nacional de Activos Empresariales Estatales.
+
+- El artículo 5 del Decreto-Ley 120/2026 reconoce personalidad jurídica propia a la empresa.
+- El artículo 10 define las UEB como unidades organizativas internas sin personalidad jurídica propia y permite a la empresa asignarles funciones y facultades con límites.
+- El artículo 39 establece obligaciones de contabilidad, registro de operaciones, emisión de estados financieros conforme a las NCIF y conservación de documentos y registros.
+- La Resolución 170/2026 contiene reglas financieras y tributarias para el sistema empresarial estatal y entra en vigor el 1 de enero de 2027. Su disposición transitoria mantiene para el cierre fiscal de 2026 el procedimiento anterior indicado en la propia norma.
+- La Resolución 351/2021 (GOC-2021-794-O94) establece que las MIPYMES aplican las NCIF y que los sistemas contables-financieros TIC utilizados para procesar su contabilidad deben estar certificados.
+
+**Pendiente de cierre normativo:** obtener y verificar el texto oficial y la vigencia consolidada de la Resolución 166/2017 MINCOM, la Resolución 58/2022 MINCOM, las normas de protección de datos y las normas contables complementarias afectadas por el nuevo marco empresarial. Los portales secundarios y las fichas de trámites son auxiliares de localización, no sustitutos de la Gaceta Oficial ni de un criterio jurídico competente.
+
+Fuentes de localización y contraste:
+- Gaceta Oficial No. 72 Ordinaria de 2026, reproducción del texto publicado: https://api-gaceta.eltoque.com/files/goc-2026-o72.pdf
+- Gaceta Oficial No. 94 Ordinaria de 2021, ficha de la Resolución 351/2021: https://www.directoriocubano.com/servicios/gaceta-oficial/2021/ordinaria/94/
+- Resolución 166/2017 y procedimiento de certificación: pendiente de cotejo con el texto oficial íntegro y sus disposiciones modificativas.
+
+### 16.8. Puertas para pasar a especificación técnica
+
+El diseño no se considerará listo para especificación técnica de un módulo hasta que se cumplan, según corresponda, estas condiciones:
+
+1. Propietario de datos y límites del dominio definidos.
+2. Operaciones de entrada, salida, estados y documentos relacionados identificados.
+3. Efectos contables, financieros y físicos diferenciados.
+4. Reglas y perfiles jurisdiccionales con fuente, vigencia y responsable de validación.
+5. Permisos, autorizaciones y auditoría definidos.
+6. Errores, reintentos, idempotencia, reversos y recuperación especificados.
+7. Dependencias con otros dominios documentadas.
+8. Escenarios positivos, negativos y de fallo con resultados esperados.
+9. Requisitos de rendimiento, accesibilidad y funcionamiento offline identificados.
+10. Clasificación de la capacidad en primera versión, ampliación, futuro o fuera de alcance aprobada.
+
+### 16.9. Conclusión de esta primera pasada
+
+La estructura documental y el mapa conceptual de dominios permiten continuar con una consolidación más detallada, pero todavía no justifican declarar cerrado el estudio funcional. Los bloqueos principales son la validación contable y normativa, la definición del público inicial, la especificación de contratos entre dominios y la aprobación expresa del alcance de primera versión.
+
+La siguiente ronda deberá profundizar en las operaciones de extremo a extremo y cotejar las reglas cubanas contra fuentes oficiales, sin crear nuevas matrices salvo que se identifique un vacío real que no pueda resolverse en las secciones existentes.
