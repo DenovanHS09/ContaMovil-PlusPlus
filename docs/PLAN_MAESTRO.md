@@ -10091,3 +10091,390 @@ La priorización no elimina controles legales ni permite operar sin atribución,
 - Gaceta Oficial de la República de Cuba, No. 93 Ordinaria, 1 de septiembre de 2022, Ley 151/2022, Código Penal: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2022-861-o93/
 - Gaceta Oficial de la República de Cuba, No. 21 Ordinaria, 28 de febrero de 2023, Ley 158/2022 «De la Contraloría General de la República de Cuba y del Sistema de Control Superior de los Fondos Públicos y de la Gestión Administrativa»: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2023-181-o21/
 - Gaceta Oficial de la República de Cuba, No. 90 Ordinaria, 27 de septiembre de 2023, Decreto Presidencial 674/2023, Reglamento de la Ley 158: https://api-gaceta.eltoque.com/files/goc-2023-o90.pdf
+
+### 15.26. Matriz funcional de configuración general, parámetros del sistema y administración funcional
+
+#### 15.26.1. Objetivo y alcance
+
+Definir un modelo de configuración que permita adaptar ContaMovil ++ a las características organizativas, contables, operativas y documentales de cada entidad, sin fragmentar el producto en variantes incompatibles ni alterar la integridad de los registros históricos.
+
+La configuración no será un conjunto indiscriminado de opciones. Cada parámetro tendrá un alcance, tipo, responsable, valor predeterminado, reglas de validación, fecha de vigencia y, cuando corresponda, historial de cambios.
+
+Esta matriz estudia la administración funcional del sistema. No sustituye las decisiones de arquitectura, el catálogo de nomencladores, las reglas contables específicas, el control de acceso ni las matrices de cada módulo.
+
+#### 15.26.2. Principios generales
+
+1. Configurar no equivale a programar: las diferencias legítimas entre entidades se resolverán mediante parámetros y perfiles, no mediante bifurcaciones del código.
+2. Los valores predeterminados facilitarán la puesta en marcha, pero no se presentarán como obligaciones normativas universales.
+3. Ningún parámetro podrá invalidar una operación ya registrada ni reescribir silenciosamente documentos, asientos o saldos históricos.
+4. Los cambios que afecten operaciones económicas tendrán responsable, justificación, fecha de aplicación y evidencia.
+5. La configuración se validará antes de aplicarse y deberá advertir incompatibilidades, dependencias y efectos.
+6. Los parámetros estarán sujetos a permisos; la posibilidad de visualizar una opción no implica facultad para modificarla.
+7. El sistema conservará un núcleo común y admitirá perfiles jurisdiccionales y sectoriales versionados.
+8. La configuración esencial deberá funcionar localmente y sin conexión a Internet.
+
+#### 15.26.3. Niveles de configuración y separación de responsabilidades
+
+Se distinguen cinco niveles, sin confundirlos:
+
+- **Configuración global del producto:** idioma disponible, funciones instaladas, políticas técnicas, opciones generales de seguridad, compatibilidad y mantenimiento. No contiene decisiones contables particulares de una entidad.
+- **Perfil de entidad:** identificación, forma organizativa, jurisdicción, actividad, marco contable aplicable, moneda de registro y presentación cuando proceda, ejercicio económico y políticas aprobadas.
+- **Configuración de unidades organizativas:** estructura empresa–UEB–establecimiento, almacenes, cajas, bancos, centros de costo, áreas de responsabilidad y facultades delegadas.
+- **Preferencias del usuario:** idioma de interfaz, tema, accesibilidad, formatos de visualización, filtros, orden y otras preferencias personales que no cambian el significado económico de los datos.
+- **Catálogos y reglas normativas versionadas:** planes de cuentas, reglas de contabilización, impuestos, tasas, métodos de valoración, modelos e instrucciones con jurisdicción, alcance y vigencia.
+
+Una preferencia personal no podrá cambiar la moneda de registro, el método contable, la numeración oficial ni una regla que afecte a toda la entidad.
+
+#### 15.26.4. Alta y ficha de la entidad
+
+La ficha de entidad deberá permitir registrar, según corresponda:
+
+- Denominación legal y nombre comercial.
+- Identificadores registrales, fiscales y administrativos aplicables.
+- Forma jurídica y perfil económico.
+- Jurisdicción, territorio, sector y actividad.
+- Domicilio y datos de contacto.
+- Fecha de constitución, inicio de operaciones, suspensión o extinción.
+- Entidad matriz, grupo, propietario o relación institucional, cuando exista.
+- Representantes y responsables funcionales.
+- Marco contable y normativo adoptado, con su versión y fecha de vigencia.
+- Estado de configuración y datos obligatorios pendientes.
+
+Los campos serán condicionales al tipo de entidad. No se exigirá a una UEB un identificador de persona jurídica independiente cuando actúe como unidad interna de una empresa.
+
+El alta deberá distinguir la entidad jurídica de sus unidades organizativas y permitir incorporar documentos de respaldo, sin convertir la ficha en un repositorio de datos personales innecesarios.
+
+#### 15.26.5. Estructura organizativa y unidades operativas
+
+La estructura deberá modelar, según el perfil aplicable:
+
+- Grupo empresarial u organización superior.
+- Empresa o entidad con personalidad jurídica.
+- Filiales y sociedades cuando correspondan.
+- UEB y otras unidades internas.
+- Sucursales, establecimientos, talleres, granjas, fábricas y agencias.
+- Áreas de responsabilidad, departamentos y centros de costo.
+- Almacenes, puntos de venta, cajas y cuentas bancarias.
+
+Cada unidad tendrá identificador estable, denominación, tipo, unidad superior, estado, fechas de vigencia y facultades asignadas. La estructura permitirá informes por unidad y consolidación por niveles, pero no confundirá una unidad interna con una entidad jurídica.
+
+Los traslados, fusiones, divisiones, cambios de denominación y cierres organizativos deberán conservar la historia. No se reutilizarán identificadores de unidades extinguidas ni se trasladarán automáticamente sus saldos sin un proceso documentado.
+
+#### 15.26.6. Perfil económico, sectorial y jurisdiccional
+
+El perfil permitirá seleccionar el marco aplicable a la entidad: estatal, sociedad mercantil, MIPYME, cooperativa, trabajador por cuenta propia, entidad presupuestada u otro perfil reconocido por el ordenamiento vigente.
+
+El perfil será un punto de partida para sugerir catálogos, modelos e informes, no una autorización para aplicar reglas indiscriminadamente. Una entidad podrá requerir particularidades sectoriales, actividades mixtas o más de un régimen operativo.
+
+Para la primera etapa, la investigación y configuración de referencia priorizarán empresa estatal y UEB en Cuba. La arquitectura no excluirá otros actores económicos ni impedirá la incorporación futura de jurisdicciones distintas.
+
+Cada perfil tendrá versión, fuente normativa, fecha de aprobación y vigencia. Las normas sustituidas se conservarán para interpretar operaciones de períodos anteriores.
+
+#### 15.26.7. Ejercicio económico, períodos y calendario contable
+
+La configuración deberá contemplar:
+
+- Fecha de inicio y fin del ejercicio económico.
+- Períodos contables mensuales y anuales, y períodos especiales cuando estén autorizados.
+- Calendario de días laborables y no laborables para tareas operativas.
+- Apertura, bloqueo, cierre y reapertura de períodos.
+- Períodos de ajuste y operaciones de cierre.
+- Fechas límite de registro y presentación de información.
+- Reglas de comparación entre períodos y ejercicios.
+
+No se asumirá que todas las entidades o jurisdicciones tienen idéntico ejercicio. Cambiar el calendario no moverá ni reescribirá operaciones ya contabilizadas.
+
+Un período cerrado solo podrá reabrirse mediante facultad autorizada, motivo documentado, registro de la persona responsable y trazabilidad de los efectos. Los períodos bloqueados por auditoría, presentación o proceso legal deberán respetar esa restricción.
+
+#### 15.26.8. Monedas, tasas de cambio y precisión monetaria
+
+La configuración monetaria deberá distinguir expresamente:
+
+- Moneda de registro contable.
+- Moneda funcional, cuando la norma aplicable la defina.
+- Moneda de presentación de estados financieros.
+- Monedas de transacción, cobro, pago y tenencia.
+- Moneda de cada caja, cuenta bancaria, documento y saldo auxiliar.
+
+La posibilidad de operar con varias monedas no significa mantener varias contabilidades independientes ni autoriza a elegir libremente la moneda de registro. El sistema deberá conservar el importe original, la moneda, la tasa aplicada, su fuente, fecha y resultado convertido.
+
+La tasa no se actualizará retroactivamente por cambiar una fuente o una configuración. Los ajustes y diferencias de cambio se procesarán conforme a la regla normativa vigente para el sujeto y la fecha de la operación.
+
+Para Cuba, la NEC 17 y sus modificaciones requieren especial atención. La Resolución 373/2025 modifica la NEC 17 y su alcance está vinculado a determinados sujetos y segmentos cambiarios; no debe aplicarse automáticamente a todas las entidades. La Resolución 113/2023 tampoco debe tratarse como regla universal sin comprobar su alcance y modificaciones posteriores.
+
+La precisión decimal será configurable por magnitud y contexto cuando corresponda: importes monetarios, cantidades físicas, precios, tasas, porcentajes y cálculos unitarios pueden necesitar precisiones distintas. El sistema conservará precisión suficiente durante los cálculos y aplicará redondeos explícitos en el punto exigido por la regla correspondiente. No impondrá dos decimales a todos los datos ni utilizará coma flotante binaria para importes contables.
+
+#### 15.26.9. Idioma, formatos regionales y presentación
+
+Se podrán configurar, por entidad o usuario según su naturaleza:
+
+- Idioma de interfaz y de documentos.
+- Formato de fecha.
+- Separadores decimal y de miles.
+- Presentación de moneda y símbolo.
+- Zona horaria y formato horario.
+- Unidades de medida y convenciones regionales.
+- Formatos de impresión y exportación.
+
+La presentación localizada no cambiará el valor almacenado ni la semántica de una fecha o cantidad. Las fechas se conservarán de forma inequívoca y se mostrarán conforme a la preferencia seleccionada.
+
+El español será el idioma inicial para el contexto cubano. La estructura deberá permitir traducciones futuras sin duplicar reglas contables ni alterar identificadores de datos.
+
+#### 15.26.10. Numeración, series y códigos documentales
+
+La administración de series deberá contemplar facturas, recibos, comprobantes, notas, órdenes, expedientes y otros documentos según los módulos habilitados.
+
+Cada serie tendrá tipo documental, entidad y unidad emisora, prefijo o estructura, secuencia, período de vigencia, estado y política de asignación. La configuración permitirá reinicios por ejercicio o período únicamente cuando la norma y el procedimiento aplicables lo admitan.
+
+No se permitirán colisiones entre unidades, documentos o dispositivos. En operación offline, la asignación deberá evitar duplicados mediante rangos reservados, identificadores internos y mecanismos de conciliación. No se resolverán colisiones renumerando silenciosamente documentos emitidos.
+
+Los cambios de prefijo, longitud o política afectarán a nuevas emisiones desde una fecha efectiva; no alterarán los documentos existentes.
+
+#### 15.26.11. Parámetros de contabilización y políticas de operación
+
+La entidad podrá seleccionar y mantener políticas autorizadas relacionadas con:
+
+- Correspondencia entre operaciones y cuentas.
+- Reglas de débito y crédito por tipo de hecho económico.
+- Dimensiones auxiliares obligatorias.
+- Tratamiento de impuestos, descuentos, recargos y retenciones.
+- Métodos de valoración y determinación de costos.
+- Depreciación, amortización y deterioro.
+- Provisiones, estimaciones y ajustes.
+- Reconocimiento de ingresos y gastos.
+- Criterios de cierre y distribución.
+
+Estas reglas no serán simples interruptores sin contexto. Tendrán alcance, versión, fecha de vigencia, condiciones, cuentas afectadas, responsable y pruebas de validación. Se deberá previsualizar el asiento o efecto esperado antes de activar una regla relevante.
+
+Una modificación de política no recalculará automáticamente documentos y asientos históricos. Cuando una norma exija corrección o aplicación retrospectiva, se ejecutará un procedimiento específico, autorizado, trazable y con conservación del estado anterior.
+
+#### 15.26.12. Catálogos, unidades de medida y parámetros maestros
+
+La configuración deberá permitir seleccionar, importar, adaptar y mantener catálogos de:
+
+- Cuentas contables y nomencladores auxiliares.
+- Productos, servicios y categorías.
+- Unidades de medida y conversiones.
+- Clientes, proveedores y terceros.
+- Impuestos, tasas, retenciones y conceptos.
+- Bancos, cajas y medios de pago.
+- Almacenes, ubicaciones y centros de costo.
+- Tipos documentales, estados y motivos.
+- Actividades, proyectos, campañas y objetos de costo.
+
+Los catálogos normativos de referencia estarán separados de los datos maestros activos de cada entidad. Actualizar una plantilla no sustituirá silenciosamente los datos en uso.
+
+Los códigos utilizados en documentos históricos se conservarán aunque el elemento se inactive. No se eliminarán elementos con movimientos asociados; se aplicarán estados de inactividad, sustituciones o equivalencias documentadas.
+
+#### 15.26.13. Parámetros de inventario, producción y costos
+
+Según el perfil y los módulos habilitados, se configurarán almacenes, métodos de valoración autorizados, políticas de lotes y series, unidades, conversiones, tolerancias, producción en proceso, centros de costo, partidas y bases de distribución.
+
+La aplicación de métodos de costo será explícita y compatible con las normas vigentes. No se permitirá cambiar el método de valoración de un inventario con movimientos sin un proceso formal de transición, conciliación y autorización.
+
+Las actividades agrícolas y pecuarias podrán requerir parámetros adicionales para campañas, parcelas, cultivos, labores, ciclos, lotes animales, unidades productivas, rendimientos y costos físicos. Estos parámetros serán sectoriales y no se impondrán a entidades que no los necesiten.
+
+#### 15.26.14. Impuestos, tasas, retenciones y obligaciones
+
+Los parámetros fiscales tendrán jurisdicción, sujeto, actividad, base, porcentaje o importe, vigencia, exenciones, condiciones y fuente normativa. Se distinguirán las reglas fiscales de las políticas comerciales y de los recargos internos.
+
+Los cambios normativos deberán incorporarse con fecha de vigencia y pruebas. Una tasa nueva no recalculará documentos emitidos antes de su entrada en vigor, salvo que la disposición aplicable exija un ajuste específico.
+
+No se ofrecerán tasas o tratamientos fiscales como valores universales para todos los perfiles. La entidad deberá poder consultar la norma de referencia y el historial de parámetros aplicados a cada operación.
+
+#### 15.26.15. Plantillas, documentos e informes
+
+Se administrarán plantillas para facturas, recibos, comprobantes, ofertas, órdenes, estados financieros, informes de gestión y otros documentos.
+
+Las plantillas podrán incluir logotipo, denominación, datos identificativos, firmas, sellos, pie de página, campos y distribución visual. La personalización no podrá suprimir datos obligatorios ni alterar el contenido económico del documento.
+
+Cada plantilla tendrá versión, idioma, formato, ámbito, fecha de vigencia y responsable. Los documentos emitidos conservarán la referencia a la plantilla utilizada o una representación inmutable suficiente para reproducirlos fielmente.
+
+#### 15.26.16. Preferencias de interfaz, accesibilidad y experiencia de uso
+
+Las preferencias visuales estarán separadas de los parámetros funcionales y contables. Podrán incluir tema claro, oscuro o dinámico, densidad de presentación, tamaño de texto, contraste, accesibilidad, orden de paneles y preferencias de navegación.
+
+Material You será la base visual del producto. La configuración de apariencia no podrá ocultar controles críticos, reducir la legibilidad de importes ni cambiar el significado de estados, alertas o permisos.
+
+Las preferencias individuales no modificarán la experiencia ni los datos de otros usuarios, salvo que exista una política organizativa expresamente definida.
+
+#### 15.26.17. Seguridad y administración de parámetros
+
+Cada grupo de parámetros tendrá permisos diferenciados de consulta, propuesta, aprobación y aplicación. La administración de configuración no concederá por sí misma facultades para contabilizar, aprobar pagos, modificar saldos o autorizar operaciones.
+
+Los cambios de alto impacto podrán requerir doble aprobación o separación entre quien propone y quien aplica. La aplicación de parámetros sensibles registrará usuario, fecha, valor anterior, valor nuevo, motivo, aprobación y resultado.
+
+La recuperación de configuración no deberá comprometer la clave de cifrado de la base de datos ni permitir que una copia de seguridad sustituya controles de acceso.
+
+#### 15.26.18. Versionado, vigencia y cambios organizativos
+
+Los parámetros relevantes tendrán historial versionado. Se distinguirán:
+
+- Fecha en que se registra el cambio.
+- Fecha desde la que el cambio produce efectos.
+- Período o documentos a los que aplica.
+- Responsable y autoridad aprobadora.
+- Fuente normativa o decisión interna.
+- Estado de revisión, aprobación, aplicación o anulación.
+
+Las modificaciones organizativas, contables o fiscales deberán poder programarse para una fecha futura cuando proceda. El sistema no confundirá la fecha de aprobación con la fecha efectiva.
+
+La consulta histórica deberá reconstruir qué configuración estaba vigente al registrar una operación. Los cambios posteriores no alterarán la interpretación histórica sin un proceso de rectificación explícito.
+
+#### 15.26.19. Validación, previsualización y aplicación de cambios
+
+Antes de aplicar un conjunto de parámetros, el sistema deberá:
+
+1. Validar tipos, rangos, formatos y campos obligatorios.
+2. Comprobar dependencias con módulos, documentos y operaciones abiertas.
+3. Detectar duplicados, incompatibilidades y conflictos de vigencia.
+4. Mostrar diferencias entre configuración actual y propuesta.
+5. Estimar el alcance de los efectos.
+6. Solicitar autorización según el riesgo.
+7. Aplicar el conjunto de forma consistente o no aplicarlo.
+8. Registrar resultado y permitir consultar la evidencia.
+
+Las operaciones de configuración relacionadas deberán ser atómicas cuando una aplicación parcial pueda dejar a la entidad en un estado incoherente.
+
+#### 15.26.20. Importación, exportación y portabilidad de configuración
+
+Se permitirá exportar e importar configuraciones mediante formatos documentados y versionados, con selección de alcance. La exportación podrá incluir estructura organizativa, preferencias de entidad, catálogos y parámetros, pero excluirá por defecto credenciales, secretos y datos personales no necesarios.
+
+La importación contará con validación, previsualización, mapeo de identificadores, detección de conflictos y resumen de cambios. No se asumirá que los identificadores internos de otra instalación son portables.
+
+Se distinguirán los paquetes de configuración de las copias de seguridad completas y de las migraciones de datos contables. Importar un perfil no deberá sobrescribir movimientos, saldos, documentos o usuarios existentes.
+
+#### 15.26.21. Configuración inicial y asistente de puesta en marcha
+
+La primera ejecución podrá ofrecer un asistente guiado que permita:
+
+- Crear o seleccionar la entidad.
+- Definir perfil jurisdiccional y económico.
+- Registrar estructura organizativa inicial.
+- Seleccionar marco contable y nomencladores.
+- Configurar ejercicio y períodos.
+- Definir monedas y parámetros regionales.
+- Establecer series documentales.
+- Crear usuarios y asignar responsabilidades.
+- Seleccionar módulos y catálogos necesarios.
+- Revisar un resumen antes de activar la configuración.
+
+El asistente podrá dejar pasos pendientes cuando no sean imprescindibles para comenzar una fase de trabajo. No deberá inventar datos legales, fiscales ni contables. Las decisiones sugeridas deberán identificarse como propuestas y requerir confirmación de una persona autorizada.
+
+#### 15.26.22. Operación offline, dispositivos y rendimiento
+
+La configuración esencial deberá almacenarse localmente, cifrada cuando corresponda y disponible sin Internet. El sistema no dependerá de un servicio remoto para consultar parámetros ya descargados y vigentes.
+
+En escenarios futuros con varios dispositivos, las modificaciones concurrentes de parámetros críticos requerirán control de versiones, detección de conflictos y resolución autorizada. No se aplicará la regla de «última escritura gana» a parámetros contables, series documentales o permisos.
+
+La implementación inicial priorizará Android y el dispositivo de referencia ARM32 con recursos limitados. La configuración deberá cargarse bajo demanda, evitar catálogos duplicados en memoria y no bloquear la navegación por operaciones pesadas.
+
+#### 15.26.23. Copias de seguridad y restauración de configuración
+
+La copia de seguridad identificará la versión de esquema, perfil, configuración y catálogos incluidos. La restauración validará compatibilidad, integridad y correspondencia de la entidad antes de reemplazar datos.
+
+Se distinguirá restaurar toda la base de datos de recuperar solo parámetros. No se permitirá restaurar selectivamente una configuración antigua sobre movimientos recientes sin evaluar dependencias y presentar advertencias.
+
+Los secretos, credenciales y claves de cifrado seguirán procedimientos separados y protegidos. Una copia de parámetros no equivaldrá a una copia íntegra de la base de datos.
+
+#### 15.26.24. Integración transversal con módulos y núcleo común
+
+La configuración será un servicio común consultado por los módulos mediante contratos explícitos. Los módulos no mantendrán copias independientes de parámetros críticos ni introducirán valores predeterminados contradictorios.
+
+Los cambios en moneda, períodos, numeración, cuentas, unidades o políticas deberán notificarse a los componentes dependientes y comprobar sus invariantes. Los módulos podrán conservar preferencias específicas, pero las reglas compartidas tendrán una única fuente de verdad.
+
+La activación de un módulo comprobará que existan los parámetros mínimos requeridos y mostrará qué falta sin crear datos ficticios.
+
+#### 15.26.25. Clasificación preliminar por etapas
+
+**Base inicial:**
+- Ficha y perfil de entidad.
+- Configuración de empresa y unidades organizativas básicas.
+- Ejercicio y períodos contables.
+- Moneda y precisión monetaria conforme al perfil.
+- Idioma y formatos regionales básicos.
+- Series documentales con prevención de duplicados.
+- Parámetros esenciales de módulos y catálogos.
+- Roles para administrar configuración.
+- Historial de cambios y validación antes de aplicar.
+- Exportación/importación inicial de configuración documentada.
+- Copias de seguridad y restauración coherentes.
+
+**Ampliaciones posteriores:**
+- Perfiles sectoriales más detallados.
+- Calendarios y períodos especiales.
+- Reglas fiscales y contables con gestión avanzada de vigencias.
+- Plantillas e informes configurables.
+- Asistente de puesta en marcha ampliado.
+- Parámetros agrícolas, pecuarios y productivos especializados.
+- Gestión de configuración multi-entidad y delegación avanzada.
+- Comparación y migración asistida entre perfiles.
+
+**Capacidades futuras:**
+- Administración coordinada de parámetros entre dispositivos.
+- Paquetes de configuración jurisdiccionales mantenidos y firmados.
+- Comparación de configuraciones entre entidades autorizadas.
+- Herramientas avanzadas de simulación de impacto y migración.
+
+Estas etapas son una propuesta de planificación, no una aprobación automática de alcance o calendario.
+
+#### 15.26.26. Escenarios mínimos de aceptación funcional
+
+1. Crear una entidad y distinguir su personalidad jurídica de sus unidades internas.
+2. Configurar una empresa con varias UEB y consultar la estructura jerárquica.
+3. Crear una unidad con facultades delegadas sin convertirla en entidad jurídica.
+4. Desactivar una unidad conservando sus operaciones históricas.
+5. Registrar un cambio de denominación con fecha de vigencia y trazabilidad.
+6. Configurar un ejercicio económico y sus períodos.
+7. Impedir contabilizar en un período bloqueado a un usuario sin autorización.
+8. Reabrir un período únicamente mediante el flujo autorizado.
+9. Configurar moneda de registro y monedas de transacción sin confundirlas.
+10. Registrar una operación en moneda extranjera conservando importe original, tasa, fuente y conversión.
+11. Consultar la tasa y regla aplicadas a una operación histórica aunque la tasa actual haya cambiado.
+12. Aplicar precisión distinta a importes, cantidades y precios sin pérdida prematura de decimales.
+13. Cambiar formato de fecha sin modificar el valor almacenado.
+14. Cambiar idioma de interfaz sin traducir ni alterar códigos e identificadores.
+15. Configurar series documentales distintas por tipo y unidad emisora.
+16. Evitar colisiones de numeración entre dispositivos que operan offline.
+17. Cambiar una serie sin renumerar documentos ya emitidos.
+18. Programar una regla contable para una fecha futura.
+19. Impedir que la nueva regla modifique asientos de períodos anteriores.
+20. Importar un catálogo y mostrar previamente altas, modificaciones, conflictos y elementos protegidos.
+21. Rechazar una configuración con cuentas o unidades referenciadas inexistentes.
+22. Mantener inactivos los elementos maestros que ya tengan movimientos.
+23. Configurar impuestos con alcance y vigencia diferenciados.
+24. Evitar que una tasa fiscal nueva se aplique automáticamente a documentos anteriores.
+25. Personalizar una plantilla sin eliminar campos obligatorios.
+26. Conservar la versión de plantilla utilizada en documentos emitidos.
+27. Permitir que un usuario cambie el tema sin alterar las preferencias de los demás.
+28. Impedir que un administrador de apariencia modifique políticas contables sin permiso.
+29. Exigir aprobación adicional para cambios de configuración de alto impacto.
+30. Consultar el historial completo de un parámetro y reconstruir su vigencia.
+31. Exportar configuración sin incluir secretos ni credenciales.
+32. Importar configuración sin sobrescribir movimientos ni saldos de la entidad.
+33. Detectar incompatibilidad de versión antes de restaurar una configuración.
+34. Recuperar configuración desde una copia sin reemplazar inadvertidamente la base contable.
+35. Activar un módulo y recibir una lista de parámetros obligatorios pendientes.
+36. Operar sin Internet utilizando la última configuración local válida.
+37. Detectar cambios concurrentes de parámetros críticos y solicitar resolución.
+38. Aplicar un conjunto de parámetros relacionado de forma completa o cancelar toda la aplicación.
+39. Registrar quién propuso, aprobó y aplicó cada cambio sensible.
+40. Consultar qué perfil, política y versión normativa estaban vigentes al registrar una operación.
+
+#### 15.26.27. Pendientes de validación normativa y funcional
+
+- Verificar en fuentes oficiales el texto consolidado, vigencia y alcance de las normas contables sobre moneda extranjera, especialmente NEC 17, Resolución 113/2023 y modificación 1 aprobada por Resolución 373/2025.
+- Precisar qué segmentos cambiarios y sujetos quedan comprendidos en cada regla, sin generalizarla a todas las entidades cubanas.
+- Revisar las disposiciones posteriores sobre gestión, control y asignación de divisas y su relación con las operaciones interempresariales, mayoristas y minoristas.
+- Contrastar las reglas de moneda, ejercicio y presentación con las NCIF vigentes y con los perfiles de empresa estatal, sociedades, MIPYMES, cooperativas y entidades presupuestadas.
+- Verificar el desarrollo reglamentario del Decreto-Ley 120/2026 y sus efectos en estructura empresarial, facultades de UEB y configuración por entidad.
+- Confirmar requisitos legales de numeración, conservación, emisión y rectificación de documentos por tipo de entidad y actividad.
+- Determinar qué parámetros deben ser obligatorios, recomendados o meramente preferenciales para cada perfil.
+- Definir el catálogo de unidades de medida, redondeos, tasas, impuestos y reglas sectoriales con fuentes y fechas efectivas.
+- Validar el procedimiento de configuración inicial con entidades reales y datos no confidenciales.
+- Medir el consumo de memoria, tiempo de carga y almacenamiento en el dispositivo Android de referencia.
+- Delimitar qué funciones de administración avanzada pertenecen a la primera versión y cuáles deben esperar a la consolidación de los módulos dependientes.
+
+#### 15.26.28. Criterio de cierre del estudio
+
+La configuración se considerará suficientemente especificada cuando cada parámetro crítico tenga un propietario funcional, alcance, valor permitido, fuente o justificación, vigencia, validaciones, permisos, dependencias y tratamiento histórico definidos. Ninguna opción se incorporará únicamente porque sea técnicamente posible: deberá existir una necesidad operativa demostrable y una regla clara sobre sus efectos.
