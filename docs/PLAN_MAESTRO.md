@@ -1857,6 +1857,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Plataforma inicial | Android primero; Windows más adelante | Definido |
 | Funcionamiento | Local, sin dependencia obligatoria de nube | Definido |
 | Seguridad e identidad | Base de datos y archivos cifrados, usuarios, sesiones, roles, permisos, aprobaciones, auditoría y recuperación | Cifrado de base de datos definido; resto propuesto y pendiente de especificación |
+| Informes y análisis empresarial | Catálogo común, estados financieros, paneles, indicadores operativos, comparativos, previsiones, filtros y exportaciones trazables | Núcleo contable definido; consolidación transversal propuesta y pendiente de especificación |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -3867,6 +3868,242 @@ Una revocación remota no puede hacerse efectiva instantáneamente en un disposi
 - Requisitos de privacidad laboral y fiscal según jurisdicción.
 - Pruebas de seguridad, revisión de dependencias y análisis de amenazas.
 - Alcance administrativo y de auditoría de la primera versión.
+
+
+## 6S. Diseño integrado de Informes, Estadísticas y Análisis Empresarial
+
+**Estado: propuesta de diseño; catálogo, indicadores oficiales, periodicidad y alcance inicial pendientes de análisis.** Los informes deberán convertir los registros de los módulos en información coherente, verificable y útil para decidir. No serán una segunda contabilidad ni una copia de los datos operativos. Cada cifra deberá tener una fuente identificable, una regla de cálculo, una fecha de referencia y un alcance explícito.
+
+### 6S.1. Objetivos y principios
+
+El sistema deberá ofrecer una visión general de la organización y permitir profundizar hasta los documentos y operaciones que originan cada cifra. Mantendrá coherencia entre paneles, informes, exportaciones, estados contables y registros operativos; distinguirá hechos económicos, movimientos de efectivo, documentos emitidos, cobros, pagos, existencias y estimaciones; permitirá analizar períodos, fechas de corte, unidades, monedas y dimensiones autorizadas; explicará cifras incompletas; y mantendrá cálculos reproducibles compatibles con los cierres contables.
+
+Un panel no podrá presentar una cifra aproximada como si fuera un saldo contable oficial. Los indicadores de gestión y las cifras financieras deberán identificarse por su naturaleza.
+
+### 6S.2. Catálogo común y clasificación de informes
+
+Se propone un catálogo central, organizado por áreas y accesible desde los módulos correspondientes:
+- **Financieros y contables:** Estado de Situación, Resultados, Flujo de Efectivo, Balance de Comprobación, Mayor, Diario, saldos y movimientos por cuenta.
+- **Ventas y clientes:** ventas por período, cliente, producto, servicio, vendedor, canal y sucursal; documentos emitidos, descuentos, impuestos, devoluciones y márgenes.
+- **Cuentas por cobrar:** facturas pendientes, vencimientos, antigüedad de saldos, cobros, anticipos, créditos y concentración de riesgo.
+- **Compras y proveedores:** adquisiciones, recepciones, costos, facturas, pagos, saldos pendientes y desempeño de proveedores.
+- **Inventario y almacenes:** existencias, valoración, rotación, entradas/salidas, movimientos, artículos sin movimiento, mínimos, faltantes, mermas, lotes y vencimientos.
+- **Caja, bancos y tesorería:** movimientos, flujo, saldos, conciliaciones, diferencias, arqueos, liquidaciones y previsiones de efectivo.
+- **Gastos y costos:** gastos por categoría, centro, proyecto, actividad, responsable y período; costos directos/indirectos, desviaciones y márgenes.
+- **Producción y calidad:** órdenes, consumo, rendimiento, producción en proceso, mermas, lotes, defectos, rechazos, reprocesos y costo de mala calidad.
+- **Activos y mantenimiento:** altas, bajas, depreciación, valor neto, mantenimiento, paradas, disponibilidad y costo de ciclo de vida.
+- **Personal y nóminas:** asistencia, horas, ausencias, horas extra, costos laborales y obligaciones, con acceso restringido.
+- **Proyectos y contratos:** presupuesto, compromisos, costos reales, avances, certificaciones, ingresos, cobros y rentabilidad.
+- **Comercio exterior y logística:** operaciones, mercancía en tránsito, costos de importación, entregas, transporte, tiempos y cumplimiento.
+- **Calidad y cumplimiento:** inspecciones, no conformidades, acciones correctivas, calibración, reclamaciones y auditorías.
+- **Comercial y CRM:** oportunidades, conversión, previsiones, motivos de pérdida y actividad comercial.
+- **Administración y auditoría:** actividad, aprobaciones, cambios, accesos, operaciones anuladas y excepciones.
+
+El catálogo diferenciará informes oficiales, operativos, analíticos, previsionales y de auditoría. Incluir un informe en el catálogo no implica que todos los módulos estén aprobados para la primera versión.
+
+### 6S.3. Panel general y paneles especializados
+
+Se estudiará un panel principal compacto con indicadores seleccionables, como ingresos reconocidos, ventas documentadas, cobros recibidos, saldos por cobrar y pagar, gastos, resultado, saldos disponibles de caja/bancos, valor de inventario, alertas, vencimientos y operaciones pendientes. Los indicadores de producción, mantenimiento, calidad y proyectos se incorporarán cuando existan esos módulos.
+
+Cada indicador mostrará fecha de corte, período, moneda, alcance y definición. No se sumarán ventas con cobros, saldos por cobrar con efectivo disponible, ni gastos pagados con costos devengados. Los paneles especializados mostrarán las tareas e indicadores relevantes de cada área sin crear cifras paralelas.
+
+El usuario podrá configurar favoritos, orden y visibilidad dentro de sus permisos. Un panel vacío distinguirá falta de datos de un valor real igual a cero.
+
+### 6S.4. Períodos, fechas y bases de cálculo
+
+Los informes distinguirán fecha del hecho económico, documento, contabilización, vencimiento, cobro/pago, captura/modificación y fecha de corte. Los informes por período usarán intervalos explícitos; los informes de saldos usarán una fecha «a la fecha de». Se contemplarán períodos mensuales, trimestrales, anuales, fiscales, comparativos y rangos personalizados, respetando el calendario de la organización.
+
+Las comparaciones podrán enfrentar período actual con anterior, mismo período del año anterior, presupuesto o meta. Los intervalos deberán alinearse explícitamente para no comparar duraciones distintas como si fueran equivalentes.
+
+Se distinguirán base contable de devengo y base de caja cuando proceda. Ventas emitidas no equivalen a ingresos cobrados. Los cambios posteriores al cierre respetarán la política de períodos y mostrarán la fecha de corte usada para reconstruir el informe.
+
+### 6S.5. Fuente única y definiciones oficiales de indicadores
+
+Cada indicador tendrá nombre, finalidad, módulo y registros fuente, fórmula, unidad, fecha de inclusión, estados incluidos/excluidos, tratamiento de anulaciones/devoluciones/correcciones, moneda, conversión, dimensiones, precisión, redondeo, limitaciones y versión de definición.
+
+Los módulos operativos serán responsables de sus registros de origen. Contabilidad General será la fuente de estados y saldos contables. Los informes transversales consultarán fuentes comunes y reconciliarán cifras, sin volver a contabilizar ni duplicar movimientos.
+
+Ventas facturadas, ingresos reconocidos, cobros recibidos y entradas de caja son métricas relacionadas, pero no intercambiables.
+
+### 6S.6. Dimensiones, filtros y segmentación
+
+Se analizarán dimensiones compartidas: organización, sucursal, establecimiento, período, ejercicio fiscal, cuenta contable, cliente, proveedor, producto, servicio, familia, unidad de medida, almacén, ubicación, lote, caja, cuenta bancaria, medio de pago, moneda, centro de costo, proyecto, contrato, actividad, empleado, equipo, responsable, departamento, canal, vendedor, origen, tipo de documento y estados operativos/financieros.
+
+Los filtros se aplicarán de forma coherente a totales, tablas y gráficos del informe. Los filtros incompatibles se deshabilitarán o explicarán, no se ignorarán silenciosamente. Los datos que el usuario no esté autorizado a consultar tampoco aparecerán en agregados que permitan inferirlos.
+
+### 6S.7. Monedas, cantidades y precisión
+
+No se mezclarán importes de monedas distintas. Se mantendrán totales separados, salvo que el usuario solicite conversión a moneda base y exista una tasa válida para cada registro. La conversión conservará moneda original/destino, tasa, fecha, fuente, tipo y regla de redondeo.
+
+Los importes sin tasa válida se mostrarán como pendientes/no convertidos, con cantidad e impacto; nunca se excluirán silenciosamente de un total consolidado. Los cálculos usarán el modelo decimal definido para ContaMovil ++. La presentación podrá redondear sin alterar valores almacenados ni cálculos intermedios. Cantidades, pesos, volúmenes, horas, porcentajes, tasas y costos unitarios conservarán su precisión pertinente; no se impondrán dos decimales a todos los datos.
+
+### 6S.8. Estados financieros y reportes contables
+
+Contabilidad General será responsable de:
+- Estado de Situación Financiera o Balance General.
+- Estado de Resultados.
+- Estado de Flujos de Efectivo.
+- Balance de Comprobación.
+- Libro Diario y Libro Mayor.
+- Movimientos y saldos por cuenta, tercero y período.
+- Comparativos y evolución mensual/anual.
+- Conciliación de auxiliares con cuentas de control.
+- Informes de ajustes, cierres y operaciones posteriores al cierre.
+
+Los estados deberán reconstruirse desde apuntes contables confirmados y conservar relación con las operaciones de origen. Se identificarán base y período, y se validarán ecuaciones contables, saldos iniciales/finales y consistencia entre informes. Los informes gerenciales podrán agrupar de otra forma, pero no modificarán la fuente contable ni sustituirán estados oficiales.
+
+### 6S.9. Ventas, cobros, clientes y proveedores
+
+Se estudiarán informes de ventas por emisión, reconocimiento, cliente, producto, servicio, vendedor y canal; cantidades, precios, descuentos, impuestos, devoluciones y márgenes; ofertas, conversiones y aceptación; cobros por fecha, medio, caja, cuenta, cliente y documento; saldos abiertos, antigüedad, anticipos y créditos no aplicados; compras por proveedor, producto, orden y recepción; pagos y vencimientos; devoluciones, notas de crédito y diferencias entre orden, recepción y factura.
+
+Se distinguirán documento emitido, entrega, ingreso reconocido, cobro, obligación, pago y saldo pendiente. Las aplicaciones parciales y pagos distribuidos no se contarán dos veces. Los informes por tercero conciliarán con auxiliares y cuentas de control.
+
+### 6S.10. Inventario, logística y producción
+
+Los informes incluirán existencias y valoración a una fecha, entradas, salidas, transferencias, reservas, stock disponible, movimientos por producto/almacén/ubicación/lote, rotación, cobertura, demanda, productos sin movimiento, mínimos, faltantes, exceso, vencimientos, diferencias físicas, mermas y bajas.
+
+Se distinguirán venta, consumo, transferencia, uso interno, daño, vencimiento, pérdida y ajuste. Los registros históricos permitirán conocer cantidad y valoración a una fecha anterior; si el historial no alcanza el período solicitado, se advertirá la limitación.
+
+Producción y calidad agregarán rendimiento, consumo real frente a fórmula, producción en proceso, mermas, reprocesos, lotes, genealogía y costo de mala calidad. No se calculará margen de producción si faltan componentes relevantes del costo.
+
+### 6S.11. Tesorería, gastos, costos y presupuestos
+
+Se estudiarán informes de caja (aperturas, cierres, efectivo esperado, conteo y diferencias), bancos (saldos, extractos, conciliaciones y movimientos pendientes), flujo histórico/previsional, gastos por categoría/tercero/centro/proyecto/responsable, costos directos e indirectos, distribución, costo unitario, presupuestos, revisiones, compromisos, ejecución, desviaciones y rentabilidad por producto, servicio, cliente, proyecto, contrato o unidad.
+
+Se distinguirán presupuesto, compromiso, costo devengado, gasto contabilizado, pago y flujo de efectivo. Una operación no aparecerá como gasto duplicado por estar registrada en un módulo operativo y en Contabilidad.
+
+### 6S.12. Indicadores de personal, activos, mantenimiento y calidad
+
+Se contemplan indicadores de personal (horas planificadas/trabajadas, ausencias, horas extra y costo laboral); activos (altas, bajas, valor bruto, depreciación, valor neto y utilización); mantenimiento (cumplimiento preventivo, paradas, disponibilidad, MTBF, MTTR y costos); calidad (aceptación, rechazo, defectos, reproceso, reclamaciones y costo de mala calidad); proyectos (avance físico/financiero, presupuesto, compromisos, costos y previsión al término); logística (tiempos, entregas e incidencias); CRM (oportunidades, conversión, duración del ciclo y previsión).
+
+Cada indicador dependerá de que el módulo de origen registre datos suficientes. Una medición ausente no se convertirá en cero ni en porcentaje ficticio.
+
+### 6S.13. Análisis comparativo, tendencias y previsiones
+
+Se estudiarán evolución, tendencias, estacionalidad, comparaciones interanuales, concentración de clientes/proveedores, desviaciones y distribución de resultados.
+
+Las previsiones se distinguirán de hechos reales. Cada proyección indicará período futuro, hipótesis, método, fuente, fecha de cálculo y grado de confianza si corresponde. Se podrán analizar escenarios, metas y presupuestos sin presentar estimaciones como resultados contables. Los indicadores de CRM, demanda, costos, mantenimiento y tesorería podrán alimentar proyecciones, pero no sustituirán registros confirmados.
+
+### 6S.14. Navegación, detalle y trazabilidad de cifras
+
+Un usuario autorizado podrá pasar de un indicador agregado a sus componentes y, cuando corresponda, al registro de origen. Un saldo de clientes podrá abrir terceros, documentos pendientes, aplicaciones y cobros; un valor de inventario podrá abrir productos, lotes, ubicaciones y movimientos.
+
+El detalle conservará filtros, período, moneda y fecha de corte. La suma de registros visibles deberá reconciliar con el subtotal o explicar diferencias de redondeo, registros no accesibles o componentes excluidos. El drill-down no revelará datos fuera de los permisos; las consultas sensibles podrán quedar registradas en auditoría.
+
+### 6S.15. Presentación, exportación e impresión
+
+Se estudiará una presentación común con título, descripción, período, fecha de corte, filtros activos, resúmenes, tablas agrupadas, subtotales, totales, gráficos adecuados, notas de alcance y advertencias. Se valorarán búsqueda, ordenación, filtros, favoritos, selección de columnas y navegación al origen.
+
+Las exportaciones reproducirán filtros, moneda, período y definiciones. CSV y PDF son candidatos iniciales; otros formatos se valorarán según necesidad. La impresión conservará títulos, encabezados, subtotales, saltos de página, unidades y notas. El archivo exportado no perderá contexto ni presentará cifras distintas a las mostradas.
+
+### 6S.16. Rendimiento, almacenamiento y actualización
+
+El cálculo de informes será independiente de la interfaz y reutilizable por paneles, tablas, exportaciones y pruebas. Se estudiarán índices, agregaciones derivadas, cachés y resúmenes periódicos cuando el volumen lo justifique.
+
+Los resultados derivados deberán poder reconstruirse desde las fuentes y nunca serán una segunda fuente de verdad. Una modificación, anulación, devolución o restauración invalidará o actualizará los agregados afectados. Se evitará recalcular todo el historial en cada apertura. Los informes pesados podrán ejecutarse bajo demanda, mostrar progreso y permitir cancelar.
+
+Los snapshots históricos tendrán políticas explícitas de retención y no sustituirán el registro detallado de operaciones.
+
+### 6S.17. Hallazgos de la auditoría de Everything
+
+**Accounting: catálogo contable amplio y cálculos desde el libro mayor**
+- `src/accounting/src/lib/reports.js` define estados de resultados, situación financiera y flujo de efectivo; comparativos y series mensuales; antigüedad de cuentas por cobrar y pagar; saldos de clientes/proveedores; ventas por cliente/artículo; impuestos; Diario, Mayor, Balance de Comprobación y discrepancias posteriores a conciliación.
+- Los informes permiten períodos y fechas de corte, base de caja/devengo, columnas por mes/trimestre/año y comparaciones. Las filas estructuradas admiten subtotales, agrupación y referencias para abrir operaciones.
+- La interfaz agrupa y busca informes, guarda favoritos, permite filtros, drill-down, CSV e impresión/PDF.
+- `ledger.js` construye un índice de apuntes ordenados por fecha y cuenta para acelerar consultas; declara capacidad para grandes volúmenes. Sin embargo, utiliza arreglos Float64 para importes, lo que no se trasladará como modelo monetario de ContaMovil ++: se mantendrá precisión decimal exacta.
+- Los informes se calculan sobre el ledger del propio Accounting; no consolidan automáticamente registros independientes de Inventory, POS, Expense o Invoicing.
+
+**Invoicing: facturación y cobros separados**
+- Presenta ventas emitidas y cobros recibidos por período, series mensuales, clientes, impuestos facturados/cobrados, saldos abiertos y cuentas por cobrar envejecidas por vencimiento.
+- Los saldos se distribuyen por moneda. La vista consolidada convierte a moneda base con la tasa guardada en cada documento y cuenta importes sin tasa válida en campos de faltantes, en vez de ocultarlos.
+- Distingue facturado en devengo de cobrado en caja, excluye borradores, anulaciones y estimaciones según su naturaleza y trata explícitamente deudas castigadas.
+- El envejecimiento de pagos fraccionados distribuye cada parte pendiente según su propio vencimiento. El panel usa las mismas funciones de cálculo que los informes para no contradecirlos.
+- Son cálculos específicos de Invoicing, no una consolidación contable transversal.
+
+**Inventory: movimiento, valoración y snapshots**
+- `src/inventory/src/lib/reports.js` calcula snapshots diarios, movimiento por producto, productos más movidos, stock sin movimiento, mermas, bajas por motivo, ventas estimadas, valor por categoría/ubicación y márgenes.
+- Mantiene hasta 400 snapshots diarios y advierte que el movimiento solo puede analizarse hasta donde alcanza el historial de actividad.
+- Diferencia demanda de daños, vencimientos, uso interno y pérdidas; no trata toda salida como venta. También separa ventas sin seguimiento suficiente.
+- Costos o precios desconocidos se mantienen como desconocidos en vez de transformarse en cero o ventas estimadas ficticias.
+- Los informes se exportan e imprimen. Los snapshots ayudan a ver evolución, pero no sustituyen el historial de movimientos ni garantizan reconstrucción completa anterior a su retención.
+
+**POS: margen, impuestos y cierre de caja**
+- `profit.js` calcula ingresos netos de impuestos, costo y margen a partir de costos unitarios guardados en la línea de venta. El costo se congela al vender para que cambios posteriores no reescriban la rentabilidad histórica.
+- Si el costo no se conoce, la línea queda fuera del margen calculable y se presenta cobertura de costos; desconocido no equivale a cero.
+- `tax-report.js` separa tasas positivas, ventas a tasa cero y ventas sin impuesto, y netea devoluciones con el tratamiento fiscal original.
+- El informe Z se genera desde la instantánea del cierre de caja; una devolución posterior no modifica el cierre ya firmado. Incluye ventas, impuestos, descuentos, medios de cobro, efectivo esperado, conteo, diferencias y movimientos.
+- Estas cifras pertenecen al POS independiente y no están automáticamente conciliadas con el libro mayor de Accounting.
+
+**Expense: gastos por estados y categorías**
+- Agrupa gastos por categoría y período, y organiza informes de gastos por estados borrador, presentado, aprobado y reembolsado.
+- Calcula totales por moneda, cantidad de gastos, recibos disponibles y gastos conciliados.
+- Su conciliación y reportes son propios; no constituyen por sí mismos la clasificación contable ni el gasto consolidado de la organización.
+
+**Property Management: catálogo configurable y reportes operativos/financieros**
+- Tiene un catálogo organizado por familias: finanzas, alquileres, arrendamientos, mantenimiento y propietarios.
+- Incluye Estado de Resultados, Balance, Flujo de Caja, Balance de Comprobación, antigüedad de saldos, ocupación, vacantes, alquileres, vencimientos, depósitos, mantenimiento y reportes de propietarios.
+- Los cálculos centrales son funciones puras que reciben parámetros y contexto; el catálogo define título, descripción, filtros, columnas, resúmenes y construcción de secciones.
+- Los parámetros pueden incluir rango, fecha de corte, propiedades, propietario, arrendamiento, cuenta, proveedor, presupuesto, responsable y estado. Se conservan en la URL para reproducir un informe.
+- Ofrece búsqueda, categorías, favoritos, tablas, CSV e impresión. Su modelo financiero y de propiedades es independiente del resto de Everything.
+
+**Field Service: actividad comercial y productividad**
+- Incluye ingresos por mes, cobros, cuentas por cobrar envejecidas, ingresos por producto/servicio, principales clientes, embudo de ofertas, fuentes de clientes, visitas por miembro y gastos por categoría.
+- Sus cálculos son funciones independientes y exporta resultados a CSV.
+- El catálogo es más limitado y utiliza sus propios documentos, trabajos, visitas, pagos y gastos; no constituye un sistema gerencial consolidado.
+
+**Fleet: costos y utilización de vehículos**
+- Agrupa costos operativos, combustible, mantenimiento, tareas, gastos, utilización, inspecciones, incidencias, cumplimiento, inventario de repuestos y costo total de propiedad.
+- Calcula costos por vehículo y unidad de uso, consumo, distancia, horas, fallos, inspecciones fallidas y disponibilidad.
+- Los cálculos se prueban como funciones puras y se muestran en tablas y gráficos. La moneda y los costos siguen el modelo independiente de Fleet.
+
+**CRM, Shifts y Time Tracking: indicadores especializados**
+- CRM calcula valor de oportunidades, valor ponderado, embudo por etapa, previsiones mensuales, tasa de cierre, motivos de ganancia/pérdida, antigüedad de oportunidades y velocidad del ciclo comercial.
+- Shifts genera reportes de personas, roles, asistencia, cobertura, turnos abiertos y totales, con exportación CSV.
+- Time Tracking presenta horas registradas y facturables, importes por moneda, comparación de períodos, trabajos facturados/no facturados, cuentas pendientes y tendencias mensuales. Evita comparar importes de monedas diferentes como si fueran homogéneos.
+- Son indicadores útiles, pero cada módulo trabaja sobre su propio modelo y no consolida automáticamente nómina, contabilidad, proyectos y costos.
+
+**Conclusión de la auditoría:** Everything demuestra que los informes pueden tener cálculos puros, pruebas, catálogos, filtros, favoritos, tablas, gráficos, exportación y navegación al origen. También muestra el riesgo de mantener reportes separados: los módulos calculan sus propias cifras, usan precisiones distintas, conservan historiales de duración diferente y no comparten una definición oficial de indicadores. ContaMovil ++ deberá centralizar las definiciones y reglas transversales sin eliminar la responsabilidad de cada módulo sobre sus datos de origen.
+
+### 6S.18. Criterios de diseño para ContaMovil ++
+
+1. Cada indicador tendrá definición, fórmula, fuente, estados incluidos, fecha, moneda, precisión y versión.
+2. Contabilidad General será la fuente de estados y saldos contables oficiales.
+3. Los módulos operativos conservarán sus registros fuente e informes especializados.
+4. Los informes transversales reutilizarán identidades y operaciones comunes, sin duplicar registros ni contabilizaciones.
+5. Diferenciar ventas, ingresos reconocidos, cobros, pagos, gastos, costos y flujos de efectivo.
+6. Diferenciar informes de período de informes de saldo a una fecha.
+7. Respetar cierres, correcciones, anulaciones y reversiones.
+8. No mezclar monedas sin conversión identificada y completa.
+9. No convertir datos desconocidos o faltantes en ceros.
+10. No presentar estimaciones como hechos contables.
+11. Mantener coherencia entre panel, tabla, gráfico, CSV y PDF.
+12. Permitir rastrear cifras hasta documentos y operaciones de origen según permisos.
+13. Aplicar filtros y restricciones de acceso a totales, búsquedas, exportaciones y detalles.
+14. Conservar precisión decimal y redondeo definido por magnitud.
+15. Mantener cálculos fuera de la interfaz y cubrirlos con pruebas.
+16. Usar cachés y agregados solo como datos derivados reconstruibles.
+17. Advertir sobre historial insuficiente, tasas ausentes y costos desconocidos.
+18. Diseñar paneles compactos, configurables y eficientes para el dispositivo de referencia.
+
+### 6S.19. Decisiones pendientes
+
+- Catálogo obligatorio de informes para la primera versión.
+- Indicadores principales del panel general y de cada módulo.
+- Definición de ventas, ingresos, costos, utilidad y flujo según políticas contables.
+- Calendarios fiscales, períodos comparativos y fechas de corte.
+- Bases de caja/devengo y reportes que admitirán ambas.
+- Moneda funcional, tasas y tratamiento de datos sin conversión.
+- Dimensiones obligatorias y filtros por sucursal, almacén, proyecto y centro.
+- Métodos de valoración y reflejo en informes históricos.
+- Reglas de costo y margen cuando falten datos.
+- Políticas de presupuestos, previsiones y escenarios.
+- Historial, snapshots, retención y reconstrucción a fechas anteriores.
+- Exportaciones, impresión y formatos adicionales.
+- Límites de tamaño, rendimiento y ejecución de informes extensos.
+- Permisos de consulta y trazabilidad del drill-down.
+- Indicadores regulatorios o fiscales según jurisdicción.
+- Validaciones de conciliación entre auxiliares, inventario, caja, bancos y mayor.
+- Prioridad y secuencia de incorporación de informes de módulos futuros.
 
 
 ## 14. Mantenimiento del documento
