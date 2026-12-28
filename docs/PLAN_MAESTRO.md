@@ -6531,6 +6531,8 @@ La identidad local de la cuenta no deberá depender de un ID numérico interno d
 - Definir cómo se representarán extensiones propias de cada entidad sin perderlas al exportar a un formato más limitado.
 - Mantener un formato versionado y documentado para ContaMovil ++, sin impedir la lectura de variantes compatibles futuras.
 
+**Hallazgo de compatibilidad con ContaMovil (revisión del repositorio original):** el código consultado contiene `PlanBase.kt`, con nomencladores iniciales estatal y no estatal, y `CuentaEntity`, con código, nombre, tipo, naturaleza, nivel, cuenta padre, aceptación de movimientos, estado y rango. También existen CSV de investigación normativa bajo `docs/datos/`, pero no se encontró una función de la aplicación que exporte o importe el plan de cuentas en CSV. Por tanto, esos archivos documentales no se deben presentar como formato de intercambio oficial de ContaMovil. La compatibilidad deberá basarse inicialmente en la correspondencia con el modelo de cuentas y confirmarse cuando se disponga de un archivo de intercambio real producido por ContaMovil. Si no existe tal formato, ContaMovil ++ ofrecerá un perfil de importación compatible con sus campos y documentará claramente sus límites.
+
 **Estado:** requisito funcional definido; formato exacto, reglas de correspondencia y experiencia de importación/exportación pendientes de análisis. No implica implementar ahora la función ni aprobar un nomenclador cubano único para todas las entidades.
 
 
@@ -6669,3 +6671,73 @@ La Resolución 170/2026 y la Resolución 2/2026 establecen que sus disposiciones
 - Resolución 120/2021, Norma Cubana de Contabilidad No. 11: https://www.cibercuba.com/s/gacetaoficial/resolucion-120-de-2021-de-ministerio-de-finanzas-y-precios
 
 **Estado:** el Decreto-Ley 120/2026 y la Resolución 170/2026 han sido localizados y revisados en el texto de la Gaceta Oficial. La Resolución 170/2026 tiene vigencia desde el 1 de enero de 2027. La compatibilidad de las normas contables previas, especialmente la NCC No. 11, las disposiciones complementarias posteriores y los detalles de los clasificadores y nomencladores contables continúan pendientes de validación. Este estudio no constituye dictamen jurídico ni certificación de cumplimiento.
+
+### 15.13. Hallazgos del modelo de cuentas de ContaMovil y criterios de interoperabilidad
+
+**Fuente examinada:** repositorio público `DenovanHS09/ContaMovil`, rama principal consultada durante esta revisión. Se estudiaron la entidad `CuentaEntity`, el DAO, el repositorio, `PlanBase.kt`, la entidad de versiones normativas y los documentos del nomenclador.
+
+#### 15.13.1. Modelo de cuenta identificado
+
+El modelo de ContaMovil representa, entre otros, estos atributos:
+
+| Atributo | Uso observado | Tratamiento propuesto en ContaMovil ++ |
+|---|---|---|
+| Código | Identificador contable visible | Texto obligatorio; preservar ceros iniciales, puntos y formato |
+| Nombre | Denominación de la cuenta | Texto obligatorio, independiente del nombre normativo de referencia |
+| Tipo | Clasificación general (activo, pasivo, patrimonio, ingreso, gasto, producción, cierre) | Campo explícito o clasificación de dominio equivalente; no inferirlo solo del código |
+| Naturaleza | Deudora, acreedora o mixta | Campo explícito y validado según perfil/regla |
+| Nivel | Profundidad del árbol | Puede calcularse a partir de la jerarquía; validar consistencia |
+| Cuenta padre | Relación jerárquica mediante ID local | En intercambio usar código del padre, nunca el ID interno |
+| Acepta movimientos | Distingue cuentas de registro y cuentas agrupadoras | Conservar como regla contable explícita |
+| Activa | Estado de uso | Conservar; desactivar no equivale a eliminar |
+| Código hasta | Límite superior de rangos normativos | Campo opcional de rango, separado del código real de la cuenta |
+
+La entidad original usa un identificador numérico local y relaciones por ID. Esos valores no son portables entre instalaciones. La interoperabilidad debe reconstruir las relaciones mediante códigos y generar identificadores internos nuevos al importar.
+
+#### 15.13.2. Nomenclador de referencia frente al plan adoptado por la entidad
+
+El código original construye planes iniciales mediante `PlanBase.kt` y ofrece variantes `ESTATAL` y `NO_ESTATAL`. El repositorio también mantiene información de versiones normativas y archivos de investigación del nomenclador.
+
+ContaMovil ++ deberá separar explícitamente:
+
+1. **Catálogo normativo:** referencia versionada de cuentas, códigos, denominaciones, naturaleza, ámbito, norma de origen y vigencia.
+2. **Plan de cuentas de la entidad:** conjunto realmente adoptado, con sus códigos, nombres, jerarquías, cuentas auxiliares, estados y configuraciones.
+3. **Reglas de contabilización:** asociación de operaciones y hechos económicos con cuentas y dimensiones, según el perfil y la política aprobada.
+4. **Historial de cambios:** versiones, equivalencias, reclasificaciones, sustituciones y fechas de aplicación.
+
+La plantilla inicial podrá copiarse o adaptarse, pero después el plan de la entidad será independiente. Una actualización del catálogo normativo no deberá modificar silenciosamente el plan activo ni los asientos históricos.
+
+#### 15.13.3. Formatos CSV y compatibilidad
+
+La investigación no encontró en la aplicación ContaMovil una función de importación/exportación CSV del plan de cuentas. Los archivos CSV localizados en `docs/datos/` forman parte de la investigación documental del nomenclador y no prueban que exista un formato CSV de intercambio de la aplicación.
+
+Por tanto, se adoptará esta estrategia:
+
+- **Perfil de importación ContaMovil:** aceptar la estructura de campos que representa el modelo de cuenta original, con un asistente de correspondencia de columnas y validación. No se afirmará que reproduce un formato oficial de exportación de la aplicación hasta obtener un archivo real.
+- **Formato nativo ContaMovil ++:** definir un CSV versionado y documentado que preserve todos los atributos portables, relaciones por código y metadatos de perfil cuando proceda.
+- **Exportación de compatibilidad:** permitir generar un CSV simplificado con los campos que el modelo original pueda representar, advirtiendo qué metadatos no viajan en ese formato.
+- **Compatibilidad de ida y vuelta:** probar importación → exportación → reimportación, incluyendo códigos con ceros iniciales, subcuentas, rangos, jerarquías y caracteres acentuados.
+- **Separación de datos:** el CSV del nomenclador no incluirá asientos, saldos ni movimientos. La migración de comprobantes y saldos iniciales será un proceso diferente, con sus propias validaciones y conciliación.
+
+#### 15.13.4. Reglas de seguridad para importar y actualizar
+
+- El código se tratará como texto, nunca como número, para no perder ceros iniciales ni separadores.
+- Los códigos duplicados, padres inexistentes, ciclos jerárquicos y combinaciones incompatibles se informarán antes de aplicar cambios.
+- Una coincidencia por código no autoriza a reemplazar automáticamente el nombre, la naturaleza, el tipo ni la jerarquía.
+- La importación distinguirá altas, coincidencias, actualizaciones seguras, conflictos y registros rechazados.
+- Las cuentas con movimientos no se eliminarán ni se reclasificarán silenciosamente. Los cambios sensibles requerirán un procedimiento explícito, trazable y con tratamiento de los registros históricos.
+- Los códigos que cambien deberán conservar una tabla de equivalencias entre código anterior y nuevo, con motivo, fecha efectiva y aprobación.
+- La operación de importación será transaccional y repetible sin duplicar cuentas.
+- La exportación deberá poder generar una copia del plan de cuentas de la entidad sin exponer movimientos ni información financiera ajena al catálogo.
+
+#### 15.13.5. Decisiones funcionales resultantes
+
+- **Definido:** cada entidad tendrá un plan de cuentas propio y editable; no estará obligada a utilizar permanentemente una plantilla predefinida.
+- **Definido:** los catálogos normativos serán referencias versionadas y seleccionables, no sustitutos automáticos del plan adoptado.
+- **Definido:** importación y exportación CSV serán funciones de intercambio, no mecanismos de integración interna entre módulos.
+- **Propuesto:** mantener perfiles de importación para ContaMovil y para el CSV nativo de ContaMovil ++.
+- **Pendiente:** conseguir un archivo real exportado por ContaMovil, si existe una vía o versión que lo produzca, para confirmar encabezados, codificación, delimitadores y semántica exacta.
+- **Pendiente:** definir si el CSV de compatibilidad debe incluir campos adicionales mediante columnas opcionales o si se ofrecerá un segundo archivo de metadatos para evitar pérdida de información.
+- **Pendiente:** validar la correspondencia entre variantes estatal/no estatal del modelo original y los perfiles normativos vigentes, sin asumir que esos dos nombres cubren todos los regímenes.
+
+**Estado:** análisis del modelo original completado a nivel de código consultado; diseño funcional de interoperabilidad definido como dirección; formato real de intercambio CSV de ContaMovil no localizado y pendiente de confirmación.
