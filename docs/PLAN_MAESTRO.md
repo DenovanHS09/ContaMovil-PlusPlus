@@ -6475,3 +6475,60 @@ Este enfoque debe reflejarse en el producto de la siguiente manera:
 - **Compatibilidad histórica:** los documentos y operaciones confirmados deberán conservar el perfil y la versión de reglas con que fueron registrados, para que una actualización normativa no altere silenciosamente los resultados históricos.
 
 La arquitectura debe ser suficientemente flexible para crecer, pero la primera entrega debe resolver de forma fiable el contexto cubano definido como objetivo inicial.
+
+
+### 15.9. Nomencladores contables configurables e intercambio CSV
+
+**Definido como requisito funcional:** ContaMovil ++ permitirá importar y exportar nomencladores de cuentas mediante archivos CSV, con compatibilidad orientada a ContaMovil. Esta capacidad busca facilitar la migración y reutilización de planes de cuentas y evitar que la aplicación obligue a todas las entidades a utilizar un catálogo único preinstalado.
+
+#### Principios
+
+- **El nomenclador pertenece a la entidad:** cada entidad podrá adoptar, adaptar y mantener su propio plan de cuentas, dentro de las disposiciones que le resulten aplicables.
+- **Catálogo de referencia, no imposición:** el sistema podrá ofrecer nomencladores de referencia por actividad o régimen, pero serán opcionales y no reemplazarán la configuración adoptada por la entidad.
+- **Compatibilidad con ContaMovil:** estudiar y documentar el formato CSV real que utilice ContaMovil cuando exista o se confirme. No declarar compatibilidad exacta de columnas, separadores o codificación hasta contrastarla con archivos reales de exportación/importación. Mientras tanto, diseñar un formato CSV documentado de ContaMovil ++ y un mecanismo de correspondencia de campos.
+- **Intercambio portable:** exportar las cuentas y sus relaciones de forma que puedan volver a importarse, conservando códigos, nombres, jerarquía y atributos relevantes.
+- **No confundir intercambio con integración interna:** CSV será un medio de migración, respaldo selectivo e interoperabilidad externa; no será el mecanismo por el que se comuniquen los módulos dentro de la aplicación.
+
+#### Datos que debe poder representar el intercambio
+
+Como mínimo, estudiar la correspondencia de estos campos, según estén disponibles en el formato de origen:
+
+- Código de cuenta, conservado como texto para no perder ceros iniciales ni formatos como cuenta.subcuenta.
+- Nombre o denominación.
+- Tipo y naturaleza contable.
+- Nivel jerárquico y código de la cuenta padre.
+- Indicador de aceptación de movimientos.
+- Estado activa/inactiva.
+- Límite superior de rango, cuando la cuenta represente un rango normativo.
+- Identificador o referencia de origen y metadatos de norma/versión, cuando proceda.
+
+La identidad local de la cuenta no deberá depender de un ID numérico interno del archivo de origen. Se estudiará el código como clave de correspondencia, con controles de unicidad y tratamiento de cambios de código.
+
+#### Flujo de importación propuesto
+
+1. Seleccionar el archivo CSV y detectar su formato, codificación, delimitador y encabezados.
+2. Mostrar una vista previa de las filas y permitir asignar columnas cuando el formato no sea reconocido.
+3. Validar campos obligatorios, códigos duplicados, tipos/naturalezas incompatibles, jerarquía, ciclos, cuentas padre inexistentes y reglas de movimientos.
+4. Clasificar el resultado por altas, actualizaciones, coincidencias sin cambios, conflictos y filas rechazadas.
+5. Permitir elegir una política explícita para conflictos; nunca sobrescribir de manera silenciosa.
+6. Confirmar la importación como una operación controlada y dejar constancia de su resultado.
+7. Ofrecer un informe de errores que permita corregir el archivo y repetir el proceso.
+
+#### Protección de la contabilidad existente
+
+- No eliminar cuentas con asientos o movimientos asociados.
+- No cambiar silenciosamente códigos, jerarquías, naturaleza ni atributos que alteren la interpretación de registros históricos.
+- Si una cuenta ya tiene movimientos, los cambios incompatibles deberán bloquearse o resolverse mediante una operación explícita y trazable, conservando la referencia histórica.
+- La importación deberá ser transaccional: ante un fallo que impida completar la operación, no dejar el nomenclador parcialmente aplicado.
+- La repetición del mismo archivo no deberá duplicar cuentas; se definirá una política idempotente y un resumen de diferencias.
+- La exportación no incluirá saldos ni movimientos como si fueran atributos del nomenclador, salvo que un formato separado lo requiera expresamente.
+
+#### Compatibilidad y pruebas pendientes
+
+- Obtener y analizar archivos CSV reales de ContaMovil, si el proyecto ofrece esa función, para confirmar columnas, orden, separador, codificación, comillas, saltos de línea y representación de valores vacíos.
+- Contrastar el modelo de datos de ContaMovil con el modelo común de ContaMovil ++. La entidad actual de cuenta contempla código, nombre, tipo, naturaleza, nivel, cuenta padre, aceptación de movimientos, estado y límite de rango; la correspondencia exacta deberá validarse.
+- Probar importación y exportación de ida y vuelta, incluyendo acentos, comas, comillas, ceros iniciales, códigos con subcuentas, rangos, jerarquías y archivos grandes.
+- Definir cómo se representarán extensiones propias de cada entidad sin perderlas al exportar a un formato más limitado.
+- Mantener un formato versionado y documentado para ContaMovil ++, sin impedir la lectura de variantes compatibles futuras.
+
+**Estado:** requisito funcional definido; formato exacto, reglas de correspondencia y experiencia de importación/exportación pendientes de análisis. No implica implementar ahora la función ni aprobar un nomenclador cubano único para todas las entidades.
