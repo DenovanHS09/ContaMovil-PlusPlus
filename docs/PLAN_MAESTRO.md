@@ -814,6 +814,186 @@ La copia de seguridad no sustituye al historial de auditoría ni el cierre susti
 8. Especificar garantías de atomicidad, recuperación y restauración de datos.
 9. Determinar los informes y documentos que integrarán el expediente de cierre.
 
+
+## 6F. Diseño integrado de Caja, Bancos y Conciliación
+
+### 6F.1 Una sola realidad financiera
+
+Caja, bancos, cobros, pagos y contabilidad no deben mantener saldos independientes. Cada movimiento económico tendrá una identidad única en el núcleo común y producirá los efectos que correspondan en las cuentas financieras, los documentos relacionados y el libro mayor.
+
+Se distinguirán, sin duplicar su información:
+
+- **Cuenta financiera:** cuenta contable que representa efectivo, banco, caja menor, cuenta de pago o tarjeta de crédito.
+- **Caja física:** fondo de efectivo bajo custodia de una persona, terminal o punto de venta. Puede tener sesiones de apertura y cierre.
+- **Cuenta bancaria:** cuenta mantenida en una entidad financiera, con saldo contable y movimientos del extracto.
+- **Medio de pago:** efectivo, transferencia, cheque, tarjeta u otro canal. El medio describe cómo se liquidó una operación; no sustituye la cuenta donde se recibe o entrega el dinero.
+- **Movimiento financiero:** entrada, salida, transferencia, depósito, retiro, comisión, ajuste o liquidación, siempre enlazado con su origen y sus efectos.
+
+Una caja física puede estar asociada a una cuenta contable de efectivo, pero no constituye por sí sola otro saldo contable independiente. Una tarjeta de crédito debe conservar su naturaleza de obligación y no confundirse con una cuenta bancaria.
+
+### 6F.2 Operaciones que deben compartir el núcleo
+
+Como mínimo, se contemplarán los siguientes flujos:
+
+1. **Cobro en efectivo:** cancela total o parcialmente la cuenta por cobrar, aumenta la caja correspondiente y genera el efecto contable una sola vez.
+2. **Cobro por banco o transferencia:** cancela la obligación y aumenta la cuenta bancaria seleccionada, conservando referencia, fecha y comprobante.
+3. **Pago en efectivo:** reduce caja, cancela o reduce la obligación correspondiente y registra el destino contable.
+4. **Pago desde banco:** reduce la cuenta bancaria y aplica el pago a la factura, proveedor, gasto u obligación que corresponda.
+5. **Depósito de efectivo:** reduce la caja física y registra el dinero en tránsito hasta confirmar su entrada en el banco. La confirmación bancaria completa el traslado; no crea un segundo ingreso.
+6. **Retiro bancario:** reduce el banco y aumenta la caja o fondo receptor, mediante una transferencia enlazada.
+7. **Transferencia entre cuentas:** registra origen y destino como partes de una sola operación, con referencias comunes y sin reconocer ingresos o gastos ficticios.
+8. **Comisiones e intereses:** se registran como conceptos propios, relacionados con el movimiento bancario que los originó.
+9. **Liquidación de tarjetas y plataformas:** separa ventas, importes retenidos, comisiones, devoluciones y neto depositado; evita contabilizar de nuevo la venta al recibir la liquidación.
+10. **Gastos menores y movimientos de caja:** se relacionan con su comprobante, responsable, motivo y cuenta de destino.
+
+Las operaciones podrán ser parciales o combinar varios medios de pago. El sistema conservará la distribución de importes y comprobará que la suma de sus componentes coincida con el total liquidado.
+
+### 6F.3 Apertura, custodia y cierre de caja
+
+Cada sesión de caja tendrá, como mínimo:
+
+- Identificador, caja física, responsable y período de trabajo.
+- Fecha y hora de apertura, fondo inicial y moneda.
+- Entradas y salidas no asociadas directamente a ventas.
+- Ventas, cobros, devoluciones y pagos clasificados por medio.
+- Traspasos entre cajas, entregas a tesorería y depósitos pendientes.
+- Efectivo esperado, conteo real, diferencia y fecha/hora de cierre.
+- Estado de la sesión y registro de autorizaciones o incidencias.
+
+El efectivo esperado se calculará desde los movimientos confirmados de la sesión, sin aceptar como autoridad una cifra enviada por la pantalla. El fondo inicial no es ingreso del período y no debe sumarse otra vez a las ventas.
+
+El conteo podrá desglosarse por denominaciones cuando resulte útil. Se conservarán el importe esperado, el contado y la diferencia. Las diferencias positivas o negativas no se ocultarán ni se incorporarán automáticamente a ventas: requerirán una causa y, según las reglas que se definan, un ajuste a una cuenta autorizada.
+
+Una sesión cerrada conservará una instantánea de sus cifras y movimientos. Una devolución o corrección posterior no reescribirá silenciosamente el cierre anterior: se registrará en la sesión o período que corresponda y mantendrá el vínculo con la operación original.
+
+### 6F.4 Movimientos de caja y correcciones
+
+Cada entrada o salida manual incluirá importe, dirección, fecha efectiva, motivo, responsable y referencia cuando exista. Se distinguirán los movimientos con efecto monetario de los eventos de control que no mueven dinero, como abrir el cajón sin venta.
+
+Los errores se corregirán mediante movimientos compensatorios enlazados al original, no mediante la edición destructiva de un movimiento ya confirmado. Las anulaciones conservarán motivo, autor, fecha y autorización.
+
+Los traspasos entre cajas tendrán origen y destino, y no podrán crear ni destruir efectivo en el conjunto de cajas. Si la entrega se realiza físicamente en momentos distintos, podrá existir un estado intermedio de efectivo en tránsito.
+
+### 6F.5 Extractos y movimientos bancarios
+
+La importación de extractos deberá admitir formatos habituales disponibles y permitir revisar el mapeo de columnas antes de incorporar los datos. Cada línea importada conservará cuenta, fecha, fecha valor si existe, descripción, importe, moneda, referencia bancaria y datos originales relevantes.
+
+El proceso tendrá estados claramente diferenciados:
+
+- Pendiente de revisión.
+- Coincidencia sugerida.
+- Vinculada a una operación existente.
+- Incorporada como nueva operación.
+- Excluida con motivo.
+- En conflicto o pendiente de resolución.
+
+La detección de duplicados utilizará identificadores bancarios cuando existan y, en su ausencia, una huella estable construida con datos de la línea. Reimportar un extracto no podrá duplicar operaciones ya procesadas.
+
+Las reglas automáticas podrán sugerir categorías, contactos, cuentas o tratamientos según cuenta, dirección, descripción e importe. Una regla no debe contabilizar silenciosamente una línea de forma irreversible: su automatización, límites y autorizaciones deberán ser configurables.
+
+Las coincidencias propuestas considerarán cuenta, importe, dirección, fecha y estado de la operación. El sistema impedirá vincular una misma operación a varias líneas incompatibles o procesar dos veces una misma línea. Se permitirán coincidencias divididas o agrupadas cuando el caso económico lo justifique, con importes y referencias explícitos.
+
+### 6F.6 Conciliación bancaria
+
+La conciliación comparará el saldo contable de la cuenta con el saldo final del extracto a una fecha determinada. Debe distinguirse entre:
+
+- **Importado:** la línea existe en el extracto.
+- **Vinculado o registrado:** la línea ya tiene una operación identificada en los libros.
+- **Liquidado/compensado:** el movimiento ha sido confirmado por el banco o por el medio de pago, cuando esa información esté disponible.
+- **Conciliado:** el movimiento ha sido incluido en una conciliación finalizada.
+
+El proceso incluirá saldo inicial, fecha de corte, saldo final del extracto, movimientos seleccionados, operaciones pendientes y diferencia calculada. Se podrá guardar un borrador y continuar después.
+
+No se forzará el cierre de una conciliación con diferencias sin mostrar su causa y solicitar el tratamiento autorizado. Un ajuste, comisión o interés será una operación contable identificable, no una cifra que modifique artificialmente el saldo de conciliación.
+
+Al finalizar, se conservará una instantánea de las operaciones incluidas y de sus importes en ese momento. Cualquier modificación posterior deberá aparecer como discrepancia y requerir revisión. La reversión de una conciliación no borrará su historia: quedará registrada como reversión o reapertura autorizada, con motivo y trazabilidad.
+
+La conciliación bancaria no sustituye el arqueo físico de caja. Ambos controles se relacionan mediante depósitos, retiros y movimientos en tránsito, pero verifican hechos diferentes.
+
+### 6F.7 Integración con ventas, cobros, pagos y contabilidad
+
+- Una venta no se vuelve a reconocer como ingreso cuando el banco liquida el cobro.
+- Un cobro aplicado a una factura reduce su saldo y aumenta la cuenta financiera elegida; no crea una segunda venta.
+- Un pago a proveedor reduce la obligación y la cuenta financiera; no duplica el gasto ni la compra.
+- Un depósito enlaza el efectivo entregado con el abono bancario posterior.
+- Las comisiones de tarjeta o banco se reconocen separadamente del importe bruto de la venta o cobro.
+- Los pagos divididos generan componentes enlazados a la misma operación, con sus cuentas, importes y estados.
+- Una devolución conserva la relación con la venta y con el medio de reintegro; el movimiento de efectivo o banco no se confundirá con la devolución física de inventario.
+- Los saldos de caja, bancos, cuentas por cobrar, cuentas por pagar y libro mayor deberán poder compararse y explicarse desde las operaciones de origen.
+
+Las vistas de Caja, Bancos, POS, Cobros y Pagos podrán tener funciones distintas, pero consultarán y registrarán sobre el mismo modelo de operaciones. Ninguna tendrá un libro de saldos paralelo.
+
+### 6F.8 Operaciones pendientes, trabajo sin conexión y recuperación
+
+Las operaciones locales deberán poder conservarse de forma segura cuando no exista conexión, sin depender de un servicio remoto para consultar o registrar la actividad ordinaria.
+
+Cada operación pendiente tendrá un identificador estable, estado, origen y clave de idempotencia. Al reintentarse, el sistema comprobará si sus efectos ya fueron aplicados para evitar duplicados. Los movimientos de caja no podrán quedar fuera de la cola de recuperación si la venta relacionada sí se conserva.
+
+La confirmación de una operación que afecta varias áreas deberá ser coordinada: o quedan registrados todos los efectos requeridos, o el sistema conserva un estado pendiente recuperable y no presenta la operación como completamente confirmada. Los respaldos y restauraciones deberán mantener juntos las sesiones de caja, movimientos, depósitos, líneas de extracto, conciliaciones y referencias contables.
+
+### 6F.9 Controles, permisos y períodos cerrados
+
+Se deberán definir permisos diferenciados para abrir/cerrar caja, registrar entradas y salidas, autorizar diferencias, anular movimientos, importar extractos, vincular líneas, finalizar conciliaciones y revertirlas.
+
+Los controles incluirán límites de efectivo, fondos máximos, doble autorización para diferencias o movimientos sensibles cuando corresponda, separación de funciones, comprobantes, historial de cambios y alertas de operaciones pendientes.
+
+Los cierres de períodos deberán considerar también sesiones de caja, depósitos en tránsito, conciliaciones incompletas, movimientos bancarios pendientes y efectos relacionados. Una corrección posterior al cierre se realizará mediante ajuste o reverso autorizado, conservando tanto la fecha del hecho como la fecha de registro de la corrección.
+
+### 6F.10 Lecciones concretas de Everything
+
+**Accounting**
+
+- Mantiene cuentas de efectivo, banco y tarjeta dentro del plan contable y un registro por cuenta con saldo acumulado y estado liquidado/conciliado.
+- Importa extractos CSV y OFX, permite revisar cada línea, incorporarla, vincularla a operaciones existentes, tratar pagos de facturas y excluir líneas.
+- Omite líneas ya importadas y ofrece reglas por cuenta, dirección, descripción e importe.
+- Sugiere coincidencias por cuenta, importe y cercanía de fecha, evitando operaciones ya vinculadas o conciliadas.
+- Distingue líneas marcadas como compensadas de operaciones conciliadas: una operación puede figurar como compensada y todavía no estar incluida en una conciliación final.
+- La conciliación conserva identificadores e importes históricos, permite borradores, finalización, revisión de historial y reversión de la última conciliación.
+- Las transferencias, depósitos, pagos de tarjetas y fondos no depositados tienen tipos de operación diferenciados.
+- Límite: el método `batch()` agrupa notificaciones, pero las escrituras de cada registro se persisten individualmente. No equivale a una transacción durable atómica.
+- Límite: determinados flujos registran primero la operación y después el vínculo con la línea bancaria o la conciliación. Un fallo en el segundo paso puede dejar efectos parciales que ContaMovil ++ debe evitar.
+
+**POS**
+
+- Mantiene sesiones de caja por día con fondo inicial, entradas y salidas, ventas, devoluciones, propinas y efectivo esperado.
+- Calcula el cierre a partir de las ventas y movimientos registrados, guarda el efectivo contado y la diferencia, y conserva una instantánea del resumen para que un cambio posterior no reescriba el informe cerrado.
+- Corrige errores de caja mediante movimientos compensatorios y registra incluso aperturas del cajón sin venta.
+- Permite pagos divididos y distingue propinas de ingresos por venta.
+- Dispone de una cola local para ventas terminadas cuando falla la conexión, con identificadores para evitar duplicados.
+- Límite: caja, ventas, existencias y clientes de POS tienen persistencia propia y no forman un único modelo con Accounting.
+- Límite: la cola offline protege las ventas, pero no convierte por sí sola todos los movimientos de caja en operaciones integradas recuperables.
+
+**Conclusión de la auditoría:** son patrones valiosos de control, conciliación, trazabilidad y continuidad. No debemos copiar la separación de libros ni la persistencia por escrituras independientes. ContaMovil ++ debe coordinar caja física, bancos, documentos, inventarios y contabilidad desde una operación común.
+
+### 6F.11 Criterios propuestos para ContaMovil ++
+
+1. Un solo registro financiero por hecho económico, con referencias cruzadas a sus documentos y módulos.
+2. Caja física, cuenta contable y medio de pago serán conceptos relacionados, pero no intercambiables.
+3. Todo movimiento tendrá origen, destino, fecha, moneda, importe, responsable, estado y trazabilidad.
+4. Depósitos, retiros y transferencias no generarán ingresos o gastos ficticios.
+5. El cierre de caja conservará una instantánea verificable y las diferencias tendrán tratamiento explícito.
+6. Importar, vincular y conciliar líneas bancarias serán estados distintos.
+7. La deduplicación y la idempotencia serán persistentes, no dependerán únicamente de la pantalla o del dispositivo.
+8. Los cierres y las reversiones conservarán el historial; no se borrarán operaciones confirmadas para corregir errores.
+9. Las operaciones multi-módulo deberán coordinar sus efectos y recuperarse sin duplicar ni perder registros.
+10. Los saldos de caja, bancos y mayor deberán poder conciliarse desde el historial de operaciones.
+
+### 6F.12 Decisiones pendientes
+
+- Si las sesiones de caja se organizarán por día, turno, terminal o una combinación configurable.
+- Si una persona podrá custodiar varias cajas y cómo se registrarán los traspasos.
+- Tratamiento de fondos iniciales, fondos fijos, caja menor y reposiciones.
+- Cuentas contables para faltantes, sobrantes, efectivo en tránsito, comisiones e intereses.
+- Reglas de autorización y límites para diferencias de caja, anulaciones y reversiones.
+- Formatos bancarios y mecanismos de importación que se admitirán inicialmente.
+- Algoritmo de identificación de duplicados cuando el banco no proporcione un identificador único.
+- Tratamiento de depósitos pendientes, cheques, transferencias no confirmadas y pagos en tránsito.
+- Conciliación de tarjetas, plataformas y liquidaciones con comisiones o retenciones.
+- Reglas para conciliaciones con diferencias, reaperturas y correcciones posteriores al cierre.
+- Alcance inicial de POS y de la gestión de múltiples cajas, bancos y monedas.
+- Políticas de operación offline, sincronización local y recuperación ante fallos.
+- Permisos, doble autorización y conservación de evidencias según el contexto de uso.
+
 ## 7. Requisitos de importes y cálculos
 
 - **Definido:** no imponer dos decimales como escala global para todos los valores.
@@ -961,7 +1141,7 @@ La auditoría funcional debe continuar, como mínimo, con:
 - Cuentas por cobrar y pagar: estudiar anticipos, pagos parciales, aplicaciones entre documentos, saldos a favor y vencimientos.
 - Cierres y períodos contables: definir restricciones, correcciones, ajustes y trazabilidad de períodos cerrados.
 - Activos fijos y mantenimiento: definir un ciclo completo de activos, depreciación, reparaciones, piezas, gastos y vínculo con contabilidad.
-- Conciliación y control interno: profundizar en arqueos, conciliación bancaria, cierres, anulaciones, permisos, auditoría y recuperación.
+- Caja, Bancos y Conciliación: primera ronda documentada en la sección 6F; siguen pendientes las políticas de sesiones, depósitos en tránsito, liquidaciones, autorizaciones, formatos bancarios y recuperación offline.
 - Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
 - Revisión de licencias y dependencias de cada componente que se considere reutilizar.
 
