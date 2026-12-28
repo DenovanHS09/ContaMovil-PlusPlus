@@ -6329,3 +6329,132 @@ La auditoría funcional amplia de Everything y el diseño conceptual de áreas s
 - Al aprobar una funcionalidad para una versión, trasladar su definición detallada a una especificación propia cuando sea necesario.
 - No utilizar este documento como sustituto de pruebas, decisiones técnicas documentadas o criterios de aceptación.
 - Registrar los cambios importantes para que la evolución del proyecto pueda entenderse sin depender del historial del chat.
+## 15. Matriz preliminar de alcance funcional por versiones
+
+**Estado: propuesta de priorización para discusión; no constituye aprobación definitiva del alcance de la primera versión.** La matriz traduce los estudios funcionales en una secuencia viable, manteniendo desde el inicio la arquitectura integrada y evitando construir módulos aislados.
+
+### 15.1. Criterios para priorizar
+
+La clasificación debe considerar conjuntamente:
+
+- **Valor operativo:** si la capacidad permite registrar y completar una actividad empresarial real.
+- **Dependencias:** si otras funciones necesitan sus datos, reglas o servicios.
+- **Integridad económica:** si omitirla produciría saldos, existencias o informes incoherentes.
+- **Complejidad y riesgo:** esfuerzo de implementación, validación contable/legal, rendimiento y recuperación.
+- **Utilidad transversal:** cuántos módulos se benefician de una capacidad compartida.
+- **Viabilidad Android:** operación local, consumo moderado de recursos y compatibilidad con el dispositivo de referencia.
+- **Evolución segura:** posibilidad de ampliar la función sin migraciones destructivas ni duplicación de datos.
+
+Una capacidad no debe aplazarse únicamente porque su interfaz pueda desarrollarse más tarde. Si constituye una dependencia del modelo de datos, del registro económico o de la seguridad, su fundamento debe diseñarse desde el núcleo.
+
+### 15.2. Primera versión funcional — propuesta
+
+El objetivo sería entregar una solución Android local que permita administrar operaciones esenciales y reflejar sus consecuencias en una contabilidad coherente. No se pretende reproducir en la primera entrega todas las funciones avanzadas descritas en este documento.
+
+| Área | Capacidades mínimas propuestas | Dependencias y límites iniciales |
+|---|---|---|
+| Fundación y configuración | Inicio, configuración general, identidad de la entidad, preferencias regionales y parámetros básicos | Una configuración inicial sencilla; multiempresa y consolidación no se presuponen |
+| Datos maestros | Terceros con roles de cliente/proveedor, productos y servicios, unidades, cuentas, categorías y medios de pago | Identidad compartida; evitar catálogos independientes por módulo |
+| Contabilidad General | Plan de cuentas, comprobantes, asientos, partida doble, diario, mayor, balance de comprobación y estados básicos | Fuente oficial de saldos contables; reglas y reportes sujetos a validación de jurisdicción |
+| Períodos y control | Fechas contables, períodos, bloqueo básico de períodos cerrados, ajustes y reversos trazables | Cierre avanzado, expedientes y doble aprobación quedan para una ampliación |
+| Ventas y facturación | Clientes, documentos de venta, líneas, descuentos, impuestos configurables básicos, vencimientos y estados | No implica POS ni gestión multicanal avanzada |
+| Cuentas por cobrar | Saldos, cobros parciales, aplicaciones a documentos, anticipos y créditos no aplicados | Un cobro debe afectar documento, tesorería y contabilidad sin duplicarse |
+| Inventario esencial | Catálogo de artículos inventariables, existencias por almacén, entradas, salidas, ajustes y consulta de movimientos | Sin WMS avanzado, planificación MRP ni producción industrial |
+| Compras y recepción esenciales | Registro de compras/recepciones y vínculo con proveedor, existencias, costo y obligación cuando corresponda | Se propone solo el flujo mínimo que haga coherente el abastecimiento; no aprobar todavía un módulo de Compras completo |
+| Cuentas por pagar | Obligaciones de proveedor, vencimientos, pagos parciales y aplicaciones | Vinculadas a facturas y documentos de origen |
+| Caja y Bancos | Cuentas financieras, cobros, pagos, transferencias, movimientos y saldos | Arqueo avanzado, extractos automáticos y conciliación bancaria avanzada pueden esperar |
+| Gastos | Registro y clasificación de gastos, vínculo con medio de pago y cuenta contable | Flujos complejos de reembolso y aprobación para etapas posteriores |
+| Auditoría operativa | Historial de operaciones, referencias de origen, anulaciones, correcciones e identificación de duplicados | Registro central desde el inicio; controles avanzados de gobierno para etapas posteriores |
+| Informes esenciales | Diario, mayor, balance de comprobación, saldos por cobrar/pagar, ventas, compras básicas y existencias | Informes reproducibles desde los registros oficiales; no mantener totales paralelos |
+| Seguridad y continuidad | Cifrado, bloqueo de acceso, respaldo/restauración verificados y migraciones de esquema | Usuarios múltiples, permisos granulares y aprobaciones avanzadas según diseño y validación |
+| Experiencia Android | Material You, navegación global, búsqueda, formularios, listados, filtros y estados claros | Interfaz compacta y optimizada para dispositivos modestos; sin diseñar todavía una plataforma Windows paralela |
+
+**Condición de integridad:** una venta de artículos no se considerará terminada si actualiza la factura pero deja sin resolver los efectos de inventario, cobro/cuenta por cobrar y contabilidad que correspondan. La misma regla se aplicará a compras, recepciones, pagos, gastos, devoluciones y correcciones.
+
+### 15.3. Ampliación posterior — propuesta
+
+Estas capacidades se incorporarían después de que los flujos esenciales funcionen de extremo a extremo y existan pruebas de integridad, rendimiento y recuperación.
+
+| Área | Ampliaciones previstas | Requisito previo |
+|---|---|---|
+| Tesorería avanzada | Arqueos y sesiones de caja, extractos, reglas de conciliación, coincidencias, conciliaciones guardadas y reversión controlada | Movimientos financieros y referencias de origen consolidados |
+| Ventas avanzadas | Pedidos, entregas, listas de precios, promociones, devoluciones complejas, crédito comercial y canales | Venta, inventario, cobros e impuestos básicos estables |
+| Compras ampliadas | Solicitudes, órdenes, comparaciones, recepciones parciales, mercancía en tránsito, discrepancias y devoluciones a proveedor | Flujo básico de proveedor, recepción, inventario y CxP |
+| Inventario avanzado | Lotes, vencimientos, números de serie, transferencias detalladas, reservas, conteos avanzados y valoración configurable | Movimientos y costos esenciales confiables |
+| Activos fijos | Registro de activos, componentes, altas, depreciación, deterioro, bajas y conciliación contable | Compras, contabilidad, costos y políticas de depreciación definidos |
+| Costos y presupuestos | Centros de costo, distribución indirecta, presupuestos versionados, ejecución y desviaciones | Dimensiones y fuentes de costos estables |
+| Impuestos ampliados | Créditos fiscales, retenciones, libros, declaraciones, rectificaciones y calendario | Jurisdicción, normativa y reglas validadas |
+| Seguridad organizativa | Usuarios, roles configurables, permisos por alcance, separación de funciones y aprobaciones | Modelo de entidad, sucursal y auditoría consolidado |
+| Informes ampliados | Paneles, comparaciones, antigüedad, análisis por dimensiones, tendencias y exportación | Definiciones oficiales de indicadores y datos confiables |
+| CRM y seguimiento comercial | Prospectos, oportunidades, actividades, tareas, previsiones y posventa | Terceros compartidos y ciclo comercial estable |
+| Documentos y expedientes | Plantillas, adjuntos, versiones, evidencias, búsqueda y archivo | Identidad documental, permisos y respaldo |
+| Automatización | Recordatorios, recurrencias, reglas, aprobaciones y acciones controladas | Eventos, estados, idempotencia y auditoría |
+| Sucursales y unidades operativas | Asignación de operaciones, almacenes, cajas, permisos e informes por dimensión | Modelo organizativo y reglas contables definidas |
+
+### 15.4. Capacidades futuras o especializadas
+
+No deben condicionar la primera versión ni introducir complejidad en el núcleo antes de demostrar una necesidad concreta:
+
+- Punto de Venta especializado y operación de múltiples terminales.
+- Producción industrial, fórmulas multinivel, planificación de capacidad y producción en proceso.
+- Logística avanzada, WMS, picking, packing, transporte y prueba de entrega.
+- Gestión de calidad industrial, muestreo, no conformidades y acciones correctivas avanzadas.
+- Mantenimiento preventivo/predictivo de equipos e instalaciones.
+- Gestión integral de proyectos, contratos, certificaciones y recursos.
+- Nóminas completas y gestión laboral sujeta a normativa.
+- Comercio exterior, importaciones, exportaciones y expedientes aduaneros.
+- Agricultura, agroindustria, campañas, parcelas, cultivos, ganadería y activos biológicos.
+- Gestión de riesgos, pólizas, siniestros, suministros y consumos especializados.
+- Gobierno corporativo, participaciones y gestión legal sectorial.
+- Integraciones externas, API, conectores bancarios y automatizaciones externas.
+- Plataforma Windows, a evaluar después de consolidar Android.
+
+Que una capacidad aparezca aquí no significa que se descarte: significa que su desarrollo dependerá de prioridades, usuarios objetivo, validación normativa y madurez de sus dependencias.
+
+### 15.5. Dependencias funcionales que no se deben romper
+
+La secuencia de implementación debe respetar, como mínimo, estas relaciones:
+
+1. **Datos maestros → operaciones:** clientes, proveedores, productos, unidades, cuentas y medios de pago deben tener identidades comunes antes de que los módulos creen sus propios documentos.
+2. **Núcleo de operaciones → módulos:** toda operación relevante debe disponer de identidad, origen, estado, validaciones, trazabilidad, idempotencia y mecanismo de recuperación.
+3. **Contabilidad → efectos económicos:** las reglas de contabilización deben recibir hechos confirmados de los módulos propietarios, sin volver a registrar la misma operación.
+4. **Ventas → inventario / CxC / tesorería / contabilidad:** cada efecto debe originarse en la venta y coordinarse según el tipo de operación.
+5. **Compras y recepción → inventario / CxP / costos / contabilidad:** recepción física, factura, obligación y pago son hechos distintos, relacionados por referencias.
+6. **Cobros y pagos → documentos / caja-bancos / contabilidad:** la aplicación financiera y el movimiento de tesorería deben conservar vínculo y evitar duplicidad.
+7. **Devoluciones y correcciones → operación original:** conservar el documento inicial, las cantidades/importes revertidos y el historial.
+8. **Informes → registros oficiales:** los informes deben derivarse de fuentes propietarias y mostrar el origen de sus cifras.
+9. **Cierres → todos los módulos afectados:** el control de períodos debe considerar las operaciones y efectos coordinados, no solo el asiento.
+10. **Seguridad y auditoría → toda operación sensible:** no deben añadirse al final como una capa aislada.
+
+### 15.6. Límites y supuestos que requieren aprobación
+
+Antes de congelar el alcance inicial deben resolverse explícitamente:
+
+- Jurisdicción y marco contable/fiscal de la primera implantación.
+- Si la primera versión atenderá una sola entidad legal o varias.
+- Si se necesita operar con sucursales desde la primera entrega o basta con preparar el modelo para incorporarlas después.
+- Qué documentos de venta, compra y cobro son obligatorios y qué numeraciones requieren.
+- Método de valoración de inventario y tratamiento de costos.
+- Impuestos, tasas, exenciones, retenciones y reglas de redondeo.
+- Tratamiento de operaciones en efectivo, banco, crédito, anticipos y saldos no aplicados.
+- Alcance mínimo de devoluciones, anulaciones, ajustes y cierres.
+- Qué datos y saldos históricos deben poder migrarse.
+- Modelo de usuarios: uso individual inicial o varios usuarios/dispositivos.
+- Necesidad real de impresión, PDF, escáner, lector de códigos y periféricos en la primera entrega.
+- Criterios medibles de rendimiento y aceptación en el dispositivo de referencia.
+
+No se debe resolver ninguno de estos puntos mediante supuestos ocultos. Si una decisión depende de normativa local, se documentará y validará antes de implementarla.
+
+### 15.7. Puertas de aprobación para congelar la primera versión
+
+La matriz solo podrá convertirse en alcance aprobado cuando:
+
+1. Se confirme el público y tipo de entidad al que se dirige la primera versión.
+2. Se acuerden jurisdicción, documentos y políticas contables esenciales.
+3. Se revisen los flujos completos de venta, compra/recepción, cobro, pago, gasto, devolución y cierre.
+4. Se compruebe que cada flujo tiene propietario de datos, efectos, referencias y reglas de reversión.
+5. Se establezcan las capacidades obligatorias de seguridad, respaldo y recuperación.
+6. Se estimen las dependencias y el tamaño de cada entrega.
+7. El usuario apruebe expresamente la clasificación definitiva.
+
+Hasta superar estas puertas, las tablas de esta sección deben leerse como una recomendación estructurada para decidir, no como una promesa de implementación ni como autorización para empezar todos los módulos.
