@@ -6752,7 +6752,7 @@ El texto íntegro de la Resolución 166/2017 y su Anexo No. 1 se han revisado: e
 
 #### Consecuencias para el proyecto
 
-- No presentar el producto como sistema contable certificado ni afirmar que puede utilizarse legalmente por MIPYMES para procesar su contabilidad hasta obtener evidencia formal de la certificación aplicable.
+- No presentar el producto como sistema contable certificado ni afirmar que está habilitado para procesar la contabilidad de personas jurídicas hasta obtener evidencia formal de la certificación que resulte aplicable; la obligación expresa para MIPYMES se recoge además en la Resolución 351/2021.
 - Incorporar desde el diseño requisitos verificables de seguridad, trazabilidad, control de acceso, protección de datos, auditoría, respaldo, recuperación, calidad, documentación y correspondencia con las NCIF.
 - Mantener manual de usuario, manual de explotación, documentación de arquitectura, datos de prueba y registro de versiones como entregables del ciclo de desarrollo.
 - Evaluar la posibilidad de auditoría técnica y dictámenes externos antes de decidir el modelo de distribución y comercialización.
