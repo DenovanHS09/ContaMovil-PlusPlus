@@ -8648,3 +8648,362 @@ Esta clasificación no permite omitir reportes o indicadores obligatorios que co
 - Gaceta Oficial de la República de Cuba, No. 72 Ordinaria, 2 de septiembre de 2026, Decreto-Ley 120/2026 «Del Sistema Empresarial Estatal Cubano»: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
 - Gaceta Oficial de la República de Cuba, No. 72 Ordinaria, 2 de septiembre de 2026, Resolución 1/2026 del Instituto Nacional de Activos Empresariales Estatales: https://www.cibercuba.com/s/gacetaoficial/resolucion-1-de-2026-de-instituto-nacional-de-activos-empresariales-estatales
 - Gaceta Oficial de la República de Cuba, No. 95 Ordinaria, 5 de septiembre de 2022, Resolución Conjunta 1/2022 MEP-MINCEX, bases metodológicas para estudios de preinversión y presentación de programas de inversión: https://www.cibercuba.com/s/gacetaoficial/resolucion-conjunta-1-de-2022-de-ministerio-de-economia-y-planificacion-ministerio-del-comercio
+
+### 15.22. Matriz funcional de presupuestos, planificación económica y control de gestión
+
+#### 15.22.1. Objetivo y alcance
+
+ContaMovil ++ debe permitir elaborar, aprobar, desagregar, modificar, ejecutar, controlar y evaluar planes y presupuestos de la entidad, conectándolos con sus operaciones reales y con la contabilidad. El propósito no es sustituir los sistemas oficiales de planificación ni imponer una metodología única, sino ofrecer una herramienta integrada para preparar la información, gestionar responsabilidades y comparar lo previsto con lo realizado.
+
+Se distinguirán expresamente:
+
+- **Plan económico:** objetivos físicos, productivos, comerciales, laborales, financieros y de eficiencia definidos para un período.
+- **Presupuesto empresarial o plan financiero:** previsión cuantificada de ingresos, gastos, resultados, necesidades de recursos y flujos de efectivo de la entidad.
+- **Presupuesto del Estado:** instrumento público sujeto a sus propias reglas de notificación, desagregación, programación, modificación, ejecución y liquidación. No debe confundirse con el presupuesto interno de una empresa.
+- **Ejecución real:** operaciones económicas y financieras efectivamente realizadas y registradas.
+- **Compromisos y obligaciones pendientes:** contratos, pedidos, inversiones y compromisos aprobados que aún no se han convertido total o parcialmente en ejecución contable.
+- **Pronóstico o reestimación:** estimación actualizada del resultado probable al cierre, que no modifica por sí misma el plan o presupuesto aprobado.
+
+Las reglas aplicables dependen del perfil de entidad, su relación con el Presupuesto del Estado, el organismo rector, el sector y el ejercicio económico. No todas las empresas estatales administran directamente un presupuesto estatal ni todas las entidades no estatales están sujetas a las mismas metodologías.
+
+#### 15.22.2. Referencias normativas y delimitación de vigencia
+
+La investigación preliminar identifica como referencias relevantes:
+
+- Resolución 412/2021 del Ministerio de Finanzas y Precios: metodología del proceso de planificación del presupuesto en los niveles correspondientes a titulares y entidades. Incluye empresas estatales, sociedades mercantiles de capital totalmente cubano, empresas mixtas y otros sujetos vinculados al Presupuesto del Estado. Para las empresas, contempla la confección del plan financiero y la consideración de indicadores del Estado de Rendimiento Financiero.
+- Resolución 23/2025 del MFP: metodología para normar el proceso presupuestario del Presupuesto del Estado, con etapas de notificación, desagregación, programación, modificación y ejecución. Deroga la Resolución 309/2023; su alcance no debe extenderse automáticamente a todo presupuesto interno empresarial.
+- Resolución 68/2025 del MEP, publicada en la Gaceta Oficial No. 14 Ordinaria de 2026: indicaciones metodológicas para elaborar el Plan de la Economía 2026. Es una metodología correspondiente a ese ejercicio, no una regla permanente para todos los años.
+- Ley 181/2025: Presupuesto del Estado para 2026, con límites, obligaciones y responsabilidades de administración y control de los presupuestos aprobados. Sus importes y límites corresponden al ejercicio 2026.
+- Decreto-Ley 120/2026 y Resolución 170/2026 del MFP: nuevo marco del sistema empresarial estatal y sus relaciones financieras. La Resolución 170/2026 entra en vigor el 1 de enero de 2027 y establece reglas relevantes sobre provisiones, reservas, aportes, dividendos y financiamiento de inversiones.
+
+El catálogo normativo del sistema debe almacenar organismo emisor, número, año, publicación, ámbito, fecha de entrada en vigor, derogaciones, modificaciones, anexos y ejercicio de aplicación. Los formatos, indicadores, límites y calendarios anuales deben poder sustituirse por nuevas versiones sin alterar ejercicios cerrados ni sobrescribir planes históricos.
+
+La vigencia de cada disposición y sus modificaciones posteriores debe verificarse en la Gaceta Oficial antes de utilizarla como regla obligatoria en una versión comercial. La documentación aquí incorporada es una base de diseño y no una certificación jurídica.
+
+#### 15.22.3. Perfiles de planificación y presupuesto
+
+El sistema debe admitir perfiles diferenciados, seleccionados según la naturaleza y obligaciones de cada entidad:
+
+1. Empresa estatal y sus unidades organizativas.
+2. Sociedad mercantil de capital totalmente cubano.
+3. Empresa mixta y contrato de asociación económica internacional, cuando corresponda.
+4. MIPYME privada o estatal.
+5. Cooperativa y otras formas de gestión no estatal.
+6. Entidad presupuestada, si se incorpora a un alcance específico posterior.
+7. Otros perfiles y jurisdicciones mediante configuración futura.
+
+El perfil determina plantillas, indicadores, formularios, flujos de aprobación, obligaciones de información y reglas de relación con el Presupuesto del Estado. No debe utilizarse una misma plantilla como si todas las formas jurídicas y económicas tuvieran idénticas obligaciones.
+
+En el perfil empresa estatal/UEB, la empresa constituye el nivel jurídico de referencia. La UEB puede preparar, ejecutar y controlar planes internos o cifras desagregadas de acuerdo con las facultades otorgadas, sin que ello le atribuya personalidad jurídica propia ni convierta automáticamente su presupuesto interno en un presupuesto legal independiente.
+
+#### 15.22.4. Estructura del plan y sus dimensiones
+
+Cada plan debe definirse por ejercicio, versión, entidad, alcance organizativo y horizonte temporal. Sus dimensiones configurables podrán incluir:
+
+- Empresa, UEB, establecimiento y área de responsabilidad.
+- Actividad económica, proceso y centro de costo.
+- Producto, servicio, familia y canal.
+- Campaña agrícola, cultivo, parcela, lote pecuario o ciclo productivo.
+- Proyecto de inversión, obra y activo.
+- Cliente, proveedor, contrato y mercado.
+- Moneda, unidad de medida y período.
+- Fuente de financiamiento y destino de los recursos.
+- Indicador directivo, específico o interno.
+
+Las dimensiones se habilitan según el tipo de planificación; no se deben exigir todos los desgloses en todos los casos. Cada importe debe conservar su unidad, moneda, criterio de valoración, período y responsable.
+
+#### 15.22.5. Presupuestos y planes parciales
+
+La planificación integrada debe contemplar, según la actividad y el perfil:
+
+- Ventas, ingresos y prestación de servicios.
+- Producción física y servicios a prestar.
+- Consumo de materias primas, materiales, combustibles y energía.
+- Compras, suministros y necesidades de inventario.
+- Mano de obra, plantilla, salarios y gastos asociados.
+- Costos de producción, servicios y mercancías.
+- Gastos de administración, distribución, operación y financieros.
+- Impuestos, tasas, contribuciones, aportes y dividendos.
+- Tesorería, cobros, pagos, financiamiento y flujo de efectivo.
+- Activos fijos, mantenimiento e inversiones materiales e intangibles.
+- Capital de trabajo y necesidades de financiamiento.
+- Exportaciones, importaciones y operaciones en divisas, cuando proceda.
+- Indicadores físicos, económicos, financieros, laborales y de eficiencia.
+
+Los presupuestos parciales deben relacionarse entre sí. Por ejemplo, el plan de ventas debe alimentar la previsión de producción o abastecimiento; la producción debe generar necesidades de materiales, personal, energía y capacidad; esas necesidades deben repercutir en costos, pagos y tesorería. Las relaciones se calcularán mediante reglas visibles y revisables, no mediante modificaciones silenciosas de otras partidas.
+
+#### 15.22.6. Planificación física, productiva y comercial
+
+El sistema debe permitir planificar magnitudes físicas además de importes monetarios:
+
+- Unidades, toneladas, litros, metros, hectáreas, servicios y otras unidades.
+- Producción bruta y terminada, autoconsumo, mermas y pérdidas previstas.
+- Ventas por producto, destino, canal, cliente y período.
+- Rendimientos, normas de consumo y coeficientes técnicos.
+- Capacidad instalada, capacidad disponible y utilización prevista.
+- Existencias iniciales, producción, entradas, salidas y existencias finales proyectadas.
+- Necesidades de transporte, almacenamiento, energía y otros recursos.
+
+Los indicadores físicos y monetarios deben poder relacionarse, pero nunca mezclarse como si fueran magnitudes equivalentes. Los cambios de precio, tarifa, mezcla, rendimiento y volumen deben poder explicarse por separado.
+
+#### 15.22.7. Particularidades agrícolas y pecuarias
+
+El diseño debe admitir planes por campaña y ciclo productivo, con información como:
+
+- Cultivo, variedad, parcela, superficie y calendario agrícola.
+- Preparación de tierra, siembra, fertilización, riego, labores culturales y cosecha.
+- Semillas, fertilizantes, productos fitosanitarios, combustible, agua y energía.
+- Maquinaria, servicios contratados, fuerza de trabajo y jornadas.
+- Rendimiento esperado, producción aprovechable, pérdidas y mermas.
+- Lotes de animales, categorías, alimentación, reproducción, sanidad y producción.
+- Inventarios biológicos y productos agropecuarios, sujetos a sus reglas contables específicas.
+- Costos por hectárea, tonelada, unidad animal, litro u otra unidad productiva.
+
+La planificación agrícola debe reflejar estacionalidad, riesgos climáticos, disponibilidad de insumos y diferencias entre campañas. No se deben convertir previsiones físicas en ingresos o costos definitivos hasta aplicar precios, rendimientos y criterios aprobados. El tratamiento contable de activos biológicos y productos agropecuarios requiere estudio normativo específico.
+
+#### 15.22.8. Preparación ascendente, consolidación y desagregación
+
+El proceso debe poder comenzar en las unidades operativas y consolidarse hacia la empresa, o partir de directivas generales y desagregarse a las unidades. Ambas direcciones pueden coexistir:
+
+1. La dirección comunica objetivos, límites, indicadores y supuestos.
+2. Las UEB y áreas preparan propuestas justificadas según sus actividades.
+3. La empresa revisa consistencia, recursos, capacidad y restricciones.
+4. Se concilian las propuestas con las directivas y compromisos generales.
+5. Se prepara una propuesta consolidada.
+6. La autoridad competente aprueba y notifica la versión aplicable.
+7. Se desagregan las cifras aprobadas por unidad, actividad y período.
+8. Se comunica la asignación y se habilita el seguimiento.
+
+La suma de los planes de las unidades debe poder reconciliarse con el plan de la empresa. Las transferencias internas entre UEB no deben duplicar ingresos o gastos al consolidar. Se conservarán las propuestas originales, observaciones, ajustes y aprobaciones.
+
+#### 15.22.9. Versiones, escenarios y supuestos
+
+Se requiere un ciclo de versiones con estados diferenciados:
+
+- Borrador inicial.
+- Propuesta de unidad.
+- Propuesta consolidada.
+- Plan o presupuesto aprobado.
+- Desagregación notificada.
+- Modificación aprobada.
+- Pronóstico o reestimación.
+- Ejecución real.
+- Cierre del ejercicio.
+
+Cada versión debe conservar autor, fecha, autoridad, motivo, documentos de respaldo, supuestos y diferencias frente a la versión anterior. No se sobrescribirá un plan aprobado para ocultar desviaciones.
+
+Se permitirán escenarios base, optimista, conservador y alternativos definidos por la entidad. Los escenarios sirven para evaluar decisiones y no adquieren carácter aprobado hasta completar el flujo de autorización correspondiente.
+
+Los supuestos deben registrar, cuando aplique, precios, tarifas, volúmenes, rendimientos, salarios, disponibilidad de recursos, tipos de cambio, tasas, plazos, condiciones de financiamiento y fechas previstas. Cada supuesto debe indicar fuente y responsable.
+
+#### 15.22.10. Modificaciones y control de autorizaciones
+
+Toda modificación de un plan o presupuesto aprobado debe documentar:
+
+- Partidas e indicadores afectados.
+- Importe y período anterior y nuevo.
+- Motivo y justificación.
+- Impacto sobre otras partidas y módulos.
+- Unidad o responsable que propone.
+- Autoridad que revisa y aprueba.
+- Fecha de vigencia y documentos de respaldo.
+
+El sistema debe distinguir una redistribución interna autorizada, una modificación formal del plan, una reestimación y una corrección de error. No son operaciones equivalentes.
+
+Las reglas de límites, autorizaciones y notificación deben configurarse conforme al perfil normativo y a las facultades de la entidad. El sistema no debe permitir que un usuario cambie por sí solo el plan aprobado ni asumir que todo desvío exige el mismo procedimiento.
+
+#### 15.22.11. Ejecución, compromisos y disponibilidad
+
+El control debe presentar al menos cuatro magnitudes separadas:
+
+1. **Presupuesto aprobado:** límite o previsión vigente según su naturaleza.
+2. **Comprometido:** importe reservado por contratos, pedidos u otras obligaciones autorizadas.
+3. **Ejecutado:** importe de operaciones efectivamente realizadas, según el criterio de reconocimiento correspondiente.
+4. **Pronóstico al cierre:** estimación del resultado final a partir de la ejecución y los compromisos pendientes.
+
+Se calcularán saldos disponibles y desviaciones sin confundir compromiso con gasto contable ni pago con ejecución económica. Un pedido no recibido, una factura no pagada y un pago anticipado deben conservar sus estados y efectos específicos.
+
+La reserva de disponibilidad o bloqueo preventivo de fondos será configurable. No se aplicará como restricción universal a toda operación, pues depende de la política interna, el tipo de presupuesto y la normativa aplicable.
+
+#### 15.22.12. Integración con documentos y operaciones reales
+
+La ejecución debe alimentarse de las operaciones ya registradas en los módulos, evitando capturar dos veces el mismo hecho económico:
+
+- Ventas y facturación: ingresos, cantidades y márgenes.
+- Inventarios y almacenes: consumos, recepciones, existencias y pérdidas.
+- Producción y costos: producción real, materiales, mano de obra y costos.
+- Compras y proveedores: pedidos, contratos, recepciones, facturas y obligaciones.
+- Nóminas: plantilla, salarios, vacaciones y gastos asociados.
+- Activos e inversiones: contratos, ejecución física, certificaciones, pagos y altas.
+- Tesorería: cobros, pagos, saldos y flujos.
+- Contabilidad General: gastos, ingresos, activos, pasivos, provisiones y resultados.
+
+Cada dato ejecutado debe mantener referencia a la operación, documento y asiento de origen. Una operación anulada, devuelta o corregida debe actualizar el análisis mediante su efecto real y trazable, no borrando la historia presupuestaria.
+
+#### 15.22.13. Presupuesto de caja, tesorería y financiamiento
+
+La previsión de tesorería debe organizar cobros y pagos por fecha probable, moneda, cuenta bancaria, fuente y destino. Debe incluir:
+
+- Saldos iniciales disponibles y restricciones.
+- Cobros previstos por ventas, contratos, créditos y otros conceptos.
+- Pagos a proveedores, trabajadores, Estado, financistas y otros beneficiarios.
+- Anticipos, amortizaciones, préstamos y servicio de deuda.
+- Inversiones y desembolsos asociados.
+- Financiamientos, subvenciones y transferencias aprobadas.
+- Diferencias temporales entre devengo, vencimiento y pago.
+- Necesidad de financiamiento y déficit o excedente de caja proyectado.
+
+Las transferencias entre cuentas propias no deben duplicarse como ingreso y gasto. Los fondos restringidos o con destino específico deben identificarse por separado. El presupuesto de caja no sustituye el Estado de Flujos de Efectivo ni la contabilidad por devengo.
+
+#### 15.22.14. Inversiones y control de financiamiento
+
+Cada inversión debe disponer de ficha y presupuesto independiente o identificable, con objeto, alcance, cronograma, contratos, fuentes de financiamiento, moneda, importes aprobados y responsables.
+
+El control debe comparar:
+
+- Inversión aprobada y sus modificaciones.
+- Contratación y compromisos asumidos.
+- Ejecución física certificada.
+- Gastos y pagos registrados.
+- Recursos propios, créditos y financiamiento presupuestario.
+- Desviaciones de costo y plazo.
+- Activos recibidos y pendientes de incorporar.
+
+Cuando una inversión material de una empresa estatal se financie excepcionalmente con recursos del Presupuesto del Estado, la Resolución 170/2026 establece condiciones específicas, incluida una cuenta bancaria independiente para controlar los movimientos de esos recursos. Esta regla debe aplicarse únicamente al supuesto normativo que corresponda, no a toda inversión de cualquier entidad.
+
+#### 15.22.15. Indicadores, desviaciones y análisis de causas
+
+El sistema debe comparar plan aprobado, presupuesto vigente, ejecución, compromisos, pronóstico y períodos anteriores. Las variaciones se mostrarán en valores absolutos y porcentuales cuando el cálculo sea válido.
+
+Se analizarán causas como:
+
+- Volumen de producción o servicios.
+- Precio, tarifa y mezcla de productos.
+- Rendimiento y consumo físico.
+- Precios de materiales y suministros.
+- Productividad, plantilla y salarios.
+- Energía, combustible y logística.
+- Disponibilidad de insumos y capacidad.
+- Plazos de cobro y pago.
+- Cambios de moneda y tipos de cambio.
+- Demoras, contingencias y gastos no recurrentes.
+
+Para empresa estatal se deben contemplar indicadores de planificación y gestión empresarial que correspondan al ejercicio, entre ellos ventas netas, utilidad o pérdida antes de impuestos, aportes por rendimiento de la inversión estatal o dividendos, valor agregado, productividad y relaciones de gastos por peso de ingreso, según la metodología y definición vigentes. Los indicadores del Plan 2026 no deben quedar codificados como reglas perpetuas ni extrapolarse sin validación a 2027.
+
+Cada desviación podrá documentarse con explicación, responsable, medida correctiva, plazo y estado de seguimiento. Una desviación favorable o desfavorable no debe inferirse únicamente por su signo: se necesita considerar el tipo de indicador, los objetivos y el contexto.
+
+#### 15.22.16. Informes y salidas
+
+Informes candidatos, sujetos al perfil y a las obligaciones aplicables:
+
+- Plan económico anual y desagregación por períodos.
+- Presupuesto empresarial y plan financiero.
+- Propuesta inicial y presupuesto aprobado.
+- Modificaciones y comparación entre versiones.
+- Ejecución de ingresos y gastos.
+- Plan, presupuesto, compromiso, ejecución y pronóstico.
+- Análisis de desviaciones por unidad y responsable.
+- Plan físico de producción y ventas.
+- Necesidades de materiales, energía y fuerza de trabajo.
+- Presupuesto de caja y flujo proyectado.
+- Plan y ejecución de inversiones.
+- Indicadores de eficiencia y gestión empresarial.
+- Informe explicativo y medidas correctivas.
+- Resúmenes por empresa, UEB y centros de responsabilidad.
+
+Las salidas oficiales deben utilizar modelos y formatos vigentes del organismo competente. El sistema debe poder exportar PDF y formatos tabulares, conservar la versión de plantilla y registrar fecha, parámetros, filtros, moneda, unidad y aprobaciones. No se afirmará que un informe interno equivale a una presentación oficial si no se ha validado el formato exigido.
+
+#### 15.22.17. Seguridad, auditoría y responsabilidades
+
+Los permisos deben separar preparación, revisión, consolidación, aprobación, modificación, ejecución, consulta y publicación. Las facultades podrán asignarse por empresa, UEB, actividad y partida.
+
+La auditoría registrará cambios de valores, fórmulas, supuestos, períodos, responsables, autorizaciones y documentos adjuntos. Los planes aprobados y sus modificaciones deben poder reconstruirse y compararse en cualquier momento.
+
+Se debe impedir la aprobación por el mismo usuario cuando la política de control interno requiera segregación de funciones. El sistema debe permitir procedimientos alternativos documentados para entidades pequeñas, sin eliminar la trazabilidad.
+
+#### 15.22.18. Escenarios mínimos de aceptación funcional
+
+1. Crear un plan anual y distribuirlo por meses, unidades y actividades.
+2. Crear presupuestos parciales de ventas, producción, compras, personal, costos, gastos, inversiones y caja.
+3. Preparar una propuesta en una UEB y consolidarla en la empresa.
+4. Comprobar que las cifras desagregadas se reconcilian con el total aprobado.
+5. Comparar dos versiones de una propuesta y mostrar quién realizó cada cambio.
+6. Aprobar un plan y comprobar que la versión aprobada queda protegida.
+7. Registrar una modificación formal con justificación y autorización.
+8. Crear una reestimación sin alterar el presupuesto aprobado.
+9. Comparar plan aprobado, presupuesto vigente, compromisos, ejecución y pronóstico.
+10. Registrar un pedido comprometido sin reconocerlo prematuramente como gasto ejecutado.
+11. Relacionar una recepción de inventario con el presupuesto y el documento de origen.
+12. Comparar consumo físico planificado y real por producto y centro de costo.
+13. Preparar un plan de producción agrícola por campaña, parcela y cultivo.
+14. Calcular necesidades de semillas, fertilizantes, combustible y mano de obra según parámetros configurados.
+15. Preparar presupuesto de ventas por producto, cliente, canal y período.
+16. Vincular el plan de ventas con la previsión de producción o abastecimiento.
+17. Comparar plantilla, salarios y gastos de personal previstos con la nómina ejecutada.
+18. Proyectar cobros y pagos y detectar un déficit de caja futuro.
+19. Diferenciar facturas devengadas, vencidas y pagadas en la previsión de tesorería.
+20. Controlar una inversión frente a su monto aprobado, contratos, ejecución física y pagos.
+21. Separar los recursos presupuestarios de destino específico de los fondos propios.
+22. Analizar una desviación de costos por precio, volumen y consumo.
+23. Generar el informe plan-real por empresa y UEB sin duplicar operaciones internas.
+24. Modificar una cifra desagregada y comprobar que no cambia el plan aprobado sin autorización.
+25. Cerrar el ejercicio conservando las versiones, ejecuciones e informes históricos.
+26. Reproducir un informe con la plantilla y metodología que estaban vigentes en la fecha de emisión.
+27. Exportar los resultados con moneda, unidad, período, versión y fuentes.
+28. Ejecutar consultas de varios períodos en Android ARM32 sin bloquear la interfaz ni consumir memoria excesiva.
+
+#### 15.22.19. Clasificación preliminar por etapas
+
+**Capacidades fundamentales de la primera versión:**
+
+- Plan y presupuesto anual con desglose mensual.
+- Versiones, estados, responsables y aprobación.
+- Presupuestos básicos de ingresos, gastos, costos, ventas, producción y caja.
+- Desagregación por empresa, UEB y centros de responsabilidad.
+- Registro de compromisos y ejecución real vinculada a operaciones.
+- Comparación plan-real y explicación de desviaciones.
+- Informes básicos y exportación.
+- Trazabilidad y auditoría de modificaciones.
+
+**Ampliaciones posteriores:**
+
+- Planificación física detallada y balances de recursos.
+- Modelos agrícolas y pecuarios especializados.
+- Pronósticos continuos, escenarios y simulaciones.
+- Planificación avanzada de necesidades de materiales y capacidad.
+- Control integral de inversiones y proyectos.
+- Integración con calendarios y cronogramas sectoriales.
+- Indicadores y modelos oficiales específicos de cada organismo.
+- Consolidación avanzada de grupos empresariales y estructuras complejas.
+
+La clasificación no permite omitir obligaciones normativas aplicables al segmento atendido. El alcance inicial debe mantenerse viable para Android ARM32 y para el funcionamiento local sin conexión.
+
+#### 15.22.20. Pendientes de validación normativa y funcional
+
+- Obtener y revisar los anexos íntegros de la Resolución 23/2025 y confirmar los modelos y procedimientos que siguen aplicándose al cierre de 2026 y durante 2027.
+- Verificar la vigencia, modificaciones y alcance actual de la Resolución 412/2021, especialmente su relación con el plan financiero de las empresas.
+- Obtener las indicaciones metodológicas del Plan de la Economía 2027 cuando se publiquen; no reutilizar automáticamente las reglas del Plan 2026.
+- Revisar la Ley del Presupuesto del Estado para 2027 y las disposiciones de notificación, desagregación, programación, modificación y ejecución que correspondan.
+- Contrastar el Decreto-Ley 120/2026 y las resoluciones complementarias del INAEE con los flujos de aprobación y facultades de empresas y UEB.
+- Confirmar el efecto de la Resolución 170/2026, vigente desde el 1 de enero de 2027, en aportes, dividendos, provisiones, reservas e inversiones.
+- Determinar qué entidades reciben presupuesto notificado, cuáles administran recursos presupuestarios y cuáles confeccionan únicamente planes financieros internos.
+- Obtener modelos reales no confidenciales de planes empresariales, presupuestos, desagregaciones, modificaciones, ejecución e informes de desviaciones.
+- Validar indicadores y definiciones por sector, organismo rector y ejercicio.
+- Precisar reglas de compromisos, reservas, contratos y disponibilidad de fondos según perfil.
+- Investigar metodologías sectoriales para agricultura, pecuaria, agroindustria, comercio, transporte, construcción y servicios.
+- Determinar cómo se relacionan los presupuestos internos de UEB con la contabilidad descentralizada y la consolidación de la empresa.
+- Confirmar reglas sobre moneda, tipos de cambio, precios, tarifas, inflación y comparabilidad entre períodos.
+- Evaluar la utilidad de los modelos con especialistas económicos, contables y responsables de planificación de empresas y UEB.
+- Probar rendimiento, almacenamiento y recuperación de planes multianuales y escenarios en dispositivos Android ARM32.
+
+**Estado:** matriz funcional inicial elaborada para planificación económica, presupuestos empresariales, relación con el Presupuesto del Estado, desagregación, modificaciones, compromisos, ejecución, tesorería, inversiones y control de desviaciones. Se incorporan referencias cubanas de planificación y presupuesto hasta el corte de diciembre de 2026, con separación entre reglas anuales y reglas de vigencia más amplia. Es material de estudio y diseño; no constituye dictamen jurídico, certificación contable ni confirmación de vigencia integral de todas las disposiciones.
+
+##### Fuentes normativas y metodológicas consultadas
+
+- Gaceta Oficial de la República de Cuba, No. 128 Ordinaria, 10 de noviembre de 2021, Resolución 412/2021 del MFP, metodología para el proceso de planificación del presupuesto: https://www.cibercuba.com/s/gacetaoficial/resolucion-412-de-2021-de-ministerio-de-finanzas-y-precios
+- Gaceta Oficial de la República de Cuba, No. 8 Ordinaria, 5 de febrero de 2025, Resolución 23/2025 del MFP, metodología para el proceso presupuestario del Presupuesto del Estado: https://www.cibercuba.com/s/gacetaoficial/resolucion-23-de-2025-de-ministerio-de-finanzas-y-precios
+- Gaceta Oficial de la República de Cuba, No. 14 Ordinaria, 2 de febrero de 2026, Resolución 68/2025 del MEP, indicaciones metodológicas para elaborar el Plan de la Economía 2026: https://www.directoriocubano.com/servicios/gaceta-oficial/2026/ordinaria/14/
+- Ley 181/2025 de la Asamblea Nacional del Poder Popular, Presupuesto del Estado para el año 2026: https://www.cibercuba.com/s/gacetaoficial/ley-181-de-2025-de-asamblea-nacional-del-poder-popular
+- Gaceta Oficial de la República de Cuba, No. 72 Ordinaria, 2 de septiembre de 2026, Decreto-Ley 120/2026 «Del Sistema Empresarial Estatal Cubano»: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
+- Gaceta Oficial de la República de Cuba, No. 72 Ordinaria, 2 de septiembre de 2026, Resolución 170/2026 del MFP, procedimiento financiero y tributario para el sistema empresarial estatal: https://www.cibercuba.com/s/gacetaoficial/resolucion-170-de-2026-de-ministerio-de-finanzas-y-precios
+
