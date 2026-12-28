@@ -5108,6 +5108,16 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 - Qué extensiones podrán definir los módulos sin duplicar la identidad.
 - Qué herramientas de importación y limpieza se incluirán inicialmente.
 
+## 7. Requisitos de importes y cálculos
+
+- **Definido:** no imponer dos decimales como escala global para todos los valores.
+- **Definido:** utilizar aritmética decimal exacta para importes y cantidades; la base inicial contempla `BigDecimal` mediante `DecimalAmount`.
+- **Definido:** admitir hasta cinco decimales donde la naturaleza del dato lo requiera, por ejemplo precios o cantidades.
+- **Pendiente de análisis:** establecer escalas, precisión y reglas de redondeo por tipo de dato y operación: cantidades, precios, importes, tasas, impuestos, costos y totales.
+- **Pendiente de análisis:** documentar el tratamiento de monedas, conversiones y diferencias por redondeo.
+
+No se debe copiar sin adaptación el modelo de Everything que almacena todo el dinero en centavos enteros y presupone dos decimales.
+
 ## 7A. Diseño integrado de Selección, Contratación e Incorporación de Personal
 
 **Estado: propuesta de ampliación del ciclo de Personal; alcance y relación con el expediente laboral pendientes.** La selección precede a la relación laboral y no debe mezclarse con asistencia, nómina ni pagos.
@@ -6090,16 +6100,6 @@ Cada operación coordinada deberá poder identificar:
 - Preparar datos de prueba realistas sin información privada.
 - Determinar matriz de dispositivos Android y versiones.
 - Definir criterios de bloqueo de publicación y tratamiento de incidencias.
-
-## 7. Requisitos de importes y cálculos
-
-- **Definido:** no imponer dos decimales como escala global para todos los valores.
-- **Definido:** utilizar aritmética decimal exacta para importes y cantidades; la base inicial contempla `BigDecimal` mediante `DecimalAmount`.
-- **Definido:** admitir hasta cinco decimales donde la naturaleza del dato lo requiera, por ejemplo precios o cantidades.
-- **Pendiente de análisis:** establecer escalas, precisión y reglas de redondeo por tipo de dato y operación: cantidades, precios, importes, tasas, impuestos, costos y totales.
-- **Pendiente de análisis:** documentar el tratamiento de monedas, conversiones y diferencias por redondeo.
-
-No se debe copiar sin adaptación el modelo de Everything que almacena todo el dinero en centavos enteros y presupone dos decimales.
 
 ## 8. Persistencia, seguridad y continuidad
 
