@@ -9428,3 +9428,338 @@ La priorización no puede eliminar controles legalmente exigibles para el segmen
 - Gaceta Oficial de la República de Cuba, No. 18 Extraordinaria, 9 de abril de 2020, Resolución 76/2020 de la Contraloría General, modificación de las Normas Cubanas de Auditoría: https://www.cibercuba.com/s/gacetaoficial/resolucion-76-de-2020-de-contraloria-general-de-la-republica
 - Gaceta Oficial de la República de Cuba, No. 119 Ordinaria, 1 de diciembre de 2023, Resolución 364/2023 de la Contraloría General, Manual de procedimientos de las acciones de prevención y control: https://www.cibercuba.com/s/gacetaoficial/resolucion-364-de-2023-de-contraloria-general-de-la-republica
 
+
+
+### 15.24. Matriz funcional de gestión documental, archivo, expedientes y ciclo de vida de la información
+
+#### 15.24.1. Objetivo y alcance
+
+La gestión documental debe formar parte del sistema integrado y no limitarse a una carpeta de archivos adjuntos. Su objetivo es conservar, localizar, relacionar, utilizar y proteger los documentos y evidencias que nacen o se reciben durante la actividad económica, administrativa, laboral, comercial y contable de la entidad.
+
+El alcance comprende documentos físicos referenciados y documentos digitales; documentos primarios y justificantes; expedientes; contratos; facturas; recibos; comprobantes; autorizaciones; actas; informes; correspondencia; archivos de personal; documentación de activos, inventarios, tesorería, impuestos, nóminas, costos, inversiones y auditoría.
+
+El sistema debe permitir que cada documento mantenga su contexto, procedencia, relación con las operaciones y situación dentro de su ciclo de vida. No se pretende sustituir las responsabilidades archivísticas de la entidad ni afirmar que el almacenamiento en la aplicación, por sí solo, convierte una copia digital en original legal.
+
+#### 15.24.2. Marco normativo cubano de referencia
+
+- Decreto-Ley 3/2020, «Del Sistema Nacional de Gestión Documental y Archivos de la República de Cuba», publicado en la Gaceta Oficial No. 55 Ordinaria de 31 de julio de 2020. Derogó expresamente el Decreto-Ley 265/2009. Su alcance incluye entidades estatales y formas de gestión no estatal, y define la gestión documental desde la creación o recepción hasta la disposición y preservación.
+- Decreto 7/2020, Reglamento del Sistema Nacional de Gestión Documental y Archivos, publicado en la misma Gaceta. Desarrolla la organización de archivos, cuadros de clasificación, tablas de plazos de retención, transferencias, depuración, custodia y responsabilidades.
+- Ley 149/2022, «De Protección de Datos Personales», publicada en la Gaceta Oficial No. 90 Ordinaria de 25 de agosto de 2022. Sus principios afectan la recogida, finalidad, calidad, uso, seguridad y conservación de datos personales contenidos en documentos y expedientes.
+- Resolución 23/2022 del Ministerio del Interior, publicada en la Gaceta Oficial No. 70 Extraordinaria de 10 de noviembre de 2022, sobre reglas generales para servicios de firma digital de documentos electrónicos basados en dispositivos y técnicas criptográficas.
+- Decreto-Ley 370/2018 y sus disposiciones complementarias, en lo que continúen vigentes y resulten aplicables a documentos digitales, certificados y servicios de confianza. Su articulación con normas posteriores debe verificarse antes de implementar flujos jurídicamente relevantes.
+- Ley 169/2024, en particular sus reglas sobre documentos administrativos electrónicos, como referencia para distinguir los requisitos de validez de documentos emitidos en procedimientos administrativos de los documentos internos de una entidad.
+- Se deberán incorporar las disposiciones complementarias archivísticas, contables, tributarias, laborales, mercantiles, notariales y sectoriales que correspondan al perfil de la entidad.
+
+Este marco es una base de investigación, no una certificación de vigencia exhaustiva a la fecha de lanzamiento. El sistema debe mantener un registro normativo versionado y permitir actualizar reglas por jurisdicción, tipo de entidad y fecha de aplicación.
+
+#### 15.24.3. Principios de gestión documental
+
+1. Autenticidad: poder identificar quién creó, recibió o incorporó el documento y en qué contexto.
+2. Integridad: detectar alteraciones no autorizadas y conservar el vínculo con el contenido original incorporado.
+3. Fiabilidad: representar de forma completa y precisa el hecho o actividad que documenta.
+4. Disponibilidad y accesibilidad: localizar y consultar la información durante el plazo autorizado, según permisos.
+5. Trazabilidad: conservar los eventos relevantes de incorporación, consulta, modificación de metadatos, transferencia, exportación y disposición.
+6. Contexto: preservar relaciones entre documento, expediente, entidad, unidad, tercero, operación y proceso.
+7. Minimización: no recopilar ni conservar datos personales innecesarios.
+8. Conservación controlada: no destruir ni alterar documentos sujetos a retención, litigio, auditoría o investigación.
+9. Interoperabilidad: permitir exportar e intercambiar documentos y metadatos sin depender exclusivamente de la aplicación.
+10. Neutralidad de soporte: gestionar documentación física y digital sin presumir que ambos soportes tienen idéntica validez jurídica.
+
+#### 15.24.4. Tipología y clasificación documental
+
+El catálogo documental debe poder organizar, al menos:
+
+- Documentos primarios que justifican operaciones económicas.
+- Facturas, vales, recibos, órdenes, conduces, actas de recepción y despacho.
+- Contratos, convenios, anexos, modificaciones y documentos de terminación.
+- Comprobantes contables, submayores, conciliaciones y soportes de asientos.
+- Expedientes de clientes, proveedores, trabajadores y otros terceros.
+- Documentos de caja, bancos, pagos, cobros, tributos y nóminas.
+- Inventarios, activos fijos, inversiones, producción, costos y presupuestos.
+- Actas de órganos colegiados, autorizaciones, delegaciones y resoluciones internas.
+- Informes financieros, estados, notas, auditorías y acciones de control.
+- Correspondencia recibida y emitida.
+- Documentos normativos, manuales, procedimientos y versiones de políticas.
+- Documentos de archivo histórico o de conservación permanente, cuando corresponda.
+
+La clasificación debe admitir un cuadro documental configurable por entidad, actividad y jurisdicción. No se impondrá una clasificación única e inmutable para todas las organizaciones.
+
+#### 15.24.5. Series documentales, expedientes y estructura archivística
+
+Cada documento podrá pertenecer a una serie documental y a uno o varios expedientes, según las reglas de clasificación y sin duplicar innecesariamente el archivo binario.
+
+El expediente debe identificar su asunto, código, entidad responsable, unidad productora, fechas extremas, estado, responsable de custodia, documentos integrantes, índice, restricciones de acceso y plazo de retención aplicable.
+
+Se distinguirán los archivos de gestión u oficina, los archivos centrales y los archivos históricos, conforme a la estructura y responsabilidades de la entidad. La aplicación podrá reflejar transferencias y custodias, pero no sustituirá la autorización ni los procedimientos de los órganos archivísticos competentes.
+
+La estructura organizativa debe permitir clasificar por empresa, UEB, establecimiento, área, centro de responsabilidad y proceso, sin confundir una unidad interna con una persona jurídica independiente.
+
+#### 15.24.6. Documento original, copia, digitalización y referencia externa
+
+El sistema distinguirá expresamente:
+
+- Original físico: documento cuya custodia material corresponde a la entidad o a un tercero.
+- Original electrónico: documento creado o recibido originalmente en formato digital, con los atributos y mecanismos de autenticidad que le correspondan.
+- Copia digitalizada: reproducción de un documento físico; debe identificarse como copia y conservar datos sobre quién la digitalizó, cuándo y desde qué soporte, sin atribuirle automáticamente la condición de original.
+- Copia electrónica: duplicado de un archivo digital, relacionado con el documento fuente.
+- Documento generado por la aplicación: salida producida por el sistema, identificada con su versión, fecha, datos de origen y estado de aprobación.
+- Referencia externa: localización de un documento custodiado fuera de la aplicación, con datos suficientes para identificarlo y recuperarlo.
+
+La incorporación de una imagen o PDF no demuestra por sí sola que el documento sea auténtico, que la firma sea válida o que se haya cumplido una formalidad legal. Se conservará la distinción entre soporte, origen, autenticación y valor probatorio.
+
+#### 15.24.7. Registro de incorporación y metadatos
+
+Al incorporar un documento se registrarán, según corresponda:
+
+- Identificador interno único y estable.
+- Título, tipo, serie, expediente y clasificación.
+- Entidad, unidad productora y responsable de custodia.
+- Autor, emisor, remitente, destinatario y tercero relacionado.
+- Fecha de creación, emisión, recepción, incorporación y vencimiento.
+- Número o código externo del documento.
+- Operación, asiento, contrato, factura, pago, cobro o proceso relacionado.
+- Formato, extensión, tamaño, número de páginas y soporte.
+- Origen: generado internamente, recibido, digitalizado o importado.
+- Estado de revisión, aprobación, firma, vigencia y archivo.
+- Nivel de confidencialidad, permisos y restricciones.
+- Regla y fecha de inicio del plazo de retención.
+- Huella criptográfica del contenido y datos de verificación disponibles.
+- Historial de versiones y eventos.
+
+Los metadatos obligatorios dependerán del tipo documental. No se exigirán campos irrelevantes a todos los documentos.
+
+#### 15.24.8. Captura, digitalización e importación
+
+La captura debe permitir incorporar archivos desde el almacenamiento local y, cuando el dispositivo lo permita, desde cámara o escáner. Debe validar formato, tamaño, legibilidad básica y posibles duplicados.
+
+La importación masiva deberá permitir previsualizar archivos, revisar nombres y metadatos, detectar errores y confirmar el lote antes de incorporarlo. Los documentos rechazados o incompletos no deben quedar registrados como incorporaciones válidas.
+
+Cuando se utilice OCR, el texto reconocido será un índice auxiliar de búsqueda, no una sustitución del documento visual ni una transcripción certificada. El usuario debe poder corregir metadatos sin alterar silenciosamente el archivo fuente.
+
+La compresión, conversión o generación de miniaturas nunca debe destruir el archivo original incorporado. Cualquier versión derivada se conservará como tal y se relacionará con su fuente.
+
+#### 15.24.9. Integración documental con las operaciones del sistema
+
+Cada operación relevante podrá vincular uno o varios documentos y evidencias: factura, recepción, salida de inventario, cobro, pago, conciliación, asiento, nómina, activo, inversión, cierre, ajuste o auditoría.
+
+La relación debe ser navegable desde ambos sentidos: documento hacia operación y operación hacia documentos. Un mismo documento podrá respaldar varias líneas o efectos relacionados cuando corresponda, sin generar copias innecesarias ni contabilizarlo más de una vez.
+
+Los documentos no sustituirán los registros transaccionales estructurados. El sistema mantendrá separadas la información operativa, la representación contable y la evidencia documental, coordinándolas mediante identificadores y referencias comunes.
+
+La anulación o corrección de una operación no eliminará el documento fuente ni romperá sus relaciones históricas. Se incorporarán los documentos rectificativos y se conservará el vínculo con el documento anterior.
+
+#### 15.24.10. Flujo de revisión, aprobación y firma
+
+Se podrán configurar estados como recibido, pendiente de clasificación, en revisión, observado, aprobado, rechazado, firmado, vigente, sustituido, cerrado y archivado.
+
+La aprobación interna debe registrar usuario, rol, fecha, decisión, observaciones y versión aprobada. Una marca de aprobación dentro de la aplicación constituye evidencia del flujo interno, pero no se presentará automáticamente como firma electrónica o firma digital reconocida.
+
+Cuando se requiera firma digital jurídicamente reconocida, el sistema deberá integrarse con los servicios, certificados y formatos autorizados que correspondan, verificar el resultado y conservar los datos necesarios para futuras comprobaciones. No se simulará una firma criptográfica mediante una imagen, nombre escrito, PIN o botón de aceptación.
+
+Los documentos firmados no se sobrescribirán. Las correcciones generarán una nueva versión o documento rectificativo, preservando el ejemplar firmado y su evidencia de validación.
+
+#### 15.24.11. Versiones, sustituciones y documentos relacionados
+
+El sistema distinguirá entre modificación de metadatos, nueva versión del contenido, sustitución formal y documento rectificativo.
+
+Cada versión tendrá identificador, fecha, autor, motivo, estado y relación con la versión anterior. Las versiones aprobadas o firmadas permanecerán inmutables; cualquier sustitución conservará la historia y señalará cuál versión está vigente.
+
+Se permitirán relaciones como antecedente, anexo, complemento, respuesta, rectificación, sustitución, renovación, prórroga, cancelación y documento derivado. La eliminación de una relación requerirá autorización y dejará constancia.
+
+#### 15.24.12. Plazos de retención y disposición documental
+
+Los plazos se configurarán mediante tablas de retención documental aprobadas por la autoridad o comisión competente, según la normativa y organización archivística aplicables. El sistema no impondrá un plazo universal para facturas, contratos, nóminas, comprobantes o expedientes.
+
+El Decreto 7/2020 establece que los archivos de gestión proponen los plazos de conservación y que estos se someten a aprobación de la Comisión de Valoración Documental correspondiente. Su referencia a la permanencia de documentación de consulta continua en archivos de gestión hasta cinco años no debe interpretarse como un plazo general de destrucción de todos los documentos.
+
+El cálculo del vencimiento debe admitir reglas basadas en fecha de cierre, terminación contractual, último movimiento, conclusión de expediente u otro hecho desencadenante, con versión normativa y fundamento identificables.
+
+Antes de cualquier disposición se comprobará si existe auditoría, litigio, reclamación, investigación, fiscalización, bloqueo legal o necesidad operativa que suspenda la eliminación. La destrucción o transferencia debe requerir autorización, relación de documentos, acta o evidencia correspondiente y registro de quién la ejecutó.
+
+No se eliminarán automáticamente documentos por alcanzar una fecha calculada. La aplicación podrá alertar y preparar propuestas de transferencia o depuración, pero la disposición final dependerá de las autorizaciones aplicables.
+
+#### 15.24.13. Protección de datos personales y confidencialidad
+
+Los documentos pueden contener datos identificativos, económicos, laborales, bancarios, judiciales o de otra naturaleza protegida. El acceso se limitará por finalidad, rol, entidad, expediente, clasificación y necesidad funcional.
+
+Se aplicarán minimización de datos, exactitud, finalidad declarada, control de uso, protección contra acceso no autorizado y conservación limitada al período necesario y legalmente exigible.
+
+El sistema debe facilitar la atención de solicitudes de acceso, rectificación, actualización, cancelación u oposición cuando procedan, sin destruir registros contables, evidencias o documentos sujetos a obligaciones legales de conservación. En caso de conflicto entre una solicitud de cancelación y una obligación de retención, deberá bloquearse el uso no necesario y documentarse la causa de conservación, conforme a la evaluación jurídica aplicable.
+
+La exportación, impresión, copia y envío de documentos confidenciales se registrarán cuando el nivel de riesgo lo requiera. Los datos sensibles no aparecerán en notificaciones, vistas previas o resultados de búsqueda para usuarios no autorizados.
+
+#### 15.24.14. Seguridad, integridad y trazabilidad
+
+El repositorio documental debe aprovechar el cifrado de la base de datos y los mecanismos de protección disponibles, pero no asumir que cifrar la base de datos protege automáticamente todos los archivos almacenados fuera de ella.
+
+Se evaluará cifrado de adjuntos, protección de claves, control de acceso, integridad mediante huellas criptográficas, detección de alteraciones, separación de permisos y protección frente a extracción o sustitución de archivos.
+
+La auditoría registrará incorporación, descarga, visualización cuando sea necesario, exportación, cambio de clasificación, cambio de permisos, aprobación, firma, transferencia y disposición. Los registros de auditoría no deben permitir que un usuario ordinario modifique o borre sus propias acciones.
+
+La huella criptográfica ayuda a detectar cambios, pero por sí sola no demuestra autoría, fecha cierta, firma válida ni autenticidad jurídica.
+
+#### 15.24.15. Búsqueda, consulta y recuperación
+
+La búsqueda debe contemplar texto de metadatos, códigos, números de documentos, terceros, expedientes, fechas, operaciones relacionadas y texto OCR cuando exista.
+
+Se admitirán filtros por tipo, serie, estado, unidad, responsable, período, nivel de acceso y plazo de retención. Los resultados respetarán los permisos del usuario y no revelarán la existencia de expedientes restringidos cuando ello no esté autorizado.
+
+La consulta debe permitir abrir el documento, revisar sus metadatos, conocer su expediente y navegar hacia las operaciones relacionadas. Se podrán generar índices locales para trabajar sin conexión, manteniendo coherencia con el archivo real y evitando resultados de documentos eliminados o no disponibles.
+
+#### 15.24.16. Archivo, almacenamiento y rendimiento en Android
+
+La solución debe priorizar almacenamiento local, operación sin conexión y compatibilidad con dispositivos modestos, incluido Android ARM32 con memoria limitada.
+
+No se cargarán todos los adjuntos en memoria al abrir un expediente. Se utilizarán vistas previas bajo demanda, paginación, miniaturas, límites configurables y procesamiento por lotes.
+
+Los archivos grandes, formatos poco comunes y documentos escaneados de muchas páginas deberán gestionarse sin bloquear la interfaz ni provocar cierres. Se evaluará el almacenamiento interno protegido frente al uso de carpetas compartidas, que puede facilitar el intercambio pero requiere controles adicionales.
+
+La aplicación debe informar claramente del espacio ocupado, de los archivos no disponibles y de los documentos pendientes de respaldo. No se borrarán adjuntos para liberar espacio sin una acción autorizada y verificable.
+
+#### 15.24.17. Copias de seguridad, restauración y portabilidad
+
+Los respaldos deberán incluir, de forma coherente, los documentos, metadatos, índices, relaciones, versiones y registros necesarios para reconstruir expedientes y operaciones.
+
+La exportación debe mantener identificadores y estructura lógica, incluir un manifiesto de contenido y permitir verificar integridad. La restauración debe comprobar compatibilidad de versiones, integridad, espacio disponible y completitud antes de reemplazar datos existentes.
+
+Se distinguirá el respaldo completo de una exportación documental selectiva. La exportación selectiva respetará permisos y dejará constancia de los documentos incluidos y excluidos.
+
+El sistema deberá permitir recuperar documentos aunque se pierda la instalación original, siempre que exista un respaldo válido y se disponga de las credenciales o claves necesarias. No se afirmará que un respaldo es recuperable hasta que las pruebas de restauración lo demuestren.
+
+#### 15.24.18. Intercambio e interoperabilidad
+
+La aplicación debe ofrecer exportaciones en formatos ampliamente utilizables, conservando los archivos originales y un índice estructurado de metadatos. Se evaluarán PDF/A para preservación cuando resulte apropiado, PDF para consulta, formatos de imagen sin pérdida para digitalizaciones y CSV/JSON para índices o metadatos.
+
+No se convertirá todo documento a PDF si ello elimina firmas, datos estructurados, anexos o propiedades necesarias. Los formatos de firma deberán conservar el contenedor firmado y los elementos requeridos para su validación.
+
+La interoperabilidad futura con sistemas archivísticos, contables, tributarios, bancarios y de firma se resolverá mediante adaptadores y perfiles, sin hacer que el núcleo dependa de un proveedor externo ni de conectividad permanente.
+
+#### 15.24.19. Responsabilidades y gobierno documental
+
+La entidad definirá responsables de producción, recepción, clasificación, revisión, aprobación, custodia, archivo, transferencia y disposición documental. Estas funciones podrán recaer en personas diferentes o acumularse conforme a la estructura y normativa aplicables.
+
+El sistema permitirá asignar responsabilidades por empresa, UEB, establecimiento, área o serie documental. La delegación de facultades deberá tener vigencia, alcance y evidencia de aprobación.
+
+La aplicación apoyará la organización documental, pero no sustituirá al responsable institucional, al gestor de archivos, a las comisiones de valoración ni a las autoridades archivísticas competentes.
+
+#### 15.24.20. Integración transversal con los módulos
+
+- Contabilidad: comprobantes, justificantes, conciliaciones, cierres, estados financieros y soportes.
+- Facturación y ventas: facturas, notas de crédito, ofertas, contratos, entregas y documentos de cobro.
+- Inventario y almacenes: recepciones, vales, transferencias, conteos, bajas y trazabilidad de lotes.
+- Tesorería: órdenes, recibos, comprobantes bancarios, extractos y conciliaciones.
+- Clientes y proveedores: contratos, expedientes, reclamaciones, documentos fiscales y correspondencia.
+- Nóminas y personal: contratos laborales, incidencias, nóminas y soportes con acceso restringido.
+- Activos e inversiones: altas, bajas, fichas, proyectos, contratos y actas de recepción.
+- Costos y producción: órdenes, partes, fichas de costo, consumos, rendimientos y cierres.
+- Presupuestos: planes aprobados, modificaciones, informes y justificaciones.
+- Control interno y auditoría: evidencias, hallazgos, planes de medidas, actas y resultados.
+- Administración del sistema: manuales, versiones, configuraciones y documentación de cambios.
+
+Las referencias deben utilizar el identificador común de la operación o del objeto de dominio, evitando que cada módulo cree expedientes paralelos sin relación.
+
+#### 15.24.21. Reglas automáticas y controles de aceptación
+
+- Impedir la incorporación incompleta cuando falten metadatos obligatorios del tipo documental.
+- Detectar duplicados probables mediante huella, tamaño, nombre y contexto, sin eliminar automáticamente documentos coincidentes.
+- Verificar que el archivo pueda abrirse y que su huella corresponda con la registrada.
+- Bloquear sobrescritura de documentos aprobados o firmados.
+- Impedir disposición automática cuando exista bloqueo legal, auditoría, litigio o retención vigente.
+- Alertar sobre documentos próximos a vencer, contratos expirados y plazos de retención pendientes de revisión.
+- Mantener relaciones entre documento, expediente, tercero, operación y asiento.
+- Respetar permisos en búsqueda, vista previa, descarga, impresión y exportación.
+- Registrar eventos críticos y cambios de custodia.
+- Validar integridad de los paquetes de respaldo y restauración.
+- Distinguir claramente documentos originales, copias digitalizadas, derivados y referencias externas.
+- No equiparar aprobación interna con firma digital reconocida.
+- No tratar OCR como evidencia original ni como transcripción certificada.
+- Mantener trazabilidad de las versiones normativas que sustentan los plazos de retención.
+
+#### 15.24.22. Escenarios mínimos de aceptación funcional
+
+1. Incorporar una factura recibida y relacionarla con proveedor, recepción, obligación y asiento correspondiente.
+2. Digitalizar un documento físico y marcarlo inequívocamente como copia digitalizada.
+3. Registrar un documento nacido digitalmente sin convertirlo innecesariamente a imagen.
+4. Crear un expediente con índice y documentos de varias clases.
+5. Vincular un mismo documento a más de una operación relacionada sin duplicar el archivo.
+6. Buscar por número, tercero, fecha, expediente y texto reconocido por OCR.
+7. Impedir que un usuario sin permiso consulte o exporte un expediente restringido.
+8. Cambiar metadatos conservando el historial del cambio y el archivo original.
+9. Sustituir una versión por otra sin borrar la versión aprobada anterior.
+10. Incorporar una rectificación y mantener el vínculo con el documento rectificado.
+11. Aprobar un documento y evitar que se sobrescriba posteriormente.
+12. Registrar una aprobación interna sin presentarla como firma digital reconocida.
+13. Verificar una firma digital mediante el mecanismo admitido y conservar el resultado de validación.
+14. Detectar una alteración posterior del archivo mediante comparación de huella.
+15. Aplicar una tabla de retención diferente según serie documental y perfil de entidad.
+16. Calcular un vencimiento a partir del cierre de un ejercicio o terminación contractual.
+17. Bloquear la disposición de documentos sujetos a litigio, auditoría o investigación.
+18. Preparar una propuesta de transferencia con inventario e índice documental.
+19. Registrar una transferencia de custodia con acta y responsable receptor.
+20. Impedir la eliminación automática al vencer el plazo sin autorización de disposición.
+21. Atender una solicitud de rectificación de datos personales sin alterar indebidamente evidencia contable retenida.
+22. Exportar un expediente con sus documentos, metadatos, versiones y manifiesto de integridad.
+23. Restaurar un respaldo y comprobar que se recuperan documentos y relaciones.
+24. Detectar un adjunto ausente o corrupto y señalarlo sin ocultar el resto del expediente.
+25. Abrir un expediente voluminoso en Android ARM32 sin cargar todos sus documentos en memoria.
+26. Incorporar un lote de documentos con previsualización y rechazo de archivos inválidos.
+27. Recuperar un documento desde una referencia externa e identificar claramente que no está almacenado localmente.
+28. Mantener la búsqueda y consulta local sin conexión a Internet.
+29. Registrar la exportación de un documento confidencial por un usuario autorizado.
+30. Conservar la trazabilidad de un documento cuando una operación económica se anula o rectifica.
+
+#### 15.24.23. Clasificación preliminar por etapas
+
+**Base imprescindible para la primera versión funcional:**
+- Repositorio local protegido de documentos y metadatos.
+- Incorporación, consulta, clasificación básica y búsqueda por metadatos.
+- Expedientes sencillos y vínculos con operaciones.
+- Diferenciación entre original, copia digitalizada y documento generado.
+- Control de acceso, auditoría de eventos críticos e integridad de archivos.
+- Respaldo y restauración de adjuntos junto con la base de datos.
+- Bloqueo de eliminación de documentos vinculados a operaciones confirmadas.
+- Gestión básica de versiones y rectificaciones.
+
+**Ampliaciones posteriores:**
+- Cuadros de clasificación configurables y tablas de retención.
+- Transferencias archivísticas, actas e inventarios.
+- OCR, captura avanzada y búsqueda de texto.
+- Flujos configurables de revisión y aprobación.
+- Exportaciones documentales estructuradas y manifiestos de integridad.
+- Integración con servicios de firma digital reconocida cuando sea viable.
+- Informes de cumplimiento y administración documental.
+
+**Capacidades especializadas o futuras:**
+- Integración con sistemas archivísticos institucionales.
+- Preservación digital a largo plazo y validación periódica de formatos.
+- Gestión avanzada de documentos históricos y transferencias permanentes.
+- Interoperabilidad con plataformas oficiales y servicios de confianza.
+- Automatización documental asistida, siempre con revisión humana y trazabilidad.
+
+La clasificación no autoriza a omitir obligaciones legales del segmento atendido. Los controles de custodia, acceso, integridad, respaldo y conservación de evidencias deben estar presentes desde el inicio.
+
+#### 15.24.24. Pendientes de validación normativa y funcional
+
+- Confirmar el texto íntegro y las disposiciones complementarias vigentes del Decreto-Ley 3/2020 y Decreto 7/2020, así como las modificaciones posteriores.
+- Obtener los cuadros de clasificación y tablas de retención documental aplicables a empresas estatales, UEB y otros perfiles; no inventar plazos por tipo de documento.
+- Precisar qué documentos contables, tributarios, laborales, mercantiles y contractuales requieren conservación física, digital o de ambos soportes y durante cuánto tiempo.
+- Verificar las reglas de digitalización, certificación de copias, sustitución de originales y destrucción de soportes físicos.
+- Confirmar las condiciones técnicas y jurídicas para que los documentos electrónicos tengan eficacia probatoria en cada trámite y sector.
+- Validar la aplicación de la Resolución 23/2022, los certificados de la Infraestructura Nacional de Llave Pública y los formatos de firma disponibles para las entidades destinatarias.
+- Verificar la vigencia y articulación del Decreto-Ley 370/2018 con las normas posteriores sobre documentos electrónicos y firma.
+- Estudiar el reglamento y procedimientos de aplicación de la Ley 149/2022, incluidos registros de bases de datos, transferencias, derechos de titulares y responsabilidades.
+- Determinar si existen requisitos específicos de conservación para documentos de nóminas, seguridad social, tributos, bancos, comercio exterior, inventarios y activos.
+- Obtener ejemplos no confidenciales de expedientes, índices, actas de transferencia y tablas de retención utilizados por entidades reales.
+- Evaluar almacenamiento, cifrado de adjuntos, límites de tamaño, consumo de memoria y rendimiento en Android ARM32.
+- Probar restauración completa en un dispositivo distinto y escenarios de pérdida de instalación, clave o soporte.
+- Definir política de exportación, portabilidad y migración para evitar dependencia permanente de la aplicación.
+
+**Estado:** matriz funcional inicial elaborada para clasificación, expedientes, incorporación, digitalización, metadatos, retención, disposición, protección de datos, integridad, trazabilidad, interoperabilidad y respaldo documental. Se toma como marco de referencia el Decreto-Ley 3/2020, el Decreto 7/2020, la Ley 149/2022 y la Resolución 23/2022, sujetos a validación de vigencia, alcance y disposiciones complementarias. Es material de estudio y diseño; no constituye dictamen jurídico ni certificación archivística.
+
+##### Fuentes normativas consultadas
+
+- Gaceta Oficial de la República de Cuba, No. 55 Ordinaria, 31 de julio de 2020, Decreto-Ley 3/2020 «Del Sistema Nacional de Gestión Documental y Archivos de la República de Cuba»: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-3-de-2020-de-consejo-de-estado
+- Gaceta Oficial de la República de Cuba, No. 55 Ordinaria, 31 de julio de 2020, Decreto 7/2020, Reglamento del Sistema Nacional de Gestión Documental y Archivos: https://www.cibercuba.com/s/gacetaoficial/decreto-7-de-2020-de-consejo-de-ministros
+- Gaceta Oficial de la República de Cuba, No. 90 Ordinaria, 25 de agosto de 2022, Ley 149/2022 «De Protección de Datos Personales»: https://www.cibercuba.com/s/gacetaoficial/ley-149-de-2022-de-asamblea-nacional-del-poder-popular
+- Gaceta Oficial de la República de Cuba, No. 70 Extraordinaria, 10 de noviembre de 2022, Resolución 23/2022 del Ministerio del Interior, reglas generales sobre servicios de firma digital: https://www.cibercuba.com/s/gacetaoficial/resolucion-23-de-2022-de-ministerio-del-interior
+- Gaceta Oficial de la República de Cuba, No. 121 Ordinaria, 11 de diciembre de 2024, Ley 169/2024, disposiciones sobre documentos administrativos electrónicos: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2024-661-o121/
