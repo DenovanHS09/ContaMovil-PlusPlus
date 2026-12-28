@@ -1840,35 +1840,63 @@ Una tasa modificada debe generar una nueva versión o vigencia, nunca alterar do
 
 ## 11. Etapas de trabajo propuestas
 
-El orden es orientativo; las etapas y su alcance deberán revisarse al terminar la investigación.
+La secuencia se organiza por dependencias y se detalla en la sección 7Q. No representa un calendario ni aprueba automáticamente todos los módulos.
 
-1. **Fundación Android:** estructura del proyecto, compilación reproducible, persistencia cifrada y diseño base.
-2. **Análisis funcional:** mapa definitivo de módulos, datos maestros, procesos y reglas compartidas.
-3. **Diseño del núcleo:** operaciones, contratos de dominio, integridad, auditoría y coordinación multi-módulo.
-4. **Contabilidad General:** especificación y construcción del núcleo contable.
-5. **Módulos operativos:** incorporar progresivamente las áreas priorizadas, comprobando cada flujo transversal.
-6. **Consolidación:** pruebas de integridad, rendimiento, recuperación, backups y validación en dispositivos reales.
-7. **Ampliaciones:** evaluar Windows y otros módulos cuando la base Android esté consolidada.
+1. **Fundación Android:** consolidar la base técnica, compatibilidad, CI y seguridad inicial.
+2. **Cierre del análisis funcional:** completar mapa, datos maestros, procesos, reglas, jurisdicción y prioridades.
+3. **Núcleo común:** identidad, entidades, operaciones, contratos de dominio, auditoría, permisos, idempotencia y recuperación.
+4. **Contabilidad General:** plan de cuentas, asientos, mayor, períodos, cierres e informes.
+5. **Operaciones esenciales:** ventas, compras, inventario, CxC/CxP, caja y bancos, coordinados de extremo a extremo.
+6. **Ampliaciones empresariales:** gastos, activos, costos, impuestos, personal y otras áreas priorizadas.
+7. **Capacidades especializadas:** producción, logística, calidad, mantenimiento, CRM, servicios, proyectos, agricultura y otras verticales aprobadas.
+8. **Consolidación:** rendimiento, seguridad, migraciones, backups, pruebas integrales, documentación y publicación.
+9. **Expansión de plataforma:** evaluar Windows cuando Android esté suficientemente avanzado y consolidado.
 
-No se considera aprobado un calendario ni una lista cerrada de entregas por el solo hecho de que aparezcan en este documento.
+Cada etapa requiere criterios de aceptación, pruebas y autorización antes de pasar a una entrega. La lista definitiva de funciones iniciales y futuras permanece pendiente de priorización.
 
-## 12. Investigación pendiente
+## 12. Estado de la investigación y asuntos pendientes
 
-La auditoría funcional debe continuar, como mínimo, con:
+La auditoría funcional amplia de Everything y el diseño conceptual de áreas sin referencia directa han avanzado. Las áreas estudiadas se documentan en las secciones 6B–6Y y 7A–7R. Esto no significa que todas las funciones estén aprobadas para desarrollo ni que las reglas contables, fiscales o legales estén validadas.
 
-- Compras e Inventario: primera ronda documentada en la sección 6B; siguen pendientes las políticas contables definitivas, la valoración, las tolerancias, las excepciones y su validación normativa.
-- Ventas y devoluciones: primera ronda documentada en la sección 6C; siguen pendientes las políticas de reconocimiento, fiscalidad, valoración, autorizaciones y liquidaciones.
-- Cuentas por cobrar y pagar: estudiar anticipos, pagos parciales, aplicaciones entre documentos, saldos a favor y vencimientos.
-- Cierres y períodos contables: definir restricciones, correcciones, ajustes y trazabilidad de períodos cerrados.
-- Activos Fijos y Depreciación: primera ronda documentada en la sección 6G; siguen pendientes las políticas contables y fiscales, métodos, umbrales, componentes, arrendamientos, deterioros, revaluaciones y alcance inicial.
-- Contabilidad de Costos y Presupuestos: primera ronda documentada en la sección 6H; siguen pendientes la estructura de centros de costos, reglas de distribución, costeo de producción, versiones presupuestarias, controles y alcance inicial.
-- Personal, Tiempo de Trabajo, Nóminas y Mano de Obra: primera ronda documentada en la sección 6I; siguen pendientes el alcance por módulo, reglas laborales y salariales, permisos, integración normativa, cálculos y distribución de costos.
-- Impuestos y Obligaciones Fiscales: primera ronda documentada en la sección 6J; siguen pendientes la jurisdicción, catálogo de tributos, tratamientos, reglas de cálculo, créditos, retenciones, declaraciones, pagos y validación normativa.
-- Caja, Bancos y Conciliación: primera ronda documentada en la sección 6F; siguen pendientes las políticas de sesiones, depósitos en tránsito, liquidaciones, autorizaciones, formatos bancarios y recuperación offline.
-- Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
-- Revisión de licencias y dependencias de cada componente que se considere reutilizar.
+### 12.1. Estudios funcionales documentados
+- Compras e Inventario, Ventas y Devoluciones, CxC/CxP, Cierres, Caja/Bancos, Activos, Costos, Personal/Nóminas e Impuestos.
+- Comercio exterior, Producción, Logística, Mantenimiento, Proyectos/Contratos, Calidad, Documentos, Seguridad, Informes, Migración, CRM, Servicios y Canales Comerciales.
+- Empresas/Sucursales, Datos Maestros, Selección de Personal, Gobierno Corporativo, Gestión Legal sectorial, Comunicación/Agenda, Creación Documental/Firma, Automatización, Registros Configurables, Riesgos/Seguros, Suministros/Energía, Agricultura y Planificación de Demanda.
+- Auditoría de cobertura del árbol de aplicaciones de Everything, clasificación de herramientas no empresariales y advertencias de licencias.
 
-Después de esas rondas, se elaborará una matriz que relacione módulo, entidades compartidas, operaciones, efectos, documentos de origen, estados y controles.
+### 12.2. Validaciones y decisiones todavía necesarias
+1. Definir jurisdicción inicial y validar con especialistas las políticas contables, fiscales, laborales y documentales.
+2. Elegir métodos de valoración de inventario, costeo, depreciación y reconocimiento de ingresos.
+3. Definir escalas, precisión y redondeo por tipo de dato y operación.
+4. Determinar si la primera versión soportará una entidad legal o varias y qué dimensiones organizativas serán obligatorias.
+5. Aprobar el catálogo inicial de datos maestros, roles, unidades, conversiones y reglas de deduplicación.
+6. Establecer permisos, segregación de funciones, aprobaciones, auditoría, retención y recuperación.
+7. Definir períodos, cierres, ajustes, reaperturas y tratamiento de operaciones posteriores al cierre.
+8. Decidir el alcance inicial de compras, POS, gastos, activos, impuestos, nóminas y módulos ampliados.
+9. Priorizar capacidades de producción, logística, calidad, mantenimiento, CRM, servicios, agricultura y demás verticales según público objetivo.
+10. Definir la estructura de navegación, pantallas, formularios, filtros, paneles y pruebas de usabilidad.
+11. Cerrar los contratos de dominio, coordinación multi-módulo, idempotencia, atomicidad local y recuperación.
+12. Definir formato de backup, migraciones, compatibilidad entre versiones y procedimientos de restauración.
+13. Revisar licencias y procedencia de cada dependencia o fragmento de código antes de reutilizarlo.
+14. Establecer criterios cuantitativos de rendimiento y matriz de dispositivos Android.
+15. Elaborar especificaciones y criterios de aceptación para cada flujo prioritario.
+
+### 12.3. Entregables necesarios antes de la implementación funcional amplia
+- Mapa de módulos aprobado, con funciones iniciales, posteriores y futuras.
+- Matriz de propiedad de datos y responsabilidades por dominio.
+- Matriz de operaciones y efectos entre módulos.
+- Catálogo de reglas contables, fiscales, operativas y de autorización.
+- Especificación del núcleo común y contratos de dominio.
+- Arquitectura de persistencia, seguridad, auditoría, backup y recuperación.
+- Arquitectura de navegación y sistema de diseño aplicado.
+- Plan de implementación priorizado y plan de pruebas.
+- Lista de licencias y dependencias autorizadas.
+
+### 12.4. Estado real del trabajo
+- La PR de fundación Android establece una base inicial; no significa que los módulos funcionales estén implementados ni probados en un dispositivo real.
+- La documentación funcional es una propuesta de diseño y estudio, no una especificación aprobada de cada módulo.
+- No se ha autorizado fusionar las PRs documentales ni la PR de fundación.
+- Los temas marcados como pendientes deben resolverse antes de convertirlos en compromisos de una versión.
 
 ## 13. Registro de decisiones
 
@@ -6043,6 +6071,298 @@ Audio Studio, Music Studio, Photo Studio, Video Studio, Vector Studio, Presentat
 - Decidir cuándo proponer transferencia interna frente a compra.
 - Evaluar MRP y planificación de capacidad como ampliaciones posteriores.
 - Probar demanda variable, pedidos simultáneos, plazos vencidos, recepciones parciales y desconexión.
+
+
+
+## 7N. Consolidación del Modelo de Dominio y Contratos entre Módulos
+
+**Estado: diseño conceptual propuesto; contratos definitivos y especificaciones técnicas pendientes.** Esta sección consolida los estudios funcionales anteriores y define qué debe compartir el sistema sin convertir cada módulo en propietario de todos los datos.
+
+### 7N.1. Propiedad de los datos
+- Datos Maestros es responsable de identidades, terceros, productos, servicios, unidades y catálogos compartidos.
+- Contabilidad General es responsable del plan de cuentas, asientos, apuntes, períodos y estados financieros.
+- Inventario es responsable de existencias, lotes, ubicaciones, reservas y movimientos físicos.
+- Compras es responsable de solicitudes, órdenes y recepción comercial/física; Proveedores y CxP conservan sus perfiles, documentos y saldos financieros.
+- Ventas/Facturación es responsable de ofertas, pedidos, entregas comerciales, facturas, notas de crédito y documentos de venta.
+- Caja/Bancos es responsable de cuentas financieras, sesiones, movimientos, extractos y conciliaciones.
+- Personal/Nóminas es responsable de expedientes laborales, asistencia, nóminas y obligaciones salariales.
+- Activos/Mantenimiento es responsable de fichas, intervenciones, lecturas, planes, órdenes y ciclo de vida operativo.
+- Los módulos CRM, Help Desk, Servicios, Proyectos, Calidad, Logística, Agricultura y otros conservarán sus expedientes especializados, referenciando identidades y efectos de los módulos propietarios.
+- Ningún módulo podrá modificar directamente colecciones o saldos pertenecientes a otro dominio; utilizará operaciones y contratos publicados por su propietario.
+
+### 7N.2. Contrato de operación común
+Cada operación coordinada deberá poder identificar:
+- Identificador único persistente y tipo de operación.
+- Entidad legal propietaria y dimensiones organizativas aplicables.
+- Documento o evento de origen y referencias a documentos relacionados.
+- Fecha del hecho, fecha documental, fecha de registro, fecha contable y fecha valor cuando correspondan.
+- Usuario, dispositivo, origen, autorizaciones y versión de reglas.
+- Estado, efectos solicitados, efectos confirmados y resultado de recuperación.
+- Clave de idempotencia, versión de datos y relación con reversos o compensaciones.
+- Evidencias, archivos y eventos de auditoría asociados.
+
+### 7N.3. Efectos de dominio y coordinación
+- Separar documento comercial, movimiento físico, obligación financiera, movimiento de dinero y asiento contable.
+- Un pedido no es una factura; una factura no es una entrega; una entrega no es un cobro; un cobro no es un ingreso nuevo.
+- Una recepción no es una factura de proveedor; el pago no modifica la cantidad recibida.
+- Una reserva no descuenta existencias físicas; una salida confirmada sí debe generar el movimiento correspondiente.
+- Una nómina calculada no equivale a nómina aprobada ni a pago.
+- Una orden de mantenimiento no equivale a gasto ni a mejora capitalizable.
+- Los efectos se generan mediante servicios del dominio propietario y se enlazan a la operación común.
+
+### 7N.4. Atomicidad, idempotencia y recuperación
+- Cuando los efectos viven en la misma base local, confirmar una operación multi-módulo dentro de una transacción durable que incluya sus registros esenciales.
+- Si existen efectos que no pueden ejecutarse en una única transacción, utilizar una coordinación persistente con pasos, estados, reintentos, compensaciones y recuperación tras cierre inesperado.
+- Registrar intención antes de realizar efectos externos o diferidos.
+- Una repetición de solicitud con la misma clave no debe volver a contabilizar, descontar stock, crear documentos o enviar comunicaciones duplicadas.
+- No confiar en una cola en memoria, un debounce o un batch de escrituras como garantía de atomicidad durable.
+- Los errores deben dejar la operación en estado identificable y recuperable; no mostrar éxito si faltan efectos esenciales.
+- Los reversos deben referenciar la operación original y no borrar su historial.
+
+### 7N.5. Eventos, consultas y proyecciones
+- Los módulos pueden publicar eventos de dominio después de confirmar operaciones.
+- Las vistas y paneles podrán utilizar proyecciones o resúmenes derivados, pero el dato oficial permanece en el dominio propietario.
+- Las proyecciones deben poder reconstruirse desde registros oficiales y detectar desfases.
+- Las notificaciones y automatizaciones no deben ser el mecanismo que garantiza integridad financiera.
+- Las consultas transversales deben mostrar el origen y permitir navegar hasta el registro propietario.
+
+### 7N.6. Versiones y compatibilidad
+- Versionar esquemas, catálogos, reglas y contratos de operación.
+- Las migraciones deben ser repetibles, verificables y recuperables.
+- Los documentos emitidos conservarán snapshots de datos y reglas utilizados.
+- La restauración debe recuperar una base coherente y no ejecutar de nuevo operaciones ya confirmadas.
+- La integración externa se hará mediante adaptadores opcionales y contratos explícitos, nunca mediante dependencia de Puter.
+
+### 7N.7. Criterios y decisiones pendientes
+- Definir contratos y eventos por dominio.
+- Seleccionar límites de transacción y estrategia de coordinación local.
+- Determinar cuándo usar reverso, compensación o reapertura.
+- Definir estados comunes y estados propios de cada módulo.
+- Establecer versionado, migraciones y compatibilidad de respaldos.
+- Diseñar pruebas de idempotencia, concurrencia, cierre inesperado y reconstrucción de proyecciones.
+
+## 7O. Catálogo de Políticas y Reglas de Negocio Configurables
+
+**Estado: marco propuesto; decisiones contables, fiscales y operativas requieren validación y aprobación.** Las políticas deben ser explícitas, versionadas y aplicables por entidad, período y tipo de operación.
+
+### 7O.1. Políticas contables
+- Método contable y reglas de reconocimiento de ingresos y gastos.
+- Plan de cuentas, cuentas por defecto y reglas de contabilización por operación.
+- Tratamiento de anticipos, descuentos, notas de crédito, diferencias, provisiones y castigos.
+- Métodos de valoración de inventario, costo de ventas, mercancía en tránsito y recepción pendiente de factura.
+- Umbrales, métodos y calendarios de depreciación de activos.
+- Tratamiento de activos biológicos, producción en proceso, subproductos y mermas cuando aplique.
+- Cierres, ajustes, reaperturas y fechas de bloqueo.
+
+### 7O.2. Políticas fiscales y legales
+- Jurisdicción, tributos, tasas, bases, exenciones, créditos, retenciones y obligaciones.
+- Numeración, documentos válidos, conservación, firma y evidencia.
+- Reglas laborales, jornada, horas extra, vacaciones, deducciones y nóminas.
+- Tratamiento de moneda extranjera, tipos de cambio y diferencias.
+- Ninguna política se considerará legalmente válida por estar configurable; debe verificarse con la normativa aplicable y especialistas.
+
+### 7O.3. Políticas comerciales y operativas
+- Precios, descuentos, promociones, límites de crédito y autorizaciones.
+- Reservas, stock de seguridad, cantidades mínimas, sustituciones y existencias negativas.
+- Recepciones, tolerancias, cuarentena, inspecciones, devoluciones y garantías.
+- Planificación de producción, fórmulas, rendimiento, mermas y calidad.
+- Asignación de costos, centros, presupuestos, comisiones y distribución.
+- Aprobaciones por importe, tipo de operación, entidad, sucursal y rol.
+
+### 7O.4. Fechas, monedas y precisión
+- Diferenciar fecha del hecho, fecha de documento, fecha de registro, fecha contable, vencimiento y fecha valor.
+- Mantener moneda original y moneda funcional; registrar tasa, fecha, fuente, sentido y método de conversión.
+- Definir escala y redondeo por cantidad, precio, tasa, impuesto, costo, importe y total.
+- No imponer dos decimales globales; el diseño base permite precisión decimal y hasta cinco decimales cuando aplique.
+- Documentar diferencias de redondeo y evitar repartirlas arbitrariamente.
+
+### 7O.5. Configuración y versionado
+- Las políticas tendrán propietario, ámbito, fecha de vigencia, versión, aprobación y motivo.
+- Una modificación futura no reescribe documentos ni períodos cerrados.
+- La vista previa debe mostrar efectos antes de activar cambios sensibles.
+- Deben existir valores predeterminados seguros para una empresa pequeña, sin impedir configuración avanzada.
+- Las reglas se probarán con ejemplos y casos límite antes de su uso.
+
+### 7O.6. Decisiones pendientes
+- Definir jurisdicción inicial y marcos contables/fiscales aplicables.
+- Elegir métodos de inventario y depreciación.
+- Definir reglas de ingresos, impuestos, moneda y cierres.
+- Establecer límites, tolerancias y niveles de autorización.
+- Determinar qué reglas serán globales y cuáles configurables por entidad.
+- Crear una matriz de reglas, ejemplos, casos límite y responsables de validación.
+
+## 7P. Diseño de Experiencia de Usuario y Navegación Global
+
+**Estado: dirección visual definida; arquitectura de navegación, pantallas y patrones funcionales pendientes de diseño y validación.**
+
+### 7P.1. Principios de experiencia
+- Material You / Material 3 como base visual.
+- Tabler Icons como sistema de iconografía.
+- Interfaces compactas, legibles, accesibles y fluidas.
+- Priorizar el uso con una mano, pantallas pequeñas y recursos limitados.
+- Evitar animaciones, gráficos y cargas innecesarias.
+- Mantener coherencia entre módulos sin forzar que todos tengan formularios idénticos cuando el proceso sea diferente.
+
+### 7P.2. Estructura global propuesta
+- Inicio como centro de operaciones, no como lista interminable de accesos.
+- Catálogo de módulos agrupado por áreas funcionales, con búsqueda, favoritos y accesos recientes.
+- Navegación escalable sin depender de una barra inferior con pocos espacios.
+- Contexto visible de entidad, sucursal, período y usuario cuando afecten la operación.
+- Accesos rápidos configurables según permisos y frecuencia de uso.
+- Bandeja de tareas, aprobaciones, vencimientos y alertas enlazada a registros de origen.
+
+### 7P.3. Patrones de consulta y captura
+- Listados compactos con búsqueda, filtros, orden, agrupación, selección múltiple y acciones por contexto.
+- Formularios por secciones, validación inmediata y mensajes comprensibles.
+- Selectores compartidos de terceros, productos, unidades, cuentas, almacenes, fechas y dimensiones.
+- Edición de líneas y totales con precisión visible, sin ocultar reglas de redondeo.
+- Estados de borrador, pendiente, confirmado, contabilizado, anulado y recuperable claramente diferenciados.
+- Confirmación explícita para operaciones irreversibles, aprobaciones, envíos externos y cambios críticos.
+
+### 7P.4. Navegación transversal
+- Desde una factura, acceder a pedido, entrega, cobros, devoluciones, cliente y asientos relacionados.
+- Desde un producto, consultar stock, lotes, movimientos, compras, ventas y costos.
+- Desde un tercero, consultar documentos, saldos, comunicaciones y contratos autorizados.
+- Desde una operación, mostrar todos sus efectos coordinados y su estado de integridad.
+- Mantener filtros y contexto sin perder al usuario al entrar y regresar de registros relacionados.
+
+### 7P.5. Estado offline y errores
+- Mostrar claramente si la base local está disponible, si existen operaciones pendientes de confirmar y si hay errores recuperables.
+- No presentar una operación como finalizada hasta que sus efectos locales esenciales estén confirmados.
+- Distinguir error de validación, falta de permiso, conflicto, indisponibilidad y fallo de almacenamiento.
+- Ofrecer recuperación guiada y conservar el trabajo no confirmado.
+- No mostrar indicadores de sincronización remota si la operación es completamente local.
+
+### 7P.6. Accesibilidad y rendimiento
+- Contraste, escalado de texto, navegación por teclado donde corresponda, etiquetas accesibles y objetivos táctiles adecuados.
+- Evitar tablas excesivamente anchas; permitir vistas adaptadas y detalle progresivo.
+- Cargar bajo demanda pantallas, reportes pesados y documentos.
+- Paginar o virtualizar listas extensas y calcular informes sin bloquear la interfaz.
+- Probar el consumo de memoria y fluidez en el Redmi A2 Plus de referencia.
+
+### 7P.7. Decisiones pendientes
+- Definir mapa de navegación, categorías y menú global.
+- Diseñar inicio, catálogo de módulos, buscador global y bandeja de pendientes.
+- Establecer patrones para listas, formularios, documentos, dashboards y flujos largos.
+- Definir selector de entidad/sucursal/período y persistencia de contexto.
+- Validar con prototipos y pruebas de usabilidad en pantallas pequeñas.
+- Determinar qué componentes se compartirán y cuáles serán especializados.
+
+## 7Q. Plan de Implementación por Dependencias y Entregas
+
+**Estado: secuencia propuesta; alcance de versiones y fechas no aprobados.** La implementación debe seguir dependencias funcionales, no la cantidad de módulos ni el orden de aparición en el mapa.
+
+### 7Q.1. Etapa 0: Fundación y preparación
+- Consolidar la PR de fundación Android y sus verificaciones.
+- Revisar dependencias, licencias, arquitectura, compatibilidad ARM32 y rendimiento.
+- Definir convenciones de código, módulos, pruebas, documentación y CI.
+- No iniciar pantallas empresariales hasta cerrar el modelo funcional mínimo.
+
+### 7Q.2. Etapa 1: Núcleo común
+- Identidades y datos maestros mínimos.
+- Entidad legal inicial y configuración de período/moneda.
+- Contratos de dominio, operaciones, estados e idempotencia.
+- Persistencia local cifrada, migraciones, auditoría y backup.
+- Sistema de permisos y aprobaciones básicas.
+- Diseño visual y navegación base.
+
+### 7Q.3. Etapa 2: Núcleo contable
+- Plan de cuentas, períodos, comprobantes, asientos y apuntes.
+- Libro mayor, balances, diario, balance de comprobación y resultados.
+- Reglas de contabilización y validaciones de partida doble.
+- Cierres, ajustes, reversos y reportes básicos.
+
+### 7Q.4. Etapa 3: Operaciones financieras esenciales
+- Terceros, facturación y documentos de venta.
+- Cuentas por cobrar y cobros.
+- Caja, bancos y conciliación.
+- Compras, proveedores, cuentas por pagar y pagos.
+- Inventario básico y movimientos coordinados.
+- Pruebas integrales de venta, cobro, compra, recepción, pago y devolución.
+
+### 7Q.5. Etapa 4: Gestión empresarial ampliada
+- Gastos, activos fijos, costos y presupuestos.
+- Impuestos según jurisdicción inicial validada.
+- CRM, contratos, documentos y servicios según prioridad.
+- Sucursales, centros y dimensiones organizativas según necesidad confirmada.
+
+### 7Q.6. Etapa 5: Operaciones especializadas
+- Producción, calidad, logística avanzada, mantenimiento, proyectos, personal y nóminas.
+- Planificación de demanda, automatización, gestión de riesgos y suministros.
+- Agricultura/agroindustria u otras verticales solo si se aprueban.
+- Cada capacidad se integra con datos y operaciones existentes, no mediante un sub-sistema aislado.
+
+### 7Q.7. Etapa 6: Consolidación y ampliación
+- Informes transversales, migración de datos, restauración y rendimiento.
+- Pruebas de volumen, seguridad, permisos y recuperación.
+- Validación prolongada en dispositivo real.
+- Publicación de versiones Android.
+- Evaluación de Windows cuando Android esté consolidado.
+
+### 7Q.8. Criterios para avanzar entre etapas
+- Dependencias funcionales satisfechas.
+- CI y pruebas automáticas verdes.
+- Criterios de aceptación cumplidos.
+- Integridad de datos, backup y restauración verificados.
+- Rendimiento aceptable en dispositivo de referencia.
+- Documentación y migración actualizadas.
+- No fusionar PRs ni publicar versiones sin autorización del usuario.
+
+## 7R. Estrategia de Pruebas, Calidad y Aceptación
+
+**Estado: estrategia propuesta; catálogo de casos y umbrales cuantitativos pendientes.** La calidad se medirá por la corrección de los procesos completos, no solo por compilación o apertura de pantallas.
+
+### 7R.1. Pruebas por niveles
+- Unitarias para cálculos, validaciones, estados, impuestos, cantidades, conversiones y reglas.
+- Integración para persistencia, transacciones, relaciones, migraciones y contratos entre módulos.
+- Pruebas de flujo completo desde documento de origen hasta inventario, tesorería y contabilidad.
+- Pruebas de interfaz para formularios, navegación, accesibilidad y estados.
+- Pruebas de regresión para errores corregidos y funciones existentes.
+- Pruebas de migración y restauración con versiones antiguas y nuevas.
+
+### 7R.2. Integridad financiera y operativa
+- Toda póliza contable debe cuadrar según reglas de partida doble.
+- Saldos por cobrar/pagar deben reconstruirse desde documentos y aplicaciones.
+- Existencias deben coincidir con movimientos, reservas, lotes y ubicaciones.
+- Caja/bancos deben reconciliarse con movimientos y extractos.
+- Subregistros de activos, impuestos, nóminas y costos deben reconciliarse con sus cuentas.
+- Ningún flujo puede duplicar efectos al reintentar o reabrir una operación.
+
+### 7R.3. Fallos, concurrencia y recuperación
+- Simular cierre forzado durante cada etapa de una operación multi-módulo.
+- Simular falta de espacio, base bloqueada, escritura fallida y migración interrumpida.
+- Ejecutar acciones repetidas, simultáneas y fuera de orden.
+- Probar restauración, claves incorrectas, archivo dañado y versiones incompatibles.
+- Verificar que las operaciones pendientes se recuperen o queden en estado de error explícito.
+- Comprobar que reversos y compensaciones no borren el historial.
+
+### 7R.4. Seguridad y privacidad
+- Pruebas negativas de permisos por entidad, sucursal, caja, almacén y función.
+- Acceso a archivos cifrados, backups y exportaciones.
+- Protección frente a importaciones maliciosas, rutas inválidas, fórmulas ejecutables y adjuntos no permitidos.
+- No revelar información personal o financiera en notificaciones o registros no autorizados.
+- Auditoría de acciones críticas y separación de funciones.
+
+### 7R.5. Rendimiento y compatibilidad
+- Probar en Android 13 ARM32, 3 GB RAM y almacenamiento de referencia.
+- Medir arranque, navegación, consultas, edición, reportes, importación, exportación y restauración.
+- Probar bases pequeñas, medianas y grandes; no basarse solo en datos de demostración.
+- Medir memoria, bloqueos, ANR, consumo de batería y tamaño del APK.
+- Probar offline prolongado y reanudación de operaciones locales.
+
+### 7R.6. Aceptación y publicación
+- Cada flujo tendrá precondiciones, pasos, resultados esperados y datos de prueba.
+- Las pruebas manuales en dispositivo complementarán CI; no se considerarán realizadas si no se ejecutaron.
+- Una versión no se publicará con fallos críticos abiertos o migraciones sin verificar.
+- Mantener changelog, notas de versión, manuales y compatibilidad documentada.
+- Preparar instalación, actualización, recuperación y soporte de usuario.
+
+### 7R.7. Decisiones pendientes
+- Definir cobertura mínima de pruebas por dominio.
+- Establecer umbrales de rendimiento y tamaño.
+- Preparar datos de prueba realistas sin información privada.
+- Determinar matriz de dispositivos Android y versiones.
+- Definir criterios de bloqueo de publicación y tratamiento de incidencias.
 
 
 ## 14. Mantenimiento del documento
