@@ -1873,6 +1873,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
 | Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
 | Mantenimiento de activos y equipos | Solicitudes, inspecciones, planes preventivos, averías, órdenes de trabajo, repuestos, costos y ciclo de vida | Propuesta de estudio; alcance y prioridad pendientes |
+| Gestión de calidad y control de procesos | Inspecciones, criterios de aceptación, no conformidades, acciones correctivas, trazabilidad y mejora continua | Propuesta de estudio; alcance y prioridad pendientes |
 | Gestión de Proyectos y Contratos | Proyectos, fases, tareas, hitos, entregables, presupuestos, recursos, contratos, obligaciones, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
 | Gestión de proyectos y contratos | Proyectos, fases, hitos, contratos, recursos, presupuestos, compromisos, avances, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
 
@@ -2991,6 +2992,381 @@ Cada efecto debe conservar su identificador de origen y una referencia al proyec
 - Indicadores de avance, desempeño, rentabilidad y control de cartera.
 - Requisitos de trabajo offline, concurrencia, restauración y auditoría.
 - Qué funciones avanzadas —valor ganado, planificación de cartera, simulación de escenarios y análisis predictivo— quedan fuera del alcance inicial.
+
+
+
+## 6P. Diseño integrado de Gestión de Calidad y Control de Procesos
+
+**Estado: propuesta de diseño; alcance, prioridad y profundidad funcional pendientes de análisis.** Esta sección estudia un sistema transversal de calidad aplicable a materiales, productos, procesos, servicios, equipos y entregas. No aprueba por sí sola un módulo especializado para la primera versión. Las funciones básicas podrán formar parte de los módulos operativos y un espacio común de calidad se justificará cuando la complejidad y el volumen lo requieran.
+
+El objetivo es prevenir defectos, verificar requisitos, documentar evidencias, controlar no conformidades y asegurar que las acciones adoptadas sean eficaces. La calidad no debe limitarse a una inspección final: debe acompañar las operaciones desde la planificación y recepción hasta la producción, almacenamiento, mantenimiento y entrega.
+
+### 6P.1. Conceptos y límites funcionales
+
+Se deberán diferenciar los siguientes conceptos:
+
+1. **Calidad:** grado en que un producto, servicio o proceso cumple requisitos definidos y satisface el uso previsto.
+2. **Requisito o criterio de aceptación:** condición verificable que debe cumplirse, con su método de evaluación, tolerancia y evidencia necesaria.
+3. **Plan de calidad:** conjunto organizado de controles, responsables, frecuencias, criterios, registros y respuestas previstos para un proceso, producto o proyecto.
+4. **Inspección:** actividad de comprobación en un momento o etapa determinada.
+5. **Ensayo o medición:** procedimiento para obtener un resultado cuantitativo o cualitativo mediante un método definido.
+6. **Muestra:** unidad o conjunto de unidades seleccionadas para evaluar un lote, proceso o población.
+7. **Lote de inspección:** conjunto identificado de material o productos sometidos a una misma evaluación.
+8. **Defecto:** incumplimiento identificado en una característica o requisito.
+9. **No conformidad:** incumplimiento documentado de un requisito aplicable. Puede afectar un producto, servicio, proceso, documento o sistema.
+10. **Incidencia:** evento o problema operativo que requiere atención; no toda incidencia constituye una no conformidad formal.
+11. **Contención:** medida inmediata para impedir que un material, producto o servicio posiblemente no conforme avance o se utilice indebidamente.
+12. **Corrección:** acción que elimina un incumplimiento detectado en un caso concreto.
+13. **Acción correctiva:** acción destinada a eliminar la causa de una no conformidad y prevenir su repetición.
+14. **Acción preventiva o de mejora:** medida que reduce un riesgo o mejora un proceso antes de que aparezca una no conformidad.
+15. **Liberación:** autorización documentada para utilizar, trasladar, continuar procesando o entregar algo que ha superado los controles aplicables.
+16. **Trazabilidad:** capacidad de reconstruir el origen, los movimientos, transformaciones, controles, resultados y destino de un elemento.
+
+Una inspección no equivale a una aprobación automática. Un resultado pendiente, una muestra insuficiente o una medición sin instrumento válido no deberán presentarse como conformidad.
+
+### 6P.2. Alcance de calidad y objetos controlados
+
+El modelo debe poder aplicarse a:
+
+- Materias primas, materiales auxiliares, envases y suministros recibidos.
+- Productos terminados, semielaborados, subproductos y lotes de producción.
+- Operaciones, etapas y parámetros de procesos productivos.
+- Servicios prestados y trabajos ejecutados por personal propio o terceros.
+- Equipos, instrumentos de medición, instalaciones y condiciones ambientales.
+- Almacenes, condiciones de conservación, manipulación y transporte.
+- Documentos, registros, procedimientos y entregables de proyectos o contratos.
+- Productos devueltos, reclamaciones, garantías y servicios posventa.
+
+El objeto controlado conservará su identidad en el módulo propietario. Calidad registrará controles, resultados, decisiones y referencias, sin convertirse en un segundo inventario, catálogo de productos, registro de activos, expediente de mantenimiento o sistema de facturación.
+
+### 6P.3. Requisitos, especificaciones y planes de control
+
+Se estudiará un catálogo versionado de requisitos y especificaciones por producto, familia, proveedor, proceso, cliente, contrato o tipo de servicio.
+
+Cada criterio podrá definir:
+
+- Característica a comprobar y descripción.
+- Unidad de medida, formato y precisión requerida.
+- Valor nominal, límites inferior y superior, tolerancias o lista de respuestas válidas.
+- Método, procedimiento e instrumento de evaluación.
+- Frecuencia y etapa de control.
+- Tamaño de muestra y regla de selección, cuando aplique.
+- Responsable y nivel de autorización.
+- Evidencia requerida y condiciones de aceptación.
+- Respuesta prevista ante resultado fuera de criterio.
+
+Los planes de control podrán organizar controles de recepción, proceso, producto terminado, despacho, mantenimiento o servicio. Deberán conservar versión, vigencia, aprobación y alcance.
+
+Un cambio de especificación no debe alterar retroactivamente el criterio aplicado a un lote o una inspección anterior. Cada resultado conservará la versión de la regla utilizada.
+
+### 6P.4. Inspecciones, listas de comprobación y ensayos
+
+Las inspecciones podrán ser programadas, por evento, por recepción, por etapa de producción, por muestreo, por reclamación o por solicitud extraordinaria.
+
+Los formularios configurables podrán incluir:
+
+- Secciones y preguntas.
+- Conforme/no conforme, sí/no y opciones múltiples.
+- Valores numéricos, rangos, tolerancias y unidades.
+- Lecturas de instrumentos y condiciones de medición.
+- Texto, observaciones y motivos.
+- Fotografías, documentos y archivos adjuntos.
+- Fecha, hora, ubicación, responsable y firma.
+- Resultado automático y decisión de revisión.
+
+Se deberá distinguir entre una respuesta informativa y una respuesta que determina conformidad. Las preguntas obligatorias, los rangos inválidos y las evidencias requeridas se validarán antes de finalizar.
+
+Los formularios podrán reutilizarse mediante plantillas, pero las inspecciones realizadas conservarán una instantánea de los criterios vigentes. Editar una plantilla no modificará controles históricos.
+
+Las mediciones podrán conservar resultado original, unidad, método, instrumento, calibración aplicable, fecha, responsable y observaciones. Los datos corregidos deberán mantener el valor anterior y la justificación.
+
+### 6P.5. Muestreo, lotes y planes de aceptación
+
+Para controles por lotes se estudiará la selección de muestras y la decisión sobre el conjunto inspeccionado.
+
+Se contemplan:
+
+- Identificación de lote, cantidad total y cantidad inspeccionada.
+- Tamaño de muestra y método de selección.
+- Número y tipo de defectos encontrados.
+- Clasificación por gravedad o impacto.
+- Criterios de aceptación, rechazo o inspección adicional.
+- Muestreo aleatorio, por etapas o dirigido, según la naturaleza del proceso.
+- Reinspección y ampliación de muestra con motivo documentado.
+
+Los planes estadísticos de muestreo, niveles de inspección y límites de calidad aceptable deberán ser configurables y sustentados en la norma o política que corresponda. No se impondrá un plan universal sin conocer el sector y los requisitos aplicables.
+
+Una muestra aprobada no debe confundirse con la inspección individual de todas las unidades. La decisión sobre el lote conservará el método utilizado y sus limitaciones.
+
+### 6P.6. Control de recepción y evaluación de proveedores
+
+La recepción podrá activar controles según producto, proveedor, criticidad, historial, contrato y especificación vigente.
+
+El flujo propuesto será:
+
+1. Identificar la recepción y su documento de origen.
+2. Registrar cantidad recibida y lotes o números de serie disponibles.
+3. Determinar los controles exigidos.
+4. Registrar muestras, mediciones, documentos y evidencias.
+5. Clasificar resultados y no conformidades.
+6. Asignar estado de aceptación, aceptación condicionada, cuarentena o rechazo.
+7. Autorizar la liberación o registrar la devolución y otras disposiciones.
+8. Relacionar resultados con proveedor, orden, factura y lote de inventario.
+
+El material pendiente de inspección no deberá confundirse con existencias disponibles para consumo o venta. Las reglas de cuarentena, ubicación restringida y disponibilidad deben residir coordinadamente con Inventario.
+
+La evaluación de proveedores podrá considerar calidad de entregas, defectos, rechazos, puntualidad, respuesta a reclamaciones y cumplimiento documental. Los indicadores deberán tomar en cuenta volúmenes y períodos para evitar comparaciones engañosas.
+
+La no conformidad del proveedor podrá generar reclamación, reposición, devolución, nota de crédito o acción correctiva, pero cada efecto se registrará en el módulo correspondiente.
+
+### 6P.7. Control durante la producción y los procesos
+
+Los controles de proceso deberán vincularse a órdenes de producción, fórmulas, rutas, etapas, equipos, turnos y lotes.
+
+Se estudiará:
+
+- Parámetros de proceso y rangos permitidos.
+- Inspecciones iniciales, durante el proceso y finales.
+- Registro de temperaturas, tiempos, cantidades, humedad, presión u otras variables pertinentes.
+- Verificación de equipos e instrumentos utilizados.
+- Control de materiales y componentes incorporados.
+- Identificación de productos en proceso y lotes afectados.
+- Rechazos, reprocesos, desperdicios y mermas.
+- Aprobación para continuar a la siguiente etapa.
+- Trazabilidad de operario, equipo, fecha, turno y condiciones.
+
+Un resultado fuera de criterio podrá detener una etapa o poner en retención el lote según la política aplicable. La liberación deberá estar autorizada y documentada.
+
+Los controles no deben duplicar las capturas de producción. Si una medición ya pertenece a una operación productiva, calidad la referenciará o validará, conservando la fuente original.
+
+### 6P.8. No conformidades, defectos y reclamaciones
+
+Cada no conformidad tendrá un registro identificable y relacionado con el origen:
+
+- Recepción, proveedor o compra.
+- Producto, lote, serie o ubicación.
+- Orden y etapa de producción.
+- Inspección, ensayo o instrumento.
+- Servicio, visita o trabajo.
+- Cliente, devolución, garantía o reclamación.
+- Documento, contrato, proyecto o proceso interno.
+
+Datos a considerar:
+
+- Descripción objetiva y requisito incumplido.
+- Fecha de detección y fecha del hecho, si son distintas.
+- Responsable, área y origen.
+- Clasificación de gravedad, alcance y prioridad.
+- Cantidad afectada y unidades de medida.
+- Riesgo para seguridad, uso, cumplimiento o cliente.
+- Evidencias, fotografías y resultados.
+- Contención inmediata y responsable.
+- Disposición propuesta y aprobaciones.
+- Análisis de causa y acciones.
+- Verificación de eficacia y cierre.
+
+Los estados podrán incluir detectada, en evaluación, contenida, en investigación, con acción pendiente, en verificación, cerrada, reabierta o aceptada bajo concesión autorizada.
+
+Se deberá distinguir una corrección local de una acción correctiva que trate la causa. Cerrar un registro no deberá borrar su historial ni liberar automáticamente otros lotes o documentos relacionados.
+
+### 6P.9. Contención, cuarentena y disposición del material
+
+Ante un resultado no conforme se estudiarán medidas como:
+
+- Bloqueo preventivo de disponibilidad.
+- Traslado a ubicación de cuarentena.
+- Identificación física y documental.
+- Suspensión de consumo, transformación, despacho o entrega.
+- Evaluación de otros lotes o productos potencialmente afectados.
+- Devolución al proveedor.
+- Reprocesamiento o reparación.
+- Reclasificación o uso alternativo autorizado.
+- Destrucción, descarte o baja.
+- Aceptación excepcional bajo concesión documentada.
+
+La disposición deberá indicar cantidad, alcance, autoridad, motivo y evidencia. Cuando una parte del lote sea conforme y otra no, se conservarán cantidades separadas y trazables.
+
+La cuarentena de calidad y el bloqueo por inventario no deben ser dos saldos independientes. El estado de disponibilidad se coordinará con Inventario y las operaciones de salida deberán respetarlo.
+
+### 6P.10. Acciones correctivas, preventivas y mejora continua
+
+Las acciones podrán originarse en no conformidades, auditorías, reclamaciones, indicadores, análisis de riesgos o propuestas de mejora.
+
+El flujo podrá incluir:
+
+1. Definición del problema y alcance.
+2. Contención inmediata.
+3. Análisis de causas.
+4. Identificación de causa raíz y factores contribuyentes.
+5. Plan de acción con responsables, recursos y fechas.
+6. Aprobación y ejecución.
+7. Evidencias de implementación.
+8. Verificación de resultados.
+9. Evaluación de recurrencia y eficacia.
+10. Cierre o reapertura.
+
+Se estudiarán métodos de análisis como los cinco porqués, diagrama causa-efecto y análisis de modos y efectos de fallo. Serán herramientas de apoyo, no sustitutos de la evidencia.
+
+Una acción podrá generar tareas, mantenimiento, capacitación, cambio de especificación, modificación de proceso, reclamación a proveedor o ajuste documental. Cada resultado se registrará en su módulo propietario.
+
+Las acciones vencidas, ineficaces o repetidas deberán escalarse. La misma causa recurrente podrá relacionar varias no conformidades sin fusionar ni borrar sus expedientes.
+
+### 6P.11. Equipos de medición, calibración y validez de resultados
+
+Los instrumentos de medición deberán relacionarse con Activos y Mantenimiento cuando corresponda.
+
+Se estudiará el registro de:
+
+- Identificación, tipo, fabricante y número de serie.
+- Rango, resolución y precisión.
+- Ubicación y responsable.
+- Estado de uso y criticidad.
+- Certificados de calibración o verificación.
+- Fecha de calibración, vencimiento e intervalo.
+- Resultados, desviaciones y ajustes.
+- Mantenimiento, reparación y sustitución.
+- Restricciones o retirada de uso.
+
+Un instrumento vencido, dañado o fuera de tolerancia podrá quedar bloqueado para controles que requieran validez metrológica.
+
+Si se descubre que un instrumento estaba fuera de tolerancia, deberá poder identificarse qué inspecciones, lotes y decisiones pudieron verse afectados durante el período correspondiente. La reevaluación de resultados deberá quedar documentada.
+
+### 6P.12. Auditorías, procedimientos y documentación controlada
+
+Se podrán gestionar auditorías internas, externas, de proveedores, de procesos o de sistemas, con alcance, criterios, equipo auditor, calendario, hallazgos y seguimiento.
+
+Los procedimientos, instrucciones, especificaciones y formularios deberán tener versiones, responsables, aprobaciones, fechas de vigencia y estado de publicación.
+
+Se contemplan:
+
+- Plan y programa de auditoría.
+- Listas de verificación.
+- Evidencias y registros.
+- Hallazgos y clasificación.
+- No conformidades y observaciones.
+- Acciones y responsables.
+- Informes, aprobaciones y cierre.
+- Historial de auditorías y recurrencias.
+
+Los documentos obsoletos no deberán presentarse como vigentes para nuevas operaciones. Los registros históricos conservarán la versión aplicada cuando se ejecutó el control.
+
+No se presumirá certificación o conformidad con una norma por disponer de listas de comprobación. Las normas, requisitos legales y acreditaciones deberán identificarse y verificarse según la jurisdicción y el sector.
+
+### 6P.13. Indicadores, tendencias y reportes
+
+Los indicadores deberán permitir analizar la calidad por período, producto, lote, proveedor, proceso, instalación, equipo, cliente y responsable, siempre que los datos tengan base comparable.
+
+Se estudiarán, entre otros:
+
+- Porcentaje de lotes aceptados y rechazados.
+- Tasa de defectos y unidades no conformes.
+- Rendimiento a la primera pasada.
+- Reprocesos, desperdicio y costo de mala calidad.
+- No conformidades abiertas, vencidas y recurrentes.
+- Tiempo medio de resolución.
+- Eficacia de acciones correctivas.
+- Cumplimiento de inspecciones programadas.
+- Calidad de proveedores.
+- Reclamaciones, devoluciones y garantías.
+- Tendencias de parámetros de proceso.
+- Instrumentos con calibración próxima o vencida.
+
+Los denominadores, períodos y reglas de cálculo deberán ser explícitos. Un porcentaje de rechazo sin indicar cantidad inspeccionada puede inducir a conclusiones incorrectas.
+
+Los reportes deberán poder reconstruirse a una fecha de corte y distinguir datos confirmados, pendientes y estimados.
+
+### 6P.14. Integración transversal con los módulos
+
+- **Compras y Proveedores:** criterios de recepción, evaluación de proveedores, reclamaciones, reposiciones y devoluciones.
+- **Inventario y Almacenes:** lotes, series, cuarentena, liberación, ubicación restringida, vencimientos, movimientos y disponibilidad.
+- **Producción:** planes de control, parámetros, muestras, resultados por etapa, genealogía, reprocesos y liberación de producto.
+- **Ventas y Facturación:** requisitos de clientes, aceptación de entregas, reclamaciones, devoluciones, garantías y evidencias de servicio.
+- **Mantenimiento y Activos:** inspecciones de equipos, calibración, instrumentos, averías, disponibilidad y órdenes de trabajo.
+- **Personal y Nóminas:** competencias, formación, autorizaciones, asignación de inspectores y registros de capacitación.
+- **Proyectos y Contratos:** criterios contractuales, entregables, certificaciones, inspecciones de obra, aceptación y obligaciones.
+- **Logística:** conservación, transporte, condiciones de almacenamiento y pruebas de entrega.
+- **Contabilidad y Costos:** costo de inspección, reproceso, desperdicio, devolución, garantía, reclamación y costo de mala calidad.
+- **Caja, Bancos y Cuentas por Cobrar/Pagar:** efectos económicos derivados de créditos, devoluciones, penalizaciones, reembolsos y pagos.
+- **Auditoría y Cierres:** historial de controles, autorizaciones, liberaciones, ajustes y conciliación de efectos.
+
+Una no conformidad podrá bloquear una operación o iniciar una acción en otro módulo, pero deberá existir una relación explícita entre registros y una sola fuente de verdad para cada hecho.
+
+### 6P.15. Hallazgos de la auditoría de Everything
+
+**Fleet: inspecciones y mantenimiento**
+- Dispone de un constructor de formularios con respuestas conforme/no conforme, selección múltiple, rangos numéricos, lecturas de medidores, texto, fecha, fotos, firma y secciones.
+- Permite asignar formularios a vehículos y programar inspecciones periódicas.
+- La ejecución móvil facilita respuestas rápidas, avance, notas y fotografías ante fallos.
+- Al enviar una inspección puede abrir una incidencia por cada elemento fallido, conservando referencias al formulario, elemento y envío.
+- La incidencia puede resolverse mediante servicio, orden de trabajo o nota. La edición de un servicio puede reabrir incidencias si se elimina la relación que las resolvía.
+- Los informes permiten analizar elementos con más fallos y cumplimiento de inspecciones.
+- Sus límites: está orientado a vehículos y equipos, no a calidad industrial de productos, recepción de materias primas, procesos de fabricación o planes de muestreo. El modelo es independiente y depende de Puter.
+
+**Property Management: inspecciones de propiedades**
+- Registra inspecciones programadas y completadas por propiedad, unidad y tipo.
+- Evalúa condiciones por áreas, conserva notas y fotografías y permite comparar con la inspección anterior.
+- Los hallazgos pueden originar órdenes de trabajo de reparación.
+- Sus límites: se centra en el estado físico de inmuebles; no ofrece especificaciones de producto, muestreo industrial, trazabilidad de lotes ni gestión general de no conformidades.
+
+**Inventory: lotes, vencimientos y conteos**
+- Mantiene cantidades por lote y ubicación, aplica FEFO para consumir lotes con vencimiento próximo y alerta sobre productos vencidos o próximos a vencer.
+- Los conteos físicos se organizan en sesiones reanudables, congelan cantidades esperadas, distinguen no contado de cero y conservan diferencias y resúmenes históricos.
+- Sus límites: el modelo de lote es deliberadamente ligero; no conserva por sí mismo número de lote del proveedor, costo por lote ni genealogía completa. Los conteos detectan diferencias de existencias, pero no sustituyen una inspección de calidad ni una disposición de no conformidad.
+
+**Projects: listas y seguimiento de tareas**
+- Ofrece tareas, hitos, asignaciones, listas de comprobación, comentarios, adjuntos, historial y plantillas.
+- Puede inspirar la ejecución y seguimiento de acciones correctivas.
+- Sus listas de comprobación son pasos de tareas, no un sistema de criterios de aceptación, evidencias, resultados medidos y decisiones de liberación.
+
+**Field Service**
+- Registra tareas, visitas, materiales, tiempos, gastos, adjuntos y ejecución de trabajos.
+- Puede aportar evidencia sobre calidad de servicios y trabajos realizados.
+- No constituye un sistema formal de calidad, ensayos, muestreo o acciones correctivas.
+
+**Conclusión de la auditoría:** Everything ofrece componentes sólidos para inspecciones de equipos, formularios, incidencias, conteos, lotes y listas de trabajo, pero no un sistema transversal de calidad industrial. La oportunidad de ContaMovil ++ consiste en conectar esos patrones con recepción, producción, inventario, mantenimiento, contratos, costos y contabilidad mediante un núcleo común, sin reproducir aplicaciones aisladas ni sus dependencias de nube.
+
+### 6P.16. Criterios de diseño para ContaMovil ++
+
+1. Mantener identidades únicas para planes, especificaciones, versiones, inspecciones, ensayos, muestras, resultados, defectos, no conformidades y acciones.
+2. Conservar la versión de criterios aplicada a cada control y no modificar resultados históricos al cambiar una plantilla.
+3. Diferenciar resultado pendiente, conforme, no conforme, no aplicable y no evaluado.
+4. No interpretar ausencia de datos como aprobación.
+5. Exigir método, unidad, instrumento y evidencia cuando el criterio lo requiera.
+6. Mantener trazabilidad desde proveedor y recepción hasta lote, transformación, producto terminado y destino.
+7. Coordinar cuarentena y liberación con el estado real de disponibilidad de Inventario.
+8. Relacionar cada no conformidad con su origen y alcance, evitando crear copias de la operación original.
+9. Distinguir contención, corrección, disposición, acción correctiva y verificación de eficacia.
+10. Evitar que cerrar una incidencia libere automáticamente material o producto sin autorización.
+11. Mantener historial de modificaciones, mediciones, firmas, decisiones, responsables y autorizaciones.
+12. Permitir inspecciones offline y sincronización segura, con prevención de envíos duplicados.
+13. Coordinar acciones que afecten varios módulos con idempotencia, trazabilidad y recuperación coherente.
+14. Separar el costo de inspección, reproceso, desperdicio, garantía y devolución, sin duplicar costos ni asientos.
+15. Proteger datos de proveedores, clientes, trabajadores, auditorías y documentos según permisos.
+16. Diseñar formularios compactos y rápidos en Android, con controles adecuados para captura móvil, cámara y lectura de códigos.
+17. Mantener indicadores reproducibles, con denominadores, fechas y criterios explícitos.
+18. Empezar por inspecciones, criterios básicos, incidencias y trazabilidad; reservar estadística avanzada, SPC y automatización compleja para etapas posteriores.
+
+### 6P.17. Decisiones pendientes
+
+- Sectores y procesos prioritarios para la primera etapa.
+- Si la calidad se inicia como capacidades compartidas o como módulo visible independiente.
+- Tipos de controles y objetos cubiertos en el alcance inicial.
+- Estructura de especificaciones, unidades, tolerancias y versiones.
+- Formularios, métodos de ensayo y evidencia obligatoria.
+- Reglas de muestreo, tamaño de muestra y aceptación por lote.
+- Estados de cuarentena, bloqueo, aceptación condicionada y liberación.
+- Clasificación de defectos, riesgos y no conformidades.
+- Análisis de causa, aprobaciones y verificación de eficacia.
+- Gestión de proveedores, reclamaciones y costos por mala calidad.
+- Calibración, validez y trazabilidad de instrumentos.
+- Auditorías, procedimientos, normas y requisitos legales aplicables.
+- Integración con lotes, producción, mantenimiento, proyectos y contratos.
+- Indicadores prioritarios y frecuencia de análisis.
+- Permisos, firmas, segregación de funciones y conservación de evidencias.
+- Funcionamiento offline, sincronización, recuperación y respaldo de fotografías.
+- Precisión numérica y reglas de redondeo por tipo de medición.
+- Qué capacidades estadísticas y automatizaciones se reservan para el futuro.
+
 
 ## 14. Mantenimiento del documento
 
