@@ -1873,6 +1873,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
 | Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
 | Mantenimiento de activos y equipos | Solicitudes, inspecciones, planes preventivos, averías, órdenes de trabajo, repuestos, costos y ciclo de vida | Propuesta de estudio; alcance y prioridad pendientes |
+| Gestión de Proyectos y Contratos | Proyectos, fases, tareas, hitos, entregables, presupuestos, recursos, contratos, obligaciones, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
 | Gestión de proyectos y contratos | Proyectos, fases, hitos, contratos, recursos, presupuestos, compromisos, avances, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
 
 
@@ -2753,6 +2754,243 @@ El cierre operativo del proyecto no sustituye el cierre contable del período ni
 - Requisitos de operación concurrente, recuperación, auditoría y cierre.
 - Qué capacidades quedan fuera de la primera etapa para preservar simplicidad y rendimiento.
 
+
+
+## 6O. Diseño integrado de Gestión de Proyectos y Contratos
+
+### 6O.1. Alcance y propósito
+
+La Gestión de Proyectos y Contratos debe permitir planificar, ejecutar, controlar y cerrar iniciativas temporales o compromisos contractuales, relacionando sus dimensiones operativas, documentales, humanas y económicas. No debe limitarse a un tablero de tareas ni convertirse en una contabilidad paralela.
+
+El diseño debe servir para distintos escenarios:
+- Proyectos internos de mejora, organización, investigación o transformación.
+- Proyectos de inversión, construcción, instalación, ampliación y modernización.
+- Proyectos productivos, agrícolas, industriales, logísticos y de servicios.
+- Trabajos ejecutados para clientes, por cuenta propia o mediante terceros.
+- Contratos de clientes, proveedores, servicios, mantenimiento, arrendamiento, empleo, licencias y otros acuerdos.
+- Programas o carteras que agrupan varios proyectos relacionados, cuando esa complejidad esté justificada.
+
+El alcance funcional se estudiará de forma gradual. La existencia de una capacidad en Everything no significa que deba incorporarse automáticamente a la primera versión.
+
+### 6O.2. Entidades que deben mantenerse diferenciadas
+
+1. **Proyecto:** iniciativa con objetivo, alcance, responsable, período, estado y resultado esperado. Puede existir sin contrato y puede relacionarse con varios contratos.
+2. **Programa o cartera:** agrupación de proyectos que comparten objetivos, recursos o prioridades. Es una ampliación avanzada, no un requisito inicial.
+3. **Contrato:** acuerdo formal entre partes, con objeto, alcance pactado, vigencia, condiciones, obligaciones, importes, hitos, anexos y reglas de modificación. Puede cubrir un proyecto, varios proyectos o una prestación recurrente.
+4. **Presupuesto del proyecto:** previsión aprobada de ingresos, costos, recursos y períodos. No equivale al contrato ni a una cuenta contable.
+5. **Centro de costo:** dimensión organizativa para acumular y analizar costos. Puede recibir costos de varios proyectos y un proyecto puede distribuirse entre varios centros.
+6. **Estructura de desglose del trabajo (EDT/WBS):** descomposición del alcance en fases, paquetes de trabajo, actividades y entregables.
+7. **Tarea o actividad:** unidad de trabajo planificable y asignable. No debe confundirse con una orden de trabajo de mantenimiento ni con un movimiento económico.
+8. **Hito:** acontecimiento o resultado verificable en una fecha o condición determinada. Puede habilitar una revisión, certificación, aceptación o facturación.
+9. **Entregable:** resultado que debe producirse y, cuando corresponda, presentarse y ser aceptado por una parte.
+10. **Orden de trabajo:** instrucción operativa para ejecutar un servicio, reparación, fabricación o intervención. Puede pertenecer a un proyecto, pero conserva su propio flujo.
+11. **Documento comercial o financiero:** oferta, pedido, factura, certificación, nota de crédito, obligación, cobro o pago. Mantiene su identidad y su módulo de origen.
+
+Las relaciones deben permitir cardinalidades reales: un contrato puede cubrir varios proyectos; un proyecto puede depender de contratos diferentes; una tarea puede producir varios consumos o entregables; un hito puede relacionarse con una certificación y una factura sin convertirse en ellas.
+
+### 6O.3. Ficha y ciclo de vida del proyecto
+
+Cada proyecto podrá disponer, según su tipo, de:
+- Código interno único, nombre, descripción y objetivo.
+- Tipo, categoría, unidad organizativa y prioridad.
+- Cliente, entidad promotora, propietario, beneficiario y otras partes relacionadas.
+- Responsable, patrocinador, director y equipo participante.
+- Fecha prevista y real de inicio y terminación.
+- Estado de ciclo de vida: propuesta, evaluación, aprobado, planificado, activo, suspendido, en revisión, finalizado, cancelado o cerrado, con transiciones controladas.
+- Alcance, exclusiones, supuestos, restricciones, criterios de éxito y condiciones de aceptación.
+- Ubicación, instalación, finca, unidad productiva, obra o centro relacionado.
+- Moneda de planificación y moneda funcional, cuando corresponda.
+- Documentos, fotografías, planos, especificaciones, actas, comunicaciones y evidencias.
+- Etiquetas, categorías y relaciones con otros proyectos.
+
+La ficha debe conservar versiones de los datos relevantes. Cambiar el responsable, las fechas o el alcance no debe borrar quién tomó la decisión ni los valores anteriores cuando estos afecten el control del proyecto.
+
+### 6O.4. Alcance, fases, actividades y dependencias
+
+- Descomponer el proyecto en fases, paquetes de trabajo, actividades y entregables mediante una EDT configurable.
+- Permitir distintos niveles de detalle según el tamaño del proyecto, sin obligar a usar una estructura compleja en trabajos sencillos.
+- Definir responsables, participantes, fechas, duración estimada, prioridad, esfuerzo, recursos requeridos y criterios de terminación.
+- Relacionar actividades mediante dependencias, por ejemplo inicio-inicio, fin-inicio, fin-fin o restricciones justificadas.
+- Identificar ruta crítica y holguras en proyectos que requieran programación avanzada.
+- Registrar tareas recurrentes solo cuando respondan a una regla operativa real.
+- Diferenciar avance físico, avance temporal, esfuerzo consumido y avance financiero; no calcular un único porcentaje mezclando magnitudes distintas.
+- Permitir reprogramaciones sin perder la fecha y el plan aprobados anteriormente.
+- Mantener tareas, órdenes de trabajo y visitas de servicio enlazadas, sin duplicar sus registros.
+
+### 6O.5. Hitos, entregables, certificaciones y aceptación
+
+- Definir hitos con fecha prevista, responsable, descripción, criterios verificables, estado y evidencias.
+- Relacionar hitos con actividades, fases, entregables y condiciones contractuales.
+- Registrar entregables en preparación, presentados, observados, aprobados, rechazados o sustituidos.
+- Conservar revisiones, comentarios, responsables, fechas de presentación y aceptación.
+- Permitir actas de recepción, conformidad, avance de obra, certificaciones de servicios y aprobaciones parciales.
+- Diferenciar certificación técnica de derecho a facturar, emisión de factura, reconocimiento de ingreso y cobro.
+- Un hito completado no debe generar automáticamente una factura o un asiento si faltan validaciones comerciales, fiscales o contables.
+- Las retenciones, garantías, anticipos y liberaciones se tratarán como condiciones financieras relacionadas con el contrato y los documentos que correspondan.
+
+### 6O.6. Presupuesto, estimaciones y control económico
+
+El presupuesto debe poder estructurarse por fase, paquete de trabajo, actividad, recurso, cuenta, centro de costo, período y moneda, según el nivel requerido.
+
+Debe contemplar:
+- Costos directos e indirectos.
+- Materiales, productos, repuestos y consumibles.
+- Mano de obra interna y externa.
+- Equipos, maquinaria, uso de activos y alquileres.
+- Servicios contratados, transporte, logística, seguros, permisos y otros gastos.
+- Impuestos recuperables y no recuperables, tratados conforme al motor fiscal.
+- Contingencias, reservas y riesgos económicos.
+- Ingresos previstos, precio contratado, margen y rentabilidad esperada, cuando el proyecto sea comercial.
+- Presupuestos iniciales, revisiones, versiones y presupuesto vigente aprobado.
+- Compromisos originados en órdenes de compra, contratos, pedidos y servicios autorizados.
+- Costos reales procedentes de documentos y movimientos registrados en los módulos de origen.
+- Costos pendientes de recibir o facturar, estimaciones y provisiones, claramente separados de los importes contabilizados.
+- Desviaciones por importe, porcentaje, fase, actividad, recurso y período.
+
+El sistema deberá distinguir presupuesto aprobado, presupuesto revisado, comprometido, ejecutado, facturado, pagado y estimado al cierre. Estos conceptos no son intercambiables. El control presupuestario no debe crear movimientos contables por sí mismo.
+
+### 6O.7. Recursos, asignaciones y seguimiento de ejecución
+
+- Asignar trabajadores, equipos, vehículos, instalaciones, materiales, herramientas y servicios a proyectos, fases o actividades.
+- Consultar disponibilidad y reservas en los módulos responsables, sin crear una segunda existencia de inventario ni una ficha laboral duplicada.
+- Registrar partes de tiempo y esfuerzo con fecha, trabajador, actividad, proyecto, centro de costo y tipo de hora.
+- Distinguir horas trabajadas, horas facturables, horas no facturables, horas extra y tiempos improductivos.
+- Aplicar tarifas internas de costo y tarifas comerciales facturables por separado.
+- Conservar la tarifa, moneda y reglas aplicables al momento de registrar o aprobar el tiempo; los cambios posteriores no deben revalorizar silenciosamente períodos ya aprobados o facturados.
+- Registrar materiales previstos, reservados, entregados, consumidos y devueltos como estados distintos.
+- Relacionar equipos y activos con períodos de uso, costos operativos y órdenes de trabajo cuando sea necesario.
+- Controlar responsables, carga de trabajo, asignaciones simultáneas y conflictos de disponibilidad.
+- Registrar avances, incidencias, riesgos, decisiones, cambios, reuniones y observaciones.
+
+### 6O.8. Gestión de contratos y obligaciones
+
+La ficha contractual debe contemplar:
+- Número o código, título, tipo, contraparte y contactos autorizados.
+- Objeto, alcance, entregables, exclusiones y anexos.
+- Fecha de firma, inicio, terminación, períodos de vigencia y renovaciones.
+- Valor, moneda, periodicidad, forma de pago, anticipos, retenciones, garantías y límites.
+- Condiciones de precio, tarifas, reajustes, penalizaciones, descuentos y revisiones.
+- Obligaciones de cada parte, responsables, fechas de cumplimiento y evidencias.
+- Cláusulas de notificación, preaviso, renovación automática, terminación, suspensión y resolución de controversias.
+- Documentos originales, modificaciones, adendas, versiones y firmas.
+- Estado contractual y decisiones documentadas: en preparación, revisión, vigente, suspendido, vencido, renovado, terminado o rescindido.
+
+Las obligaciones pueden ser pagos, entregables, servicios, informes, avisos, garantías, seguros, permisos u otras acciones. Deben poder repetirse con reglas de calendario y conservar historial de cada cumplimiento. Las obligaciones financieras deben enlazarse con Cuentas por Cobrar/Pagar; las obligaciones no financieras permanecen en el seguimiento contractual.
+
+Los avisos de vencimiento y renovación deben calcularse con fechas de vigencia, períodos de preaviso y reglas del contrato. Una decisión de renovar, no renovar, notificar o terminar debe quedar registrada con fecha, responsable y evidencia. La renovación crea un nuevo período o versión contractual; no sobrescribe la historia anterior.
+
+### 6O.9. Certificaciones, facturación, cobros y pagos
+
+- Relacionar contratos y proyectos con ofertas, pedidos, facturas, certificaciones, notas de crédito y documentos de proveedores.
+- Permitir facturación por anticipo, hito, avance certificado, entrega, período, visita, unidad de obra o precio global, según el contrato.
+- Soportar facturación parcial y acumulativa, evitando facturar dos veces el mismo entregable, cantidad o visita.
+- Distinguir importe contratado, ejecutado, certificado, facturado, cobrado y pendiente.
+- Relacionar retenciones contractuales, anticipos y garantías con sus documentos y fechas de liberación.
+- Los pagos a proveedores y cobros de clientes se aplican a las obligaciones correspondientes y actualizan Caja/Bancos y Contabilidad una sola vez.
+- Los contratos de precio fijo, por tiempo y materiales, por tarifa periódica, por unidad, por hitos o mixtos deben poder modelarse sin forzar todos al mismo esquema.
+- Las diferencias de alcance y trabajos adicionales requieren autorización, presupuesto revisado y, cuando corresponda, adenda contractual antes de generar obligaciones o facturación.
+
+### 6O.10. Gestión de cambios, riesgos y control documental
+
+- Registrar solicitudes de cambio de alcance, plazo, costo, calidad o recursos.
+- Evaluar impacto en cronograma, presupuesto, contratos, riesgos y entregables.
+- Mantener estados de solicitud, análisis, aprobación, rechazo, implementación y verificación.
+- No modificar la línea base aprobada sin una revisión formal y trazable.
+- Mantener registro de riesgos con probabilidad, impacto, responsable, respuesta y estado.
+- Registrar incidencias, problemas, decisiones, actas, comunicaciones y acciones correctivas.
+- Conservar documentos por versión, tipo, fecha, autor, proyecto/contrato relacionado y nivel de acceso.
+- Mantener enlaces a archivos comunes cuando el documento ya exista en otro módulo, evitando copias divergentes.
+- Proteger información contractual, laboral, financiera y de clientes mediante permisos específicos y auditoría de consulta o modificación cuando sea necesario.
+
+### 6O.11. Informes y análisis
+
+El módulo deberá permitir consultas e informes como:
+- Cartera de proyectos por estado, responsable, prioridad, cliente, unidad y período.
+- Cronograma previsto frente al real, hitos atrasados y actividades críticas.
+- Avance físico, avance de entregables y avance financiero por separado.
+- Presupuesto inicial y vigente frente a compromisos, costos reales y estimación al cierre.
+- Desviaciones de plazo, costo, recursos y alcance.
+- Rentabilidad prevista y real, ingresos contratados, facturados y cobrados.
+- Costos por fase, actividad, centro de costo, trabajador, equipo, material y proveedor.
+- Contratos próximos a vencer, obligaciones pendientes, renovaciones y garantías.
+- Certificaciones, entregables pendientes de aceptación y facturación pendiente.
+- Anticipos, retenciones, cuentas por cobrar y pagar vinculadas.
+- Historial de cambios, decisiones, riesgos y cumplimiento.
+- Comparación entre proyectos y análisis de cartera, sin sumar monedas diferentes como si fueran una sola.
+
+Los informes deben poder reconstruirse a una fecha de corte y distinguir datos originales, revisiones aprobadas, valores reales y estimaciones.
+
+### 6O.12. Integración transversal con ContaMovil ++
+
+- **Datos maestros:** clientes, proveedores, trabajadores, productos, servicios, unidades, almacenes, activos y cuentas conservan identidad única.
+- **Ventas y Facturación:** contratos, ofertas, pedidos, entregas, certificaciones, facturas y notas de crédito comparten referencias y evitan duplicar ingresos o cantidades.
+- **Compras y Proveedores:** órdenes, servicios contratados, recepciones, facturas y compromisos se vinculan al proyecto y a sus partidas presupuestarias.
+- **Inventario y Logística:** reservas, entregas, consumos, devoluciones y traslados se registran en el inventario común y se atribuyen al proyecto.
+- **Personal y Nóminas:** asignaciones y partes de tiempo se relacionan con proyectos y centros; el costo laboral se reconoce según el proceso de nómina y las reglas contables, sin duplicarlo.
+- **Caja y Bancos / Cuentas por Cobrar y Pagar:** anticipos, cobros, pagos, retenciones y saldos se relacionan con documentos y contratos.
+- **Contabilidad General:** recibe los efectos contables originados en las operaciones reales, con dimensiones de proyecto, actividad y centro de costo; no contabiliza de nuevo los importes mostrados en el presupuesto.
+- **Costos y Presupuestos:** comparte dimensiones, versiones presupuestarias, distribuciones y ejecución real.
+- **Activos Fijos y Mantenimiento:** vincula inversiones, instalaciones, equipos, obras en curso, mejoras capitalizables, órdenes y costos de mantenimiento.
+- **Producción y Calidad:** relaciona órdenes, lotes, controles, entregables, cantidades, consumos y costos cuando el proyecto incluya producción o transformación.
+- **Comercio Exterior y Logística:** vincula expedientes, importaciones, exportaciones, embarques, gastos atribuibles y entregas a proyectos.
+- **Auditoría y Cierres:** registra aprobaciones, cambios de línea base, certificaciones, modificaciones contractuales, aplicaciones, reversos y cierres.
+
+Cada efecto debe conservar su identificador de origen y una referencia al proyecto o contrato. La atribución a varios proyectos debe definirse mediante distribución explícita y verificable; no se debe copiar un gasto o movimiento para que aparezca en cada proyecto.
+
+### 6O.13. Hallazgos de la auditoría de Everything
+
+- **Projects:** es una referencia funcional de gestión ligera. Incluye proyectos, tableros Kanban, columnas configurables, tareas, prioridades, etiquetas, responsables, listas de comprobación, comentarios, archivos, vistas guardadas, búsqueda entre proyectos, agenda Today, tareas recurrentes, hitos con fechas y progreso, y cronograma tipo Gantt con reprogramación. El proyecto admite un resumen/brief, plantillas, duplicación, archivo, papelera, puntos de restauración, historial de deshacer/rehacer y exportación de calendario.
+- **Projects / límites:** el propio README lo caracteriza como una herramienta ligera tipo Trello/Asana, no como gestión empresarial avanzada. No aporta por sí solo un modelo completo de contratos, EDT formal, línea base de costos y plazos, recursos valorizados, compromisos de compra, certificaciones, facturación por hitos, control de cambios formal ni rentabilidad contable. Su persistencia depende de Puter y sus documentos de proyecto son independientes.
+- **Contracts:** permite contratos de servicios, proveedores, NDA, empleo, arrendamiento, licencias y otros; contraparte, valor, moneda, periodicidad, etiquetas, notas, estado, documentos adjuntos, contactos, renovaciones y obligaciones de ambas partes. Incluye obligaciones recurrentes con historial de ocurrencias, preavisos, decisiones de renovación/terminación, calendario de vencimientos, importación CSV y restauración de datos.
+- **Contracts / límites:** las obligaciones se guardan junto al contrato y los documentos en su propio espacio de almacenamiento. Los importes se agrupan por moneda y una conversión manual se presenta como estimación. No es un sistema de proyectos, cuentas por cobrar/pagar ni ejecución contractual integrada con inventario y contabilidad.
+- **Time Tracking (Hourly):** separa clientes, proyectos y registros de tiempo; permite cronómetro, partes manuales, tareas/notas, horas facturables y no facturables, presupuestos por horas o importe, tarifas por defecto/cliente/proyecto/registro y tarifas con vigencia. Al facturar congela tarifa, redondeo, mínimo y moneda para proteger el historial. Tiene entradas agrupadas por mes y facturación/exportación.
+- **Time Tracking / límites:** su proyecto es principalmente una dimensión de tiempo facturable, no una estructura completa de fases, hitos, contratos, recursos, costos y entregables. Sus clientes y proyectos no comparten identidad con los demás módulos de Everything.
+- **Field Service:** aporta un flujo operativo request → quote → job → visits → invoice → payment. Los trabajos pueden ser únicos o recurrentes, asignan equipo, visitas y recordatorios de facturación; las ofertas incluyen líneas, descuentos, impuestos y anticipos; las facturas pueden emitirse por trabajo o visita; pagos se aplican a facturas. Sus informes incluyen ingresos, antigüedad de cuentas, conversión de ofertas, visitas, gastos y clientes.
+- **Field Service / costos:** estima beneficio con costos de líneas, mano de obra de partes de tiempo y gastos relacionados. Es un patrón útil para servicios, pero no reemplaza el presupuesto integral ni la contabilidad de costos; sus datos y flujo son propios. Las conversiones y actualizaciones relacionadas se realizan en varias escrituras, por lo que no constituyen garantía de atomicidad durable entre todos los registros.
+- **Property Management:** aporta presupuestos anuales por propiedad y cuenta, distribuidos por mes, y comparación de presupuesto frente a ejecución. Sus tareas y órdenes de mantenimiento permiten relacionar trabajo con propiedad, unidad, proveedor y costos. El libro financiero puede filtrar por propiedades, pero la dimensión propiedad no equivale a una estructura genérica de proyectos.
+- **Accounting y Expense:** ofrecen patrones de clasificación de transacciones, cuentas, gastos, presupuestos e informes. No proporcionan una dimensión de proyecto común a todas las aplicaciones ni una asignación integral de costos y compromisos a proyectos.
+- Las aplicaciones citadas utilizan estructuras y persistencias independientes y dependen de Puter. Se deben estudiar sus reglas funcionales, no trasladar esa separación de datos, el stack web, las dependencias ni los mecanismos de nube a ContaMovil ++.
+
+### 6O.14. Criterios de diseño para ContaMovil ++
+
+1. Mantener proyecto, programa, contrato, presupuesto, centro de costo, tarea, hito, entregable, orden de trabajo y documento financiero como entidades diferenciadas y relacionadas.
+2. Permitir proyectos sin contrato y contratos sin proyecto; no forzar relaciones que no correspondan al negocio.
+3. Usar identificadores comunes y referencias de origen para relacionar operaciones, sin duplicar clientes, proveedores, productos, personal, activos o documentos.
+4. Separar alcance, cronograma, avance físico, esfuerzo, presupuesto, compromiso, costo real, facturación, cobro y rentabilidad.
+5. Conservar líneas base y versiones aprobadas; las reprogramaciones y revisiones no deben borrar el plan anterior.
+6. Registrar cambios de alcance, presupuesto y plazo mediante solicitudes, evaluación y autorización.
+7. Un hito o tarea terminada no debe producir por sí solo un asiento, factura, cobro o pago sin cumplir las reglas del módulo responsable.
+8. Los costos reales deben proceder de operaciones originales y atribuirse al proyecto una sola vez.
+9. Los costos compartidos deben distribuirse con criterios explícitos, reproducibles y reversibles.
+10. Congelar snapshots de tarifas, precios, moneda y condiciones aplicables cuando se aprueben o facturen documentos.
+11. Distinguir obligación contractual no financiera de obligación financiera y enlazar esta última con CxC/CxP.
+12. Las certificaciones, anticipos, retenciones, garantías y facturación acumulativa deben controlar cantidades e importes ya aplicados.
+13. Las renovaciones contractuales y recurrencias deben conservar períodos anteriores e historial de cumplimiento.
+14. La eliminación de un proyecto o contrato con operaciones relacionadas debe bloquearse o pasar por un proceso de archivo/cierre y dependencias; no borrar efectos económicos.
+15. Las operaciones multi-módulo deben ser idempotentes, coordinadas, trazables y recuperables ante fallos.
+16. Los permisos deben diferenciar consulta, planificación, aprobación, modificación contractual, certificación, autorización de gasto y cierre.
+17. La experiencia básica debe ser ligera y útil en proyectos pequeños; EDT avanzada, ruta crítica, cartera, valor ganado y escenarios pueden añadirse progresivamente.
+18. La operación local/offline debe permitir capturar avances y partes de tiempo, resolver conflictos de sincronización sin sobrescribir silenciosamente y validar las operaciones económicas antes de confirmarlas.
+19. Los informes deben respetar moneda, fecha de corte, versiones presupuestarias y estados de cada documento.
+20. La primera implementación no debe abarcar automáticamente todas las funciones descritas; la prioridad y el alcance se decidirán tras el análisis global de módulos.
+
+### 6O.15. Decisiones pendientes
+
+- Qué tipos de proyectos se necesitan inicialmente y cuáles se reservarán para etapas posteriores.
+- Si la primera versión requiere únicamente ficha, tareas, responsables, hitos y presupuesto básico, o también EDT y cronograma avanzado.
+- Nivel de profundidad de fases, dependencias, ruta crítica y línea base.
+- Tratamiento de programas y carteras de proyectos.
+- Dimensiones presupuestarias, monedas, períodos, contingencias y reservas.
+- Políticas para costos compartidos, tarifas internas, mano de obra y uso de activos.
+- Relación entre presupuesto, compromiso, costo real, provisión y estimación al cierre.
+- Modalidades contractuales prioritarias y campos específicos por tipo.
+- Modelos de certificación, anticipos, retenciones, garantías, penalizaciones y facturación.
+- Reglas de aprobación de cambios de alcance, plazo, costo y condiciones contractuales.
+- Gestión de riesgos, incidencias, documentos, firmas y permisos.
+- Integración con compras, ventas, producción, mantenimiento, logística y comercio exterior.
+- Indicadores de avance, desempeño, rentabilidad y control de cartera.
+- Requisitos de trabajo offline, concurrencia, restauración y auditoría.
+- Qué funciones avanzadas —valor ganado, planificación de cartera, simulación de escenarios y análisis predictivo— quedan fuera del alcance inicial.
 
 ## 14. Mantenimiento del documento
 
