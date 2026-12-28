@@ -10478,3 +10478,1132 @@ Estas etapas son una propuesta de planificación, no una aprobación automática
 #### 15.26.28. Criterio de cierre del estudio
 
 La configuración se considerará suficientemente especificada cuando cada parámetro crítico tenga un propietario funcional, alcance, valor permitido, fuente o justificación, vigencia, validaciones, permisos, dependencias y tratamiento histórico definidos. Ninguna opción se incorporará únicamente porque sea técnicamente posible: deberá existir una necesidad operativa demostrable y una regla clara sobre sus efectos.
+
+### 15.27. Matriz funcional del ciclo de vida del sistema, mantenimiento, diagnóstico y evolución
+
+#### 15.27.1. Objetivo y relación con otros estudios
+
+Definir cómo se instala, inicia, mantiene, actualiza, diagnostica y retira ContaMovil ++ durante toda su vida útil. Esta matriz complementa la estrategia de versiones de 15.28, la continuidad de 15.29, la seguridad de 15.25 y 15.23, y la implantación de 15.34. No sustituye las políticas de backup ni la estrategia de pruebas.
+
+#### 15.27.2. Estados del ciclo de vida
+
+El producto y cada versión podrán encontrarse en estados diferenciados: desarrollo, integración, candidata, publicada, mantenida, en mantenimiento limitado, retirada y no compatible. Cada estado tendrá criterios públicos de entrada y salida.
+
+Una versión retirada no debe confundirse con una versión cuyos datos ya no puedan abrirse. La compatibilidad de datos y la disponibilidad de soporte se documentarán por separado.
+
+#### 15.27.3. Instalación y primera ejecución
+
+- Verificar identidad del paquete, firma, versión, integridad y arquitectura.
+- Comprobar espacio disponible, versión de Android y dependencias.
+- Mostrar permisos y finalidades antes de solicitarlos.
+- Crear almacenamiento privado y base de datos cifrada conforme a la arquitectura aprobada.
+- Evitar que una instalación incompleta deje datos parcialmente inicializados.
+- Distinguir instalación nueva, actualización, reinstalación y restauración.
+- No borrar datos existentes por una instalación repetida ni asumir que reinstalar equivale a restaurar.
+
+#### 15.27.4. Actualizaciones de la aplicación
+
+Cada actualización deberá identificar versión instalada, versión destino, cambios funcionales, cambios de esquema, compatibilidad, requisitos de espacio y procedimiento de recuperación.
+
+Antes de actualizar una base de datos se deberá:
+1. Comprobar versión y estado de la base.
+2. Verificar que exista una copia recuperable cuando el cambio lo requiera.
+3. Ejecutar migraciones ordenadas, verificables e idempotentes cuando sea posible.
+4. Validar restricciones, relaciones, índices y datos críticos.
+5. Confirmar la migración antes de habilitar escrituras normales.
+6. Conservar un resultado de migración consultable y un procedimiento ante fallo.
+
+No se permitirá degradar la versión de la aplicación sobre una base ya migrada si el esquema o los datos no son compatibles. El rollback de software no implica que una migración de datos pueda revertirse sin pérdida; se definirá restauración o migración compensatoria.
+
+#### 15.27.5. Compatibilidad de datos y migraciones
+
+Se mantendrá una matriz de compatibilidad entre versiones de aplicación, esquema, catálogos, formatos de importación/exportación y copias de seguridad.
+
+Las migraciones deberán probar:
+- Datos vacíos, mínimos, típicos y voluminosos.
+- Campos opcionales, valores nulos y valores históricos fuera de los rangos actuales.
+- Códigos con ceros iniciales, decimales de precisión variable, fechas y monedas.
+- Relaciones entre documentos, operaciones, asientos y auxiliares.
+- Interrupción por cierre forzado, falta de energía o espacio.
+- Reanudación segura y detección de migración parcial.
+- Conservación de identificadores, auditoría y trazabilidad.
+
+No se eliminarán campos o datos históricos sin una política explícita, revisión de dependencias y mecanismo de exportación o conservación.
+
+#### 15.27.6. Mantenimiento preventivo y correctivo
+
+Se definirán tareas de mantenimiento para comprobar integridad, revisar índices, compactar cuando sea seguro, detectar almacenamiento insuficiente, limpiar archivos temporales, verificar copias y revisar registros de diagnóstico.
+
+Las tareas no deberán ejecutarse en momentos que interrumpan una operación económica ni bloquear la aplicación durante períodos prolongados. Las acciones que puedan afectar la base requerirán estado consistente y mecanismo de recuperación.
+
+#### 15.27.7. Diagnóstico y observabilidad local
+
+El sistema registrará eventos técnicos relevantes: fallos, migraciones, operaciones interrumpidas, errores de persistencia, restauraciones y resultados de validación. Los registros no deberán incluir contraseñas, claves, datos personales o importes sensibles innecesarios.
+
+El usuario podrá generar un paquete de diagnóstico revisable antes de compartirlo. Por defecto será local y no transmitirá datos automáticamente. El paquete podrá incluir versión, dispositivo, arquitectura, estado de base, códigos de error y trazas depuradas.
+
+#### 15.27.8. Gestión de errores y soporte
+
+Cada error tendrá identificador estable, severidad, mensaje comprensible, acción segura recomendada y referencia técnica. Se distinguirán errores recuperables, bloqueantes, de integridad, de seguridad y de compatibilidad.
+
+La aplicación no ocultará fallos financieros detrás de mensajes genéricos ni indicará que una operación se completó cuando no existe confirmación persistida. Los reintentos deberán respetar idempotencia.
+
+#### 15.27.9. Retirada, exportación y fin de soporte
+
+Antes de retirar una versión o función se documentarán compatibilidad, migración, exportación, conservación de documentos y alternativas. La entidad deberá poder recuperar sus datos en un formato documentado, incluso si deja de utilizar la aplicación.
+
+La retirada de una función no borrará automáticamente sus registros ni impedirá consultar documentos históricos.
+
+#### 15.27.10. Escenarios mínimos de aceptación
+
+1. Instalar la aplicación en un dispositivo compatible y verificar firma y arquitectura.
+2. Diferenciar instalación nueva de actualización.
+3. Actualizar una instalación con datos reales de prueba conservando documentos y saldos.
+4. Interrumpir una migración y comprobar que no se habilitan escrituras sobre una base inconsistente.
+5. Reintentar una migración sin duplicar transformaciones.
+6. Detectar una versión de base incompatible y bloquear el uso inseguro.
+7. Rechazar una degradación no compatible sin destruir los datos.
+8. Verificar una copia antes de una migración crítica.
+9. Consultar el historial de migraciones aplicadas.
+10. Ejecutar mantenimiento sin interrumpir una operación confirmada.
+11. Detectar falta de espacio antes de iniciar una operación de mantenimiento que no pueda completarse.
+12. Generar un diagnóstico local sin incluir secretos.
+13. Revisar y autorizar explícitamente la exportación de un paquete de diagnóstico.
+14. Mostrar un error con identificador, severidad y orientación útil.
+15. Evitar que un reintento duplique una operación económica.
+16. Consultar documentos históricos de una función retirada.
+17. Exportar datos antes de retirar una versión.
+18. Verificar compatibilidad entre aplicación, esquema y copia de seguridad.
+
+#### 15.27.11. Clasificación preliminar por etapas
+
+**Base inicial:** instalación segura, versionado, migraciones controladas, diagnóstico local básico, manejo de errores, compatibilidad y mantenimiento esencial.
+
+**Ampliaciones posteriores:** herramientas de diagnóstico más completas, reparación asistida, mantenimiento programado, panel de estado y procedimientos avanzados de migración.
+
+**Futuro:** mantenimiento coordinado de múltiples dispositivos y soporte remoto únicamente mediante autorización explícita y controles de privacidad.
+
+#### 15.27.12. Pendientes
+
+- Definir matriz exacta de versiones Android soportadas y política de fin de soporte.
+- Determinar umbrales de espacio y condiciones para migraciones.
+- Probar migraciones con bases cifradas de tamaño representativo.
+- Establecer política de diagnóstico y retención de registros.
+- Definir procedimientos de soporte sin acceso remoto a datos contables.
+- Validar la estrategia de migración cuando se incorpore Windows en una etapa posterior.
+
+---
+
+### 15.28. Matriz funcional de licenciamiento, distribución, versiones y cadena de suministro del software
+
+#### 15.28.1. Objetivo
+
+Definir las condiciones de uso, distribución y evolución de ContaMovil ++, así como la procedencia y seguridad de sus componentes. El licenciamiento del producto, las licencias de dependencias y las condiciones de certificación regulatoria son cuestiones distintas y deberán administrarse por separado.
+
+#### 15.28.2. Licencia del producto
+
+La licencia definitiva del proyecto requiere decisión expresa del titular del repositorio. Antes de seleccionarla se compararán objetivos de uso, modificación, redistribución, contribuciones, atribución, distribución de derivados y compatibilidad con dependencias.
+
+No se afirmará que una licencia permite cualquier uso ni se incorporará una licencia por mera conveniencia. El archivo LICENSE, los avisos de copyright y las condiciones publicadas deberán coincidir con la decisión aprobada.
+
+#### 15.28.3. Inventario y cumplimiento de licencias de terceros
+
+Se mantendrá un inventario de bibliotecas, plugins, herramientas de compilación, recursos gráficos, fuentes tipográficas, iconos y componentes incorporados.
+
+Para cada componente se registrará nombre, versión, origen, licencia, titular, modificaciones, avisos requeridos y compatibilidad con la licencia del producto. Se conservarán los textos de licencia y atribuciones exigidos.
+
+No se reutilizarán componentes de ContaMovil, Everything u otros repositorios sin verificar su licencia, autoría, historial y condiciones. La disponibilidad pública de un repositorio no equivale a autorización ilimitada.
+
+#### 15.28.4. Versionado semántico y compatibilidad
+
+Se adoptará una política explícita de versiones mayores, menores y correctivas, con criterios documentados para cambios incompatibles, funciones nuevas y correcciones.
+
+La versión de la aplicación no será la única referencia: se versionarán por separado el esquema de base de datos, los formatos de intercambio, catálogos normativos y contratos de integración.
+
+Cada publicación identificará versión legible, código interno creciente, commit fuente, fecha, notas, compatibilidad, cambios de datos y artefactos.
+
+#### 15.28.5. Canales de distribución
+
+Para Android se estudiará distribución directa mediante APK firmado y publicación en repositorios o tiendas compatibles. El canal inicial deberá poder utilizarse sin suscripciones comerciales obligatorias ni servicios de pago.
+
+Cada canal informará quién publica, cómo se verifica la firma, cómo se obtiene la versión y cómo se comprueba su integridad. No se presumirá que una publicación en GitHub instala o actualiza automáticamente la aplicación.
+
+La distribución de Windows se estudiará después de consolidar Android y definir sus requisitos de compatibilidad.
+
+#### 15.28.6. Firma de aplicaciones y continuidad de identidad
+
+Android exige que una actualización conserve la identidad del paquete, una firma compatible y un código de versión aceptable. La pérdida de la clave de firma puede impedir actualizar instalaciones existentes si no existe un mecanismo válido de rotación.
+
+Por ello:
+- La clave de publicación tendrá custodia y respaldo controlados.
+- Los secretos no se almacenarán en el repositorio.
+- Se separarán credenciales de CI, claves de publicación y certificados.
+- Se documentarán responsables, recuperación y rotación.
+- Se probará la actualización desde una versión instalada anteriormente.
+- No se cambiará el identificador de aplicación sin plan de migración.
+
+La firma de APK y la firma digital de documentos contables son mecanismos distintos.
+
+#### 15.28.7. Artefactos de publicación y verificabilidad
+
+Cada versión podrá incluir APK por arquitectura, notas de versión, suma de comprobación, información de compilación y documentación de instalación. Cuando sea viable, se generará inventario SBOM y atestación de procedencia del artefacto.
+
+La procedencia permitirá relacionar artefacto, repositorio, commit y flujo de compilación. La atestación no sustituye revisión de código, pruebas, firma de APK ni evaluación de seguridad.
+
+Los artefactos publicados no se sustituirán silenciosamente. Una corrección generará una nueva publicación identificable.
+
+#### 15.28.8. Cadena de suministro y dependencias
+
+Se revisarán dependencias directas y transitivas, licencias, vulnerabilidades conocidas, mantenimiento, procedencia y compatibilidad ARM32. Se evitarán dependencias abandonadas o innecesarias.
+
+Los flujos de CI tendrán permisos mínimos, acciones fijadas a versiones o referencias verificables, secretos limitados y protección frente a ejecución no confiable de código de contribuciones.
+
+Se evaluará la generación de SBOM y atestaciones disponibles en repositorios públicos de GitHub Free, sin convertir servicios de pago en requisito.
+
+#### 15.28.9. Notas de versión y política de soporte
+
+Cada publicación describirá cambios funcionales, correcciones, riesgos, compatibilidad, migraciones y limitaciones conocidas. Se distinguirán cambios para usuario de detalles internos.
+
+Se definirá período de soporte de cada versión, política de actualización crítica y tratamiento de instalaciones antiguas. No se prometerá actualización automática donde el canal de distribución no la permita.
+
+#### 15.28.10. Escenarios mínimos de aceptación
+
+1. Identificar la licencia del producto y mostrarla dentro de la aplicación.
+2. Consultar avisos de licencias de terceros.
+3. Detectar una dependencia cuya licencia requiera revisión.
+4. Relacionar cada artefacto publicado con un commit concreto.
+5. Verificar la suma de comprobación de un APK descargado.
+6. Instalar una actualización firmada con la misma identidad.
+7. Rechazar una actualización con firma incompatible y explicar el motivo.
+8. Comprobar que el código de versión de una actualización es válido.
+9. Verificar que una clave privada no aparece en el repositorio ni en los artefactos.
+10. Recuperar de forma controlada la capacidad de firmar una publicación.
+11. Generar notas de versión con cambios y limitaciones.
+12. Conservar artefactos de publicaciones anteriores.
+13. Consultar el inventario de dependencias y sus licencias.
+14. Generar SBOM cuando el flujo y las herramientas lo permitan.
+15. Verificar una atestación de procedencia si se publica.
+16. Compilar una variante ARM32 y comprobar sus bibliotecas nativas.
+17. Distribuir la versión por un canal que no requiera suscripción comercial.
+18. Diferenciar licencia de software, certificación del sistema y firma de documentos.
+
+#### 15.28.11. Clasificación preliminar
+
+**Base inicial:** licencia aprobada, inventario de dependencias, firma estable, versionado, notas, APK verificable y conservación de artefactos.
+
+**Ampliaciones:** SBOM automatizado, atestaciones, análisis de vulnerabilidades y múltiples canales.
+
+**Futuro:** firma y actualización de Windows, repositorio de distribución propio y políticas de actualización empresarial.
+
+#### 15.28.12. Pendientes
+
+- Aprobar licencia definitiva del producto.
+- Revisar licencia de cada componente reutilizado y recurso visual.
+- Definir custodia de clave de publicación y procedimiento de recuperación.
+- Establecer política exacta de versiones y soporte.
+- Confirmar disponibilidad y límites vigentes de las funciones de GitHub Actions utilizadas.
+- Validar requisitos de distribución y certificación aplicables a cada segmento en Cuba.
+
+#### Fuentes técnicas de referencia
+
+- Android Developers, «How app updates work»: https://developer.android.com/google/play/app-updates
+- Android Developers, «Sign your app»: https://developer.android.com/studio/publish/app-signing
+- GitHub Docs, «Artifact attestations»: https://docs.github.com/en/actions/concepts/security/artifact-attestations
+- GitHub Docs, «Using artifact attestations»: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
+
+---
+
+### 15.29. Matriz funcional de continuidad operativa, respaldo, recuperación y respuesta a incidentes
+
+#### 15.29.1. Objetivo
+
+Asegurar que la entidad pueda proteger y recuperar su información y continuar sus actividades ante fallos de software, pérdida o daño del dispositivo, errores humanos, corrupción de datos, incidentes de seguridad o interrupciones prolongadas.
+
+La continuidad operativa no se limita a crear copias de seguridad: requiere procedimientos probados, responsabilidades, prioridades y verificación de la recuperación.
+
+#### 15.29.2. Análisis de impacto y prioridades
+
+Se identificarán procesos críticos y consecuencias de su interrupción: registrar operaciones, consultar saldos, cobrar, pagar, emitir documentos, controlar inventario, cerrar períodos y presentar información.
+
+Para cada proceso se definirá:
+- Impacto de indisponibilidad.
+- Datos que deben recuperarse.
+- Dependencias técnicas y humanas.
+- Alternativa manual temporal.
+- Prioridad de recuperación.
+- Responsable y autoridad de reanudación.
+
+Se definirán objetivos de recuperación (RPO y RTO) por tipo de entidad y proceso, pero no se inventarán cifras universales antes de medir las capacidades del dispositivo y acordar las necesidades de operación.
+
+#### 15.29.3. Copias de seguridad
+
+Las copias deberán:
+- Incluir una base de datos consistente y todos los archivos asociados necesarios.
+- Considerar el estado de journaling/WAL y no copiar solo el archivo principal mientras la base está abierta sin mecanismo seguro.
+- Verificar integridad, tamaño, versión, fecha y entidad.
+- Protegerse mediante cifrado y controles de acceso.
+- Identificar si contienen documentos adjuntos, configuraciones, plantillas y evidencias.
+- Conservar metadatos suficientes para restaurar.
+- Permitir exportación a almacenamiento externo autorizado.
+
+Una copia cifrada no será útil si se pierde la clave necesaria para abrirla. La gestión de claves y la copia de datos deberán planificarse conjuntamente, sin guardar secretos en texto claro junto a la copia.
+
+#### 15.29.4. Frecuencia, rotación y retención
+
+La frecuencia dependerá del volumen de operaciones y la tolerancia a pérdida de datos. Se podrán ofrecer copias manuales, recordatorios y políticas programadas cuando el sistema operativo lo permita.
+
+La retención tendrá límites configurables y no eliminará copias que estén sujetas a conservación legal o bloqueo. La rotación evitará llenar el almacenamiento y advertirá antes de eliminar la última copia válida.
+
+#### 15.29.5. Restauración y verificación
+
+La restauración deberá:
+1. Identificar origen, entidad, versión y fecha de la copia.
+2. Verificar integridad y compatibilidad.
+3. Confirmar disponibilidad de clave y credenciales requeridas.
+4. Presentar al usuario el alcance de sustitución.
+5. Evitar sobrescribir la base actual sin autorización.
+6. Restaurar datos y adjuntos relacionados.
+7. Validar relaciones, secuencias, saldos, documentos y auditoría.
+8. Registrar resultado y conservar evidencia.
+
+Se permitirá restaurar en una instalación separada para verificar una copia sin destruir el entorno activo.
+
+#### 15.29.6. Recuperación ante corrupción o pérdida parcial
+
+Ante corrupción, el sistema preservará una copia del archivo afectado antes de intentar reparación. No afirmará que toda información puede recuperarse ni sustituirá una base dañada por otra vacía sin autorización.
+
+Se distinguirá:
+- Recuperación íntegra desde copia.
+- Recuperación parcial de datos.
+- Exportación de registros recuperables.
+- Reconstrucción mediante documentos originales.
+- Reingreso controlado de operaciones pendientes.
+
+Las operaciones reconstruidas deberán identificarse como recuperadas y mantener vínculos con sus documentos de respaldo.
+
+#### 15.29.7. Interrupción durante una operación
+
+Las operaciones integradas deberán conservar atomicidad o disponer de un mecanismo de recuperación explícito. Si se interrumpe un flujo entre facturación, inventario, cobro y contabilidad, el sistema identificará qué efectos quedaron confirmados y cuáles no.
+
+No se resolverá una interrupción borrando rastros ni creando asientos compensatorios automáticos sin evaluar el estado real de la operación. Los reintentos utilizarán identificadores idempotentes.
+
+#### 15.29.8. Incidentes de seguridad y privacidad
+
+Se definirá procedimiento para pérdida o robo del dispositivo, acceso no autorizado, exposición de datos, malware, manipulación de copias y compromiso de claves.
+
+El procedimiento incluirá contención local, evaluación de información afectada, preservación de evidencia, recuperación, cambio de credenciales y notificación conforme a las obligaciones legales aplicables. La aplicación no prometerá revocación remota instantánea en un dispositivo desconectado.
+
+#### 15.29.9. Procedimientos manuales de contingencia
+
+La entidad podrá documentar formularios temporales y secuencias de trabajo manual para continuar procesos esenciales durante una indisponibilidad. Al restablecer el sistema, el reingreso se realizará con identificación de origen, fecha real, fecha de registro, responsable y control de duplicados.
+
+El procedimiento no deberá permitir doble contabilización de operaciones que se realizaron manualmente y luego se incorporaron al sistema.
+
+#### 15.29.10. Pruebas de recuperación
+
+Las copias solo se considerarán confiables después de probar restauración. Se ensayarán escenarios de dispositivo perdido, archivo corrupto, clave no disponible, espacio insuficiente, actualización fallida y restauración a instalación nueva.
+
+Se documentarán fecha, versión, duración, datos recuperados, pérdidas detectadas, errores y acciones correctivas.
+
+#### 15.29.11. Escenarios mínimos de aceptación
+
+1. Crear una copia de seguridad consistente de la base cifrada.
+2. Verificar que se incluyan los archivos auxiliares necesarios.
+3. Detectar una copia incompleta o corrupta.
+4. Rechazar una restauración de versión incompatible.
+5. Restaurar una copia en una instalación limpia.
+6. Verificar documentos, saldos, relaciones y auditoría después de restaurar.
+7. Restaurar sin sobrescribir la base activa hasta obtener autorización.
+8. Probar una clave incorrecta sin dañar la copia.
+9. Advertir que una copia no podrá recuperarse sin la clave necesaria.
+10. Detectar almacenamiento insuficiente antes de iniciar el respaldo.
+11. Conservar al menos una copia válida al aplicar rotación.
+12. Respetar bloqueo de retención documental.
+13. Recuperar una operación interrumpida sin duplicar sus efectos.
+14. Identificar documentos emitidos cuyo asiento o movimiento relacionado esté pendiente.
+15. Reconstruir operaciones manuales sin duplicar cobros, pagos o existencias.
+16. Generar un registro de incidente sin revelar información confidencial.
+17. Ejecutar una prueba de restauración y documentar su resultado.
+18. Medir tiempo de respaldo y restauración en dispositivo de referencia.
+19. Recuperar la aplicación después de una actualización fallida.
+20. Consultar el procedimiento de contingencia sin conexión.
+
+#### 15.29.12. Clasificación preliminar
+
+**Base inicial:** copia cifrada, exportación externa, verificación, restauración controlada, historial de copias y procedimiento ante fallos.
+
+**Ampliaciones:** políticas de retención, recordatorios, pruebas guiadas y recuperación granular cuando sea técnicamente segura.
+
+**Futuro:** continuidad coordinada entre dispositivos y repositorios institucionales autorizados.
+
+#### 15.29.13. Pendientes
+
+- Definir RPO/RTO con entidades de referencia.
+- Verificar mecanismos de backup consistentes para Room/SQLCipher y versión concreta de SQLite.
+- Probar recuperación de archivos con WAL y estados de cierre anormal.
+- Definir política de claves, recuperación y transferencia de propiedad.
+- Revisar obligaciones de notificación de incidentes y conservación por perfil.
+- Preparar ejercicios de recuperación con bases voluminosas y datos no confidenciales.
+
+#### Fuentes técnicas y normativas
+
+- SQLite, «Write-Ahead Logging»: https://www.sqlite.org/wal.html
+- SQLite, «Recovering Data From A Corrupt SQLite Database»: https://www.sqlite.org/recovery.html
+- NIST, «Contingency Planning»: https://csrc.nist.gov/Topics/Security-and-Privacy/security-programs-and-operations/contingency-planning
+- Resolución 58/2022 MINCOM: https://www.cibercuba.com/s/gacetaoficial/resolucion-58-de-2022-de-ministerio-de-comunicaciones
+- Ley 149/2022: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2022-832-o90/
+
+---
+
+### 15.30. Matriz funcional de arquitectura multidispositivo, sincronización futura y operación distribuida
+
+#### 15.30.1. Objetivo y límites
+
+Preparar la evolución desde una aplicación local y offline hacia escenarios autorizados de varios dispositivos, sin convertir la nube en requisito inicial ni debilitar la integridad contable.
+
+La primera etapa seguirá siendo Android-first y local. La sincronización, servidor institucional, red local y cliente Windows son capacidades futuras que deberán aprobarse y diseñarse antes de implementarse.
+
+#### 15.30.2. Modos de operación
+
+Se distinguen:
+- Un único dispositivo local.
+- Varios usuarios en un mismo dispositivo, con permisos separados.
+- Varios dispositivos con intercambio manual de paquetes.
+- Varios dispositivos en una red local.
+- Servidor institucional y clientes conectados.
+- Operación desconectada temporal con sincronización posterior.
+
+Cada modalidad tendrá riesgos, requisitos de seguridad, autoridad de datos y límites explícitos. No se describirán como equivalentes.
+
+#### 15.30.3. Identidad y autoridad de datos
+
+Cada instalación y dispositivo tendrá identidad técnica propia, separada de la identidad del usuario. Las operaciones conservarán autor, entidad, unidad, dispositivo, instante de creación y origen.
+
+Se definirá autoridad por entidad y conjunto de datos. No todos los dispositivos podrán modificar todos los datos ni aprobar las mismas operaciones.
+
+#### 15.30.4. Modelo de operaciones sincronizables
+
+Las operaciones deberán tener identificadores globalmente únicos, referencias de origen, versión, estado, fecha efectiva, fecha de registro e información necesaria para deduplicación.
+
+Se sincronizarán hechos y comandos de dominio validados, no copias ciegas de tablas ni secuencias de escrituras arbitrarias. La réplica no podrá inventar asientos ni recalcular operaciones ya contabilizadas por diferencias de orden.
+
+#### 15.30.5. Conflictos y concurrencia
+
+Los conflictos se clasificarán por naturaleza:
+- Preferencias personales: normalmente pueden resolverse por usuario.
+- Catálogos maestros: requieren reglas de propiedad y conciliación.
+- Documentos en preparación: pueden requerir combinación o revisión.
+- Series documentales: necesitan reserva y prevención de colisiones.
+- Existencias, caja, bancos y saldos: requieren registro de operaciones y conciliación, nunca sustitución por último valor.
+- Asientos y cierres: requieren autoridad, secuencia y corrección trazable.
+- Permisos y reglas normativas: requieren control central o autoridad definida.
+
+No se utilizará «última escritura gana» para datos económicos, permisos, cierres ni documentos emitidos.
+
+#### 15.30.6. Idempotencia, orden y reintentos
+
+Cada evento u operación tendrá clave de idempotencia y estado de procesamiento. Un mismo paquete recibido varias veces no producirá efectos repetidos.
+
+El sistema detectará dependencias ausentes, eventos fuera de orden, referencias desconocidas y conflictos de versión. Los paquetes no aplicables quedarán en cuarentena o revisión, no se descartarán silenciosamente.
+
+#### 15.30.7. Seguridad de transferencia
+
+Los paquetes estarán cifrados, autenticados y vinculados a entidad y dispositivo autorizados. Se validarán remitente, integridad, versión, formato, tamaño y contenido antes de importar.
+
+La exportación no incluirá más datos de los necesarios. Se registrará quién generó, transportó, recibió, validó y aplicó el paquete. Las credenciales y claves privadas no viajarán en los paquetes ordinarios.
+
+#### 15.30.8. Operación offline y límites de revocación
+
+El sistema deberá informar cuándo un dispositivo opera con datos desactualizados, qué operaciones puede preparar y cuáles requieren conexión o aprobación posterior.
+
+La revocación de un usuario o dispositivo desconectado no será instantánea. Se definirán límites de riesgo, caducidad de credenciales locales, políticas de acceso y procedimientos de conciliación al reconectar.
+
+#### 15.30.9. Reconciliación y trazabilidad
+
+La sincronización generará informe de elementos aplicados, omitidos, rechazados y pendientes. Cada elemento deberá conservar el origen y la correspondencia con los identificadores de ambas instalaciones.
+
+Los conflictos resueltos tendrán responsable, decisión, motivo y evidencia. No se borrará el evento original ni se ocultará que una operación fue corregida.
+
+#### 15.30.10. Topología y escalabilidad futura
+
+Antes de seleccionar una topología se compararán:
+- Intercambio manual cifrado.
+- Red local con servicio coordinador.
+- Servidor institucional.
+- Replicación con sincronización diferida.
+- Arquitectura centralizada para múltiples sedes.
+
+Se evaluarán coste de mantenimiento, conectividad cubana, disponibilidad, seguridad, respaldo, capacidad de soporte, administración y obligaciones legales de alojamiento de datos personales. No se seleccionará un proveedor por defecto.
+
+#### 15.30.11. Escenarios mínimos de aceptación
+
+1. Identificar cada instalación y dispositivo de forma diferenciada.
+2. Registrar usuario y dispositivo de origen de una operación.
+3. Exportar un paquete cifrado para una entidad autorizada.
+4. Rechazar un paquete alterado o con firma/autenticación inválida.
+5. Rechazar un paquete dirigido a otra entidad.
+6. Importar dos veces el mismo paquete sin duplicar efectos.
+7. Detectar operaciones fuera de orden.
+8. Detectar una referencia de origen inexistente.
+9. Resolver conflicto de edición de un documento no emitido.
+10. Impedir que una sincronización sustituya un saldo contable.
+11. Evitar colisiones de series entre dos dispositivos desconectados.
+12. Conciliar movimientos de caja registrados en dispositivos distintos.
+13. Detectar modificaciones concurrentes de permisos.
+14. Requerir autorización para aplicar un cambio de política contable.
+15. Mostrar operaciones pendientes de sincronización.
+16. Reanudar transferencia interrumpida sin duplicación.
+17. Consultar la trazabilidad de un paquete.
+18. Respetar permisos por empresa, UEB y unidad.
+19. Informar límites de revocación cuando un dispositivo permanece offline.
+20. Operar normalmente en modalidad local sin configurar servidor.
+21. Importar una corrección conservando el evento original.
+22. Rechazar una versión de paquete incompatible y explicar la causa.
+
+#### 15.30.12. Clasificación por etapas
+
+**Base inicial:** modelo de identidad de dispositivo, identificadores globales, auditoría de origen y contratos preparados para futura distribución; sin sincronización remota obligatoria.
+
+**Ampliaciones:** intercambio manual cifrado, conciliación y operación en red local.
+
+**Futuro:** servidor institucional, sincronización multi-sede y cliente Windows, sujetos a evaluación de seguridad, costes y normativa.
+
+#### 15.30.13. Pendientes
+
+- Definir autoridad de datos por entidad y unidad.
+- Estudiar opciones de sincronización aptas para conectividad intermitente.
+- Revisar exigencias de alojamiento y transferencia de datos personales en Cuba.
+- Definir política de identidad de dispositivo y revocación.
+- Probar conflictos con operaciones reales simuladas y grandes volúmenes.
+- No implementar hasta completar diseño de consistencia y aprobación expresa del alcance.
+
+---
+
+### 15.31. Matriz funcional de rendimiento, escalabilidad, almacenamiento y límites operativos
+
+#### 15.31.1. Objetivo
+
+Definir criterios medibles para que el sistema permanezca utilizable con bases de datos crecientes, recursos limitados y operación offline, sin sacrificar precisión, auditoría ni integridad.
+
+#### 15.31.2. Dispositivo de referencia y matriz de compatibilidad
+
+El dispositivo de referencia inicial será el Redmi A2 Plus indicado por el proyecto: Android 13, ARM32, 3 GB de RAM y 64 GB de almacenamiento. Se deberá verificar la configuración exacta de cada unidad de prueba.
+
+La compatibilidad ARM32, bibliotecas nativas, consumo de memoria y tamaño de instalación son criterios de aceptación, no comprobaciones que puedan inferirse de una compilación exitosa.
+
+#### 15.31.3. Presupuestos de rendimiento
+
+Se medirán por separado:
+- Arranque en frío y reanudación.
+- Tiempo de apertura de módulos.
+- Búsqueda y filtrado.
+- Guardado de documentos.
+- Registro de operaciones integradas.
+- Consultas contables y saldos.
+- Generación de informes.
+- Importación/exportación.
+- Backup y restauración.
+- Memoria máxima y sostenida.
+- Espacio de base, índices, adjuntos y temporales.
+- Consumo de batería y comportamiento térmico.
+
+Los umbrales se establecerán tras mediciones de referencia, segmentadas por tamaño de base y dispositivo. No se inventarán límites absolutos antes de contar con datos.
+
+#### 15.31.4. Crecimiento de datos
+
+Se crearán perfiles de prueba con volúmenes pequeños, medianos y altos para:
+- Documentos y detalles.
+- Asientos y apuntes.
+- Movimientos de inventario.
+- Terceros y catálogos.
+- Adjuntos y expedientes.
+- Auditoría.
+- Períodos históricos.
+
+Se medirá degradación de consultas, índices, mantenimiento, backup y restauración. La política de archivo no podrá borrar información obligatoria ni perder relaciones históricas.
+
+#### 15.31.5. Consultas y procesamiento
+
+Las consultas deberán paginar resultados grandes, filtrar en origen, seleccionar columnas necesarias y evitar cargar conjuntos completos en memoria. Los informes pesados se procesarán de forma controlada y mostrarán progreso o cancelación segura.
+
+No se ejecutarán cálculos contables en el hilo principal de interfaz. Las operaciones largas deberán tener estado observable y recuperación tras interrupciones.
+
+#### 15.31.6. Almacenamiento y adjuntos
+
+Se distinguirán datos transaccionales, índices, adjuntos, miniaturas, cachés, exportaciones y copias de seguridad. La caché podrá regenerarse; los documentos originales y datos contables no.
+
+Se establecerán advertencias de almacenamiento, limpieza segura y límites de tamaño por archivo y lote. No se eliminarán adjuntos referenciados ni copias válidas para liberar espacio de forma automática.
+
+#### 15.31.7. Escalabilidad funcional
+
+La arquitectura deberá permitir crecimiento de entidades, unidades, usuarios, catálogos y períodos sin asumir que todo se carga simultáneamente. Los límites configurables se documentarán y los errores por exceso de capacidad deberán ser explícitos.
+
+#### 15.31.8. Medición y regresión
+
+Se mantendrán benchmarks repetibles en compilaciones de lanzamiento. Los resultados incluirán dispositivo, versión, base de prueba, estado de caché, condiciones y método.
+
+Las mejoras se aceptarán solo cuando las mediciones sean reproducibles y no degraden integridad, precisión o seguridad. Las pruebas en emulador no sustituirán las mediciones en hardware real.
+
+#### 15.31.9. Escenarios mínimos de aceptación
+
+1. Medir arranque en frío en el dispositivo de referencia.
+2. Medir reanudación después de una sesión prolongada.
+3. Abrir un módulo sin cargar todos los datos históricos.
+4. Buscar un tercero en un catálogo grande sin congelar la interfaz.
+5. Paginar un listado con miles de registros.
+6. Generar un informe de varios períodos con memoria acotada.
+7. Registrar una operación multi-módulo sin bloquear la interfaz.
+8. Cancelar una exportación sin corromper datos.
+9. Ejecutar backup y restauración con bases de distintos tamaños.
+10. Detectar crecimiento anómalo de almacenamiento.
+11. Diferenciar caché regenerable de documentos originales.
+12. Evitar que limpieza automática borre adjuntos referenciados.
+13. Medir consultas antes y después de añadir índices.
+14. Comprobar que índices no degradan excesivamente las escrituras.
+15. Ejecutar pruebas con poca memoria disponible.
+16. Probar rotación de pantalla y reanudación durante tareas largas.
+17. Detectar ANR y bloqueos en flujos críticos.
+18. Comparar compilación debug y release sin usar la primera para concluir rendimiento.
+19. Ejecutar benchmarks repetidos y conservar resultados.
+20. Verificar presencia de bibliotecas nativas requeridas para ARM32.
+21. Medir consumo de batería en procesos prolongados.
+22. Comprobar que el crecimiento de auditoría no degrada operaciones normales.
+
+#### 15.31.10. Clasificación preliminar
+
+**Base inicial:** presupuestos de memoria y consultas, paginación, mediciones reales, ARM32, manejo de almacenamiento y pruebas de volumen.
+
+**Ampliaciones:** benchmarks automatizados, perfiles de carga y herramientas de mantenimiento.
+
+**Futuro:** pruebas de carga de servicios multiusuario y escalabilidad de servidor cuando exista arquitectura distribuida aprobada.
+
+#### 15.31.11. Pendientes
+
+- Definir datasets sintéticos representativos de empresa estatal/UEB y otros perfiles.
+- Medir en el dispositivo real de referencia.
+- Establecer umbrales cuantitativos a partir de mediciones.
+- Evaluar crecimiento anual de adjuntos, auditoría y bases.
+- Verificar rendimiento de cifrado y consultas SQLCipher en ARM32.
+- Definir estrategia de archivo histórico sin pérdida de trazabilidad.
+
+#### Fuentes técnicas
+
+- Android Developers, pruebas de rendimiento: https://developer.android.com/training/testing/instrumented-tests/performance
+- Android Developers, preparación de pruebas de rendimiento: https://developer.android.com/topic/performance/appstartup/setup-env
+- Android Developers, recomendaciones de arquitectura y rendimiento: https://developer.android.com/topic/architecture/recommendations
+
+---
+
+### 15.32. Matriz funcional de experiencia de usuario, accesibilidad y adaptación de interfaces
+
+#### 15.32.1. Objetivo
+
+Establecer criterios para que ContaMovil ++ sea comprensible, consistente, accesible y eficiente en dispositivos móviles, sin sacrificar densidad de información necesaria para tareas económicas y contables.
+
+#### 15.32.2. Principios de interacción
+
+- Priorizar tareas frecuentes y reducir pasos innecesarios.
+- Mantener consistencia entre módulos.
+- Mostrar claramente estados, errores, confirmaciones y operaciones pendientes.
+- No depender exclusivamente del color para transmitir información.
+- Evitar diálogos innecesarios y acciones destructivas accidentales.
+- Conservar contexto al volver de un detalle o formulario.
+- Permitir cancelar tareas largas de forma segura.
+- No ocultar información crítica detrás de gráficos o animaciones.
+
+#### 15.32.3. Diseño visual y sistema de componentes
+
+Material You será la base visual. Se mantendrán componentes comunes para campos, tablas, selectores, formularios, tarjetas, alertas, navegación y estados vacíos.
+
+Tabler Icons será la referencia de iconografía. Los iconos tendrán etiquetas accesibles cuando su significado no sea obvio.
+
+La densidad de información se adaptará al contexto: formularios y pantallas contables podrán priorizar compactación legible; no se reducirá texto hasta volver ilegibles importes o descripciones.
+
+#### 15.32.4. Accesibilidad
+
+Se estudiarán criterios aplicables de WCAG 2.2 como referencia de diseño y evaluación, adaptados a interfaces nativas Android. No se afirmará conformidad WCAG de una aplicación móvil por adoptar solo algunos criterios.
+
+Se contemplarán:
+- Contraste de texto y componentes.
+- Escalado de texto y fuentes del sistema.
+- Etiquetas para lectores de pantalla.
+- Orden de foco y navegación.
+- Áreas táctiles suficientes.
+- Estados y errores anunciados.
+- Alternativas al color, sonido y gestos complejos.
+- Reducción de movimiento cuando corresponda.
+- Accesibilidad de tablas, gráficos, PDF y documentos exportados.
+
+#### 15.32.5. Formularios y validación
+
+Los formularios mostrarán campos obligatorios, formato esperado, errores próximos al campo y resumen de validación cuando sea extenso. Se evitará borrar datos ingresados por un error de validación o interrupción.
+
+Los importes mostrarán moneda y precisión de manera inequívoca. Los campos de fecha y cantidad respetarán la configuración sin perder el valor original.
+
+#### 15.32.6. Tablas y datos financieros
+
+Las tablas permitirán identificar encabezados, columnas, unidades, moneda, totales y filtros. En pantallas estrechas se priorizará una vista adaptable o detalle por registro sin perder acceso a campos críticos.
+
+Los totales y subtotales se distinguirán semánticamente. No se dependerá solo de colores para débitos, créditos, alertas, pérdidas o ganancias.
+
+#### 15.32.7. Navegación y prevención de errores
+
+La navegación global será coherente entre módulos. Las operaciones con efectos financieros mostrarán un resumen antes de confirmar cuando el riesgo lo justifique.
+
+Las acciones de anulación, eliminación, cierre y reapertura requerirán controles proporcionales al impacto y respetarán permisos. Se diferenciará eliminar un borrador de anular un documento emitido.
+
+#### 15.32.8. Idioma y localización
+
+Los textos de interfaz serán traducibles y no se concatenarán de forma que impida traducciones. Se admitirán formatos regionales configurables sin alterar datos subyacentes.
+
+Español será idioma inicial. El diseño permitirá incorporar inglés posteriormente sin duplicar pantallas ni reglas funcionales.
+
+#### 15.32.9. Adaptación a dispositivos y métodos de entrada
+
+La interfaz inicial priorizará teléfono Android. Se estudiarán tablets y pantallas mayores sin comprometer la experiencia móvil. Teclado físico, navegación por foco, selección, portapapeles e impresión se evaluarán cuando aporten valor.
+
+Windows será una etapa posterior, una vez consolidado Android y aprobado el diseño multiplataforma.
+
+#### 15.32.10. Escenarios mínimos de aceptación
+
+1. Completar un flujo esencial usando solo lector de pantalla.
+2. Escalar texto del sistema sin ocultar botones críticos.
+3. Utilizar la aplicación en tema claro y oscuro con contraste suficiente.
+4. Identificar estados sin depender solo del color.
+5. Navegar formularios mediante teclado y foco.
+6. Detectar errores de validación junto al campo correspondiente.
+7. Conservar datos del formulario después de un error recuperable.
+8. Consultar una tabla con encabezados accesibles.
+9. Abrir detalle de un registro sin perder filtros y posición anterior.
+10. Utilizar controles táctiles en pantallas pequeñas.
+11. Mostrar importes con moneda y precisión inequívocas.
+12. Diferenciar claramente borrador, emitido, anulado y contabilizado.
+13. Confirmar acciones de alto impacto mostrando sus consecuencias.
+14. Evitar que animaciones bloqueen una tarea.
+15. Utilizar funciones principales sin conexión.
+16. Cambiar idioma sin alterar códigos ni datos.
+17. Exportar un PDF legible y estructurado.
+18. Usar navegación por teclado en futuras interfaces de escritorio.
+19. Mostrar mensajes de error comprensibles sin exponer detalles internos sensibles.
+20. Mantener consistencia de controles entre módulos.
+
+#### 15.32.11. Clasificación por etapas
+
+**Base inicial:** sistema de componentes Material You, formularios accesibles, estados claros, navegación coherente y pruebas en teléfono.
+
+**Ampliaciones:** evaluación formal de accesibilidad, tablets, teclado y plantillas de impresión avanzadas.
+
+**Futuro:** adaptación completa a escritorio y patrones de interacción multiplataforma.
+
+#### 15.32.12. Pendientes
+
+- Ejecutar pruebas con lectores de pantalla y tamaños de texto.
+- Medir contraste de paletas y estados.
+- Revisar tablas extensas y formularios contables en pantalla pequeña.
+- Definir criterios de accesibilidad para PDF.
+- Realizar pruebas con usuarios de distintos niveles de experiencia.
+- Establecer criterios de aceptación visual sin sacrificar rendimiento.
+
+#### Fuente técnica
+
+- W3C, Web Content Accessibility Guidelines (WCAG) 2.2: https://www.w3.org/TR/WCAG/
+
+---
+
+### 15.33. Matriz funcional de verificación integral, calidad, certificación y aceptación del producto
+
+#### 15.33.1. Objetivo
+
+Convertir los requisitos del Plan Maestro en evidencia verificable. La calidad no se medirá solo por compilación, apertura de pantallas o pruebas unitarias, sino por el comportamiento correcto de operaciones completas y su conservación a lo largo del tiempo.
+
+#### 15.33.2. Trazabilidad de requisitos
+
+Cada requisito tendrá identificador, descripción, origen, prioridad, etapa propuesta, módulos afectados, dependencias, criterio de aceptación, prueba asociada y estado de verificación.
+
+Los estados distinguirán: propuesto, investigado, aprobado, implementado, probado automáticamente, probado manualmente, aceptado y pendiente de validación externa.
+
+No se marcará como verificado un requisito solo porque exista código relacionado.
+
+#### 15.33.3. Niveles de pruebas
+
+- Pruebas unitarias de cálculos, reglas, validaciones y estados.
+- Pruebas de integración de persistencia, transacciones y contratos.
+- Pruebas de flujo completo entre módulos.
+- Pruebas de interfaz, navegación y accesibilidad.
+- Pruebas de regresión.
+- Pruebas de migración y restauración.
+- Pruebas de rendimiento y volumen.
+- Pruebas de seguridad y privacidad.
+- Pruebas de aceptación con usuarios y procesos reales simulados.
+
+#### 15.33.4. Pruebas contables y financieras
+
+Se verificarán partida doble, períodos, naturaleza y jerarquía de cuentas, saldos, auxiliares, monedas, tasas, redondeos, impuestos, cierres, reversos y estados financieros.
+
+Los cálculos se probarán con valores límite, negativos permitidos, precisión alta, denominadores cero, fechas de cambio normativo y operaciones parcialmente aplicadas.
+
+Se utilizarán casos de referencia aprobados por especialistas contables; los resultados esperados no se deducirán de la propia implementación.
+
+#### 15.33.5. Pruebas transversales de operaciones
+
+Cada flujo se probará desde el origen hasta sus efectos: documento, inventario, tercero, tesorería, contabilidad, auditoría y archivo.
+
+Se simularán reintentos, concurrencia, cierres forzados, fallos de escritura y operaciones fuera de orden. Se comprobará que el sistema confirme todos los efectos necesarios o deje un estado recuperable y explícito.
+
+#### 15.33.6. Seguridad y privacidad
+
+Se diseñarán pruebas de acceso no autorizado, separación por entidad/unidad, privilegios, almacenamiento, copias, importaciones, adjuntos, exportaciones, registro de auditoría y manejo de datos personales.
+
+OWASP MASVS servirá como marco de verificación de seguridad móvil, sin afirmar certificación automática por adoptar su lista de controles.
+
+#### 15.33.7. Calidad de datos y migraciones
+
+Las pruebas deberán verificar:
+- Integridad referencial.
+- Detección de duplicados.
+- Reconciliación de saldos y auxiliares.
+- Conservación de identificadores y documentos.
+- Migraciones desde esquemas anteriores.
+- Importación y exportación de ida y vuelta.
+- Trazabilidad de rectificaciones.
+- Consistencia de respaldos restaurados.
+
+#### 15.33.8. Pruebas de compatibilidad y rendimiento
+
+Se mantendrá matriz de dispositivos, versiones de Android, ABI, memoria, almacenamiento y escenarios. La prueba física en ARM32 será obligatoria antes de aceptar compatibilidad con el dispositivo objetivo.
+
+Las mediciones se realizarán en compilaciones de lanzamiento y se conservarán para comparar regresiones. CI no sustituirá las pruebas físicas.
+
+#### 15.33.9. Certificación de sistemas contables-financieros en Cuba
+
+La Resolución 351/2021 MFP dispone que los sistemas contables-financieros TIC utilizados por MIPYMES para procesar su contabilidad deben estar certificados. Esta obligación debe tratarse específicamente para ese segmento y no extenderse sin análisis a todos los tipos de entidad.
+
+La información pública del procedimiento de certificación indica evaluación de seguridad, calidad y correspondencia contable, así como tratamiento distinto según la magnitud del cambio de versión. Sin embargo, el procedimiento deberá verificarse directamente contra las disposiciones oficiales vigentes, incluyendo Resolución 166/2017 MINCOM y normas posteriores.
+
+El producto no podrá anunciarse como certificado ni como apto para uso regulado por el mero hecho de cumplir pruebas internas. La certificación, cuando resulte exigible, será una puerta de lanzamiento del segmento correspondiente.
+
+#### 15.33.10. Evidencias y aceptación
+
+Cada versión candidata deberá conservar:
+- Resultados de CI.
+- Reportes de pruebas automatizadas.
+- Evidencia de pruebas físicas.
+- Resultados de migración y restauración.
+- Revisión de seguridad y dependencias.
+- Matriz de requisitos y defectos abiertos.
+- Notas de versión y compatibilidad.
+- Aprobaciones necesarias.
+
+Los fallos críticos de integridad, seguridad, pérdida de datos o cálculos contables bloquearán la publicación. Los defectos menores tendrán decisión documentada, impacto y plan de corrección.
+
+#### 15.33.11. Escenarios mínimos de aceptación
+
+1. Vincular un requisito con una prueba reproducible.
+2. Mostrar que una compilación verde no equivale a aceptación funcional.
+3. Ejecutar un flujo de venta hasta asiento y saldo de cliente.
+4. Ejecutar una devolución y verificar todos sus efectos.
+5. Ejecutar una compra/recepción/pago y reconciliar sus efectos.
+6. Ejecutar un cierre y comprobar estados e informes.
+7. Probar cálculos con precisión monetaria alta.
+8. Probar períodos y reglas con cambio de vigencia.
+9. Detectar asientos descuadrados.
+10. Detectar duplicación por reintento.
+11. Simular cierre forzado durante operación multi-módulo.
+12. Restaurar una copia y reconciliar saldos.
+13. Migrar una base de versión anterior sin pérdida.
+14. Rechazar usuario sin permiso sobre otra unidad.
+15. Probar exportación con datos sensibles protegidos.
+16. Verificar que los registros de diagnóstico no filtren secretos.
+17. Ejecutar pruebas de accesibilidad esenciales.
+18. Medir rendimiento en dispositivo físico ARM32.
+19. Detectar regresión de arranque o navegación.
+20. Verificar instalación y actualización firmada.
+21. Verificar licencias de dependencias incorporadas.
+22. Consultar evidencia de cada requisito crítico.
+23. Bloquear publicación por fallo crítico de integridad.
+24. Registrar aceptación manual con versión, dispositivo y responsable.
+25. Probar importaciones malformadas y datos adversos.
+26. Probar recuperación después de una actualización fallida.
+27. Reproducir un informe histórico con la versión de reglas vigente.
+28. Verificar que las correcciones preserven documentos y auditoría.
+
+#### 15.33.12. Clasificación por etapas
+
+**Base inicial:** trazabilidad, pruebas unitarias e integración, flujos críticos, CI, pruebas ARM32, migración, restauración y revisión de licencias.
+
+**Ampliaciones:** pruebas de seguridad más profundas, automatización de aceptación, benchmarks y evaluación formal externa.
+
+**Antes de comercialización o uso sujeto a certificación:** completar los procedimientos oficiales exigibles para el segmento, obtener evidencia y limitar las declaraciones públicas al alcance real del certificado.
+
+#### 15.33.13. Pendientes
+
+- Obtener y validar el procedimiento oficial vigente de certificación.
+- Confirmar alcance por tipo de entidad y modalidad de distribución.
+- Determinar documentación y entregables exigidos por autoridades competentes.
+- Definir cobertura mínima y umbrales de calidad medibles.
+- Construir catálogo de casos contables validados por especialistas.
+- Identificar entidades y usuarios que puedan participar en aceptación controlada.
+- Establecer política de defectos críticos y bloqueo de versiones.
+
+#### Fuentes de referencia
+
+- Resolución 351/2021 MFP: https://www.cibercuba.com/s/gacetaoficial/resolucion-351-de-2021-de-ministerio-de-finanzas-y-precios
+- Procedimiento público de certificación: https://cubatramite.com/solicitud-de-certificaciones-para-los-sistemas-contables-financieros-soportados-sobre-las-tecnologias-de-la-informacion/
+- OWASP MASVS: https://mas.owasp.org/MASVS/
+- Android Developers, arquitectura y pruebas: https://developer.android.com/topic/architecture/recommendations
+
+---
+
+### 15.34. Matriz funcional de implantación, migración inicial, capacitación y soporte a entidades
+
+#### 15.34.1. Objetivo
+
+Definir cómo una entidad pasa de sus procedimientos y sistemas anteriores a ContaMovil ++, cómo prepara a sus usuarios y cómo mantiene el uso correcto después de la puesta en marcha.
+
+La implantación no será una simple instalación de APK. Incluirá diagnóstico, preparación de datos, configuración, formación, validación, transición y seguimiento.
+
+#### 15.34.2. Diagnóstico previo de la entidad
+
+Antes de iniciar se identificarán:
+- Tipo de entidad y marco normativo.
+- Estructura organizativa y facultades.
+- Actividades y procesos.
+- Sistemas y documentos existentes.
+- Catálogos, nomencladores y saldos iniciales.
+- Volumen histórico y documentos que deben conservarse.
+- Dispositivos disponibles y condiciones de conectividad.
+- Responsables, usuarios y necesidades de capacitación.
+
+El diagnóstico no supondrá que todas las entidades tienen procedimientos iguales.
+
+#### 15.34.3. Plan de implantación
+
+Se definirá alcance, módulos, responsables, calendario, datos a migrar, pruebas, criterios de aceptación, riesgos, contingencia y fecha de inicio.
+
+La implantación podrá ser gradual por entidad, unidad o proceso. No se activarán módulos sin sus dependencias funcionales y controles mínimos.
+
+#### 15.34.4. Preparación y migración de datos
+
+La migración distinguirá:
+- Datos maestros.
+- Catálogos y nomencladores.
+- Saldos iniciales.
+- Documentos abiertos.
+- Inventarios y auxiliares.
+- Cuentas por cobrar y pagar.
+- Activos y depreciación acumulada.
+- Operaciones históricas necesarias.
+- Documentos digitalizados y evidencias.
+
+Cada origen tendrá mapeo, reglas de conversión, validación, errores, totales de control y conciliación. No se asumirá que un CSV contiene información suficiente para reconstruir una contabilidad histórica completa.
+
+#### 15.34.5. Corte y apertura de operaciones
+
+El cambio de sistema definirá fecha de corte, responsables, conciliación de saldos, documentos pendientes, numeración, inventarios físicos cuando proceda y procedimiento para operaciones en tránsito.
+
+Se evitará registrar una misma operación en ambos sistemas sin mecanismo de identificación. Las operaciones posteriores al corte se registrarán en el nuevo sistema conforme al procedimiento aprobado.
+
+#### 15.34.6. Capacitación por rol
+
+La capacitación será diferenciada para:
+- Dirección y responsables de entidad.
+- Contabilidad.
+- Tesorería y caja.
+- Almacenes e inventarios.
+- Ventas y facturación.
+- Compras y proveedores.
+- Nóminas y personal.
+- Auditoría y control interno.
+- Administración funcional y soporte.
+
+Se combinarán manuales, ejercicios y escenarios de práctica. La formación deberá explicar no solo dónde pulsar, sino qué efecto tiene una operación y qué responsabilidad corresponde al usuario.
+
+#### 15.34.7. Materiales de ayuda
+
+Se prepararán manual de usuario, guías rápidas, procedimientos, preguntas frecuentes, notas de versión, ayudas contextuales y materiales de capacitación.
+
+La documentación tendrá versión y correspondencia con la versión del producto. No se presentarán capturas o instrucciones de versiones antiguas como si describieran la interfaz actual.
+
+#### 15.34.8. Aceptación y puesta en marcha
+
+La entidad comprobará catálogos, permisos, saldos, documentos, numeraciones, informes y procesos críticos antes de iniciar el uso ordinario.
+
+Se podrá establecer un período de operación controlada con alcance limitado y seguimiento. La aceptación deberá registrar responsables, incidencias, limitaciones y autorización de inicio.
+
+#### 15.34.9. Soporte e incidencias
+
+El soporte clasificará incidencias por severidad, impacto, módulo, versión y riesgo de datos. Se definirán vías de reporte que no obliguen a compartir información contable o personal sensible.
+
+El usuario podrá aportar un paquete de diagnóstico revisado. La asistencia no requerirá acceso remoto permanente a la base de datos.
+
+#### 15.34.10. Evaluación posterior
+
+Se medirán adopción, errores recurrentes, tiempos de operación, incidencias, calidad de datos, satisfacción y necesidades de mejora. Los resultados alimentarán el plan de versiones sin convertir cada solicitud individual en una función obligatoria.
+
+#### 15.34.11. Escenarios mínimos de aceptación
+
+1. Registrar diagnóstico de una entidad antes de implantar.
+2. Definir alcance por módulo y unidad.
+3. Mapear un nomenclador de origen al catálogo de destino.
+4. Detectar códigos duplicados o incompatibles durante migración.
+5. Conciliar saldos iniciales con documentos y auxiliares.
+6. Migrar cuentas por cobrar con vencimientos y documentos.
+7. Migrar cuentas por pagar con aplicaciones parciales.
+8. Migrar existencias por almacén y unidad de medida.
+9. Migrar activos con costo, fecha y depreciación acumulada.
+10. Identificar documentos abiertos al corte.
+11. Evitar doble registro entre sistema anterior y nuevo.
+12. Ejecutar una prueba de aceptación antes de iniciar operaciones.
+13. Capacitar usuarios según sus permisos.
+14. Comprobar que un usuario no realice tareas fuera de su rol.
+15. Consultar guía correspondiente a la versión instalada.
+16. Reportar una incidencia sin adjuntar automáticamente la base de datos.
+17. Clasificar incidencia crítica de integridad y activar procedimiento.
+18. Registrar aceptación y autorización de puesta en marcha.
+19. Evaluar resultados después del período inicial.
+20. Actualizar documentación cuando cambia un flujo de trabajo.
+
+#### 15.34.12. Clasificación preliminar
+
+**Base inicial:** guía de configuración, migración de catálogos y saldos iniciales, documentación esencial, capacitación por roles y procedimiento de aceptación.
+
+**Ampliaciones:** herramientas de migración asistida, cursos sectoriales, soporte estructurado y análisis de adopción.
+
+**Futuro:** red de implantadores o socios autorizados, sujeto a política de calidad, seguridad, licencias y certificación aplicable.
+
+#### 15.34.13. Pendientes
+
+- Obtener muestras no confidenciales de datos de origen usados por entidades cubanas.
+- Definir plantillas de diagnóstico y migración.
+- Validar conciliaciones de saldos iniciales con especialistas.
+- Determinar manuales y documentos exigibles para certificación.
+- Definir procedimiento de soporte compatible con operación offline.
+- Probar implantación con una entidad piloto cuando exista una versión funcional aprobada.
+
+---
+
+### 15.35. Auditoría de cierre del estudio funcional y registro de asuntos pendientes
+
+#### 15.35.1. Objetivo
+
+Establecer un mecanismo para comprobar que el Plan Maestro cubre las áreas conocidas del producto, que las decisiones están clasificadas y que no se confunde investigación documental con aprobación o implementación.
+
+Esta auditoría no declara terminado el desarrollo ni certifica la corrección jurídica de todas las normas. Es un control de integridad del diseño y de las tareas que deben cerrarse antes de programar módulos funcionales a escala.
+
+#### 15.35.2. Inventario de cobertura
+
+La auditoría recorrerá:
+- Matrices de integración 6A–6Y.
+- Estudios especializados 7A–7R.
+- Matrices funcionales 15.1 en adelante.
+- Requisitos técnicos de la fundación Android.
+- Decisiones explícitas del usuario.
+- Fuentes normativas y técnicas.
+- Dependencias entre módulos y procesos.
+- Escenarios de aceptación y pruebas.
+- Decisiones aún no aprobadas.
+
+Cada área se marcará como cubierta preliminarmente, profundización pendiente, validación normativa pendiente, validación con usuarios pendiente, decisión del usuario pendiente o lista para especificación técnica.
+
+#### 15.35.3. Detección de duplicidades
+
+Se compararán funciones con nombres distintos pero efectos equivalentes, especialmente:
+- Clientes, terceros y CRM.
+- Productos, catálogos e inventario.
+- Documentos, expedientes y gestión documental.
+- Contabilidad, costos, presupuesto e informes.
+- Usuarios, permisos, aprobaciones y control interno.
+- Automatización, reglas de negocio y flujos.
+- Mantenimiento, activos y gestión de proyectos.
+
+La solución será definir propiedad de datos, contratos e interfaces, no eliminar una función por aparecer en más de un módulo.
+
+#### 15.35.4. Detección de contradicciones
+
+Se revisarán:
+- Reglas que asignan propietarios diferentes al mismo dato.
+- Numeraciones incompatibles.
+- Distintas definiciones de período, moneda y estado.
+- Duplicidad de saldos o documentos.
+- Contradicciones entre operación offline y sincronización futura.
+- Reglas de permisos que se contradigan con responsabilidades.
+- Procesos que prometan reversibilidad sin conservar evidencia.
+- Funciones que se declaren iniciales sin sus dependencias.
+
+Toda contradicción tendrá referencia a secciones afectadas, decisión propuesta y estado de resolución.
+
+#### 15.35.5. Registro de decisiones
+
+Cada decisión se clasificará como:
+- Confirmada por el usuario.
+- Criterio de diseño propuesto.
+- Pendiente de aprobación.
+- Pendiente de evidencia normativa.
+- Pendiente de validación técnica.
+- Fuera del alcance actual.
+- Rechazada o aplazada.
+
+No se elevará una propuesta a requisito aprobado por el mero hecho de documentarla.
+
+#### 15.35.6. Registro de asuntos normativos
+
+Cada referencia normativa tendrá organismo, número, año, título, publicación, artículos o anexos relevantes, ámbito subjetivo, fecha de vigencia, modificaciones, derogaciones y fuente consultada.
+
+Se distinguirán fuentes oficiales de repositorios secundarios y resúmenes. Una ficha secundaria podrá ayudar a localizar una norma, pero no sustituirá el texto oficial para cerrar una interpretación jurídica.
+
+Las normas futuras o con vigencia diferida se aplicarán desde la fecha correspondiente y se conservarán reglas anteriores para períodos históricos cuando proceda.
+
+#### 15.35.7. Puertas de cierre antes de la implementación funcional
+
+No se declarará cerrada la etapa de diseño hasta que:
+1. El mapa funcional tenga propietario de datos y límites por módulo.
+2. Las operaciones transversales tengan contratos y efectos definidos.
+3. El modelo contable inicial tenga validación experta suficiente.
+4. Los perfiles jurisdiccionales y sectoriales estén delimitados.
+5. La primera versión esté separada de las ampliaciones.
+6. Las dependencias y secuencia de implementación estén revisadas.
+7. Los riesgos críticos de seguridad, backup y migración tengan controles.
+8. Los requisitos críticos tengan escenarios de aceptación.
+9. Las decisiones pendientes del usuario estén identificadas.
+10. Las normas cuya vigencia afecta la primera versión estén verificadas.
+
+#### 15.35.8. Entregables de la auditoría
+
+- Matriz de cobertura de requisitos.
+- Mapa de propiedad de datos por módulo.
+- Matriz de dependencias y contratos.
+- Registro de contradicciones y decisiones.
+- Registro normativo versionado.
+- Lista de validaciones con especialistas.
+- Alcance propuesto de primera versión.
+- Lista de funciones posteriores y futuras.
+- Matriz de riesgos y controles.
+- Catálogo de pruebas de aceptación.
+- Recomendación de preparación para especificación técnica.
+
+#### 15.35.9. Escenarios mínimos de aceptación
+
+1. Localizar cada módulo del mapa funcional y su estudio asociado.
+2. Identificar requisitos sin escenario de aceptación.
+3. Detectar una función duplicada entre módulos.
+4. Determinar el propietario del dato maestro correspondiente.
+5. Detectar dos módulos que calculen independientemente el mismo saldo.
+6. Identificar una contradicción de moneda o período.
+7. Relacionar una operación con todos sus efectos transversales.
+8. Distinguir requisito confirmado de propuesta.
+9. Identificar norma sin fuente primaria consultada.
+10. Identificar norma modificada o derogada.
+11. Identificar obligación con vigencia futura.
+12. Detectar una función inicial sin dependencia resuelta.
+13. Registrar una decisión pendiente de aprobación.
+14. Consultar el estado de validación de cada área.
+15. Generar alcance propuesto sin declarar aprobadas funciones futuras.
+16. Verificar que ninguna matriz prometa certificación no obtenida.
+17. Verificar que cada requisito crítico tenga evidencia de prueba.
+18. Emitir un informe de cierre con pendientes y responsables.
+
+#### 15.35.10. Criterio de conclusión
+
+El estudio funcional podrá declararse preparado para especificación técnica cuando no queden vacíos críticos desconocidos, las dependencias estén identificadas, los requisitos esenciales tengan criterios de aceptación y las cuestiones normativas de la primera versión estén verificadas o explícitamente bloqueadas.
+
+La conclusión será «diseño preparado para pasar a especificación técnica», no «producto terminado», «normativa completamente certificada» ni «alcance final aprobado». La aprobación de la primera versión corresponderá al usuario tras revisar las propuestas y sus implicaciones.
