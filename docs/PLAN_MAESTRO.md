@@ -7926,3 +7926,339 @@ Cada operación económica debe tener identificador único, documentos de origen
 - Gaceta Oficial de la República de Cuba, No. 15 Ordinaria, 21 de febrero de 2019, Resolución 935/2018, que aprueba la Norma Específica de Contabilidad No. 12 «Contabilidad de Gestión»: https://www.cibercuba.com/s/gacetaoficial/resolucion-935-de-2018-de-ministerio-de-finanzas-y-precios
 - Gaceta Oficial de la República de Cuba, Resolución 498/2016, que aprueba la Norma Específica de Contabilidad No. 5 sobre proformas de los Estados Financieros: https://www.cibercuba.com/s/gacetaoficial/resolucion-498-de-2016-de-ministerio-de-finanzas-y-precios
 
+
+#### 15.20. Matriz funcional de estados financieros, presentación, notas, consolidación y cierre
+
+##### 15.20.1. Objetivo y alcance
+
+Esta matriz define cómo ContaMovil ++ transforma los registros contables y auxiliares en información financiera verificable, comparable y presentable. Los estados no deben construirse como documentos aislados ni mediante captura manual de totales: cada importe debe proceder de saldos, movimientos, ajustes y reglas identificables del sistema contable.
+
+El diseño debe distinguir cuatro productos relacionados, pero no equivalentes:
+
+1. **Estados financieros de propósito general y proformas normativas:** documentos preparados conforme a las Normas Cubanas de Información Financiera (NCIF), las proformas aplicables y el perfil de entidad.
+2. **Información financiera intermedia:** estados y notas preparados para períodos mensuales u otros períodos exigidos, con el nivel de detalle que corresponda.
+3. **Informes de gestión:** análisis por UEB, establecimiento, centro de costo, actividad, producto, proyecto, campaña agrícola, responsable o cualquier dimensión autorizada. Pueden ser más detallados que los estados oficiales, pero no deben presentarse como sustitutos de estos.
+4. **Información consolidada o agregada:** información de varias unidades o entidades, preparada únicamente cuando exista fundamento organizativo, contable y normativo para ello.
+
+La aplicación inicial se orienta a la actividad económica cubana. La arquitectura debe permitir perfiles jurisdiccionales posteriores sin convertir las proformas cubanas en estructuras universales e inmutables.
+
+##### 15.20.2. Marco normativo de referencia y cautelas de vigencia
+
+- La Resolución 235/2005 del Ministerio de Finanzas y Precios puso en vigor las NCIF y la Norma Cubana de Contabilidad No. 1 (NCC 1), relativa a la presentación de estados financieros. La Resolución ha recibido modificaciones posteriores; por tanto, el sistema debe identificar la versión normativa aplicable a cada período y no tratar el texto inicial como una norma congelada.
+- La Resolución 498/2016 aprobó la Norma Específica de Contabilidad No. 5 (NEC 5), modificación No. 4, con proformas para la actividad empresarial, unidades presupuestadas de tratamiento especial y sector cooperativo agropecuario y no agropecuario. Establece que los estados financieros son registros oficiales y que deben acompañarse de las notas o memorias correspondientes.
+- La Resolución 224/2021 modificó el anexo de la Resolución 498/2016 e incorporó la proforma EFE 5927-00, relativa a pagos a personas naturales y otras formas de gestión no estatal. No debe confundirse esta modificación puntual con una sustitución integral de la NEC 5.
+- La Resolución 120/2021 aprobó la NCC 11 sobre Estados Financieros Consolidados. Su ámbito incluye empresas estatales y sociedades mercantiles de capital 100 % cubano que descentralicen su contabilidad hacia UEB subordinadas, así como OSDE con UEB subordinadas directamente y contabilidad descentralizada.
+- La Resolución 381/2019 modificó los plazos de emisión de estados financieros intermedios y anuales. Los plazos deben mantenerse como parámetros normativos versionados y configurables por tipo de entidad y nivel informante, sujetos a verificación de modificaciones posteriores.
+- El Decreto-Ley 120/2026 establece obligaciones contables para la empresa estatal, entre ellas registrar las operaciones, emitir estados financieros según las NCIF y conservar documentos primarios y registros. Su relación con las normas anteriores, con la autonomía de la empresa y con las UEB debe reflejarse en el perfil estatal.
+
+**Cautela:** las fuentes consultadas permiten identificar estas normas y sus contenidos, pero no constituyen por sí solas una certificación de vigencia integral a la fecha de implementación. Antes de habilitar una salida como «modelo oficial vigente» deberá verificarse la cadena completa de modificaciones, derogaciones, disposiciones transitorias y normas complementarias aplicables al período y al tipo de entidad.
+
+##### 15.20.3. Catálogo de estados, proformas e informes
+
+El catálogo debe mantener separadas la denominación contable, el código oficial de proforma, su versión, el perfil de aplicación, periodicidad, unidad de medida, fecha de vigencia, estructura, reglas de cálculo y notas asociadas.
+
+Como referencias identificadas en la NEC 5 se encuentran:
+
+- EFE 5920-04: Estado de Situación.
+- EFE 5921-04: Estado de Rendimiento Financiero.
+- EFE 5922-04: Estado de Rendimiento Financiero para la actividad de seguro y reaseguro.
+- EFE 5924-04: Estado de Gastos por Elementos.
+- EFE 5925-04: Estado de Inversiones.
+- EFE 5926-04: Estado de Valor Agregado Bruto.
+- EFE 5927-00: Estado de Pagos a Personas Naturales y Otras Formas de Gestión no Estatal, incorporado por la Resolución 224/2021.
+
+No todas las proformas corresponden a todos los perfiles. El sistema debe filtrar por actividad, naturaleza jurídica, régimen contable y norma vigente, sin ofrecer como obligatorio un modelo que no aplique a la entidad.
+
+La NCC 1 contempla un conjunto completo de estados que incluye Estado de Situación, Estado de Resultado o Rendimiento, información sobre cambios en la situación financiera, Estado de Flujos de Efectivo, cambios en el patrimonio y notas. La relación exacta entre esos componentes generales y las proformas específicas exigibles a cada perfil debe validarse con el Manual de NCIF y las disposiciones vigentes. No se debe inferir que la ausencia de una proforma específica en el listado de la NEC 5 elimina la obligación de revelar la información que corresponda según la NCC 1.
+
+##### 15.20.4. Estado de Situación y balance de comprobación
+
+El Estado de Situación debe generarse desde los saldos contables a la fecha de corte, con clasificación y agrupación según la proforma aplicable. Debe contemplar, entre otros:
+
+- Activos circulantes y no circulantes.
+- Pasivos circulantes y no circulantes.
+- Patrimonio neto o capital contable, según el perfil de entidad.
+- Cuentas reguladoras, provisiones y deterioros presentados conforme a las reglas aplicables.
+- Notas vinculadas a las partidas que requieren desglose o explicación.
+
+El sistema debe ofrecer un balance de comprobación previo y posterior a los ajustes, con saldos iniciales, débitos, créditos y saldos finales por cuenta. Debe permitir consultar el detalle desde cada cifra agregada hasta la cuenta, asiento, documento primario y operación de origen.
+
+Controles esenciales:
+
+- Total de débitos y créditos del mayor equilibrados.
+- Coherencia de la ecuación contable y de los subtotales de la proforma.
+- Conciliación entre auxiliares y cuentas de control: caja, bancos, clientes, proveedores, inventarios, activos fijos, nóminas, impuestos y otras cuentas con auxiliares.
+- Separación de saldos deudores y acreedores cuando la norma o la naturaleza de la cuenta lo requiera.
+- Identificación de saldos anormales, cuentas sin movimiento, cuentas inactivas con saldo y partidas pendientes de clasificación.
+- Comparación entre apertura, plan y real acumulado cuando la proforma lo solicite.
+
+El balance de comprobación es una herramienta de control y no sustituye al Estado de Situación ni certifica por sí solo que todas las operaciones estén correctamente clasificadas.
+
+##### 15.20.5. Estado de Rendimiento Financiero y estados complementarios
+
+El Estado de Rendimiento Financiero se construye a partir de las cuentas de ingresos, costos y gastos, considerando las reclasificaciones y ajustes aprobados. Debe conservar la relación con la matriz de costos, gastos, ventas, ingresos y resultado de la sección 15.19.
+
+Los informes complementarios deben incluir, cuando correspondan al perfil y a la norma:
+
+- Estado de Gastos por Elementos.
+- Estado de Inversiones.
+- Estado de Valor Agregado Bruto.
+- Proformas sectoriales, incluidas las de seguro y reaseguro.
+- Información de pagos a personas naturales y otras formas de gestión no estatal.
+- Otros modelos exigidos por el organismo rector o por el marco aplicable.
+
+Las cifras deben derivarse de cuentas y dimensiones analíticas. No se deben sumar categorías incompatibles ni duplicar importes por utilizar simultáneamente el mayor y los auxiliares como fuentes independientes.
+
+##### 15.20.6. Estado de Flujos de Efectivo
+
+El módulo debe producir información sobre flujos de efectivo clasificados en actividades de operación, inversión y financiación, de acuerdo con la NCC aplicable.
+
+La NCC 1 contempla los métodos directo e indirecto para informar los flujos de operación y aconseja el método directo. Por ello, el diseño debe prever ambos métodos cuando sean admisibles, sin asumir que una preferencia metodológica equivale a una obligación universal.
+
+Requisitos funcionales:
+
+- Identificar cobros y pagos reales a partir de caja, bancos y equivalentes de efectivo.
+- Clasificar cada flujo por actividad y concepto, con reglas configurables y trazables.
+- Diferenciar el cobro de una venta del reconocimiento contable del ingreso; el pago de una deuda del reconocimiento del gasto; y la adquisición de activos del gasto corriente.
+- Excluir del flujo los movimientos internos entre componentes que constituyen efectivo y equivalentes, evitando presentarlos como cobros o pagos externos.
+- Desglosar los componentes de operaciones mixtas, por ejemplo, principal e intereses de un préstamo, según el tratamiento normativo.
+- Conciliar efectivo y equivalentes al inicio y al final del período con los saldos contables correspondientes.
+- Permitir explicación de diferencias por moneda, conversión, reclasificación o partidas pendientes, según las reglas vigentes.
+
+El método directo debe apoyarse en movimientos efectivamente cobrados y pagados. El indirecto debe partir del resultado y ajustar partidas no monetarias, devengos y operaciones cuyos flujos se clasifican como inversión o financiación. El sistema no debe fabricar un flujo de caja a partir del resultado neto.
+
+##### 15.20.7. Estado de Cambios en el Patrimonio y movimientos de inversión estatal
+
+Debe existir un registro de movimientos por componente patrimonial, distinguiendo los perfiles que utilizan patrimonio neto, capital contable o inversión estatal. El estado debe explicar el saldo inicial, movimientos del período y saldo final, incluyendo cuando proceda:
+
+- Resultado del período.
+- Aportes, aplicaciones, devoluciones o modificaciones de capital.
+- Reservas y destinos de utilidades.
+- Distribuciones, dividendos y aportes por rendimiento de la inversión estatal.
+- Donaciones, subvenciones u otros movimientos reconocidos directamente en patrimonio cuando la norma lo permita.
+- Correcciones de errores y cambios de políticas contables con el tratamiento correspondiente.
+- Participaciones no controladoras en estados consolidados, cuando proceda.
+
+Para entidades estatales, el tratamiento de la inversión estatal, reservas, utilidades retenidas y relaciones con el propietario debe seguir el perfil normativo vigente, incluyendo las disposiciones que entren en vigor en 2027. No se debe imponer el modelo de capital social de una sociedad mercantil a una empresa estatal ni el modelo estatal a una cooperativa o MIPYME.
+
+##### 15.20.8. Notas y memorias a los estados financieros
+
+Las notas forman parte del conjunto de información financiera y no deben ser un campo de texto opcional sin estructura. El sistema debe ofrecer notas numeradas y versionadas, con referencias cruzadas desde las partidas de los estados, y permitir combinar datos calculados con explicaciones redactadas y aprobadas por la entidad.
+
+Como mínimo, el diseño debe contemplar:
+
+- Identificación de la entidad, actividad, período, moneda y marco contable aplicado.
+- Bases de preparación y políticas contables significativas.
+- Desgloses de partidas materiales y conciliaciones relevantes.
+- Cambios de políticas, estimaciones y correcciones de errores.
+- Saldos y operaciones con partes relacionadas y unidades del grupo.
+- Compromisos, contingencias, litigios, garantías y hechos posteriores cuando sean exigibles.
+- Restricciones, riesgos, incertidumbres y otras explicaciones relevantes.
+- Información sobre entidades incluidas o excluidas de consolidación, sus razones y fechas de cierre.
+- Explicación de diferencias entre políticas contables o bases de preparación, cuando no haya sido posible homogeneizarlas.
+
+Las notas deben poder generarse parcialmente desde los auxiliares, pero el responsable contable debe revisar, completar y aprobar las explicaciones. Una nota no puede modificar silenciosamente una cifra del mayor.
+
+##### 15.20.9. Consolidación y presentación por empresa, UEB y grupo
+
+La estructura organizativa debe distinguir persona jurídica, OSDE, empresa, UEB, establecimiento, almacén, caja, banco y centro de costo. La UEB es una unidad organizativa y no debe recibir automáticamente personalidad jurídica por el hecho de tener contabilidad descentralizada.
+
+La NCC 11 establece que, en las entidades con UEB, la consolidación de estas constituye el primer nivel. Para su preparación se requiere homogeneizar y agregar información, ajustar diferencias y eliminar operaciones recíprocas. La autorización para emitir estados financieros y el ámbito de aplicación de la norma deben verificarse en cada caso.
+
+El sistema debe permitir:
+
+1. Informes internos de cada UEB, incluso cuando no sean estados financieros legales independientes.
+2. Estados de la entidad consolidante, según su nivel de responsabilidad y normativa.
+3. Consolidación de UEB autorizadas a emitir estados financieros.
+4. Consolidación de entidades subordinadas cuando exista control y se cumplan las condiciones normativas.
+5. Informes de grupo y agregados de gestión, claramente identificados para no confundirlos con estados individuales.
+
+La consolidación debe contemplar:
+
+- Mismo período y fecha de referencia, o ajustes documentados cuando difieran.
+- Políticas contables, criterios de valoración, clasificación y terminología homogéneos.
+- Correspondencia entre operaciones internas y reconocimiento mutuo en las unidades.
+- Eliminación de saldos recíprocos: cuentas por cobrar/pagar, préstamos, efectos y otras obligaciones internas.
+- Eliminación de ingresos y gastos por ventas y servicios internos.
+- Eliminación de transferencias internas de activos y de resultados no realizados cuando corresponda.
+- Tratamiento patrimonial y de participaciones no controladoras cuando exista participación parcial.
+- Registro de operaciones en tránsito para evitar diferencias por cortes o fechas de contabilización.
+- Notas que identifiquen las entidades consolidadas, excluidas y las causas de exclusión.
+
+Las eliminaciones deben mantenerse en un diario de consolidación separado, con identificación de período, entidades afectadas, motivo, regla, asiento y responsable. Nunca deben borrar los registros originales de las unidades.
+
+##### 15.20.10. Cierre mensual, intermedio y anual
+
+El cierre debe ser un proceso guiado, con tareas dependientes y controles previos. Debe admitir calendarios y períodos configurables por perfil, pero impedir que se cambie retroactivamente una fecha de cierre sin autorización y trazabilidad.
+
+Secuencia funcional propuesta:
+
+1. Verificar que las operaciones del período estén registradas y que no existan documentos pendientes sin tratamiento.
+2. Conciliar caja, bancos, clientes, proveedores, inventarios, activos fijos, nóminas, impuestos y demás auxiliares.
+3. Revisar operaciones en tránsito, anticipos, devengos, provisiones y diferencias de cambio.
+4. Ejecutar depreciaciones, amortizaciones, deterioros, provisiones, distribución de costos y ajustes de inventario aplicables.
+5. Revisar costos de producción en proceso, producción terminada, costo de ventas y gastos del período.
+6. Generar balance de comprobación y listado de excepciones.
+7. Preparar ajustes, reclasificaciones y asientos de regularización con aprobación.
+8. Generar estados y notas preliminares.
+9. Ejecutar controles aritméticos, contables, de integridad y de conciliación.
+10. Revisar y aprobar los estados por los responsables autorizados.
+11. Emitir los documentos correspondientes y conservar una copia inalterable de la versión emitida.
+12. Bloquear el período para operaciones ordinarias y abrir el siguiente período conforme a las reglas de la entidad.
+
+El cierre anual añade los procedimientos específicos de determinación del resultado, cierre de cuentas nominales, aplicación de utilidades o tratamiento de pérdidas, movimientos patrimoniales, ajustes de cierre y preparación de información anual. Debe conservar el detalle de las cuentas y movimientos que originaron los saldos, aunque se inicie el nuevo ejercicio.
+
+Estados del período propuestos: abierto, en revisión, pendiente de aprobación, cerrado y reabierto mediante autorización. Los nombres definitivos y transiciones deben definirse con el flujo de aprobación de la entidad.
+
+##### 15.20.11. Reapertura, correcciones y versiones emitidas
+
+No se permitirá editar directamente un período cerrado ni reemplazar un estado financiero emitido sin dejar rastro. Las correcciones posteriores deben realizarse mediante asientos de ajuste, reversiones o procedimientos de reapertura autorizados, de acuerdo con el marco contable aplicable.
+
+Cada emisión debe conservar:
+
+- Identificador de período y entidad.
+- Versión de proforma, políticas y reglas de cálculo utilizadas.
+- Fecha y hora de preparación, revisión, aprobación y emisión.
+- Usuario o responsable de cada acción.
+- Saldos y asientos fuente.
+- Ajustes y eliminaciones aplicados.
+- Notas y anexos incluidos.
+- Copia exacta del documento generado y su huella de integridad.
+
+Una nueva emisión debe identificarse como nueva versión y explicar qué cambió, por qué, quién lo autorizó y qué documentos anteriores sustituye, si corresponde. La copia anterior no se elimina.
+
+##### 15.20.12. Generación, exportación y archivo documental
+
+Los documentos deben generarse desde una misma estructura de datos y reglas de cálculo para evitar que PDF, vista previa y exportación presenten cifras diferentes.
+
+Capacidades previstas:
+
+- Vista previa con paginación y validación antes de emitir.
+- PDF con identificación de entidad, período, moneda, proforma, notas, firmas y aprobaciones requeridas.
+- Exportación tabular para análisis, cuando esté permitida, sin alterar el documento oficial.
+- Impresión legible, con encabezados repetidos, totales y notas cruzadas.
+- Archivo local por entidad, ejercicio, período y tipo de documento.
+- Copia de seguridad que incluya estados emitidos, notas, anexos y metadatos de aprobación.
+- Reimpresión de una emisión histórica conservando su versión exacta.
+
+La exportación no debe reemplazar el libro contable ni utilizarse como mecanismo interno de integración entre módulos.
+
+##### 15.20.13. Seguridad, auditoría y control de acceso
+
+Se requieren permisos diferenciados para preparar, revisar, aprobar, emitir, cerrar, reabrir y consultar estados financieros. Una misma persona no debe acumular funciones incompatibles cuando el perfil de control interno de la entidad exija segregación.
+
+El registro de auditoría debe recoger intentos fallidos, cambios de parámetros, sustitución de proformas, ajustes, reclasificaciones, eliminaciones de consolidación, aprobaciones, emisiones, exportaciones y reaperturas. Los estados emitidos deben ser de solo lectura y estar protegidos contra modificación accidental.
+
+El sistema debe permitir configurar niveles de autorización por entidad y unidad organizativa, sin debilitar controles esenciales ni permitir que un usuario se apruebe a sí mismo una operación cuando exista segregación obligatoria.
+
+##### 15.20.14. Integración con el resto del sistema
+
+Los estados financieros son una salida del núcleo contable y reciben información de todos los módulos integrados:
+
+- Tesorería: efectivo, bancos, conciliaciones y flujos.
+- Clientes y Cobros: derechos de cobro, anticipos, ingresos y saldos.
+- Proveedores y obligaciones: cuentas por pagar, pagos y compromisos.
+- Inventarios: existencias, costo, deterioros y movimientos.
+- Activos: altas, bajas, depreciación, amortización y deterioro.
+- Nóminas: gastos de personal, retenciones y obligaciones laborales.
+- Costos y Producción: producción en proceso, costo de producción, costo de ventas y gastos.
+- Presupuesto: plan, ejecución y desviaciones.
+- Patrimonio y relaciones con el propietario: inversión estatal, capital, reservas y distribución de utilidades.
+- Auditoría: trazabilidad documental, aprobaciones, incidencias y controles.
+
+Los informes deben poder desglosarse desde el total hasta el módulo de origen, sin contabilizar dos veces el mismo hecho económico.
+
+##### 15.20.15. Reglas automáticas y controles de aceptación
+
+- No emitir un estado si el mayor está descuadrado o existen errores críticos de integridad.
+- No presentar como conciliado un auxiliar que difiere de su cuenta de control.
+- No permitir que el efectivo final del Estado de Flujos de Efectivo contradiga los saldos de efectivo y equivalentes sin una diferencia explicada.
+- No consolidar unidades con períodos, políticas o clasificaciones incompatibles sin ajustes documentados.
+- No eliminar operaciones recíprocas sin identificar las dos partes y la operación de origen.
+- No considerar una transferencia interna como ingreso o gasto externo del grupo.
+- No presentar como estado legal independiente un informe interno de UEB sin autorización normativa.
+- No generar una nota sin referencia al período, estado y partida a la que corresponde cuando exista esa relación.
+- No permitir la emisión de una versión nueva sin conservar la anterior.
+- No reabrir un período sin autorización, motivo y registro de auditoría.
+- No cerrar el ejercicio sin ejecutar las tareas de regularización y resultado que correspondan al perfil.
+- No sustituir una proforma oficial por una plantilla personalizada sin identificar que se trata de un informe interno.
+- Mantener los cálculos con precisión decimal y aplicar redondeos únicamente en los niveles exigidos por la proforma.
+- Conservar trazabilidad de cada cifra hasta su cuenta, asiento, documento y operación de origen.
+
+##### 15.20.16. Escenarios mínimos de aceptación funcional
+
+1. Generar un balance de comprobación y localizar el asiento que origina una diferencia.
+2. Generar el Estado de Situación con sus subtotales y referencias a notas.
+3. Generar el Estado de Rendimiento Financiero y reconciliarlo con las cuentas nominales.
+4. Generar el Estado de Gastos por Elementos desde los registros de costos y gastos.
+5. Generar el Estado de Inversiones a partir de los movimientos del proceso inversionista.
+6. Generar el Estado de Valor Agregado Bruto y rastrear cada componente hasta sus cuentas fuente.
+7. Preparar la proforma 5927-00 y separar pagos a personas naturales y otras formas de gestión conforme a sus campos.
+8. Generar el Estado de Flujos de Efectivo por método directo y reconciliar efectivo inicial y final.
+9. Generar el Estado de Flujos de Efectivo por método indirecto y explicar los ajustes no monetarios.
+10. Registrar una transferencia entre dos cuentas bancarias propias y comprobar que no se presenta como flujo externo.
+11. Generar el Estado de Cambios en el Patrimonio y distinguir movimientos de capital, reservas, utilidades y resultado.
+12. Adjuntar una nota a una partida y navegar desde el estado hasta el detalle que la sustenta.
+13. Preparar un cierre intermedio, detectar una conciliación pendiente y bloquear la emisión hasta resolverla o autorizar una excepción documentada.
+14. Cerrar un ejercicio, generar los estados y conservar los saldos y documentos de origen.
+15. Generar informes internos por UEB sin atribuirle personalidad jurídica ni presentarlos indebidamente como estados legales independientes.
+16. Consolidar UEB autorizadas con criterios homogéneos y eliminar saldos recíprocos.
+17. Detectar una operación interna registrada en una sola unidad y evitar que la consolidación se apruebe sin resolver la diferencia.
+18. Consolidar entidades con fechas de cierre distintas mediante ajustes documentados.
+19. Reabrir un período cerrado con autorización y conservar la emisión anterior.
+20. Emitir una nueva versión de un estado corregido, identificando diferencias y responsables.
+21. Recuperar desde una copia de seguridad un período cerrado con estados, notas y documentos emitidos.
+22. Comparar dos períodos y explicar cambios por cuenta, unidad, actividad y concepto.
+23. Ejecutar las validaciones de emisión en un dispositivo Android ARM32 sin bloquear la interfaz ni agotar la memoria.
+24. Comprobar que los importes del PDF, vista previa y exportación coinciden exactamente.
+
+##### 15.20.17. Decisiones de diseño y clasificación por etapas
+
+**Capacidades fundamentales de la primera versión contable:**
+
+- Balance de comprobación, Estado de Situación y Estado de Rendimiento Financiero.
+- Notas vinculadas a partidas y proformas aplicables al perfil cubano.
+- Cierre mensual e inicio de nuevo período, con bloqueos y trazabilidad.
+- Cierre anual y tratamiento de cuentas nominales según las reglas aprobadas.
+- Informes internos por UEB y centros de responsabilidad, claramente diferenciados de estados legales.
+- Generación PDF, archivo histórico y copia de seguridad de emisiones.
+- Conciliación de auxiliares y controles de integridad antes de emitir.
+
+**Ampliaciones posteriores:**
+
+- Estado de Flujos de Efectivo y Estado de Cambios en el Patrimonio con sus validaciones completas.
+- Consolidación formal empresa–UEB y, cuando corresponda, OSDE–entidades.
+- Automatización avanzada de notas, comparativos y anexos.
+- Paquetes de presentación y conciliación con organismos y sistemas externos.
+- Plantillas de informes adicionales por sector y jurisdicción.
+
+Esta clasificación es una propuesta de planificación. No significa que se pueda omitir una obligación normativa aplicable al segmento que se decida atender en una versión concreta. La puerta de lanzamiento debe exigir que estén cubiertos todos los estados, notas y modelos legalmente requeridos para ese perfil.
+
+##### 15.20.18. Pendientes de validación normativa y funcional
+
+- Obtener y contrastar el texto oficial consolidado y vigente de la NCC 1 y las modificaciones de la Resolución 235/2005, incluidas las resoluciones posteriores identificadas en sus relaciones normativas.
+- Confirmar la vigencia actual de la NEC 5 aprobada por Resolución 498/2016 y todas sus modificaciones, incluyendo el alcance actual de la Resolución 224/2021.
+- Verificar si existen nuevas proformas, modificaciones o instrucciones posteriores a 2021 y si se mantienen los códigos y estructuras de los modelos identificados.
+- Precisar qué componentes del conjunto completo de estados de la NCC 1 son exigibles por tipo de entidad y cómo se relacionan con las proformas específicas de la NEC 5.
+- Confirmar los requerimientos actuales del Estado de Flujos de Efectivo, método aplicable, clasificación de intereses, dividendos, impuestos y equivalentes de efectivo.
+- Confirmar la estructura y requerimientos del Estado de Cambios en el Patrimonio, del Estado de Movimiento de la Inversión Estatal y de los estados complementarios por perfil.
+- Verificar los plazos de emisión de la Resolución 381/2019 y sus posibles modificaciones posteriores.
+- Contrastar la NCC 11 con el Decreto-Ley 120/2026 y las disposiciones de 2026/2027, especialmente respecto a UEB, descentralización contable, facultades, autorización para emitir estados y consolidación.
+- Determinar el alcance de consolidación en empresas, OSDE y grupos, sin confundir agregación administrativa, consolidación contable e informes internos.
+- Verificar el tratamiento de operaciones internas, transferencias de activos, resultados no realizados, operaciones en tránsito y diferencias de cierre.
+- Obtener modelos reales no confidenciales de estados, notas, cierres y paquetes de entrega utilizados por empresas y UEB.
+- Determinar firmas, aprobaciones, medios de presentación, formatos electrónicos, conservación documental y exigencias de auditoría vigentes.
+- Confirmar reglas de moneda, conversión, comparativos, inflación, cambios de políticas, estimaciones y hechos posteriores.
+- Definir qué informes son imprescindibles en la primera versión para cada perfil, evitando prometer certificación o cumplimiento legal antes de una validación especializada.
+- Evaluar rendimiento y memoria en Android ARM32 para cierres, generación PDF, consolidación y consultas históricas extensas.
+
+**Estado:** matriz funcional inicial elaborada para presentación de estados, notas, cierre, informes por unidad y consolidación. Se identifican como referencias principales la NCC 1, NEC 5, NCC 11, Resolución 381/2019 y el Decreto-Ley 120/2026. Es material de investigación y diseño; no constituye dictamen contable, certificación del producto ni confirmación de vigencia normativa integral.
+
+##### Fuente normativa consultada
+
+- Gaceta Oficial de la República de Cuba, Resolución 235/2005, que pone en vigor las Normas Cubanas de Información Financiera y la NCC 1 «Presentación de Estados Financieros»: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2005-1274-o67/
+- Gaceta Oficial de la República de Cuba, Resolución 498/2016, que aprueba la NEC 5 «Proformas de Estados Financieros»: https://www.cibercuba.com/s/gacetaoficial/resolucion-498-de-2016-de-ministerio-de-finanzas-y-precios
+- Gaceta Oficial de la República de Cuba, Resolución 224/2021, modificación de la NEC 5 e incorporación de la proforma EFE 5927-00: https://www.cibercuba.com/s/gacetaoficial/resolucion-224-de-2021-de-ministerio-de-finanzas-y-precios
+- Gaceta Oficial de la República de Cuba, Resolución 120/2021, que aprueba la NCC 11 «Estados Financieros Consolidados»: https://www.cibercuba.com/s/gacetaoficial/resolucion-120-de-2021-de-ministerio-de-finanzas-y-precios
+- Gaceta Oficial de la República de Cuba, Resolución 381/2019, plazos de emisión de estados financieros: https://www.cibercuba.com/s/gacetaoficial/resolucion-381-de-2019-de-ministerio-de-finanzas-y-precios
+- Gaceta Oficial de la República de Cuba, Decreto-Ley 120/2026 «Del Sistema Empresarial Estatal Cubano»: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
