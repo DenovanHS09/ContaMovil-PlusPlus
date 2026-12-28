@@ -7221,7 +7221,7 @@ El módulo debe permitir una política de depreciación/amortización por entida
 - Calendario, cálculo periódico, asiento generado, acumulado, saldo pendiente y reversos autorizados.
 - Cambios de estimación, método, tasa o vida útil con fecha de vigencia, motivo, autorización y efecto prospectivo o tratamiento que establezca la norma.
 
-La Resolución 332/2025, publicada en la Gaceta Oficial No. 95 Ordinaria de 2025, establece para los sujetos comprendidos en su procedimiento que la política de depreciación y amortización se adopta descentralizadamente por cada entidad y que debe incluir, como mínimo, método, tasas vinculadas a vida útil y características productivas o de servicio, y años a depreciar o amortizar. La aplicación concreta debe validarse por tipo de entidad y por las reglas tributarias vigentes; no se debe convertir una política contable en una regla fiscal universal.
+La Resolución 332/2025, publicada en la Gaceta Oficial No. 95 Ordinaria de 2025, contiene reglas de depreciación y amortización descentralizadas para los sujetos comprendidos en su procedimiento. No obstante, la Resolución 170/2026 MFP entra en vigor el 1 de enero de 2027 y su artículo 22 establece para las entidades empresariales una política descentralizada con método, tasas vinculadas a vida útil y características productivas o de servicio, y años de depreciación/amortización. La Resolución 170/2026 presenta una discrepancia interna en la fecha de la Resolución 332/2025 que deroga y en la que utiliza para el cierre fiscal de 2026; por tanto, no se debe inferir que toda referencia a la Resolución 332 de la Gaceta No. 95 queda automáticamente resuelta sin aclaración oficial. Para 2026 se conservará el tratamiento transitorio expresamente indicado en la Resolución 170/2026; desde 01/01/2027 se aplicará el nuevo artículo 22 a los sujetos comprendidos. La aplicación concreta debe validarse por tipo de entidad y por las reglas tributarias vigentes; no se debe convertir una política contable en una regla fiscal universal.
 
 El deterioro debe ser un proceso diferenciado de la depreciación ordinaria. Se requiere registrar indicios, evaluación, importe recuperable cuando corresponda, evidencia, aprobación, pérdida reconocida y reversiones permitidas. No debe reducirse el costo histórico ni confundirse con faltantes físicos, mantenimiento o depreciación acumulada.
 
@@ -7293,7 +7293,7 @@ El sistema debe permitir informes por empresa, UEB, establecimiento y centro de 
 
 #### 15.17.13. Pendientes de validación normativa y funcional
 
-- Verificar vigencia, modificaciones y ámbito de aplicación de la Resolución 494/2016, la Resolución 1038/2017 y la Resolución 332/2025, así como de las NCIF y normas complementarias aplicables al cierre de 2026 y ejercicio 2027.
+- Verificar vigencia, modificaciones y ámbito de aplicación de la Resolución 494/2016, la Resolución 1038/2017 y las normas de depreciación vigentes durante 2026; precisar la transición a la Resolución 170/2026, artículo 22, desde 01/01/2027 y aclarar la discrepancia de fechas relativa a la Resolución 332/2025.
 - Obtener y estudiar el texto íntegro oficial de la NCC No. 7 y las normas específicas de intangibles, deterioro, instrumentos financieros, inversiones y agricultura.
 - Confirmar el tratamiento de activos fijos y políticas de depreciación para empresa estatal, UEB autorizadas, MIPYMES, cooperativas y otros perfiles; no trasladar automáticamente una regla entre segmentos.
 - Precisar reglas fiscales de depreciación y amortización, tasas autorizadas, documentación, conciliación contable-fiscal y tratamiento de cambios de estimación.
@@ -10202,7 +10202,7 @@ La posibilidad de operar con varias monedas no significa mantener varias contabi
 
 La tasa no se actualizará retroactivamente por cambiar una fuente o una configuración. Los ajustes y diferencias de cambio se procesarán conforme a la regla normativa vigente para el sujeto y la fecha de la operación.
 
-Para Cuba, la NEC 17 y sus modificaciones requieren especial atención. La Resolución 373/2025 modifica la NEC 17 y su alcance está vinculado a determinados sujetos y segmentos cambiarios; no debe aplicarse automáticamente a todas las entidades. La Resolución 113/2023 tampoco debe tratarse como regla universal sin comprobar su alcance y modificaciones posteriores.
+Para Cuba, la NEC 17 y sus modificaciones requieren especial atención. La Resolución 373/2025 MFP aprobó la Modificación 1 de la NEC 17, derogó la Resolución 113/2023 y se aplica a las operaciones desde el 18/12/2025. La norma diferencia sujetos y segmentos cambiarios autorizados; la Resolución 113/2023 debe conservarse como antecedente normativo, no como regla vigente independiente para nuevas operaciones cubiertas por la modificación. No se debe aplicar la NEC 17 a toda operación en divisas sin verificar su alcance subjetivo y operativo.
 
 La precisión decimal será configurable por magnitud y contexto cuando corresponda: importes monetarios, cantidades físicas, precios, tasas, porcentajes y cálculos unitarios pueden necesitar precisiones distintas. El sistema conservará precisión suficiente durante los cálculos y aplicará redondeos explícitos en el punto exigido por la regla correspondiente. No impondrá dos decimales a todos los datos ni utilizará coma flotante binaria para importes contables.
 
