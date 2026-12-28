@@ -6946,3 +6946,166 @@ La automatización no debe sustituir el juicio contable cuando la norma exige es
 
 - Resolución 494/2016 del MFP, Gaceta Oficial No. 39 Extraordinaria, 5 de diciembre de 2016, GOC-2016-977-EX39. PDF de la Gaceta: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
 - Resolución 407/2019 del MFP, Gaceta Oficial No. 78 Ordinaria, 11 de octubre de 2019, GOC-2019-871-O78. Texto de consulta: https://www.cibercuba.com/s/gacetaoficial/resolucion-407-de-2019-de-ministerio-de-finanzas-y-precios
+
+
+### 15.16. Matriz funcional detallada de activos circulantes: tesorería, derechos de cobro y existencias
+
+**Base normativa:** Anexo No. 2 de la Resolución 494/2016 del MFP, en particular las cuentas 101–119, 120–149, 146–163, 173–180 y 183–209. Esta matriz constituye una descomposición funcional inicial; la aplicación definitiva de cada cuenta y subcuenta deberá contrastarse con las modificaciones normativas, las NCIF y el perfil de entidad correspondiente.
+
+#### 15.16.1. Caja: cuentas 101 a 108
+
+El Anexo describe el efectivo y valores mantenidos en las cajas de la entidad, incluidos fondos para pagos menores, cambios, fondos fijos y cobros pendientes de depósito. También contempla determinados valores y medios prepagados que la norma incluye en estas cuentas.
+
+**Requisitos funcionales derivados:**
+
+- Cada caja tendrá identidad, ubicación, moneda, responsable, estado y, cuando proceda, fondo fijo autorizado.
+- Los movimientos deberán clasificarse como apertura/aumento de fondo, cobro, pago, devolución, depósito bancario, transferencia, ajuste autorizado u otro tipo permitido.
+- El saldo se derivará de movimientos confirmados; no se editará directamente.
+- El arqueo comparará saldo teórico con efectivo y valores contados, registrando diferencias, explicación, responsable y aprobación.
+- Un depósito bancario deberá relacionar la salida de caja con el ingreso bancario, conservando un único identificador de operación.
+- Los cheques, sellos, tarjetas prepagadas y bonos que se mantengan bajo este tratamiento deberán distinguirse del efectivo físico mediante tipos de instrumento y cantidades/valores específicos.
+
+#### 15.16.2. Bancos y otras instituciones: cuentas 109 a 119
+
+El clasificador incluye fondos depositados en cuentas bancarias en moneda nacional o extranjera y otros recursos depositados en instituciones autorizadas, excluidas las inversiones temporales. El análisis debe realizarse por cuentas bancarias.
+
+**Requisitos funcionales derivados:**
+
+- Catálogo de cuentas bancarias por entidad, institución, moneda, titularidad, destino y estado.
+- Registro de depósitos, transferencias, extracciones, pagos, comisiones, intereses y ajustes, conforme al marco aplicable.
+- Importación o captura de extractos bancarios, conciliación por fecha, importe, referencia y cuenta.
+- Identificación de movimientos pendientes, duplicados, no identificados y diferencias de conciliación.
+- Transferencias entre cuentas propias como operación única con movimientos vinculados de salida y entrada; no tratarlas como ingreso y gasto.
+- Conservación del documento bancario y del vínculo con el comprobante contable.
+
+#### 15.16.3. Inversiones temporales: cuentas 120 a 129
+
+Representan la utilización temporal de efectivo libre en instrumentos negociables y disponibles para atender pasivos circulantes, incluyendo depósitos a plazo y valores negociables conforme a la normativa aplicable.
+
+**Requisitos funcionales derivados:**
+
+- Registrar instrumento, entidad emisora/depositaria, contrato, fecha de adquisición, vencimiento, importe, moneda y condiciones.
+- Diferenciar inversión temporal de efectivo disponible y de inversión permanente.
+- Controlar vencimientos, cobros, renovaciones, ventas y documentación de respaldo.
+- No presumir que todo depósito o valor financiero es una inversión temporal: la clasificación dependerá de sus características y finalidad.
+
+#### 15.16.4. Efectos por cobrar: cuentas 130 a 133
+
+Incluyen documentos mercantiles de crédito pendientes de cobro, como letras de cambio y pagarés aceptados. Se analizan por las subcuentas obligatorias y por cliente. El débito corresponde a la recepción del documento; el crédito, al cobro, cancelación o reclasificación por litigio/protesto según proceda.
+
+**Requisitos funcionales derivados:**
+
+- Expediente del efecto: tipo, número, librador, aceptante, cliente, importe, moneda, emisión, vencimiento, endosos y estado.
+- Seguimiento de cartera, vencimientos, cobros, protestos, litigios y cancelaciones.
+- Relación con la factura u obligación que dio origen al efecto, evitando duplicar el derecho de cobro.
+- Reclasificación documentada cuando el estado jurídico cambie.
+
+#### 15.16.5. Cuentas por cobrar a corto plazo: cuentas 135 a 139
+
+Registran importes facturados por ventas de productos y mercancías, servicios prestados, trabajos ejecutados y certificaciones de avance de obras. Deben analizarse por clientes y por cada documento emitido y cobrado. El débito corresponde a la factura/certificación; el crédito, al cobro, cancelación o reclasificación prevista.
+
+**Requisitos funcionales derivados:**
+
+- Auxiliar por tercero y documento individual, no solo por saldo total de cliente.
+- Aplicación de cobros completos y parciales a uno o varios documentos, con saldo pendiente calculado.
+- Gestión de vencimientos, antigüedad, acuerdos de pago, notas de crédito y cancelaciones.
+- Relación con facturación, servicios, obras y cobros mediante referencias estables.
+- Clasificación de la subcuenta obligatoria según la contraparte (por ejemplo, dentro/fuera del órgano u organismo, grupo empresarial, sector cooperativo o persona natural) cuando el perfil y nomenclador aplicables lo exijan.
+- La condición de litigio, protesto o sentencia debe quedar documentada y provocar el tratamiento contable autorizado; no basta una etiqueta libre.
+
+#### 15.16.6. Pagos por cuenta de terceros: cuenta 140
+
+Recoge pagos realizados por la entidad a cuenta de terceros según la legislación vigente. Se analiza por cliente y documento; se debita al recibirse las facturas/certificaciones y se acredita al refacturarse, cancelarse o reclasificarse conforme a las reglas aplicables.
+
+**Requisito funcional:** mantener tercero beneficiario, tercero al que se repercute el pago, documento original, comprobante de pago, documento de refacturación y saldo pendiente de recuperar. No clasificar automáticamente estos importes como gasto propio.
+
+#### 15.16.7. Anticipos a suministradores: cuentas 146 a 149
+
+Representan pagos a proveedores por productos, mercancías, trabajos o servicios que se recibirán posteriormente, respaldados por contratos o pactos aceptados. Se debitan al pagar anticipadamente y se acreditan al recibir bienes/servicios o al obtener reintegros.
+
+**Requisitos funcionales derivados:**
+
+- Registrar anticipo por proveedor, contrato, orden/documento, importe, moneda, fecha y finalidad.
+- Aplicar anticipos total o parcialmente a recepciones y facturas posteriores.
+- Mantener saldo no aplicado y controlar reintegros, vencimientos y diferencias.
+- Evitar que el anticipo se convierta automáticamente en inventario, gasto o cuenta por pagar antes de que ocurra el hecho económico correspondiente.
+- Separar anticipos ordinarios a proveedores de anticipos específicos del proceso inversionista (cuentas 150–152) y materiales anticipados (153).
+
+#### 15.16.8. Anticipos a justificar: cuentas 161 a 163
+
+Recogen anticipos entregados a trabajadores para financiar gastos administrativos u operacionales durante comisiones de servicio. Se debitan al concederlos y se acreditan al liquidarlos.
+
+**Requisitos funcionales derivados:**
+
+- Responsable, motivo, comisión/actividad, importe, moneda, fecha de entrega y plazo de liquidación.
+- Registro de comprobantes, gastos aceptados, devolución de sobrantes y saldos pendientes.
+- Flujo de revisión y aprobación de la liquidación.
+- Seguimiento de anticipos vencidos y prohibición de cerrar el expediente sin justificar o documentar el saldo.
+
+#### 15.16.9. Ingresos acumulados por cobrar: cuentas 173 a 180
+
+Recogen ingresos devengados pendientes de cobro al cierre del período, incluidos intereses, rentas, almacenaje, comisiones y servicios prestados pendientes de facturación. Se debitan por el devengo pendiente y se acreditan por el cobro.
+
+**Requisito funcional:** permitir un proceso de devengo y cierre que identifique servicio/contrato, período, cálculo, evidencia de prestación, importe, tercero y posterior facturación o cobro. Debe distinguirse del registro de una factura ya emitida.
+
+#### 15.16.10. Inventarios: cuentas 183 a 209
+
+El Anexo diferencia materias primas y materiales (183), combustibles y lubricantes (184), partes y piezas de repuesto (185), envases y embalajes (186), útiles y herramientas (187), producción terminada (188), mercancías para la venta (189), categorías especializadas (190–195), producción para insumo o autoconsumo (196), otros inventarios (205–207), inventarios ociosos (208) e inventarios de lento movimiento (209).
+
+**Requisitos funcionales comunes:**
+
+- Existencias por artículo, unidad de medida, almacén/ubicación, lote o serie cuando corresponda, moneda y costo.
+- Movimientos con documento de origen, fecha efectiva, responsable, cantidad, valoración y motivo.
+- Entradas, salidas, devoluciones, transferencias, sobrantes, faltantes, mermas, roturas, deterioro, bajas y ajustes aprobados.
+- Diferenciar existencias físicas, existencias en tránsito y bienes bajo custodia de terceros.
+- Conciliar auxiliares de inventario con cuentas de control contable.
+- Preservar el historial de costo y de cada movimiento; nunca corregir existencias mediante edición silenciosa del saldo.
+
+**Particularidades identificadas:**
+
+- **183 Materias primas y materiales:** incluye recursos para la actividad, materiales de oficina, limpieza, ferretería, eléctricos y semielaborados. Las salidas pueden destinarse a producción, servicios, administración, ventas o bajas; el motivo de consumo determina el tratamiento contable.
+- **184 Combustibles y lubricantes:** requiere tipo de combustible, unidad, almacenamiento, destino/consumo y controles de deterioro, mermas y faltantes.
+- **185 Partes y piezas de repuesto:** debe relacionarse con mantenimiento, reparación, activos y, cuando corresponda, fabricación o recuperación de piezas.
+- **186 Envases y embalajes:** puede requerir control de envases retornables entregados a clientes y su devolución contractual.
+- **187 Útiles y herramientas:** el Anexo requiere diferenciar los que permanecen en almacén de los que están en uso y contempla métodos de desgaste; el sistema debe vincular entrega, custodio, ubicación, puesta en uso y baja.
+- **188 Producción terminada:** registra productos elaborados por la entidad y entregados al almacén de terminados; debe enlazarse con órdenes/lotes de producción, costo, recepción de producción, venta y traslado interno.
+- **189 Mercancías para la venta:** pueden controlarse a precio de adquisición o de venta; cuando se utilice precio de venta, el Anexo indica el uso de la cuenta reguladora de descuentos comerciales e impuestos. El método elegido debe afectar de forma coherente valoración, recargos, descuentos y costo de ventas.
+- **190–195:** categorías sectoriales o de destino específico (medicamentos, materiales de estudio, vestuario y lencería, alimentos, mercancías de importación y exportación). No deben imponerse a entidades para las que no correspondan.
+- **196 Producción para insumo o autoconsumo:** requiere identificar producción propia destinada a consumo interno y su transferencia a procesos o actividades de apoyo.
+- **208–209:** requieren identificar bienes ociosos y de lento movimiento, con informes y decisiones de disposición, traslado o recuperación; no deben confundirse con una baja automática del inventario.
+
+#### 15.16.11. Separación entre auxiliar operativo y mayor contable
+
+Se establece como criterio de diseño que los módulos operativos mantienen el detalle que necesitan —movimientos de caja/banco, documentos por cobrar, anticipos, artículos y movimientos de almacén— mientras el mayor contable conserva los asientos y saldos de las cuentas. Ambos niveles se relacionan mediante identificadores de operación, documento y asiento.
+
+El saldo de una cuenta de control deberá poder conciliarse con su auxiliar. Una diferencia no se resolverá alterando uno de los saldos, sino mediante un proceso de investigación, ajuste autorizado y trazabilidad.
+
+#### 15.16.12. Escenarios mínimos de aceptación funcional
+
+1. Crear un fondo de caja, registrar un cobro, efectuar un pago y comprobar el saldo y el arqueo.
+2. Depositar efectivo en banco y comprobar que caja disminuye y banco aumenta mediante una operación vinculada.
+3. Registrar una transferencia entre dos cuentas bancarias propias y comprobar que no genera ingreso ni gasto.
+4. Emitir una factura a crédito, registrar dos cobros parciales y comprobar el saldo pendiente por documento y cliente.
+5. Recibir un efecto por cobrar y seguir su vencimiento, cobro o reclasificación.
+6. Pagar un anticipo a proveedor, recibir parcialmente la mercancía y aplicar solo la parte correspondiente del anticipo.
+7. Entregar un anticipo a justificar, registrar comprobantes y devolver el sobrante.
+8. Registrar una recepción de inventario, transferencia entre almacenes, consumo, devolución y ajuste por conteo físico.
+9. Mantener envases retornables entregados a clientes y controlar su devolución o pérdida según contrato.
+10. Registrar producción terminada y su posterior venta, conservando el enlace con el costo y el movimiento de almacén.
+11. Conciliar el auxiliar de clientes y el auxiliar de inventario con sus respectivas cuentas de control.
+12. Repetir solicitudes o importaciones de documentos sin duplicar movimientos ni asientos.
+
+#### 15.16.13. Pendientes de validación
+
+- Confirmar todas las modificaciones posteriores a la Resolución 407/2019 y la vigencia actual de cada cuenta y subcuenta.
+- Verificar los perfiles normativos aplicables a empresa estatal/UEB y las variantes no estatales, cooperativas y otras entidades.
+- Completar las reglas de moneda extranjera, tasas de cambio, valoración, deterioro, costo de inventario y reconocimiento de ingresos mediante las NCIF específicas.
+- Determinar qué categorías de inventario, instrumentos financieros y operaciones especiales quedan fuera del alcance inicial de ContaMovil ++.
+- Obtener ejemplos de comprobantes y auxiliares reales autorizados para validar los flujos sin utilizar datos personales o empresariales confidenciales.
+- Revisar en una fase posterior el tratamiento detallado de las cuentas 164–170, 181–182 y las cuentas de inventarios ociosos/lento movimiento, así como sus vínculos con los clasificadores auxiliares.
+
+**Estado:** matriz funcional de primera fase elaborada para tesorería, derechos de cobro, anticipos e inventarios. Se considera material de diseño y análisis, no implementación aprobada ni dictamen contable definitivo.
+
+#### Fuente normativa consultada
+
+- Gaceta Oficial de la República de Cuba, No. 39 Extraordinaria, 5 de diciembre de 2016, Resolución 494/2016, Anexo No. 2, especialmente páginas 508–515 y concordantes: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
