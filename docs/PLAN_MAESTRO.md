@@ -136,7 +136,7 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 | Mantenimiento | Planes, órdenes de trabajo, piezas, gastos y disponibilidad de activos | Futuro / pendiente de análisis |
 | Punto de Venta (POS) | Ventas rápidas, pagos divididos, caja, devoluciones e integración con inventario | Futuro / pendiente de análisis |
 | Contratos | Obligaciones periódicas, vencimientos, renovaciones e historial | Futuro |
-| CRM y seguimiento | Historial de clientes, actividades, tareas y recordatorios | Futuro |
+| CRM y seguimiento comercial | Prospectos, clientes, organizaciones, oportunidades, embudo, actividades, tareas, retención y previsiones comerciales | Propuesta de estudio; criterios funcionales documentados en la sección 6U |
 | Control de costos y proyectos | Centros de costo, presupuestos y seguimiento por actividad | Futuro / pendiente de análisis |
 | Personal y Nóminas | Expedientes, asistencia, tiempo, remuneraciones, obligaciones y costo laboral | Futuro / pendiente de análisis |
 | Impuestos y obligaciones fiscales | Catálogo fiscal, cálculo, créditos, retenciones, declaraciones, pagos y conciliación | Futuro / pendiente de análisis |
@@ -1861,6 +1861,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Seguridad e identidad | Base de datos y archivos cifrados, usuarios, sesiones, roles, permisos, aprobaciones, auditoría y recuperación | Cifrado de base de datos definido; resto propuesto y pendiente de especificación |
 | Informes y análisis empresarial | Catálogo común, estados financieros, paneles, indicadores operativos, comparativos, previsiones, filtros y exportaciones trazables | Núcleo contable definido; consolidación transversal propuesta y pendiente de especificación |
 | Integración, intercambio y migración | Formatos versionados, importación revisada, portabilidad, respaldos verificables y operación local independiente | Propuesta de estudio; alcance y formatos iniciales pendientes |
+| CRM y seguimiento comercial | Identidad compartida, oportunidades trazables, actividades, seguimiento y previsiones separadas de los resultados contables | Propuesta de estudio; alcance inicial pendiente |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -4360,6 +4361,261 @@ Los respaldos y archivos exportados con información protegida deberán cifrarse
 - Retención de archivos, historial de transferencias y protección de datos personales.
 - Requisitos legales y formatos oficiales según jurisdicción.
 - Orden de implementación y pruebas de aceptación de cada capacidad.
+
+
+
+## 6U. Diseño integrado de Gestión de Relaciones con Clientes (CRM) y Seguimiento Comercial
+
+### 6U.1. Propósito y límites del CRM
+
+El CRM organizará la relación comercial con personas y organizaciones desde el primer contacto hasta la conversión, la atención posterior y la continuidad de la relación. Su finalidad será ayudar a conocer al cliente, dar seguimiento a compromisos, gestionar oportunidades y conservar el historial de interacciones.
+
+El CRM no será un segundo sistema de facturación, contabilidad, inventario ni atención técnica. Deberá utilizar las entidades compartidas y enlazar los documentos y operaciones de los módulos propietarios. Una oportunidad ganada no equivale por sí sola a una venta facturada, un ingreso reconocido o un cobro.
+
+Se diferenciarán:
+- **Prospecto o lead:** persona u organización con la que existe una posibilidad comercial aún no calificada.
+- **Contacto:** persona identificada, con sus medios de comunicación y relación con una o varias organizaciones.
+- **Empresa u organización:** tercero con el que se mantiene o se pretende mantener una relación.
+- **Cliente:** rol comercial de un tercero, no una copia independiente de su identidad.
+- **Oportunidad:** posibilidad de negocio con alcance, valor estimado, etapa, probabilidad y fecha esperada.
+- **Actividad:** interacción ocurrida, como llamada, reunión, correo, visita o nota.
+- **Seguimiento o tarea:** acción pendiente con responsable y vencimiento.
+- **Contrato o acuerdo:** compromiso formal gestionado por el módulo correspondiente y vinculado al CRM.
+- **Documento comercial:** oferta, pedido, factura, recibo o devolución mantenidos por sus módulos propietarios.
+
+El CRM podrá ser ligero en su primera incorporación y ampliarse por etapas. No se considerarán aprobados automáticamente marketing masivo, automatización avanzada, inteligencia artificial, campañas ni soporte omnicanal.
+
+### 6U.2. Identidad compartida de personas, organizaciones y clientes
+
+El CRM utilizará una identidad única para cada tercero y contacto. Un tercero podrá asumir uno o varios roles —prospecto, cliente, proveedor, contratista u otros— sin generar fichas paralelas por módulo.
+
+La ficha común deberá contemplar, según el tipo de persona u organización:
+- Identificador interno estable y códigos externos cuando existan.
+- Nombre legal y nombre comercial, identificación fiscal cuando proceda y datos de registro.
+- Personas de contacto, cargos, departamentos y relaciones con la organización.
+- Correos, teléfonos, direcciones, sitios web y preferencias de contacto.
+- Clasificación, origen, etiquetas, estado y responsable interno.
+- Condiciones comerciales y referencias a contratos o documentos, sin duplicar sus importes oficiales.
+- Campos adicionales configurables con tipo, validación y significado definidos.
+
+Una persona podrá estar relacionada con más de una organización y una organización podrá tener numerosos contactos. Se admitirán relaciones jerárquicas entre matriz, sucursal, unidad o grupo empresarial cuando sean necesarias, sin confundirlas con sucursales propias de la empresa usuaria.
+
+Los datos de contacto personales y los datos fiscales o legales de la entidad deberán distinguirse. Los cambios conservarán trazabilidad cuando afecten documentos, contratos o relaciones históricas.
+
+### 6U.3. Captación, prospectos y calificación
+
+El sistema podrá registrar prospectos desde captura manual, referencias, visitas, llamadas, importación, formularios u otros canales que se aprueben. Cada prospecto deberá conservar origen, fecha de entrada, responsable y motivo de contacto cuando se conozcan.
+
+La calificación podrá considerar:
+- Necesidad o problema que desea resolver.
+- Producto, servicio o actividad de interés.
+- Capacidad, presupuesto o volumen potencial.
+- Plazo y urgencia.
+- Autoridad y participantes en la decisión.
+- Compatibilidad con la oferta y cobertura de la organización.
+- Próximo paso acordado y fecha prevista.
+
+Se diferenciarán prospectos nuevos, en contacto, calificados, convertidos, descartados y reactivables. Los estados serán configurables con transiciones controladas y motivos de descarte. La calificación no se basará exclusivamente en puntuaciones automáticas: el usuario deberá poder conocer los criterios y corregirlos.
+
+Convertir un prospecto no deberá borrar su historia ni crear un segundo tercero. La conversión deberá vincular o crear, con revisión de duplicados, la organización, los contactos y, cuando corresponda, una oportunidad comercial.
+
+### 6U.4. Organizaciones, relaciones y grupos de decisión
+
+La ficha de una organización reunirá sus contactos, oportunidades, actividades, tareas, contratos, ofertas, facturas y demás documentos relacionados mediante referencias a sus módulos de origen.
+
+Una oportunidad podrá incluir varios participantes y asignarles funciones comerciales como decisor, promotor, influenciador, usuario, responsable técnico o posible opositor. La persona principal de contacto no será necesariamente quien autoriza la compra.
+
+Se deberá poder identificar:
+- Quién solicita, evalúa, recomienda y autoriza.
+- Qué departamentos o unidades participan.
+- Qué contactos pertenecen a la organización y cuáles son externos.
+- Qué interacciones corresponden a cada oportunidad.
+- Qué relaciones han cambiado y cuáles estaban vigentes al ocurrir una operación.
+
+La ausencia de un decisor conocido podrá mostrarse como una advertencia de seguimiento, no como un bloqueo universal.
+
+### 6U.5. Oportunidades y proceso comercial
+
+Una oportunidad representará un negocio potencial, no una factura preliminar. Deberá contener al menos:
+- Identificador, nombre y tercero relacionado.
+- Contactos participantes y responsable comercial.
+- Productos o servicios de interés, cuando se conozcan.
+- Importe estimado, moneda y modalidad de negocio.
+- Etapa, probabilidad y fecha esperada de cierre.
+- Fuente, prioridad, competencia y notas.
+- Próxima acción, fecha y estado.
+- Motivo y fecha de ganancia, pérdida o cancelación.
+
+El embudo tendrá etapas configurables, ordenadas y con transiciones permitidas. Las etapas terminales de ganada y perdida se distinguirán de las etapas abiertas. El historial de cambios conservará etapa anterior, nueva etapa, fecha, responsable y motivo cuando proceda.
+
+La organización podrá definir procesos diferentes para tipos de venta distintos, siempre que no multiplique innecesariamente los flujos ni haga incompatibles los informes. Los cambios de etapa no modificarán por sí solos facturas, existencias, saldos ni asientos contables.
+
+### 6U.6. Ofertas, pedidos y traspaso a los módulos operativos
+
+Cuando una oportunidad avance a una propuesta formal, el CRM podrá iniciar o enlazar una oferta del módulo de Facturación. La oferta conservará su numeración, estado, líneas, precios, impuestos y condiciones en el módulo propietario.
+
+La aceptación de una oferta podrá originar el pedido, contrato o documento operativo que corresponda, según el flujo aprobado. El CRM conservará la referencia y mostrará el estado real obtenido del módulo de origen, sin mantener una copia editable del documento.
+
+El traspaso comercial deberá:
+- Reutilizar el tercero y los contactos existentes.
+- Transferir únicamente datos necesarios y validados.
+- Evitar crear documentos duplicados si el usuario repite la acción.
+- Conservar la oportunidad de origen y el vínculo con la oferta o pedido.
+- Diferenciar estimación comercial, oferta emitida, pedido confirmado, factura emitida, ingreso contabilizado y cobro recibido.
+- Permitir devolver información de estado al CRM mediante contratos internos, sin sincronizaciones manuales por CSV.
+
+La oportunidad ganada podrá disparar una propuesta de siguiente paso, pero la creación de factura, entrega, contrato o movimiento económico dependerá de la operación confirmada correspondiente.
+
+### 6U.7. Actividades, comunicaciones e historial de relación
+
+El historial comercial permitirá registrar llamadas, reuniones, visitas, correos, mensajes, demostraciones, notas y otras interacciones configurables. Cada actividad podrá relacionarse con una organización, uno o varios contactos y una oportunidad.
+
+Se distinguirán:
+- Fecha en que ocurrió la interacción.
+- Fecha y hora en que fue registrada.
+- Participantes y responsable.
+- Canal y dirección de la comunicación.
+- Resumen, resultado, acuerdos y compromisos.
+- Próximo paso y archivos de evidencia, cuando proceda.
+
+El historial será consultable desde la ficha del tercero, contacto y oportunidad. Una misma interacción no deberá duplicarse en cada vista; las relaciones mostrarán una sola actividad con referencias a todos sus contextos.
+
+El sistema podrá ofrecer plantillas de mensajes y accesos a aplicaciones externas. El envío real de comunicaciones deberá requerir confirmación, mostrar destinatarios y contenido, y registrar el resultado cuando exista integración autorizada. Un borrador generado o un enlace mailto no se considerará un correo enviado.
+
+### 6U.8. Tareas, agenda, recordatorios y cadencias de seguimiento
+
+Las tareas de seguimiento tendrán responsable, fecha, hora opcional, prioridad, estado, relación con tercero u oportunidad y resultado. Se podrán programar llamadas, reuniones, visitas, envío de información, renovaciones y revisiones posteriores.
+
+Las cadencias o playbooks permitirán preparar secuencias reutilizables de acciones con fechas relativas. Su aplicación deberá mostrar una vista previa y permitir confirmar, cancelar o deshacer la creación del conjunto. Las tareas generadas serán registros individuales y editables, no una automatización opaca.
+
+La agenda podrá mostrar vencimientos, reuniones, compromisos y fechas esperadas de cierre. Las integraciones con calendario serán opcionales y deberán conservar un identificador de origen para evitar duplicados. Los recordatorios deberán respetar permisos, preferencias, zona horaria y estado de la tarea.
+
+El sistema podrá señalar prospectos sin actividad reciente, oportunidades estancadas y oportunidades sin próxima acción. Los umbrales serán configurables y no se presentarán como incumplimientos objetivos sin contexto.
+
+### 6U.9. Clientes activos, retención y atención posterior
+
+Tras la primera venta, la relación comercial continuará. La ficha del cliente podrá reunir compras, facturas, cobros, devoluciones, contratos, renovaciones, reclamaciones y actividades, consultando los módulos responsables.
+
+Se estudiarán funciones para:
+- Seguimiento posterior a la venta y satisfacción.
+- Renovaciones, vencimientos y compromisos periódicos.
+- Identificación de clientes inactivos o con reducción de actividad.
+- Historial de incidencias y reclamaciones.
+- Oportunidades de continuidad, ampliación o venta complementaria.
+- Segmentación por comportamiento comercial, tipo de cliente, zona o actividad.
+
+Las solicitudes de soporte, incidencias técnicas, órdenes de servicio y reclamaciones formales deberán conservar su expediente en los módulos especializados cuando existan. El CRM mostrará la relación y el estado, pero no sustituirá Field Service, Calidad ni Mantenimiento.
+
+No se inferirá automáticamente que un cliente está perdido, moroso o insatisfecho por una sola señal. Los indicadores de riesgo serán alertas explicables y revisables.
+
+### 6U.10. Segmentación, etiquetas y campos configurables
+
+Se podrán organizar contactos, organizaciones y oportunidades mediante etiquetas, categorías y campos personalizados. Los campos deberán tener tipo definido —texto, número, fecha, opción o sí/no, entre otros que se aprueben—, reglas de validación, permisos y compatibilidad con búsquedas e informes.
+
+Los filtros guardados serán conjuntos de criterios que se vuelven a evaluar sobre los datos actuales, no copias estáticas de registros. La eliminación o modificación de un campo deberá advertir sobre los datos y filtros afectados; cambiar su tipo no podrá descartar valores sin conversión o confirmación.
+
+La segmentación no deberá crear listas paralelas de clientes ni alterar su identidad compartida. Los segmentos serán vistas sobre entidades existentes y podrán utilizarse en análisis o campañas únicamente si se aprueban esos procesos y sus permisos.
+
+### 6U.11. Previsiones, metas e indicadores comerciales
+
+El CRM podrá ofrecer indicadores de:
+- Prospectos captados y calificados por período y fuente.
+- Conversión entre etapas y motivos de pérdida.
+- Oportunidades abiertas, ganadas y perdidas.
+- Duración del ciclo comercial y tiempo por etapa.
+- Valor nominal y ponderado del embudo.
+- Actividad comercial y cumplimiento de seguimientos.
+- Clientes nuevos, recurrentes, inactivos o recuperados.
+- Renovaciones y oportunidades futuras.
+
+La previsión ponderada podrá utilizar probabilidades configurables por etapa o confianza individual, siempre identificando el método y los supuestos. Las oportunidades recurrentes podrán expresar periodicidad y duración contractual para distribuir previsiones en el tiempo.
+
+El valor de una oportunidad, el valor total de un contrato, el ingreso facturado, el ingreso reconocido y el dinero cobrado son magnitudes diferentes. Solo los documentos y registros financieros confirmados de sus módulos propietarios alimentarán los resultados contables oficiales. Las previsiones no se sumarán a ventas reales ni a estados financieros.
+
+### 6U.12. Duplicados, fusiones, privacidad y ciclo de vida
+
+La detección de duplicados podrá utilizar identificadores fiscales, códigos externos, correos, teléfonos, nombres normalizados y dominios web, con reglas específicas por entidad. Una coincidencia sugerida requerirá revisión antes de fusionar.
+
+La fusión conservará un registro superviviente, resolverá campos conflictivos, trasladará relaciones, actividades, tareas y adjuntos, y mantendrá una referencia recuperable del registro absorbido. No se fusionarán automáticamente personas distintas por compartir nombre, empresa o teléfono genérico.
+
+La eliminación de un contacto no deberá destruir documentos, operaciones ni historia comercial. Se aplicarán baja lógica, anonimización o eliminación según obligaciones legales y política de conservación, con permisos y trazabilidad.
+
+Los datos de contacto, preferencias, consentimientos y restricciones de comunicación se tratarán con controles de acceso. Se deberá registrar la base o motivo de contacto cuando la normativa aplicable lo exija. Los segmentos y exportaciones no podrán eludir restricciones de privacidad.
+
+### 6U.13. Hallazgos de la auditoría de Everything
+
+**CRM**
+- `src/crm/README.md` describe un CRM comercial con leads, empresas, oportunidades, etapas, historial, tareas, recordatorios, pronósticos, plantillas, campos personalizados, vistas guardadas, etiquetas, adjuntos, importación/exportación y papelera recuperable.
+- `src/crm/src/lib/store.js` separa colecciones de empresas, contactos, oportunidades, actividades, tareas, plantillas y adjuntos. Las relaciones se conservan por identificadores. Las oportunidades admiten varios contactos participantes y roles dentro del grupo de decisión.
+- El historial de etapa permite calcular antigüedad, velocidad del embudo y conversiones sin guardar informes duplicados. Los motivos de ganancia/pérdida y la fuente del lead enriquecen el análisis.
+- `src/crm/src/lib/forecast.js`, `funnel.js` y `recurring.js` calculan probabilidades, valor ponderado, ciclo de venta, MRR/ARR y valor contractual. Son proyecciones comerciales, no asientos ni reconocimiento de ingresos.
+- `src/crm/src/lib/attention.js` identifica prospectos sin contacto, oportunidades sin siguiente paso y oportunidades sin decisor identificado.
+- `src/crm/src/lib/playbooks.js` permite crear secuencias de seguimientos fechados y vincular plantillas de correo. Su aplicación produce tareas y ofrece deshacer el lote recién creado.
+- `src/crm/src/lib/dupes.js` detecta coincidencias normalizadas por correo, nombre, teléfono y dominio; `src/crm/src/ui/merge.js` permite revisar campos y fusionar, reubicando relaciones y conservando el registro absorbido en papelera.
+- `src/crm/src/lib/outbox.js` mantiene copias locales en IndexedDB y una cola de escrituras para reintentar la sincronización con Puter. Si otra instancia modifica la misma colección, retiene el conflicto para decisión del usuario. Es una referencia de recuperación y detección de conflictos, pero no convierte el módulo en una aplicación local independiente: el almacenamiento principal sigue siendo Puter y el conflicto se detecta a nivel de colección.
+- `src/crm/src/lib/files.js` guarda adjuntos en un directorio propio, limita tamaño y valida rutas para impedir que un archivo importado apunte a ubicaciones ajenas.
+- La importación CSV permite mapear columnas, revisar resultados y actualizar registros coincidentes por correo o nombre. El JSON exporta el conjunto del CRM y su importación reemplaza colecciones tras crear una copia de seguridad previa. Estos formatos son propios del CRM.
+- La etapa ganada/cerrada no crea por sí misma una factura, un cobro ni un asiento contable. El CRM no constituye un módulo comercial-financiero integrado con Accounting o Invoicing.
+- La aplicación está orientada a una escala pequeña de contactos y oportunidades; su almacenamiento por colecciones completas no debe trasladarse a una base de datos empresarial de mayor volumen.
+
+**Contacts**
+- `src/contacts/README.md`, `src/contacts/src/model.js` y `src/contacts/src/vcard.js` describen una agenda de contactos más general, con varios correos, teléfonos, direcciones, URL, cumpleaños, etiquetas y campos de contacto; permite importar y exportar vCard 3.0.
+- Contacts ofrece una API para otras aplicaciones mediante AppConnection y el Calendar la utiliza para sugerir invitados. Esa comunicación depende del entorno Puter y de permisos explícitos; no equivale a un contrato local reutilizable en Android.
+- El modelo de Contacts es una agenda personal, mientras que CRM incorpora empresas, oportunidades, actividades y tareas. No deben fusionarse conceptualmente sin definir roles, propiedad y privacidad de los datos.
+
+**Calendar**
+- `src/calendar/README.md` describe agenda, eventos recurrentes, invitados, invitaciones, RSVP, reservas y API entre aplicaciones mediante AppConnection.
+- `src/calendar/src/js/data-io.js` importa y exporta eventos mediante iCalendar (.ics) o JSON; la importación es aditiva y asigna identificadores nuevos, con reintento de filas fallidas.
+- CRM exporta seguimientos abiertos y fechas de cierre a iCalendar para calendarios externos. Es un intercambio de agenda, no una sincronización bidireccional completa de tareas y oportunidades.
+- La conexión de Calendar con Contacts y el acceso a correo dependen de servicios Puter y no prueban una integración directa CRM-ERP.
+
+**Conclusión de la auditoría:** Everything ofrece un CRM comercial bastante completo para seguimiento de oportunidades y relaciones, pero lo mantiene como aplicación separada, con entidades, almacenamiento y reglas propias. ContaMovil ++ debe aprovechar sus patrones funcionales —embudo configurable, historial, tareas, cadencias, participantes, motivos de pérdida, detección de duplicados y previsiones—, pero integrarlos con el núcleo de datos maestros, ventas, facturación, contratos, cobros, documentos y auditoría. No debe trasladar su dependencia de Puter ni confundir previsiones comerciales con resultados financieros.
+
+### 6U.14. Criterios de diseño para ContaMovil ++
+
+1. Una identidad compartida de tercero y contacto será utilizada por CRM y los demás módulos.
+2. Prospecto, cliente, contacto, organización, oportunidad, contrato y documento serán conceptos diferenciados.
+3. Convertir un prospecto conservará su historial y evitará duplicar entidades.
+4. Una oportunidad no será una factura, pedido, contrato ni ingreso contable.
+5. Las etapas y transiciones del embudo serán configurables y tendrán historial.
+6. La actividad comercial se registrará una sola vez y podrá relacionarse con varios contextos.
+7. Las tareas y recordatorios tendrán responsables, fechas, estados y trazabilidad.
+8. Las cadencias serán visibles, revisables y reversibles.
+9. Los traspasos a Facturación, Contratos y otros módulos reutilizarán entidades e identificadores y serán idempotentes.
+10. El CRM consultará documentos y saldos en sus módulos propietarios; no los duplicará como datos editables.
+11. Las previsiones y probabilidades se identificarán como estimaciones y nunca alterarán resultados contables.
+12. El historial comercial sobrevivirá a cambios de estado, fusiones y bajas según las reglas de conservación.
+13. Los duplicados requerirán revisión y las fusiones conservarán referencias y posibilidad de recuperación.
+14. La comunicación externa requerirá permisos, consentimiento cuando corresponda y confirmación del usuario.
+15. Las funciones de marketing, soporte y automatización avanzada se incorporarán solo tras estudio y aprobación propios.
+16. Las funciones esenciales de consulta y registro deberán funcionar sin conexión; cualquier sincronización futura será opcional y resolverá conflictos sin sobrescribir silenciosamente.
+17. Los campos, filtros, informes y exportaciones respetarán permisos y privacidad.
+18. La interfaz será compacta y priorizará búsqueda, historial, próxima acción y acceso rápido a documentos relacionados.
+19. Las pruebas cubrirán conversión de prospectos, cambios de etapa, relaciones múltiples, duplicados, fusiones, seguimientos, operaciones repetidas y discrepancias entre previsiones y resultados reales.
+
+### 6U.15. Decisiones pendientes
+
+- Si CRM formará parte del alcance inicial o de una etapa posterior.
+- Qué funciones comerciales mínimas se necesitan desde la primera versión.
+- Definición de tercero, contacto, organización, sucursal y grupo empresarial.
+- Datos obligatorios y campos fiscales/comerciales por jurisdicción.
+- Estados y criterios de conversión de prospectos.
+- Etapas, tipos de oportunidad, probabilidades y motivos de cierre.
+- Reglas para múltiples contactos y grupos de decisión.
+- Relación entre oportunidad, oferta, pedido, contrato y facturación.
+- Registro de actividades y canales de comunicación.
+- Tareas, agenda, recordatorios, cadencias y responsables.
+- Política de privacidad, consentimiento y conservación del historial.
+- Detección, revisión y fusión de duplicados.
+- Segmentación, campos personalizados y vistas guardadas.
+- Indicadores y previsiones que se necesitan realmente.
+- Relación con servicio posventa, reclamaciones y soporte.
+- Importación/exportación y migración de datos comerciales existentes.
+- Integración con correo, calendario, contactos y mensajería, si se justifica.
+- Funcionamiento offline, sincronización futura y resolución de conflictos.
+- Permisos por organización, cartera de clientes, oportunidad y campo.
+- Escala esperada de registros y rendimiento de búsquedas e informes.
+- Prioridad, etapas de desarrollo y criterios de aceptación.
 
 
 ## 14. Mantenimiento del documento
