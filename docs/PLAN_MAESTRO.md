@@ -624,6 +624,196 @@ También se estudiarán recordatorios de vencimiento, promesas de pago, disputas
 7. Aprobar los intervalos de antigüedad, estados y formato de los estados de cuenta.
 8. Especificar reversión, recuperación y pruebas de concurrencia para cobros, pagos y aplicaciones múltiples.
 
+
+## 6E. Diseño integrado de Cierres y Períodos Contables
+
+Esta sección estudia cómo proteger la integridad de la información una vez revisada y cerrada una etapa contable. El cierre debe ser un proceso verificable y controlado, no solo un filtro de fechas ni una opción que impida editar algunos documentos.
+
+### 6E.1 Períodos contables y calendario
+
+**Propuesto:** el sistema debe manejar períodos contables explícitos, con fechas inicial y final, estado, responsable y referencias a sus comprobaciones. La configuración debe contemplar:
+
+- Ejercicio fiscal y fecha de inicio, que no necesariamente coinciden con el año natural.
+- Períodos mensuales y trimestrales dentro del ejercicio.
+- Cierre anual, vinculado a los períodos que lo componen.
+- Períodos especiales de ajuste, si la política contable lo requiere.
+- Fechas de bloqueo y fechas de corte diferenciadas cuando resulte necesario.
+
+Un período podrá estar abierto, en revisión, cerrado provisionalmente, cerrado definitivamente o reabierto mediante autorización. Los nombres y transiciones definitivos se concretarán al diseñar permisos y flujos.
+
+El sistema debe identificar el período por la fecha contable efectiva de cada operación, sin confundirla con fecha de captura, modificación, emisión, recepción o conciliación.
+
+### 6E.2 Proceso de cierre mensual
+
+**Propuesto:** el cierre mensual debe guiar al responsable mediante una lista de comprobaciones, con resultado, evidencia, observaciones y responsable cuando corresponda:
+
+1. Revisar operaciones pendientes, documentos incompletos y movimientos sin clasificar.
+2. Verificar que las facturas, cobros, pagos, gastos, compras y movimientos de inventario del período estén registrados.
+3. Revisar cuentas por cobrar y pagar, vencimientos, anticipos y saldos no aplicados.
+4. Conciliar caja, bancos y otros medios de pago hasta la fecha de corte.
+5. Revisar inventarios, diferencias, mercancías en tránsito y operaciones pendientes de recepción/facturación.
+6. Revisar impuestos, retenciones y obligaciones relacionadas, cuando apliquen.
+7. Revisar activos, depreciaciones y gastos acumulados, cuando esos módulos estén habilitados.
+8. Ejecutar comprobaciones del libro diario, mayor, balance de comprobación y estados financieros.
+9. Investigar saldos anómalos, cuentas transitorias y diferencias sin justificar.
+10. Generar el informe de cierre y registrar la aprobación.
+
+No todas las comprobaciones serán obligatorias para todas las empresas: dependerán de los módulos activados y de la configuración contable. Una comprobación omitida debe quedar identificada, no presentarse como realizada.
+
+### 6E.3 Cierre provisional y definitivo
+
+Se propone distinguir dos etapas:
+
+- **Cierre provisional:** indica que el período fue revisado y queda protegido frente a modificaciones ordinarias, pero permite completar la revisión autorizada y corregir incidencias antes de la aprobación final.
+- **Cierre definitivo:** registra la aprobación y aplica las restricciones de edición correspondientes. Toda excepción posterior requiere un procedimiento autorizado y deja evidencia.
+
+El cierre debe conservar una ficha con período, fechas, usuario responsable, fecha/hora, estado, comprobaciones, observaciones, informes generados y versión de las reglas/configuración relevantes. Si hay más de un responsable, debe poder registrarse quién preparó y quién aprobó.
+
+### 6E.4 Bloqueo de operaciones y dependencias
+
+**Propuesto:** el bloqueo debe considerar el efecto completo de una operación, no solo la fecha del registro que el usuario intenta editar.
+
+- Impedir modificaciones, eliminaciones o anulaciones ordinarias de operaciones contabilizadas en períodos cerrados.
+- Impedir que una operación abierta altere indirectamente registros o saldos de un período cerrado.
+- Revisar dependencias: aplicaciones de cobros/pagos, depósitos, conciliaciones, movimientos de inventario, documentos de origen y asientos derivados.
+- No permitir que cambiar la fecha de un documento sea un mecanismo para eludir el bloqueo.
+- Mantener diferenciadas la fecha económica y la fecha de registro/corrección.
+- Permitir operaciones posteriores legítimas —por ejemplo, cobrar en un período abierto una factura de un período cerrado— sin reescribir la historia del período anterior.
+- Validar el período y los permisos en el núcleo de operaciones, no únicamente en la interfaz.
+
+Una operación multi-módulo debe respetar el mismo criterio de cierre en todos sus efectos. Si una parte no puede registrarse sin modificar un período cerrado, la operación debe detenerse o seguir un flujo explícito de ajuste; nunca dejar efectos parciales.
+
+### 6E.5 Correcciones después del cierre
+
+El cierre no debe convertir un error en algo imposible de corregir, pero tampoco permitir que se reescriba silenciosamente la historia.
+
+**Propuesto:**
+
+- En períodos abiertos, corregir mediante edición controlada cuando no se haya comprometido la trazabilidad.
+- En períodos cerrados, utilizar reversos, notas de ajuste o asientos correctivos en un período abierto, según la naturaleza del error y las reglas contables.
+- Conservar el registro original, el motivo de la corrección, la referencia al documento/operación original, el usuario, la fecha de registro y la aprobación.
+- Distinguir la fecha del hecho original de la fecha en que se registra su corrección.
+- Si una corrección requiere afectar legalmente un período ya declarado, permitir una reapertura excepcional, con autorización y evidencia, en lugar de trasladar automáticamente todos los errores al período actual.
+- Recalcular saldos y efectos derivados sin borrar ni duplicar los movimientos originales.
+
+Las correcciones deben coordinar documentos, submayores, inventario, caja/bancos y Contabilidad General. No se admitirán correcciones manuales independientes en cada módulo.
+
+### 6E.6 Reapertura excepcional
+
+**Propuesto:** reabrir un período será una acción privilegiada, no una opción ordinaria de edición.
+
+La solicitud deberá registrar:
+- Período solicitado y alcance de la reapertura.
+- Motivo y documentación de respaldo.
+- Usuario solicitante y usuario que autoriza.
+- Fecha/hora de autorización y duración o condición de la excepción.
+- Operaciones permitidas y restricciones que continúan vigentes.
+- Cambios realizados durante la reapertura.
+- Nueva revisión y aprobación del cierre.
+
+Debe poder configurarse una autorización de doble control para períodos definitivos o ejercicios ya presentados. Al terminar, el período vuelve a cerrarse y se genera una nueva versión del expediente de cierre, sin sobrescribir la evidencia anterior.
+
+### 6E.7 Cierre anual y resultado del ejercicio
+
+El cierre anual requiere reglas propias y no debe confundirse con el cierre mensual ni con el simple bloqueo de una fecha.
+
+**Propuesto:** contemplar:
+- Revisión final de ingresos, gastos, costos, impuestos y ajustes del ejercicio.
+- Verificación de cuentas patrimoniales, saldos iniciales y continuidad con el ejercicio siguiente.
+- Determinación del resultado del ejercicio y su tratamiento según la política contable aplicable.
+- Asientos de cierre y apertura, cuando correspondan.
+- Conservación de estados financieros y balance de comprobación de cierre.
+- Traslado controlado de saldos patrimoniales al nuevo ejercicio.
+- Protección del ejercicio cerrado y referencia entre el asiento de apertura y los saldos de cierre anteriores.
+
+No se debe asumir una única regla universal para distribuir o transferir resultados: las cuentas, reservas, pérdidas acumuladas, impuestos y demás destinos dependerán del marco contable y la configuración aprobada. La automatización debe basarse en reglas explícitas y revisables.
+
+### 6E.8 Conciliaciones, inventario y comprobaciones transversales
+
+El cierre contable debe apoyarse en las comprobaciones de los módulos relacionados:
+
+- **Caja y bancos:** conciliaciones terminadas o diferencias justificadas, cheques y transferencias pendientes, depósitos en tránsito y saldos por cuenta.
+- **Cuentas por cobrar/pagar:** documentos vencidos, saldos no aplicados, anticipos, créditos, disputas y conciliación de submayores con las cuentas de control del mayor.
+- **Inventario:** cantidades y valoración, conteos físicos, ajustes aprobados, lotes, mercancías en tránsito y diferencias entre recepción y factura.
+- **Activos fijos:** altas, bajas, depreciación y conciliación con cuentas contables, cuando el módulo exista.
+- **Impuestos:** bases, créditos, débitos, pagos y saldos pendientes.
+- **Operaciones integradas:** ausencia de operaciones incompletas, duplicadas o pendientes de recuperación.
+
+Las diferencias no deben ocultarse mediante asientos automáticos sin explicación. Toda regularización debe indicar origen, motivo, responsable y autorización.
+
+### 6E.9 Auditoría e historial de cambios
+
+**Propuesto:** mantener un historial protegido de eventos relevantes, separado de las vistas operativas y de los datos que el usuario puede editar.
+
+Cada evento importante debe poder registrar:
+- Identificador de evento y de operación económica.
+- Entidad y registro afectados.
+- Acción realizada y motivo.
+- Estado anterior y posterior, o una diferencia suficiente para reconstruir el cambio.
+- Usuario o actor responsable y fecha/hora.
+- Dispositivo o sesión cuando sea pertinente y no comprometa la privacidad.
+- Referencia a autorización, período, reverso o corrección relacionada.
+
+Deben quedar auditados, como mínimo, creación, modificación, anulación, reversión, aplicación/desaplicación de saldos, conciliación, cierre, reapertura, cambio de configuración contable y restauración de copias.
+
+El historial no debe poder alterarse mediante la edición normal de registros. Si una corrección de auditoría fuera necesaria, debe generar un evento nuevo que explique la rectificación. La conservación, cifrado, exportación y protección frente a manipulación deben definirse para el entorno local y el modelo de seguridad de la aplicación.
+
+### 6E.10 Copias de seguridad y recuperación
+
+Un cierre debe poder conservarse y verificarse incluso ante pérdida o daño del dispositivo.
+
+**Propuesto:**
+- Crear copias de seguridad coherentes que incluyan datos, configuración, identificadores, relaciones, historial y evidencias necesarias.
+- Validar integridad y versión del esquema antes de restaurar.
+- Evitar restauraciones parciales que dejen operaciones multi-módulo incompletas.
+- Registrar cuándo se creó, verificó y restauró una copia.
+- Proteger las copias con el mecanismo de cifrado aprobado para la aplicación.
+- Permitir consultar o exportar el expediente de cierre y sus informes.
+- Definir procedimientos de recuperación ante interrupciones durante una operación, cierre, reapertura o restauración.
+
+La copia de seguridad no sustituye al historial de auditoría ni el cierre sustituye a la copia. Son controles complementarios.
+
+### 6E.11 Lecciones concretas de Everything
+
+**Accounting — `src/accounting/src/lib/store.js`, `src/accounting/src/lib/txn.js`, `src/accounting/src/lib/ledger.js` y `src/accounting/README.md`**
+
+- Tiene una fecha de cierre global (`closeDate`) que bloquea la edición ordinaria de transacciones fechadas hasta ese día.
+- La validación considera tanto la fecha nueva como la fecha anterior de una transacción editada, evitando eludir el bloqueo cambiando la fecha.
+- La eliminación y anulación revisan operaciones dependientes. La anulación conserva el documento y su número, pero neutraliza su efecto; la eliminación devuelve información para poder restaurar el registro y sus dependencias.
+- Permite una excepción específica: aplicar o retirar un crédito de un período cerrado sobre documentos de períodos abiertos, siempre que el resto del crédito permanezca sin cambios y los documentos afectados estén abiertos.
+- El README describe conciliaciones bancarias con guardado, finalización, historial, reversión de la última conciliación e informe de transacciones conciliadas que se modificaron posteriormente.
+- El mayor y los informes se derivan de las transacciones y sus apuntes; admite consultas por período y balance a una fecha.
+- El código revisado no muestra un flujo completo de cierre mensual/anual con checklist, aprobación, expediente versionado y reapertura de doble autorización.
+- El método `batch()` agrupa escrituras y notificaciones dentro del almacén, pero las escrituras individuales se envían al mecanismo de persistencia por separado. Agrupar cambios en una sola notificación no demuestra atomicidad durable ante una interrupción.
+- El README menciona un registro de cambios recientes, pero la documentación revisada no permite tratarlo como un libro de auditoría inmutable y completo.
+
+**Conclusión:** el bloqueo por fecha, la protección de dependencias y la anulación reversible son patrones útiles. Sin embargo, ContaMovil ++ necesita un proceso formal de cierre y un historial de auditoría protegido, y debe asegurar la consistencia durable de operaciones coordinadas más allá de agrupar notificaciones o escrituras.
+
+### 6E.12 Criterios propuestos para ContaMovil ++
+
+- Manejar períodos mensuales, trimestrales y anuales con fechas y estados explícitos.
+- Separar revisión, cierre provisional, cierre definitivo y reapertura autorizada.
+- Integrar una lista de comprobaciones adaptada a los módulos activos.
+- Aplicar bloqueos desde el núcleo común y a todas las dependencias de una operación.
+- Registrar correcciones posteriores mediante reversos o ajustes trazables.
+- Mantener la continuidad entre cierre y apertura de ejercicios.
+- Proteger los eventos de auditoría contra modificación ordinaria.
+- Coordinar el cierre con conciliaciones, inventario, obligaciones, impuestos y demás módulos habilitados.
+- Garantizar que los cambios multi-módulo y las restauraciones sean recuperables y coherentes.
+- Mantener informes y expedientes de cierre consultables sin alterar los registros históricos.
+
+### 6E.13 Decisiones pendientes
+
+1. Definir calendario fiscal, duración de períodos y tratamiento de períodos especiales.
+2. Determinar qué comprobaciones serán obligatorias según el tipo de empresa y módulos activos.
+3. Establecer responsables, permisos y reglas de doble aprobación.
+4. Definir qué operaciones posteriores pueden registrarse sin reabrir un período.
+5. Aprobar los procedimientos de ajuste, reversión y reapertura.
+6. Determinar las reglas de cierre anual, resultado del ejercicio y asientos de apertura.
+7. Definir contenido, retención, exportación y protección del historial de auditoría.
+8. Especificar garantías de atomicidad, recuperación y restauración de datos.
+9. Determinar los informes y documentos que integrarán el expediente de cierre.
+
 ## 7. Requisitos de importes y cálculos
 
 - **Definido:** no imponer dos decimales como escala global para todos los valores.
