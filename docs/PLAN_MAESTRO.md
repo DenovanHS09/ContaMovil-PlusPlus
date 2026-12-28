@@ -250,6 +250,28 @@ La revisión de `src/accounting` y `src/inventory` muestra dos conjuntos de func
 - Property Management aporta patrones para un libro mayor central y trazabilidad por dimensiones.
 - Field Service aporta flujos de solicitud, oferta, trabajo, factura y cobro, así como referencias cruzadas entre documentos.
 
+### Activos y mantenimiento
+
+- Fleet ofrece un modelo especializado de vehículos, piezas, ubicaciones, proveedores, lecturas de kilometraje, inspecciones, incidencias, programas de servicio, recordatorios, órdenes de trabajo e historial de costos.
+- Los programas pueden generar recordatorios por tiempo o por lectura del medidor, aplicando el vencimiento que ocurra primero.
+- Completar una orden de trabajo crea o actualiza una entrada de servicio, resuelve incidencias y recordatorios relacionados y descuenta las piezas utilizadas.
+- Property Management aporta órdenes de mantenimiento vinculadas a propiedades/unidades, proveedores, responsables, presupuestos de piezas y mano de obra, documentos y facturas.
+- En Property Management, una orden de trabajo puede originar una factura de proveedor vinculada a la orden, con gastos asociados a la propiedad o unidad. Los pagos posteriores se aplican a las facturas y conservan esas dimensiones.
+- En los módulos revisados no se identificó un registro general completo de activos fijos con ciclo de alta, depreciación, revalorización y baja. Esta capacidad requiere estudio específico; no debe darse por cubierta por el módulo Fleet.
+- Las operaciones de Fleet que actualizan varias colecciones se realizan mediante escrituras sucesivas. No constituyen garantía de atomicidad multi-registro y deben mejorarse si se adaptan al núcleo integrado de ContaMovil ++.
+
+### Conciliación y control interno
+
+- Accounting permite importar extractos bancarios CSV y OFX, detectar duplicados y revisar cada línea antes de incorporarla, vincularla a una operación existente o excluirla.
+- Las reglas pueden clasificar movimientos por cuenta, dirección, descripción e importe. Las sugerencias de coincidencia consideran cuenta, importe, fecha y documentos pendientes.
+- La conciliación bancaria guarda qué operaciones fueron conciliadas y el importe que tenían en ese momento. Si una operación se modifica después, la diferencia puede aparecer como discrepancia en lugar de alterar silenciosamente el cierre histórico.
+- La conciliación puede guardarse como borrador, finalizarse y deshacerse en la conciliación más reciente. Si existe una diferencia, el usuario puede seguir investigando o registrar un ajuste contable explícito.
+- POS aporta apertura y cierre diario de caja, fondo inicial, entradas y salidas, ventas en efectivo, pagos divididos, propinas, devoluciones, aperturas de cajón sin venta y conteo final. El cierre conserva una instantánea del resumen esperado y de la diferencia entre efectivo contado y esperado.
+- Los errores de caja se corrigen con movimientos compensatorios, no modificando silenciosamente el historial.
+- Expense tiene una conciliación independiente que sugiere emparejamientos entre gastos y líneas de extracto según moneda, importe, fecha y comerciante. Cada línea y gasto solo se empareja una vez.
+- La conciliación de Expense no es la misma que la conciliación bancaria de Accounting y no comparte su libro mayor; ContaMovil ++ debe evitar esa separación.
+- POS y Expense mantienen sus propios datos y flujos de persistencia; no se deben copiar sus dependencias de nube ni convertir sus mecanismos separados en la integración interna del nuevo sistema.
+
 ### Límites de reutilización
 
 - Everything contiene aplicaciones separadas y no constituye por sí mismo un sistema empresarial con un único modelo de datos compartido.
@@ -277,8 +299,8 @@ No se considera aprobado un calendario ni una lista cerrada de entregas por el s
 La auditoría funcional debe continuar, como mínimo, con:
 
 - Compras y proveedores: completar el diseño integrado de órdenes, recepción, facturas, obligaciones, pagos, devoluciones y conciliación de diferencias.
-- Activos fijos y mantenimiento: altas, depreciación, reparaciones, piezas y gastos.
-- Conciliación y control interno: arqueos, conciliación bancaria, cierres, anulaciones y recuperación.
+- Activos fijos y mantenimiento: definir un ciclo completo de activos, depreciación, reparaciones, piezas, gastos y vínculo con contabilidad.
+- Conciliación y control interno: profundizar en arqueos, conciliación bancaria, cierres, anulaciones, permisos, auditoría y recuperación.
 - Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
 - Revisión de licencias y dependencias de cada componente que se considere reutilizar.
 
