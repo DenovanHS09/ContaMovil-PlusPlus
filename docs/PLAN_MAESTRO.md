@@ -151,6 +151,9 @@ La inclusión de Compras, POS u otros módulos en el mapa no significa que esté
 | Selección e incorporación de personal | Vacantes, candidatos, entrevistas, evaluaciones, ofertas, contratación e incorporación | Propuesta de estudio; alcance pendiente (sección 7A) |
 | Gobierno corporativo y participaciones | Socios, accionistas, participaciones, instrumentos de capital, eventos societarios y escenarios | Capacidad especializada futura; jurisdicción y necesidad pendientes (sección 7B) |
 | Gestión legal especializada | Expedientes jurídicos, conflictos, plazos, fondos fiduciarios y facturación profesional | Referencia sectorial; fuera del alcance general inicial (sección 7C) |
+| Comunicación, agenda y colaboración | Mensajes, calendario, tareas, reuniones, recordatorios y coordinación entre módulos | Propuesta de capacidades de apoyo; alcance pendiente (sección 7D) |
+| Creación documental, formularios y firma | Plantillas, PDF, formularios, revisión, consentimiento, firma y evidencias | Propuesta transversal; validez y alcance pendientes (sección 7E) |
+| Módulos sectoriales | Agricultura/agroindustria y otras verticales especializadas según necesidad | Investigación futura; no aprobados (sección 7F) |
 
 ## 6. Flujos transversales que el diseño debe cubrir
 
@@ -1876,6 +1879,9 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Datos maestros y catálogos | Identidad compartida, roles múltiples, unidades normalizadas, historial de atributos y fusiones auditables | Propuesta de estudio; gobierno de datos pendiente |
 | Selección de personal | Proceso trazable desde vacante hasta oferta e incorporación, separado de nómina y expediente laboral | Propuesta de estudio; alcance pendiente |
 | Gobierno corporativo | Registro societario y de participaciones separado del patrimonio contable y de la consolidación | Capacidad futura; necesidad y jurisdicción pendientes |
+| Comunicación y colaboración | Agenda y tareas vinculadas a registros propietarios; mensajería y reuniones como capacidades opcionales | Propuesta; alcance pendiente |
+| Creación documental y firma | Plantillas y formularios versionados; firma con evidencia y validez dependiente de jurisdicción | Propuesta; requisitos jurídicos pendientes |
+| Verticales sectoriales | Extensiones agrícolas u otras solo con procesos y público definidos | Investigación futura; sin aprobación de alcance |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -5442,6 +5448,185 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 - Priorizar contratos, obligaciones, reclamaciones, evidencias y aprobaciones empresariales ya cubiertos por otros dominios.
 - Evaluar un paquete legal sectorial solo si se define público objetivo y marco regulatorio.
 - Si se incorpora, aislar fondos de terceros, expedientes confidenciales y permisos especializados.
+
+
+
+## 7D. Diseño integrado de Comunicación Interna, Agenda y Colaboración
+
+**Estado: capacidades de apoyo propuestas; alcance y prioridad pendientes.** La comunicación y la coordinación deben acompañar las operaciones empresariales, pero no convertirse en una segunda fuente de verdad para tareas, documentos, contratos o movimientos económicos.
+
+### 7D.1. Comunicación interna
+- Mensajería entre usuarios, equipos, departamentos, sucursales y proyectos.
+- Conversaciones directas, canales públicos o privados, hilos, menciones, reacciones y archivos adjuntos.
+- Avisos oficiales y anuncios restringidos a usuarios autorizados.
+- Borradores, mensajes programados, historial y búsqueda, con estados de entrega cuando sean verificables.
+- Vincular conversaciones con registros de negocio mediante referencias, sin duplicar el documento o expediente original.
+- Diferenciar mensajes internos, comunicaciones con clientes, notificaciones automáticas y correos externos.
+
+### 7D.2. Agenda y calendario compartido
+- Eventos, reuniones, visitas, turnos, plazos, vencimientos, inspecciones, mantenimientos y fechas de entrega.
+- Vistas diaria, semanal, mensual y agenda; eventos de día completo, recurrencia, excepciones y recordatorios.
+- Invitados, responsables, ubicación, enlaces de reunión, disponibilidad y zonas horarias.
+- La agenda debe consultar eventos generados por los módulos propietarios; no duplicar contratos, órdenes, turnos ni vencimientos como registros independientes.
+- Importación y exportación iCalendar/ICS con identificadores estables, actualización y cancelación de eventos.
+- Distinguir evento planificado, evento confirmado, asistencia real y resultado de una actividad.
+
+### 7D.3. Tareas y flujos de trabajo
+- Tareas con responsable, participantes, fecha de inicio y vencimiento, prioridad, estado, dependencias, checklist, comentarios y evidencias.
+- Listas y plantillas por proceso, proyecto, departamento o tipo de operación.
+- Repeticiones, recordatorios, agenda personal y vistas transversales.
+- Asignación de tareas desde casos, contratos, proyectos, mantenimiento, calidad, cierres y onboarding.
+- Las tareas son compromisos de trabajo, no reemplazan la entidad de negocio que las origina.
+- El cierre de una tarea no debe cerrar automáticamente una obligación, factura, orden o caso sin validar su condición de negocio.
+
+### 7D.4. Reuniones y reservas
+- Crear reuniones, proponer franjas, registrar asistentes, agenda, acuerdos y tareas derivadas.
+- Reservar recursos compartidos (salas, equipos, vehículos) con disponibilidad y reglas de conflicto.
+- Enlaces de videoconferencia como integración opcional; no exigir servicios externos para el funcionamiento principal.
+- Registrar actas y decisiones con acceso, fecha, versión y relación con el proyecto o expediente.
+- Evitar que una invitación enviada se considere aceptación o asistencia confirmada.
+
+### 7D.5. Notificaciones y preferencias
+- Notificaciones dentro de la aplicación para vencimientos, aprobaciones, excepciones, errores de sincronización y actividades asignadas.
+- Configurar canales, prioridad, frecuencia, horarios silenciosos y destinatarios.
+- Agrupar avisos repetidos, permitir marcarlos atendidos y enlazarlos al registro de origen.
+- Mantener una bandeja de pendientes y alertas sin convertirla en sustituto de los estados reales.
+- En modo local, las notificaciones deberán funcionar con las capacidades del dispositivo y sin dependencia obligatoria de push remoto.
+
+### 7D.6. Hallazgos de Everything
+
+**Calendar**
+- Ofrece vistas mes/semana/día/lista, recurrencias complejas, excepciones por ocurrencia, recordatorios, festivos, zonas horarias, invitaciones con RSVP, enlaces de reserva y reuniones.
+- Importa/exporta ICS y JSON y ofrece AppConnection para otras aplicaciones, pero sus datos pertenecen a su propio calendario Puter.
+
+**Tasks**
+- Gestiona listas, prioridades, subtareas, etiquetas, recurrencias, recordatorios, tareas compartidas, colaboración y feed ICS.
+- Tiene operaciones offline con espejo local y cola de escritura, además de archivo mensual de completados.
+- Las listas compartidas dependen de capacidades de intercambio KV/archivos y servicios de Puter; no son un flujo empresarial multi-módulo.
+
+**Projects**
+- Incluye tableros, tareas, hitos, cronología, vistas, dependencias limitadas, plantillas, comentarios, adjuntos, recordatorios, importación y exportación.
+- Sus miembros y etiquetas son propios de cada proyecto; no hay una estructura de personal/roles empresariales compartida.
+
+**Teamchat**
+- Ofrece espacios, canales públicos/privados, mensajes directos, hilos, menciones, adjuntos, roles, invitados y permisos por canal.
+- El control de acceso se aplica en un worker del propietario y la colaboración depende del backend Puter; no equivale a una bitácora transaccional ni a un expediente documental.
+
+**Meetings**
+- Proporciona salas de video, enlaces persistentes, participantes invitados, chat, compartir pantalla, audio/video y reuniones grupales.
+- Depende de WebRTC, señalización, relays y servicios de Puter; no es necesario reproducirlo dentro del núcleo contable. Un enlace de reunión puede ser una integración opcional.
+
+**Email**
+- Es un cliente de correo para buzones Puter; recibe mensajes desde extensiones específicas y envía mediante otra extensión.
+- Sirve como referencia de comunicación, pero no es un motor de correo universal ni una integración local autónoma. La aplicación deberá poder abrir el cliente de correo del dispositivo o preparar mensajes sin depender de ese servicio.
+
+**Conclusión:** Everything dispone de herramientas maduras de agenda, tareas, colaboración y comunicación, pero están separadas y dependen de Puter. ContaMovil ++ debe priorizar agenda, tareas y notificaciones vinculadas a operaciones propias; mensajería y videoconferencia completas pueden ser opcionales o futuras.
+
+### 7D.7. Criterios y decisiones pendientes
+- Mantener un registro propietario para cada tarea, evento y obligación de negocio.
+- Permitir que varios módulos publiquen eventos en una agenda común mediante referencias.
+- Definir qué tareas son personales, compartidas o generadas por procesos.
+- Resolver recurrencias, zonas horarias, conflictos y recordatorios en modo offline.
+- Establecer permisos de canales, mensajes, actas y archivos.
+- Decidir si mensajería interna se incluye o se deja para una ampliación.
+- No implementar videoconferencia propia en la primera etapa sin necesidad demostrada.
+- Definir exportación ICS, notificaciones locales, sincronización y retención.
+
+## 7E. Diseño integrado de Creación Documental, Formularios y Firma Electrónica
+
+**Estado: capacidades transversales propuestas; formatos, validez jurídica y alcance pendientes.** La gestión documental del apartado 6Q trata el expediente y el archivo; esta sección aborda la creación, cumplimentación, revisión y firma de documentos.
+
+### 7E.1. Creación y plantillas
+- Plantillas para facturas, ofertas, contratos, órdenes, informes, certificados, cartas, actas, recibos y formularios.
+- Campos dinámicos procedentes de registros autorizados, con vista previa antes de generar.
+- Versiones de plantillas y registro de qué versión produjo cada documento.
+- Exportación a PDF y formatos editables cuando corresponda; preservar texto seleccionable, tablas, imágenes, encabezados, pies, numeración y metadatos.
+- Evitar que un documento generado se convierta en la fuente de verdad del dato financiero u operativo que representa.
+- Compatibilidad gradual con formatos externos; no prometer edición perfecta de todos los DOCX/PDF.
+
+### 7E.2. Formularios operativos
+- Formularios configurables para inspecciones, recepción, calidad, mantenimiento, solicitudes, encuestas, autorizaciones y captura de datos.
+- Tipos de campo, obligatoriedad, validación, rangos, opciones, lógica condicional, adjuntos y firma de responsable.
+- Versionar el formulario y conservar la versión aplicada a cada respuesta.
+- Formularios offline, borradores, validación al confirmar y recuperación de datos.
+- Distinguir formulario, respuesta, inspección formal, evidencia y aprobación.
+
+### 7E.3. Firma electrónica y consentimiento
+- Flujo de preparación, asignación de firmantes, orden, campos, envío, acceso, revisión, firma, rechazo, vencimiento, revocación y finalización.
+- Registrar identidad declarada, método de autenticación, consentimiento, versión de divulgación, fecha, evidencia técnica y documento exacto firmado, según marco jurídico.
+- Los enlaces de firma deberán ser difíciles de adivinar, revocables y protegidos por expiración y, cuando proceda, código de acceso.
+- Una firma dibujada o escrita no equivale automáticamente a una firma electrónica cualificada ni garantiza validez legal en toda jurisdicción.
+- Conservar original, copia final, certificado de evidencias y huellas de integridad; una modificación posterior deberá crear una nueva versión o flujo.
+- El envío externo y la firma de terceros requieren confirmación y trazabilidad.
+
+### 7E.4. Revisión y control de cambios
+- Comentarios, revisión, aceptación/rechazo de cambios, comparación de versiones y estados de aprobación.
+- Diferenciar borrador, documento aprobado, emitido, firmado, sustituido, anulado y archivado.
+- El control de cambios de texto no sustituye la auditoría de operaciones contables.
+- La generación masiva debe validar datos y registrar errores por documento.
+
+### 7E.5. Hallazgos de Everything
+
+**Documents**
+- Es un editor de documentos con canvas, DOCX, estilos, tablas, imágenes, comentarios, control de cambios, referencias, encabezados y pies, búsqueda/reemplazo, importación y exportación.
+- El README describe un subconjunto de compatibilidad: documentos con estructuras no soportadas pueden abrirse solo en lectura y descargarse sin alteración.
+- La rama auditada prohíbe introducir código y dependencias AGPL; el motor es un prototipo de editor y no debe copiarse sin revisión de licencia y compatibilidad.
+- No sustituye un sistema de expedientes ni la generación controlada de documentos comerciales.
+
+**Signatures**
+- Prepara PDF, combina archivos e imágenes, coloca campos y firmantes, ordena firmas, envía enlaces, admite códigos de acceso, expiración, recordatorios, revocación y reemisión.
+- Conserva consentimiento, disclosure, evidencia de sesión, estados, actividad y PDF final con certificado.
+- Depende de workers desplegados en cuentas Puter y de un worker de correo; los enlaces son capacidades externas.
+- Sus controles son patrones útiles, pero no certifican por sí solos cumplimiento jurídico en todas las jurisdicciones.
+
+**Survey**
+- Crea formularios con distintos tipos de pregunta, lógica condicional, validaciones, páginas, publicación, enlaces diferenciados, QR, respuestas y análisis.
+- Un worker recolector recibe respuestas de participantes sin cuenta, con límites y validación del lado servidor.
+- Es referencia para formularios y encuestas, no para sustituir inspecciones, auditorías o controles de calidad con reglas de negocio.
+
+**Notes y Wiki**
+- Ofrecen notas, páginas, bloques, bases de datos sencillas, comentarios, historial, búsqueda, enlaces y colaboración.
+- Son herramientas de conocimiento y edición, no un archivo empresarial con retención legal ni un motor de registros financieros.
+- Wiki incorpora colaboración y sincronización Yjs en su backend; Notes ofrece versiones y secciones protegidas, pero ambas dependen de almacenamiento propio de Puter.
+
+### 7E.6. Criterios y decisiones pendientes
+- Priorizar generación de PDF a partir de plantillas controladas y formularios operativos.
+- Separar documentos originales, versiones generadas, firmas y evidencias.
+- Definir formatos editables que realmente se soportarán y sus límites.
+- Evaluar firma electrónica según jurisdicción, consentimiento, identificación y requisitos de conservación.
+- Definir si se necesita un editor completo o basta con generar y previsualizar documentos.
+- Determinar si encuestas genéricas serán necesarias o si los formularios de cada módulo cubren el alcance.
+- Revisar licencias de motores y dependencias antes de cualquier reutilización.
+
+## 7F. Evaluación de Módulos Sectoriales y Capacidades Especializadas
+
+**Estado: cartera de investigación futura; ninguna de estas verticales queda aprobada por esta sección.** La auditoría del repositorio debe distinguir las capacidades empresariales reutilizables de aplicaciones destinadas a sectores concretos o a creación de contenido.
+
+### 7F.1. Agricultura y agroindustria
+- No se identificó en el árbol de aplicaciones auditado un módulo agrícola integral.
+- Para una futura vertical agropecuaria se deberán estudiar parcelas, fincas, lotes de cultivo, ciclos, variedades, semillas, labores, insumos, riego, fertilización, sanidad vegetal, clima, cosecha, rendimiento, costos por cultivo, trazabilidad, almacenamiento y comercialización.
+- La actividad pecuaria requeriría animales o lotes, reproducción, alimentación, tratamientos, movimientos, producción, mortalidad, trazabilidad y costos.
+- La producción agrícola debe integrarse con Inventario, Compras, Personal, Maquinaria/Mantenimiento, Calidad, Producción, Costos, Logística, Ventas y Contabilidad.
+- Diferenciar activo biológico, inventario cosechado, cultivo en desarrollo, gasto de campaña y activo fijo; el tratamiento contable dependerá del marco y jurisdicción.
+- No asumir que una finca, parcela, lote de cultivo, almacén y sucursal son la misma entidad organizativa.
+- El diseño debe contemplar unidades agrarias, conversiones, mediciones, rendimientos, mermas, campañas y trabajo offline en campo.
+
+### 7F.2. Otros sectores observados
+- **Childcare:** gestión de centros, niños, tutores, inscripciones, asistencia, grupos, personal, pagos y comunicaciones; es una vertical con datos personales especialmente protegidos, no un módulo genérico de ERP.
+- **Building Design, CAD, 3D, Parametric y Circuits:** herramientas de diseño, modelado o ingeniería. Pueden producir archivos vinculables a proyectos y activos, pero no son funciones del núcleo empresarial.
+- **Spreadsheet:** hoja de cálculo con capacidades de edición y fórmulas. Su licencia AGPL-3.0-only exige especial cautela; no se reutilizará código sin evaluación legal. La interoperabilidad con XLSX/CSV puede estudiarse de forma independiente.
+- **Presentation, PDF, Notes, Wiki y Whiteboard:** herramientas de productividad y contenido que pueden aportar patrones de exportación o documentación, pero no justifican duplicar editores completos dentro del ERP.
+- **Audio Studio, Music Studio, Photo Studio, Video Studio y Vector Studio:** herramientas creativas ajenas al ciclo económico principal.
+- **Backgammon, Checkers, Chess, Solitaire y Sudoku:** juegos sin pertinencia funcional para ContaMovil ++.
+
+### 7F.3. Criterios de selección
+1. Priorizar capacidades que resuelvan operaciones económicas reales y compartidas.
+2. Incorporar una vertical solo si existe un público y flujo de trabajo definidos.
+3. No convertir cada aplicación de Everything en un módulo.
+4. Mantener el núcleo común y permitir extensiones especializadas.
+5. Evaluar licencias, dependencias, tamaño, rendimiento y funcionamiento offline.
+6. Separar datos sensibles de cada sector y aplicar controles de acceso específicos.
+7. Documentar los módulos descartados y la razón, para evitar reabrir continuamente el mismo análisis.
 
 
 ## 14. Mantenimiento del documento
