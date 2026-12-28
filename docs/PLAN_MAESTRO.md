@@ -154,6 +154,9 @@ La inclusión de Compras, POS u otros módulos en el mapa no significa que esté
 | Comunicación, agenda y colaboración | Mensajes, calendario, tareas, reuniones, recordatorios y coordinación entre módulos | Propuesta de capacidades de apoyo; alcance pendiente (sección 7D) |
 | Creación documental, formularios y firma | Plantillas, PDF, formularios, revisión, consentimiento, firma y evidencias | Propuesta transversal; validez y alcance pendientes (sección 7E) |
 | Módulos sectoriales | Agricultura/agroindustria y otras verticales especializadas según necesidad | Investigación futura; no aprobados (sección 7F) |
+| Automatización y flujos configurables | Reglas, recurrencias, aprobaciones, acciones, auditoría y recuperación | Propuesta transversal; alcance pendiente (sección 7G) |
+| Registros configurables e interoperabilidad analítica | Tablas auxiliares, fórmulas controladas, importación/exportación y hojas de cálculo | Capacidad complementaria futura; límites pendientes (sección 7H) |
+| Auditoría de cobertura de Everything | Clasificación de aplicaciones, exclusiones, límites técnicos y licencias | Revisión documental registrada en sección 7I |
 
 ## 6. Flujos transversales que el diseño debe cubrir
 
@@ -1882,6 +1885,9 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Comunicación y colaboración | Agenda y tareas vinculadas a registros propietarios; mensajería y reuniones como capacidades opcionales | Propuesta; alcance pendiente |
 | Creación documental y firma | Plantillas y formularios versionados; firma con evidencia y validez dependiente de jurisdicción | Propuesta; requisitos jurídicos pendientes |
 | Verticales sectoriales | Extensiones agrícolas u otras solo con procesos y público definidos | Investigación futura; sin aprobación de alcance |
+| Automatización | Reglas y recurrencias con idempotencia, aprobaciones y registro de ejecución | Propuesta; catálogo y límites pendientes |
+| Registros configurables | Tablas auxiliares relacionadas, sin sustituir documentos ni saldos oficiales | Capacidad futura; límites y permisos pendientes |
+| Reutilización de Everything | Aprovechar patrones funcionales y revisar licencias por componente; no trasladar Puter como dependencia | Criterio de auditoría |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -5627,6 +5633,138 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 5. Evaluar licencias, dependencias, tamaño, rendimiento y funcionamiento offline.
 6. Separar datos sensibles de cada sector y aplicar controles de acceso específicos.
 7. Documentar los módulos descartados y la razón, para evitar reabrir continuamente el mismo análisis.
+
+
+
+## 7G. Diseño de Automatización Empresarial, Reglas y Flujos Configurables
+
+**Estado: capacidad transversal propuesta; alcance, editor y permisos pendientes.** Las automatizaciones deben reducir tareas repetitivas sin ocultar decisiones ni producir efectos contables u operativos no autorizados.
+
+### 7G.1. Alcance
+- Automatizar recordatorios, vencimientos, creación de tareas, avisos, recurrencias, validaciones y propuestas de acción.
+- Permitir reglas por evento, condición, período, entidad, responsable y estado.
+- Separar automatización informativa, asignación de trabajo, aprobación y ejecución de operaciones económicas.
+- Las acciones con efectos financieros, inventario, nómina, impuestos o documentos legales requerirán reglas explícitas, validación y autorización.
+- No incorporar un motor de automatización genérico complejo antes de demostrar necesidades repetidas entre módulos.
+
+### 7G.2. Reglas y disparadores
+- Eventos de negocio: documento creado/aprobado, saldo vencido, existencia bajo mínimo, orden recibida, inspección fallida, contrato próximo a vencer, tarea vencida, cierre pendiente.
+- Condiciones combinables y tipadas, con límites para evitar expresiones inseguras.
+- Acciones posibles: notificar, asignar tarea, solicitar aprobación, cambiar estado permitido, generar borrador o ejecutar una acción de dominio validada.
+- Diferenciar evento ocurrido, condición cumplida, regla evaluada, acción propuesta, acción aprobada y acción ejecutada.
+- Prevenir ciclos entre reglas y duplicaciones por reintentos o sincronización.
+
+### 7G.3. Recurrencias y programación
+- Plantillas de operaciones periódicas, recordatorios, cargos recurrentes, tareas, inspecciones, mantenimiento y obligaciones.
+- Calendarios, frecuencia, fecha de inicio/fin, zona horaria, regla de vencimiento y política de recuperación tras interrupciones.
+- Identificador idempotente por ocurrencia y origen; no generar dos veces el mismo período.
+- Distinguir una plantilla de una operación ya materializada; cambios en la plantilla no reescriben ocurrencias cerradas.
+- Permitir pausa, cancelación, reanudación y vista previa de próximas ejecuciones.
+
+### 7G.4. Aprobaciones y segregación
+- Flujos de uno o varios niveles, responsables, suplentes, límites por importe y separación de funciones.
+- Estados pendientes, aprobados, rechazados, devueltos, vencidos, cancelados y escalados.
+- Capturar versión de la regla y datos evaluados en el momento de aprobación.
+- La persona que prepara una operación no debe poder aprobarla cuando la política exija separación.
+- Una aprobación no debe modificar silenciosamente importes, fechas o terceros; cualquier cambio relevante invalida o renueva la aprobación.
+
+### 7G.5. Ejecución, errores y auditoría
+- Cada ejecución conserva regla y versión, disparador, contexto, hora, usuario/sistema, resultado y errores.
+- Reintentos limitados, cola de pendientes, backoff y revisión manual de fallos.
+- Idempotencia persistente para que reintentar no duplique asientos, cobros, movimientos, notificaciones o documentos.
+- Vista previa y simulación antes de activar reglas que generen efectos.
+- Permitir desactivar una regla sin borrar historial ni las operaciones ya ejecutadas.
+- Las operaciones automáticas usan las mismas validaciones y servicios de dominio que las manuales.
+
+### 7G.6. Hallazgos de Everything
+- Accounting ofrece transacciones recurrentes, recordatorios, reglas bancarias y conciliación; la ejecución de cargos periódicos usa identificadores derivados de origen y fecha para evitar duplicados.
+- CRM contiene playbooks, recordatorios y acciones de seguimiento; no crea por sí solo asientos o facturas cuando una oportunidad cambia de etapa.
+- Help Desk ofrece macros, automatizaciones, SLA, notificaciones y reglas sobre tickets.
+- Contracts mantiene obligaciones recurrentes con una ocurrencia activa y el historial de las completadas.
+- Projects y Tasks materializan recurrencias y recordatorios, con estados y archivos de completados.
+- Fleet genera recordatorios por fecha o lectura y actualiza incidencias al completar órdenes.
+- Property Management publica cargos de arrendamiento y recargos vencidos con identificadores deterministas.
+- Los patrones se encuentran dispersos entre aplicaciones; sus backends Puter y escrituras multi-colección no garantizan la atomicidad duradera requerida por ContaMovil ++.
+
+### 7G.7. Criterios y decisiones pendientes
+- Definir catálogo inicial de eventos y acciones permitidas.
+- Comenzar por recordatorios, tareas, recurrencias y aprobaciones sencillas.
+- No ofrecer scripting libre ni ejecución de código arbitrario por usuarios.
+- Centralizar idempotencia, registro de ejecución, permisos y recuperación.
+- Definir quién crea, prueba, activa y desactiva reglas.
+- Establecer límites de frecuencia, volumen, reintentos y notificaciones.
+- Decidir qué procesos admiten ejecución automática y cuáles requieren aprobación humana.
+- Probar ciclos, reintentos, operación offline, cambios de regla y restauración de respaldos.
+
+## 7H. Datos Configurables, Bases Relacionales Auxiliares e Interoperabilidad Analítica
+
+**Estado: capacidad complementaria futura; alcance y límites de personalización pendientes.** La flexibilidad de los registros configurables puede ampliar el sistema, pero no debe permitir que se creen sustitutos de entidades financieras u operativas oficiales.
+
+### 7H.1. Registros configurables
+- Evaluar tablas auxiliares para datos no cubiertos por módulos formales: catálogos internos, listas de inspección simples, registros de seguimiento y metadatos.
+- Admitir campos tipados, relaciones, vistas, filtros, agrupaciones, formularios y fórmulas controladas.
+- Vincular registros auxiliares con entidades oficiales mediante referencias estables.
+- Mantener historial, autoría, permisos, exportación y validación.
+- No permitir que una tabla libre sustituya facturas, asientos, inventarios, nóminas, saldos, contratos o expedientes que requieren reglas de dominio.
+- No permitir fórmulas personalizadas que contabilicen, alteren existencias o creen obligaciones sin pasar por operaciones oficiales.
+
+### 7H.2. Fórmulas y campos calculados
+- Definir un lenguaje limitado, tipado y seguro, con funciones documentadas y referencias por identificador estable.
+- Distinguir valor almacenado, fórmula, lookup, agregado y snapshot.
+- Evitar ciclos de dependencias, divisiones inválidas, desbordamientos y cambios retroactivos de resultados.
+- Los cálculos financieros oficiales seguirán las reglas de precisión y redondeo del dominio; no dependerán de fórmulas visuales de una tabla auxiliar.
+
+### 7H.3. Interoperabilidad con hojas de cálculo
+- Importar/exportar CSV, TSV y XLSX mediante mapeo, vista previa, validación y reporte de errores.
+- Proteger exportaciones contra fórmulas maliciosas y controlar tipos, fechas, decimales, identificadores y codificación.
+- Mantener los datos de negocio en la base local; la hoja de cálculo será formato de intercambio y análisis, no la fuente de verdad.
+- Evaluar exportaciones específicas y plantillas antes de implementar un editor de hojas de cálculo propio.
+- No reutilizar código de Spreadsheet sin resolver su licencia AGPL-3.0-only y las obligaciones derivadas; el root MIT no elimina las licencias particulares.
+
+### 7H.4. Hallazgos de Everything
+- Records permite bases, tablas relacionadas, 27 tipos de campo, relaciones bidireccionales, lookups, rollups, fórmulas, vistas grid/board/calendar/gallery/timeline/list/form, importación, exportación y comentarios.
+- Su estructura de registros y adjuntos se particiona en archivos; conserva un diario local de cambios y sincroniza con el backend Puter.
+- La aplicación se encuentra en alpha y su modelo es deliberadamente flexible; no proporciona por sí mismo las invariantes contables y operativas que necesita un ERP.
+- Spreadsheet dispone de una amplia biblioteca de fórmulas y edición XLSX, pero tiene licencia AGPL-3.0-only y su arquitectura es una aplicación independiente.
+- API Client permite construir y probar solicitudes HTTP, entornos, variables, scripts y colecciones; es una herramienta de desarrollo, no un módulo de negocio ni una integración que deba instalar el usuario final.
+- La interoperabilidad de Calendar, Contacts y otras apps usa APIs AppConnection específicas del entorno Puter, no un contrato universal transferible a Android.
+
+### 7H.5. Criterios y decisiones pendientes
+- Determinar si se ofrecerán tablas auxiliares y para qué tipos de datos.
+- Definir límites de campos, registros, relaciones, fórmulas y adjuntos para dispositivos modestos.
+- Establecer permisos, auditoría, respaldo, migración y exportación.
+- Prohibir que registros libres modifiquen directamente saldos o existencias oficiales.
+- Definir formatos de intercambio y controles de seguridad.
+- Revisar licencias de cada biblioteca antes de reutilizar componentes.
+- Evaluar si una futura API local permitirá extensiones externas sin introducir dependencia de nube.
+
+## 7I. Auditoría de Cobertura del Repositorio Everything y Clasificación de Reutilización
+
+**Estado: revisión de alcance documental.** La presencia de una aplicación en Everything no constituye una obligación de replicarla. La clasificación siguiente permite cerrar la auditoría funcional sin perder de vista herramientas que puedan ser útiles más adelante.
+
+### 7I.1. Aplicaciones y capacidades empresariales estudiadas
+
+- **Contabilidad y finanzas:** Accounting, Expense, Invoicing, POS y los componentes contables de Property Management.
+- **Operaciones y abastecimiento:** Inventory, Fleet, Field Service, Property Management y módulos de mantenimiento.
+- **Relación comercial y atención:** CRM, Help Desk, Contacts, Contracts y gestión de servicios.
+- **Trabajo y organización:** Projects, Tasks, Shifts, Time Tracking, Hiring, Calendar y Meetings.
+- **Documentos y comunicación:** Documents, Signatures, PDF, Email, Notes, Wiki, Teamchat y Survey.
+- **Datos y análisis:** Records, Spreadsheet, reportes de los módulos, importación/exportación y API Client.
+- **Gestión especializada:** Legal, CapTable y Childcare.
+- **Diseño técnico y activos digitales:** CAD, 3D, Building Design, Parametric y Circuits; pueden generar archivos o referencias para proyectos, pero no constituyen módulos empresariales generales.
+
+### 7I.2. Aplicaciones de productividad o entretenimiento no candidatas a módulos del ERP
+
+Audio Studio, Music Studio, Photo Studio, Video Studio, Vector Studio, Presentation, Whiteboard, Backgammon, Checkers, Chess, Solitaire y Sudoku no justifican módulos propios del núcleo empresarial. Sus resultados podrán adjuntarse o enlazarse a documentos y proyectos cuando exista una necesidad concreta.
+
+### 7I.3. Límites de la auditoría y reutilización
+- La revisión se basa en el repositorio fork DenovanHS09/everything y sus archivos disponibles en la rama auditada; el contenido puede cambiar.
+- Los README describen funcionalidades y arquitectura declaradas, pero no sustituyen auditoría de código, pruebas, seguridad ni validación de uso real.
+- Las aplicaciones independientes no forman un ERP integrado: conservan catálogos, documentos, saldos, inventarios y permisos propios.
+- La mayoría depende de Puter.js, KV, FS, workers o APIs propias; esos servicios no se trasladarán como requisito de ContaMovil ++.
+- La licencia MIT del repositorio raíz no autoriza ignorar licencias de subproyectos o dependencias. Spreadsheet declara AGPL-3.0-only y Documents mantiene restricciones específicas sobre código y dependencias AGPL.
+- Toda reutilización futura exige revisar licencia, cabeceras, procedencia, versión, dependencias y compatibilidad Android/ARM32.
+- El resultado de esta auditoría es una referencia funcional; no implica que el código de Everything haya sido incorporado a ContaMovil ++.
 
 
 ## 14. Mantenimiento del documento
