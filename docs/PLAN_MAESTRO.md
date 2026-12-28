@@ -6586,7 +6586,7 @@ Estas referencias permiten orientar la investigación, pero antes de convertirla
 
 #### Preguntas de investigación pendientes
 
-1. ¿Qué alcance de registros auxiliares o contabilidad descentralizada puede asignarse a cada UEB sin confundirla con una persona jurídica ni presumir que emite estados financieros propios? La posibilidad y sus límites deben validarse con las normas contables vigentes.
+1. ¿Qué UEB conservan autorización válida para emitir estados financieros y cuáles tienen facultades fiscales/financieras que, por la disposición transitoria tercera del Decreto-Ley 120/2026, exigen transformación en empresa filial o MIPYME? ¿Qué registros auxiliares y contabilidad descentralizada corresponden a las UEB que permanezcan como unidades internas?
 2. ¿Qué operaciones puede iniciar, aprobar, contabilizar o anular cada UEB y cuáles requieren autorización central?
 3. ¿Cómo se identifican los documentos: numeración única empresarial, series por unidad o combinación configurable?
 4. ¿Qué cuentas y subcuentas son comunes y cuáles se habilitan según actividad, unidad o necesidad de análisis?
@@ -11799,12 +11799,15 @@ La Resolución 351/2021 MFP reafirma expresamente la certificación para sistema
 
 El Decreto-Ley 120/2026 establece que la empresa posee personalidad jurídica y que las UEB son unidades organizativas internas sin personalidad jurídica propia, con funciones y facultades delegadas por la empresa y límites definidos por esta.
 
-Este criterio debe combinarse con las normas contables de consolidación:
+Este criterio debe combinarse con las normas contables y financieras de descentralización:
 
-- La Resolución 120/2021 MFP aprueba la Norma Cubana de Contabilidad No. 11 sobre consolidación de estados financieros.
-- La Resolución 121/2021 MFP aprueba la NEC No. 16 y sus proformas de estados financieros consolidados para empresas estatales, sociedades mercantiles de capital 100 % cubano y organizaciones superiores de dirección empresarial con contabilidad descentralizada a UEB autorizadas a emitir estados financieros.
-- Por tanto, la aplicación debe distinguir personalidad jurídica, unidad organizativa, centro de responsabilidad, contabilidad descentralizada y autorización para emitir estados financieros. No debe convertir automáticamente cada UEB en una entidad legal independiente ni asumir que toda UEB está autorizada a emitir estados financieros propios.
-- El diseño debe permitir subregistros por UEB, delegación de facultades, cierres y reportes por unidad, y consolidación a nivel de empresa cuando el perfil y la autorización normativa lo requieran. La configuración concreta debe ser validada para cada entidad.
+- La Resolución 117/2021 MFP reguló relaciones tributarias, financieras y contables entre empresas y UEB, y permitió que las UEB expresamente autorizadas por la empresa u OSDE aportaran tributos, distribuyeran utilidades y emitieran estados financieros. Fue dictada bajo el marco del Decreto-Ley 34/2021, posteriormente derogado por el Decreto-Ley 120/2026; por ello no se debe aplicar automáticamente su régimen anterior sin revisar las disposiciones transitorias y complementarias actuales.
+- La disposición transitoria tercera del Decreto-Ley 120/2026 establece que las empresas que poseen unidades organizativas sin personalidad jurídica autorizadas a pagar el impuesto sobre utilidades y distribuir utilidades disponen de 180 días desde la entrada en vigor para transformarlas en empresa filial o MIPYME. Transcurrido ese plazo, quedan sin efecto las facultades concedidas al amparo del Decreto-Ley 34/2021. Este cambio obliga a diferenciar una UEB ordinaria de una unidad que debe transformarse en persona jurídica.
+- La Resolución 120/2021 MFP aprueba la Norma Cubana de Contabilidad No. 11 sobre Estados Financieros Consolidados. Su alcance comprende empresas estatales y sociedades mercantiles de capital 100 % cubano que hayan descentralizado su contabilidad a UEB, así como OSDE con UEB subordinadas directamente, en los términos de la propia norma.
+- La Resolución 121/2021 MFP aprueba la NEC No. 16 y las proformas de estados financieros consolidados para empresas estatales, sociedades mercantiles de capital 100 % cubano y OSDE con contabilidad descentralizada a UEB autorizadas a emitir estados financieros.
+- Por tanto, la aplicación debe distinguir personalidad jurídica, unidad organizativa, unidad contable, centro de responsabilidad, contabilidad descentralizada, autorización para emitir estados financieros y facultades fiscales/financieras. No debe convertir automáticamente cada UEB en entidad legal independiente ni asumir que toda UEB puede pagar tributos, distribuir utilidades o emitir estados financieros.
+- El diseño debe permitir subregistros por UEB, delegación de facultades, operaciones internas, cierres y reportes por unidad, y consolidación a nivel de empresa u OSDE cuando corresponda. La consolidación requiere políticas contables uniformes, agregación y eliminación de operaciones recíprocas, con referencias que permitan reconstruir los movimientos internos.
+- Antes de configurar una UEB como unidad contable descentralizada se deberá conservar la resolución o autorización que le atribuye facultades, su alcance, vigencia, límites y fecha efectiva. Si está comprendida en la disposición transitoria tercera del Decreto-Ley 120/2026, se deberá registrar el proceso de transformación y no perpetuar permisos que hayan perdido vigencia.
 
 ### 17.3. Nomenclador y estados financieros
 
@@ -11815,6 +11818,16 @@ La Resolución 351/2021 aplica a MIPYMES y no debe confundirse con el perfil emp
 ### 17.4. Procedimiento financiero y tributario estatal desde 2027
 
 La Resolución 170/2026 MFP (GOC-2026-480-O72), publicada en la Gaceta Oficial No. 72 Ordinaria, entra en vigor el 1 de enero de 2027 y establece el procedimiento financiero y tributario para empresas estatales, filiales, sociedades mercantiles, MIPYMES estatales y grupos empresariales. Su texto presenta una discrepancia que debe conservarse como alerta: el POR CUANTO identifica una Resolución 332 de 25 de noviembre de 2025, mientras que la disposición final primera y la transitoria se refieren a una Resolución 332 de 8 de septiembre de 2025. No se debe asumir cuál referencia es correcta sin aclaración oficial. La disposición transitoria ordena que el cierre fiscal de 2026 se realice conforme al procedimiento de 8 de septiembre de 2025.
+
+La Resolución 2/2026 INAEES (GOC-2026-482-O72), también con entrada en vigor el 1 de enero de 2027, regula las relaciones financieras de las empresas estatales, filiales, sociedades mercantiles, MIPYMES estatales y grupos empresariales con el Estado. Incluye la determinación del aporte por rendimiento de la inversión estatal o dividendos, reservas voluntarias, financiamiento común de grupos empresariales, tesorería centralizada, distribución de utilidades a trabajadores y tratamiento financiero de pérdidas. En consecuencia, la arquitectura deberá diferenciar:
+- Obligaciones propias de cada empresa frente al Estado.
+- Aportes o transferencias de una empresa al grupo empresarial.
+- Fondos comunes y tesorería centralizada, cuando existan y estén autorizados.
+- Préstamos y financiamientos entre empresas del grupo.
+- Reservas voluntarias y sus destinos aprobados.
+- Pagos a cuenta, dividendos y distribución de utilidades a trabajadores.
+
+Estos hechos no se deben mezclar con pagos ordinarios a proveedores ni con movimientos entre UEB de una misma persona jurídica. Cada fondo, obligación y transferencia debe conservar titular, origen, autorización, acuerdo, cuenta financiera, fecha efectiva y conciliación. La norma prevé que los recursos del Fondo de financiamiento común no se mezclen con el patrimonio del grupo empresarial y establece reglas de control y auditoría.
 
 Entre los procesos que el sistema deberá poder modelar, cuando correspondan al tipo de entidad y a las disposiciones aplicables, se encuentran:
 - Provisión obligatoria para subsidios de seguridad social a corto plazo.
@@ -11842,8 +11855,10 @@ El modelo de moneda debe distinguir moneda funcional, moneda para el registro co
 | Resolución 2/2026 INAEES | Relaciones financieras del sistema empresarial estatal con el Estado, reservas voluntarias, fondos comunes, distribución de utilidades y financiamiento de grupos | Texto localizado; reglas por tipo de entidad, aprobaciones, cuentas y flujos requieren validación contable |
 | Resolución 3/2026 INAEES | Régimen de organización, integración y funcionamiento de juntas de gobierno | Texto localizado; actas, acuerdos, aprobaciones, archivo y facultades deben reflejarse en gobierno y gestión documental cuando aplique |
 | Resolución 170/2026 MFP | Procedimiento financiero y tributario estatal desde 01/01/2027 | Texto localizado; reglas por sujeto y cuentas requieren validación contable |
-| Resolución 120/2021 MFP | Consolidación de estados financieros | Texto localizado; aplicación según estructura y contabilidad descentralizada |
-| Resolución 121/2021 MFP | NEC 16, proformas de estados financieros consolidados | Texto localizado; revisar vigencia y modificaciones |
+| Resolución 117/2021 MFP | Relaciones tributarias, financieras y contables entre empresas y UEB, con autorizaciones específicas | Texto localizado; revisar compatibilidad con DL 120/2026 y su transición de 180 días |
+| Resolución 120/2021 MFP | NCC 11, Estados Financieros Consolidados | Texto localizado; aplicación según estructura y contabilidad descentralizada |
+| Resolución 121/2021 MFP | NEC 16, proformas de estados financieros consolidados | Texto localizado; revisar vigencia, sujetos autorizados y modificaciones |
+| Resolución 122/2021 MFP | Normas financieras y contables para movimientos organizativos | Texto localizado; revisar vigencia y coordinación con DL 120/2026 y Resolución 1/2026 INAEES |
 | Resolución 494/2016 MFP y modificaciones 371/2019 y 407/2019 | Nomenclador y uso/contenido de cuentas | Textos localizados; falta cotejo de todas las modificaciones vigentes |
 | Resolución 351/2021 MFP | Marco contable y certificación de sistemas para MIPYMES | Texto localizado; ámbito específico de MIPYMES |
 | Resolución 166/2017 MINCOM | Procedimiento y requisitos de certificación de sistemas contable-financieros TIC usados por personas jurídicas | Texto íntegro localizado; confirmar autoridad y procedimiento operativo actual |
@@ -11855,8 +11870,10 @@ El modelo de moneda debe distinguir moneda funcional, moneda para el registro co
 Fuentes de texto y contraste normativo:
 - Gaceta Oficial No. 72 Ordinaria de 2026, Decreto-Ley 120/2026 y Resoluciones 1/2026, 2/2026, 3/2026 INAEES y 170/2026 MFP: https://api-gaceta.eltoque.com/files/goc-2026-o72.pdf
 - Resolución 166/2017 MINCOM, GOC-2017-541-EX40, texto íntegro: https://www.cibercuba.com/s/gacetaoficial/pdf/goc-2017-ex40.pdf
+- Resolución 117/2021 MFP, GOC-2021-466-O51: https://www.cibercuba.com/s/gacetaoficial/resolucion-117-de-2021-de-ministerio-de-finanzas-y-precios
 - Resolución 120/2021 MFP, GOC-2021-468-O51: https://www.cibercuba.com/s/gacetaoficial/resolucion-120-de-2021-de-ministerio-de-finanzas-y-precios
 - Resolución 121/2021 MFP, GOC-2021-469-O51: https://www.cibercuba.com/s/gacetaoficial/resolucion-121-de-2021-de-ministerio-de-finanzas-y-precios
+- Resolución 122/2021 MFP, GOC-2021-470-O51: https://www.cibercuba.com/s/gacetaoficial/resolucion-122-de-2021-de-ministerio-de-finanzas-y-precios
 - Resolución 373/2025 MFP, GOC-2026-102-O6: https://www.directoriocubano.com/servicios/gaceta-oficial/2026/ordinaria/6/
 - Resolución 494/2016 MFP y anexos: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
 - Procedimiento de certificación, como fuente auxiliar de orientación: https://cubatramite.com/solicitud-de-certificaciones-para-los-sistemas-contables-financieros-soportados-sobre-las-tecnologias-de-la-informacion/
@@ -11876,7 +11893,7 @@ Fuentes de texto y contraste normativo:
 
 - Dictamen jurídico sobre el ámbito de certificación aplicable al modo de distribución y explotación que se elija.
 - Confirmación con la autoridad competente de la topología multiusuario/red aceptable para la certificación.
-- Perfil de primera implantación: empresa estatal con UEB como referencia de diseño, pero falta concretar si el primer piloto será una empresa con contabilidad centralizada o descentralizada y qué UEB están autorizadas a emitir estados financieros.
+- Perfil de primera implantación: empresa estatal con UEB como referencia de diseño, pero falta concretar si el primer piloto será una empresa con contabilidad centralizada o descentralizada, qué UEB mantienen autorización válida para emitir estados financieros y si alguna debe transformarse conforme a la disposición transitoria tercera del Decreto-Ley 120/2026.
 - Validación de nomencladores, proformas y reglas de estados financieros con un especialista contable del segmento.
 - Determinación de qué obligaciones de la Resolución 170/2026 entran en el primer alcance y cuáles quedan como reglas parametrizadas posteriores.
 - Validación de las operaciones en moneda extranjera según segmento y autorización.
