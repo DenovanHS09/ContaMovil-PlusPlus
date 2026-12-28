@@ -11919,7 +11919,7 @@ Fuentes de texto y contraste normativo:
 - Determinación de qué obligaciones de la Resolución 170/2026 entran en el primer alcance y cuáles quedan como reglas parametrizadas posteriores.
 - Validación de las operaciones en moneda extranjera según segmento y autorización.
 - Confirmación de la vigencia consolidada de todas las normas contables y de las disposiciones posteriores que puedan modificarlas.
-- Aprobación expresa del usuario del alcance funcional de primera versión.
+- La orientación y los niveles del alcance funcional de primera versión ya fueron aprobados; permanecen pendientes la especificación por dominio y la definición del piloto.
 
 
 
@@ -11941,28 +11941,30 @@ Esta sección evita confundir las decisiones expresas del titular del proyecto c
 | Nomencladores | Importación y exportación CSV de planes de cuentas configurables por entidad | Validación, vista previa, conflictos, historial y protección de cuentas con movimientos. |
 | Compras | No está aprobada la incorporación de un módulo independiente de Compras a la primera versión | El flujo mínimo de abastecimiento/recepción debe evaluarse por necesidad operativa, sin dar por aprobado el módulo completo. |
 | Perfil de referencia | Empresa estatal cubana con UEB como primer caso de estudio | La UEB se modela como unidad interna sin personalidad jurídica; no se presume que todas emitan estados financieros propios. |
+| Alcance de primera versión | Aprobada la orientación por niveles: núcleo imprescindible, gestión operativa integrada y ampliaciones posteriores | La primera entrega se construirá como sistema empresarial integrado; los requisitos detallados y criterios de aceptación se especificarán por dominio. |
+| Red local y multiusuario | Aprobado como requisito de arquitectura, sin dependencia de Internet ni de nube | Diseñar una modalidad multiusuario con autoridad de datos, credenciales individuales, permisos, concurrencia, auditoría y recuperación; la topología concreta sigue pendiente de estudio. |
 
-### 18.2. Recomendación de base para discutir el primer lanzamiento
+### 18.2. Alcance aprobado como base de la primera versión
 
-A falta de aprobación definitiva, se recomienda utilizar la siguiente base de discusión, no como alcance autorizado:
+El titular del proyecto aprobó esta orientación como base del primer lanzamiento. La aprobación fija el marco y la prioridad por niveles; no sustituye la especificación detallada, la validación normativa ni los criterios de aceptación de cada dominio.
 
-1. Una entidad legal principal por instalación/base de datos inicial, con posibilidad de registrar varias UEB y dimensiones operativas dentro de esa empresa.
-2. No incluir multiempresa legal ni consolidación entre empresas como requisito inicial; preparar el modelo para una ampliación posterior. La consolidación dentro de una empresa con UEB se habilitará cuando corresponda a su estructura y autorización contable.
-3. Núcleo inicial: configuración de entidad y UEB, datos maestros, nomenclador contable, Contabilidad General, períodos, ventas/facturación, CxC, caja/bancos, inventario esencial, CxP y el flujo mínimo de recepción de abastecimiento que resulte necesario.
-4. Mantener gastos, activos, impuestos avanzados, POS, nóminas, producción, logística avanzada, mantenimiento especializado y otros verticales fuera del compromiso inicial, salvo que el diagnóstico del piloto demuestre que alguno es indispensable.
-5. Diseñar desde ahora una modalidad multiusuario en red local, sin Internet, si la ruta de certificación de la Resolución 166/2017 resulta aplicable. Evaluar un nodo autoritativo con servicio de aplicación autenticado y clientes Android; no compartir archivos SQLite ni asumir sincronización libre entre bases. La topología y el servidor de autoridad no están aprobados.
-6. Mantener un modo individual local como modalidad de uso, sin confundirlo con el cumplimiento del requisito de red y multiusuario.
-7. No implementar servicios cloud, almacenamiento remoto ni sincronización por Internet como condición de funcionamiento.
+1. **Estructura empresarial:** una entidad legal principal por instalación como punto de partida, con posibilidad de registrar varias UEB y dimensiones operativas dentro de esa empresa. La necesidad de multiempresa legal en la primera entrega queda sujeta a la definición del piloto.
+2. **Núcleo imprescindible:** configuración empresarial; datos maestros y nomencladores; Contabilidad General; períodos; caja y bancos; cuentas por cobrar; cuentas por pagar; seguridad, usuarios, roles, permisos, auditoría y trazabilidad.
+3. **Gestión operativa integrada:** inventario esencial; ventas y facturación; recepción y abastecimiento mínimo. Sus operaciones compartirán datos y producirán los efectos financieros, contables y de inventario que correspondan, sin duplicar registros.
+4. **Ampliaciones posteriores:** nóminas y recursos humanos; activos fijos y depreciaciones avanzadas; costos especializados; producción; presupuesto y planificación económica; fiscalidad avanzada; estadísticas e informes especializados; compras avanzadas y otros verticales. Su exclusión del primer compromiso no impide incorporarlos en etapas posteriores.
+5. **Red local multiusuario:** requisito aprobado de arquitectura. Debe poder funcionar sin Internet ni nube obligatoria, con credenciales individuales, permisos, autoridad de datos, control de concurrencia, auditoría y recuperación. Se estudiará un nodo autoritativo con servicio de aplicación autenticado y clientes Android. No se compartirán archivos SQLite entre dispositivos ni se asumirá sincronización libre o sobrescritura por última escritura.
+6. **Modalidad individual:** se conservará como modalidad de uso local, sin confundirla con la capacidad multiusuario en red.
 
-La propuesta de una entidad legal por instalación es una simplificación recomendada para limitar complejidad inicial, no una conclusión normativa ni una decisión ya aprobada.
+La aprobación corresponde a la orientación y al alcance por niveles. La topología concreta, la ubicación del nodo autoritativo, el protocolo de desconexión, el respaldo, la recuperación y los umbrales de rendimiento requieren estudio y definición técnica antes de implementarse.
 
-### 18.3. Decisiones que requieren aprobación expresa del titular
+### 18.3. Decisiones y definiciones que permanecen pendientes
 
-- Público del primer piloto y del primer lanzamiento: empresa estatal/UEB exclusivamente, o incluir desde el inicio otro perfil cubano como MIPYMES/cooperativas.
-- Alcance real de la primera versión y prioridad entre los flujos propuestos.
-- Una entidad legal por instalación como regla inicial o necesidad de varias entidades legales desde la primera entrega.
-- Modalidad multiusuario en red local: ubicación del nodo autoritativo, servicio de aplicación, dispositivos cliente, operación ante desconexión, respaldo, recuperación y pruebas de carga en ARM32.
-- Si la distribución inicial será una versión de desarrollo/piloto no certificada o si se planificará la primera versión para someterla a certificación antes de su explotación por personas jurídicas.
+- Público y composición del primer piloto: empresa estatal/UEB como referencia inicial, o inclusión desde el inicio de otros perfiles cubanos como MIPYMES y cooperativas.
+- Confirmar si la primera implantación requiere varias entidades legales en una misma instalación o si basta el modelo inicial de una entidad con varias UEB.
+- Topología de red local: ubicación del nodo autoritativo, dispositivo servidor, servicio de aplicación, dispositivos cliente y mecanismos de descubrimiento y conexión.
+- Comportamiento ante desconexión, cola de solicitudes, prevención de conflictos, respaldo, recuperación y pruebas de carga en ARM32.
+- Definir si la primera distribución será una versión de desarrollo/piloto no certificada o si se planificará la certificación antes de la explotación por personas jurídicas.
+- Desglosar cada dominio aprobado en requisitos, operaciones, autorizaciones, reglas, reversos, escenarios de error y criterios de aceptación.
 
 ### 18.4. Validaciones externas que no puede sustituir el diseño
 
@@ -11977,9 +11979,10 @@ La propuesta de una entidad legal por instalación es una simplificación recome
 | Área | Estado de preparación | Siguiente condición |
 |---|---|---|
 | Núcleo común, propiedad de datos e integración | Diseño conceptual suficientemente estructurado | Especificar contratos, estados, transacciones, idempotencia y recuperación por flujo |
+| Alcance de primera versión | Orientación por niveles aprobada | Desglosar módulos, operaciones, límites, prioridades y criterios de aceptación |
 | Contabilidad General | Dominio identificado; reglas cubanas no cerradas | Validación contable, catálogo normativo, asientos de referencia y pruebas esperadas |
 | Empresa y UEB | Modelo jurídico-organizativo actualizado | Definir piloto, facultades, contabilidad descentralizada y autorización de reportes |
-| Seguridad y auditoría | Requisitos mínimos identificados | Resolver red multiusuario, credenciales, roles, alertas y controles de certificación |
+| Seguridad y auditoría | Requisitos mínimos identificados | Especificar e implementar credenciales, roles, alertas, auditoría y controles de certificación; definir la topología multiusuario local |
 | Ventas, cobros, pagos e inventario | Flujos y dependencias identificados | Especificar documentos, numeraciones, políticas, efectos y reversos |
 | Abastecimiento y recepción | Propiedad y límites identificados | Decidir flujo mínimo sin asumir módulo Compras completo |
 | Fiscalidad y moneda | Fuentes normativas prioritarias localizadas | Validar sujetos, segmentos, vigencias, cálculos y cuentas |
