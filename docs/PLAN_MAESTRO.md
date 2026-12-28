@@ -1871,6 +1871,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Impuestos y obligaciones fiscales | Modelo tributario común para operaciones, créditos, retenciones, declaraciones y pagos | Propuesto como diseño; jurisdicción y alcance pendientes |
 | Comercio exterior | Importaciones/exportaciones, monedas, tipos de cambio y costos puestos en almacén | Propuesta de estudio; necesidad y alcance pendientes |
 | Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
+| Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
 
 
 ## 6K. Diseño integrado de Comercio Exterior, Importaciones y Exportaciones
@@ -2069,6 +2070,160 @@ Los eventos deberán conservar la orden de producción y el origen de cada movim
 - Requisitos de lote, serie, vencimiento, calidad y retirada.
 - Aprobaciones, segregación de funciones, permisos y auditoría.
 - Alcance inicial y módulos que deben soportar estas capacidades de forma transversal.
+
+
+## 6M. Diseño integrado de Logística y Gestión Avanzada de Almacenes
+
+**Estado: propuesta de diseño; alcance y prioridad pendientes de análisis.** La logística debe coordinar el recorrido físico de los bienes desde su recepción hasta su almacenamiento, movimiento interno, preparación, despacho, transporte, entrega y eventual devolución. No debe convertirse en una segunda contabilidad de existencias ni en un conjunto de almacenes aislados por módulo.
+
+### 6M.1. Alcance y conceptos que deben distinguirse
+
+- **Almacén:** instalación o unidad operativa donde se custodian bienes. Puede representar una instalación completa, un almacén de materias primas, productos terminados, repuestos, cuarentena o devoluciones.
+- **Ubicación interna:** zona, pasillo, estantería, nivel, celda o posición dentro del almacén. Debe poder organizarse jerárquicamente y admitir códigos legibles.
+- **Existencia:** cantidad física y disponible de un producto en una ubicación, con sus unidades, lotes/series y estado.
+- **Reserva:** cantidad comprometida para un pedido, orden de producción, servicio u otra necesidad; no equivale a una salida física.
+- **Movimiento:** hecho trazable que cambia la ubicación, condición o custodia de una cantidad.
+- **Operación logística:** expediente que agrupa tareas y movimientos relacionados, como una recepción, transferencia, preparación, expedición o devolución.
+- **Envío/entrega:** transporte y puesta a disposición del destinatario; no debe confundirse con la factura, el cobro ni la salida contable.
+- **Custodia y propiedad:** la mercancía puede estar físicamente en un lugar sin ser propiedad de la empresa, o ser propiedad de la empresa mientras está en tránsito o en poder de un tercero.
+
+### 6M.2. Estructura de almacenes y ubicaciones
+
+- Varias instalaciones, sucursales y almacenes, con responsables y reglas operativas propias.
+- Jerarquía configurable de zonas, pasillos, estanterías, niveles y posiciones, con códigos únicos y búsqueda rápida.
+- Tipos y funciones de ubicación: recepción, almacenamiento, preparación, despacho, cuarentena, devoluciones, producción, tránsito, consignación y ubicaciones virtuales de control.
+- Capacidad física opcional por peso, volumen, unidades, pallets o posiciones; alertas de sobreocupación y restricciones por tipo de producto.
+- Reglas de compatibilidad para mercancías peligrosas, alimentos, productos incompatibles, temperatura controlada u otras condiciones especiales, cuando la actividad lo requiera.
+- Atributos de ubicación: acceso restringido, temperatura, humedad, condiciones de conservación, prioridad de picking y estado habilitado/bloqueado.
+- Traslados entre almacenes propios y ubicaciones internas como procesos distintos, con confirmación de origen y destino cuando corresponda.
+- Las ubicaciones no deben confundirse con sucursales contables, centros de costo ni entidades jurídicas: pueden relacionarse, pero conservan su significado.
+
+### 6M.3. Recepción, inspección y entrada logística
+
+- Aviso o planificación de llegada, proveedor/remitente, orden de compra, documento de transporte y referencia externa.
+- Recepción total o parcial, por línea y por bulto, con cantidades esperadas y realmente recibidas.
+- Diferencias: faltantes, excedentes, sustituciones, daños, mercancía equivocada, documentos incompletos y rechazo.
+- Identificación de lote, serie, vencimiento, fecha de fabricación, origen y etiquetas desde el momento de recepción.
+- Inspección y control de calidad antes de liberar las existencias; estados de cuarentena, aceptado, rechazado y pendiente de revisión.
+- Recepción en zona temporal y posterior ubicación definitiva (put-away), sin considerar disponible mercancía que todavía no ha sido liberada.
+- Recepciones sin orden previa mediante un flujo autorizado y documentado, nunca como entrada anónima.
+- Vincular cada recepción con Compras, Comercio Exterior, Inventario y Cuentas por Pagar cuando proceda, sin crear una factura ni una deuda automáticamente por el mero hecho de descargar mercancía.
+
+### 6M.4. Almacenamiento y movimientos internos
+
+- Asignación de ubicación sugerida por capacidad, compatibilidad, rotación, frecuencia de salida, lote y condiciones de conservación.
+- Reubicaciones entre posiciones, consolidación o división de unidades logísticas y cambios de zona.
+- Transferencias entre almacenes con estados diferenciados: solicitada, preparada, despachada, en tránsito, recibida y con diferencias.
+- Confirmación de salida y recepción para evitar que una transferencia se contabilice como disponible simultáneamente en origen y destino.
+- Existencias en tránsito como estado/localización controlada, con responsable, origen, destino y fecha prevista.
+- Movimientos por lote o serie, conservando la identidad y genealogía de los bienes.
+- Bloqueo temporal de ubicaciones, recuentos cíclicos, cambios de capacidad y movimientos excepcionales autorizados.
+- Las correcciones de ubicación deben conservar el movimiento anterior y su motivo, no sobrescribir silenciosamente el historial.
+
+### 6M.5. Reservas, preparación de pedidos y despacho
+
+- Reservas vinculadas a pedidos de venta, órdenes de producción, trabajos de servicio, transferencias u otras necesidades aprobadas.
+- Disponibilidad calculada a partir de existencia física, estado de calidad, reservas, bloqueos y mercancía en tránsito; no basta con mostrar la cantidad total.
+- Reglas de asignación configurables: FEFO para productos con vencimiento, FIFO, lote específico, serie concreta, ubicación preferida u otras políticas justificadas.
+- Preparación (picking) por pedido, lote de pedidos, zona, recorrido o prioridad; lista de artículos, ubicaciones, cantidades y sustituciones permitidas.
+- Confirmación de cantidades realmente recogidas, faltantes, productos dañados y líneas no completadas.
+- Consolidación, embalaje (packing), bultos, pesos, volúmenes, etiquetas y documentos de expedición.
+- Despacho con responsable, transportista, vehículo, fecha, destino, referencias, bultos y estado de salida.
+- Diferenciar pedido preparado, mercancía despachada, entrega confirmada y factura emitida. Ninguno de esos estados debe inferirse automáticamente de otro sin una regla explícita.
+- Entregas parciales, múltiples envíos por pedido, entregas fallidas y reintentos sin duplicar movimientos ni documentos.
+
+### 6M.6. Transporte, distribución y prueba de entrega
+
+- Expediente de envío con destinatario, direcciones, contactos, ventanas de entrega, instrucciones y referencias comerciales.
+- Modalidades de transporte propio, contratado o recogida por el cliente; transportista, vehículo, conductor y servicios externos cuando sean necesarios.
+- Planificación básica de rutas y paradas, agrupación de entregas por zona, prioridad y capacidad del vehículo. La optimización avanzada de rutas queda como posible ampliación.
+- Registro de salida, eventos de tránsito, incidencias, intentos, entrega parcial o completa, rechazo y devolución al origen.
+- Prueba de entrega: fecha/hora, persona que recibe, firma o evidencia documental/fotográfica cuando esté habilitada y autorizada.
+- Costos de transporte, seguro, manipulación y distribución asociados al envío y, cuando corresponda, distribuidos entre mercancías o pedidos con reglas reproducibles.
+- Seguimiento consultable sin depender obligatoriamente de un servicio externo; integraciones con transportistas serían opcionales.
+- La confirmación de entrega puede activar procesos posteriores —por ejemplo, cerrar una obligación de entrega o permitir una facturación— según la política comercial, pero no debe registrar un cobro ni un asiento por sí sola.
+
+### 6M.7. Devoluciones y logística inversa
+
+- Devolución vinculada al pedido, envío, cliente, proveedor, línea, lote/serie y motivo.
+- Recepción física separada de la aprobación comercial o financiera de la devolución.
+- Clasificación del bien recibido: reintegrable a existencias, cuarentena, reparación, reacondicionamiento, devolución al proveedor, destrucción o merma.
+- Inspección, evidencia, responsable y resolución autorizada.
+- Reposición de inventario solo cuando el estado y la calidad lo permitan.
+- Devolución al proveedor coordinada con Compras, recepción original, nota de crédito y Cuentas por Pagar cuando corresponda.
+- Devolución de cliente coordinada con Ventas, Inventario, nota de crédito, Cuentas por Cobrar y reintegro si procede.
+- Evitar que una devolución logística genere automáticamente un reembolso financiero o una nota de crédito sin aprobación y vínculo documental.
+
+### 6M.8. Inventarios físicos, control y trazabilidad logística
+
+- Recuentos generales y cíclicos por almacén, zona, ubicación, producto, lote o serie.
+- Conteo ciego opcional, sesiones reanudables, registro de quién contó y quién verificó, y separación entre conteo y aprobación de diferencias.
+- Diferencias entre existencia teórica y física con causas, evidencias y autorización; los ajustes deben generar movimientos trazables.
+- Trazabilidad de extremo a extremo: proveedor/origen, recepción, lote/serie, ubicaciones recorridas, reservas, preparación, despacho, transporte y destinatario.
+- Consultas de genealogía hacia atrás y hacia delante para localizar mercancía afectada por incidencias, vencimientos o retiradas.
+- Indicadores: exactitud de inventario, ocupación, rotación, permanencia, tiempo de recepción, tiempo de preparación, pedidos completos, entregas a tiempo, daños y pérdidas.
+- Historial de operaciones y movimientos con filtros por fecha, producto, almacén, ubicación, lote, documento, responsable y estado.
+
+### 6M.9. Integración transversal con el sistema
+
+- **Compras y Proveedores:** órdenes, avisos de llegada, recepciones, diferencias, devoluciones y mercancía pendiente de factura.
+- **Inventario:** fuente única de existencias, reservas, lotes, series, unidades, costos y movimientos.
+- **Ventas y Facturación:** disponibilidad, reserva, preparación, despacho, entrega, devolución y vínculo con documentos comerciales.
+- **Producción:** suministro a centros de trabajo, entrega de materiales, devolución de sobrantes y entrada de productos terminados.
+- **Comercio Exterior:** mercancía en tránsito, expedientes de importación/exportación, documentos, gastos y liberación aduanera.
+- **Caja y Bancos / Contabilidad:** solo los efectos económicos que realmente correspondan; movimientos físicos no deben producir ingresos, gastos ni pagos ficticios.
+- **Activos Fijos:** traslado y custodia de bienes de uso, distinguiendo movimientos físicos de cambios de titularidad o valor contable.
+- **Personal y Mantenimiento:** responsables, turnos, equipos, tareas y costos operativos, sin duplicar horas ni gastos.
+- **Calidad y Auditoría:** inspecciones, bloqueos, liberaciones, incidencias, aprobaciones y evidencia.
+- Cada movimiento tendrá identidad, origen, destino, documento relacionado, estado y referencia de operación comunes. Las operaciones compuestas deberán coordinar sus efectos y permitir recuperación o compensación sin duplicar existencias.
+
+### 6M.10. Hallazgos de la auditoría de Everything
+
+- **Inventory:** ofrece existencias por ubicación, transferencias, códigos de estantería, mínimos por ubicación, reposición sugerida, recepción parcial de órdenes, salidas en cesta, lotes con FEFO, conteos reanudables, escaneo y registro de actividad. Sus ubicaciones son esencialmente depósitos/buckets identificados; el código de estantería es una etiqueta simple por producto y ubicación, no una jerarquía de zonas, pasillos y posiciones.
+- **Inventory / stock.js:** el modelo distribuye cantidades por identificador de ubicación y calcula el total como valor derivado. Incluye mínimos y códigos de estantería por ubicación, pero no capacidad física, reglas de compatibilidad, tareas de ubicación ni un mapa de almacén.
+- **Inventory / replenish.js:** calcula faltantes por ubicación, reserva excedentes para no prometer la misma cantidad a dos destinos y distingue lo transferible de lo que debe comprarse. Es una recomendación de reposición interna, no un sistema de planificación logística.
+- **Inventory / takeout.js:** permite preparar una cesta de salidas escaneadas, reanudable y confirmada en conjunto. La salida registra motivo, ubicación y nota, pero no equivale a picking por pedido, embalaje, despacho o prueba de entrega.
+- **Recepción de órdenes:** admite cantidades realmente recibidas, parciales y costos diferentes; el stock llega a la ubicación habitual o indicada. No modela por completo zonas temporales, inspección, cuarentena, put-away, bultos ni coordinación con factura y deuda de proveedor.
+- **Lotes y conteos:** conserva fechas de vencimiento y aplica FEFO; los lotes son deliberadamente ligeros y no incluyen por sí mismos número de lote del proveedor ni costo individual. Los conteos guardan sesión, diferencias e historial, pero no conforman un WMS integral.
+- **POS:** aporta flujos de venta y caja, pero su inventario y operación de punto de venta permanecen separados de Inventory; no debe copiarse esa duplicación.
+- **Field Service y Fleet:** aportan asignación de trabajos, consumo de materiales, piezas, vehículos, costos e historial de servicio. No constituyen una red de almacenes ni una solución general de transporte y distribución.
+- En las rutas y módulos revisados no se identificó un proceso completo de gestión de almacenes con ubicaciones jerárquicas, capacidad, put-away, picking/packing, expediciones, transportistas, prueba de entrega y logística inversa integrada.
+- La persistencia de Inventory utiliza Puter y su propio diario de operaciones. Se pueden estudiar sus patrones de movimientos, sesiones y recuperación, pero no trasladar su dependencia tecnológica ni su modelo de datos aislado.
+
+### 6M.11. Criterios de diseño para ContaMovil ++
+
+1. Mantener una única fuente de verdad para existencias y movimientos, compartida por todos los módulos.
+2. Diferenciar almacén, ubicación interna, sucursal, entidad jurídica, centro de costo y ubicación virtual.
+3. No confundir existencia física, disponible, reservada, bloqueada, en cuarentena y en tránsito.
+4. Registrar por separado recepción, inspección, liberación, almacenamiento, reserva, preparación, despacho y entrega.
+5. Una transferencia no debe crear ni destruir existencias globales; durante el tránsito la cantidad debe permanecer identificada y no disponible en ambos extremos.
+6. La mercancía recibida no se considerará disponible hasta que cumpla las reglas de inspección y liberación aplicables.
+7. Lotes, series, vencimientos, unidades y costos deben conservar su identidad a lo largo de los movimientos.
+8. Las reservas deben tener vencimiento, estado, origen y reglas de liberación para evitar compromisos obsoletos.
+9. Las salidas, devoluciones y ajustes requieren motivo, referencia y permisos adecuados.
+10. La entrega física no equivale automáticamente a facturación, cobro, reconocimiento de ingresos o transferencia de propiedad.
+11. Los procesos parciales y las operaciones offline deben poder reanudarse sin duplicar movimientos; las confirmaciones concurrentes deben validar disponibilidad.
+12. La auditoría debe poder reconstruir quién movió qué, desde dónde, hacia dónde, cuándo, por qué y bajo qué autorización.
+13. Las reglas de almacenamiento, preparación, transporte y conservación serán configurables según actividad y capacidad real de la organización.
+14. La primera versión debe priorizar almacenes y transferencias fiables; las funciones WMS avanzadas podrán incorporarse gradualmente sin romper el modelo común.
+
+### 6M.12. Decisiones pendientes
+
+- Si la primera versión necesita uno o varios almacenes y qué complejidad de ubicaciones debe admitir.
+- Jerarquía de ubicaciones, códigos, capacidad y unidades logísticas (cajas, pallets, bultos).
+- Política de disponibilidad, reservas, prioridades y vencimiento de reservas.
+- Reglas de recepción, inspección, cuarentena y liberación.
+- Métodos de ubicación y preparación: FEFO, FIFO, lote/serie específica y recorridos.
+- Tratamiento de transferencias en tránsito y confirmación en destino.
+- Necesidad de picking, packing, expedición y prueba de entrega desde la primera etapa.
+- Gestión de transporte propio, transportistas externos, rutas y costos.
+- Flujos de devolución, reparación, reacondicionamiento y destrucción.
+- Requisitos sectoriales de conservación, seguridad, calidad y trazabilidad.
+- Permisos, segregación de funciones, autorizaciones, evidencias y auditoría.
+- Alcance de funcionamiento sin conexión, recuperación, concurrencia y sincronización.
+- Indicadores logísticos y nivel de informes necesarios.
+- Integraciones externas y formatos de etiquetas/documentos.
+- Prioridad y alcance inicial frente a las demás áreas del Plan Maestro.
 
 ## 14. Mantenimiento del documento
 
