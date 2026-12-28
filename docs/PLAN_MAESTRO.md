@@ -138,6 +138,7 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 | Contratos | Obligaciones periódicas, vencimientos, renovaciones e historial | Futuro |
 | CRM y seguimiento comercial | Prospectos, clientes, organizaciones, oportunidades, embudo, actividades, tareas, retención y previsiones comerciales | Propuesta de estudio; criterios funcionales documentados en la sección 6U |
 | Gestión de servicios, atención al cliente y posventa | Casos, solicitudes, SLA, ofertas, órdenes, visitas, intervenciones, partes, garantías, reclamaciones y seguimiento | Propuesta de estudio; criterios funcionales documentados en la sección 6V |
+| Gestión comercial, canales de venta y distribución | Segmentos, canales, listas de precios, ofertas, pedidos, representantes, crédito comercial, preparación y cumplimiento de entregas | Propuesta de estudio; criterios funcionales documentados en la sección 6W |
 | Control de costos y proyectos | Centros de costo, presupuestos y seguimiento por actividad | Futuro / pendiente de análisis |
 | Personal y Nóminas | Expedientes, asistencia, tiempo, remuneraciones, obligaciones y costo laboral | Futuro / pendiente de análisis |
 | Impuestos y obligaciones fiscales | Catálogo fiscal, cálculo, créditos, retenciones, declaraciones, pagos y conciliación | Futuro / pendiente de análisis |
@@ -1864,6 +1865,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Integración, intercambio y migración | Formatos versionados, importación revisada, portabilidad, respaldos verificables y operación local independiente | Propuesta de estudio; alcance y formatos iniciales pendientes |
 | CRM y seguimiento comercial | Identidad compartida, oportunidades trazables, actividades, seguimiento y previsiones separadas de los resultados contables | Propuesta de estudio; alcance inicial pendiente |
 | Servicios, atención al cliente y posventa | Expediente único de atención, órdenes y visitas trazables, cobertura contractual y efectos operativos/financieros en módulos propietarios | Propuesta de estudio; alcance inicial y separación funcional pendientes |
+| Gestión comercial, canales y distribución | Pedido único multicanal, condiciones comerciales versionadas, disponibilidad compartida y entregas trazables | Propuesta de estudio; canales, reglas de precios y alcance inicial pendientes |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -4754,6 +4756,12 @@ Cada operación conservará identificador, origen y relaciones. La creación de 
 - Los pagos se aplican a facturas; las hojas de tiempo, gastos y materiales relacionados permiten estimar rentabilidad. Los clientes reúnen historial de trabajo, visitas, facturación, saldo y archivos.
 - El flujo funcional es una referencia directa para el ciclo de servicio, pero su backend, almacenamiento y sincronización dependen de Puter y no constituyen una base local integrada con los demás módulos.
 
+**Help Desk**
+- `src/help-desk/README.md` confirma un módulo específico de atención mediante tickets: estados, prioridades, tipos, grupos, responsables, seguidores, campos configurables, respuestas públicas, notas internas, adjuntos, fusiones, relaciones entre problemas e incidentes y un historial de eventos.
+- Incluye bandeja compartida, vistas, búsquedas, asignación, colaboración entre agentes, perfiles de clientes y organizaciones, centro de ayuda público, base de conocimiento, formularios de solicitud, macros, automatizaciones, objetivos de servicio (SLA), notificaciones y reportes de primera respuesta, resolución, satisfacción y cumplimiento.
+- El modelo distingue el espacio de trabajo de agentes y el portal de solicitantes. La réplica local IndexedDB y el registro de cambios aportan patrones de consulta y colaboración; la arquitectura documentada depende de Puter workers, KV y FS, por lo que no debe trasladarse directamente.
+- Help Desk es la referencia más específica para tickets, colas, SLA, autoservicio y conocimiento. No sustituye la ejecución de servicios de campo, órdenes de mantenimiento, calidad ni los documentos financieros.
+
 **CRM**
 - `src/crm/README.md` reúne empresas, contactos, oportunidades, actividades, reuniones, llamadas, correos, tareas, seguimientos y previsiones. Es útil para la relación comercial y el historial de contacto.
 - No gestiona ejecución técnica ni genera por sí mismo órdenes, facturas o asientos. Sus oportunidades ganadas son estados comerciales, no ingresos confirmados.
@@ -4779,7 +4787,7 @@ Cada operación conservará identificador, origen y relaciones. La creación de 
 - `src/invoicing/README.md` cubre ofertas, facturas, recordatorios, recibos, reembolsos, pagos parciales, saldos y adjuntos; sus documentos deben seguir siendo propiedad de Facturación.
 - `src/contacts/README.md` proporciona agenda general y datos de contacto; no debe convertirse en una segunda identidad de clientes y proveedores.
 - `src/calendar/README.md` ofrece eventos, recurrencias, recordatorios e invitaciones; es una referencia de agenda, no un sistema de asignación y control de órdenes.
-- La exploración del árbol del repositorio no identificó un módulo general independiente de Help Desk o ticketing. Las capacidades de atención aparecen distribuidas entre Field Service, CRM, Fleet y Property Management.
+- La auditoría del árbol sí identifica un módulo independiente Help Desk. Sus tickets y SLA deben relacionarse con los casos y solicitudes del flujo integrado, evitando crear dos expedientes paralelos. Field Service seguirá siendo referencia para ejecución de visitas y trabajos; CRM para la relación comercial; Fleet y Property Management para contextos especializados.
 
 **Conclusión:** Everything aporta patrones útiles para solicitudes, ofertas, visitas, órdenes, tiempos, gastos, evidencia, reclamaciones y seguimiento. Sus aplicaciones permanecen separadas y varias dependen de Puter; ContaMovil ++ deberá reunir los procesos bajo identidades, operaciones, documentos y módulos propietarios compartidos, sin copiar esa fragmentación ni su infraestructura.
 
@@ -4824,6 +4832,223 @@ Cada operación conservará identificador, origen y relaciones. La creación de 
 - Qué funciones deberán operar completamente offline y cómo se recuperarán conflictos.
 - Qué informes, métricas de SLA y análisis de rentabilidad serán prioritarios.
 - Qué capacidades pertenecen a la primera versión y cuáles deben reservarse para etapas posteriores.
+
+
+## 6W. Diseño integrado de Gestión Comercial, Canales de Venta y Distribución
+
+### 6W.1. Propósito y límites
+
+Esta área estudiará cómo una entidad comercializa bienes y servicios a través de distintos canales, atiende segmentos de clientes, recibe pedidos, aplica condiciones comerciales y coordina su entrega. Debe conectar la estrategia comercial con las operaciones reales, sin duplicar CRM, Facturación, Inventario, POS, Logística ni Contabilidad.
+
+Se diferenciarán:
+- **Canal de venta:** vía por la que se origina o formaliza una oportunidad o pedido.
+- **Segmento comercial:** clasificación de clientes por características y condiciones de atención.
+- **Punto de venta o sucursal:** establecimiento o unidad operativa desde la que se atiende o despacha.
+- **Representante o agente:** persona que desarrolla y gestiona relaciones y ventas.
+- **Distribuidor o revendedor:** tercero que compra o comercializa productos bajo acuerdos propios.
+- **Lista de precios y condición comercial:** reglas vigentes para determinar precios, descuentos, límites y términos.
+- **Pedido de cliente:** compromiso comercial que expresa artículos, cantidades, precios acordados, entrega y condiciones.
+- **Preparación y despacho:** procesos logísticos que hacen posible cumplir un pedido.
+- **Venta reconocida y cobro:** efectos documentales y financieros que pertenecen a Facturación y a los módulos contables/financieros.
+
+Un canal no será un almacén, una sucursal no será necesariamente una entidad legal y un pedido no será automáticamente una factura ni una salida de inventario.
+
+### 6W.2. Tipos de canales y modelos comerciales
+
+El modelo deberá poder representar, según la actividad y prioridad que se aprueben:
+- Venta directa en establecimiento, mostrador o POS.
+- Venta presencial asistida por representante.
+- Venta mayorista y distribución a revendedores.
+- Venta minorista y atención a consumidores finales.
+- Venta institucional o empresarial mediante contratos, ofertas y pedidos.
+- Venta telefónica o por mensajería, con captura manual o integración autorizada.
+- Pedidos recibidos desde portal propio, comercio electrónico o plataforma externa.
+- Venta por agentes, comisionistas, sucursales o puntos autorizados.
+- Venta recurrente, suscripciones, contratos de suministro o entregas programadas.
+- Venta de servicios, proyectos, trabajos o prestaciones combinadas con productos.
+
+No se asumirá que ContaMovil ++ debe incorporar una tienda en línea, marketplace, pasarela de pago o infraestructura de comercio electrónico. Inicialmente podrá registrar pedidos originados fuera del sistema mediante captura controlada e importación validada.
+
+### 6W.3. Clientes, segmentos y relaciones comerciales
+
+Los segmentos podrán clasificar clientes por tipo, actividad, zona, volumen, canal preferido, condiciones de crédito, frecuencia, potencial y acuerdos vigentes. Se evitará duplicar clientes: la identidad procederá de Datos Maestros y las actividades/oportunidades comerciales del CRM.
+
+Una organización podrá comprar por varias sucursales, centros de costo, unidades de entrega o contactos autorizados. Se distinguirán comprador, pagador, receptor, solicitante y beneficiario cuando no sean la misma persona o entidad.
+
+Las relaciones entre empresa matriz, sucursal, distribuidor, revendedor y cliente final deberán expresarse explícitamente. Las ventas a un distribuidor no se confundirán con las ventas posteriores que este realice a sus propios clientes, salvo que exista un mecanismo documentado de consignación o intermediación.
+
+### 6W.4. Catálogo comercial y disponibilidad para venta
+
+El catálogo comercial utilizará productos y servicios compartidos, con códigos, unidades, variantes, presentaciones, atributos, imágenes y condiciones vigentes. Podrá ofrecer vistas o agrupaciones distintas por canal sin crear productos duplicados.
+
+Se distinguirán:
+- Producto comercializable, servicio, kit, paquete y producto configurable.
+- Producto activo, temporalmente no disponible, discontinuado o restringido.
+- Existencia física, existencia disponible, cantidad reservada, comprometida y en tránsito.
+- Producto sustituible, equivalente o sujeto a autorización.
+- Artículo con lote, serie, caducidad, trazabilidad o condición de conservación.
+
+La disponibilidad deberá consultarse desde Inventario y Logística. Una consulta o cotización no reservará stock por sí sola; la reserva requerirá una acción explícita y reglas de vencimiento. La disponibilidad nunca se calculará sumando existencias de ubicaciones no autorizadas para el canal o destino.
+
+### 6W.5. Listas de precios y condiciones comerciales
+
+Se estudiará un sistema de listas de precios con vigencia, moneda, segmento, canal, sucursal, cliente, producto, unidad, presentación y cantidad. Las reglas podrán incluir:
+- Precio general y precios especiales por cliente o grupo.
+- Tarifas mayoristas, minoristas e institucionales.
+- Escalas por volumen, cajas, paquetes o unidades.
+- Descuentos por línea, conjunto, campaña o volumen acumulado.
+- Precios promocionales con fechas, límites y condiciones.
+- Precios contractuales, recurrentes o negociados.
+- Reglas de redondeo y precisión por unidad y moneda.
+- Precios con impuestos incluidos o añadidos según configuración fiscal.
+
+Cada documento u oferta conservará una instantánea de precio, descuento, moneda, impuesto y condición aplicada. Cambiar una lista no reescribirá pedidos, ofertas o facturas emitidos. El precio sugerido no sustituirá el precio autorizado ni permitirá vender por debajo de límites sin permiso.
+
+### 6W.6. Descuentos, promociones y campañas
+
+Las promociones podrán definirse por período, canal, producto, categoría, cliente, cantidad, importe, combinación de artículos o forma de pago, siempre que las reglas sean compatibles con la legislación y política comercial aplicable.
+
+Se distinguirán descuento comercial, bonificación en especie, promoción, cupón, incentivo, crédito de cliente y ajuste posterior. Una bonificación de unidades afectará existencias y costo; no se representará simplemente como descuento monetario si su naturaleza es distinta.
+
+Se evitarán acumulaciones no autorizadas de descuentos, promociones vencidas, aplicaciones duplicadas y cambios retroactivos. Cada beneficio conservará su regla, autorización, base de cálculo y efecto en margen e impuestos. Las campañas de CRM generarán actividad u oportunidad, pero no alterarán automáticamente el precio de una venta sin una regla comercial válida.
+
+### 6W.7. Ofertas, pedidos y confirmación de venta
+
+El flujo podrá distinguir consulta, cotización, oferta, pedido recibido, pedido confirmado, preparación, despacho, entrega, factura y cobro. Los estados serán derivados de eventos y condiciones reales, no simples etiquetas editables.
+
+El pedido conservará:
+- Cliente comprador, pagador, destinatario y contactos autorizados.
+- Canal, sucursal, representante y referencia externa.
+- Líneas, cantidades, unidades, precios, descuentos, impuestos estimados y totales.
+- Moneda, dirección y modalidad de entrega.
+- Fechas solicitadas y comprometidas.
+- Condiciones de pago, crédito y autorizaciones.
+- Reservas, sustituciones, entregas parciales y cantidades pendientes.
+- Versiones, cambios solicitados y aceptación del cliente.
+
+Un pedido podrá ser parcial, dividirse en entregas, combinar entregas desde varios almacenes o quedar pendiente por disponibilidad. La confirmación comercial no equivaldrá necesariamente al reconocimiento contable ni a la emisión fiscal. La conversión a factura deberá conservar referencias y evitar duplicar líneas, impuestos o ingresos.
+
+### 6W.8. Crédito comercial, límites y condiciones de pago
+
+Las condiciones de crédito se consultarán desde el modelo financiero compartido: límite autorizado, saldo, vencimientos, documentos pendientes, anticipos, garantías y bloqueos. La evaluación considerará operaciones registradas, no únicamente el historial comercial.
+
+Se podrán configurar alertas y bloqueos por límite excedido, deuda vencida, documentación incompleta, riesgo aprobado o excepción. Las excepciones requerirán responsable, motivo, alcance y vigencia.
+
+Los anticipos, pagos parciales, aplicaciones y saldos a favor serán gestionados por Cuentas por Cobrar y Caja/Bancos. El pedido podrá mostrar su situación financiera mediante referencias, pero no mantendrá un saldo paralelo.
+
+### 6W.9. Representantes, territorios y comisiones
+
+Se podrá estudiar la asignación de clientes, zonas, rutas comerciales, cuentas y oportunidades a representantes o equipos. Se conservará el historial de cambios de asignación y la regla vigente para atribuir cada operación.
+
+Las comisiones, incentivos y metas comerciales deberán definir base, porcentaje o importe, período, responsable, reparto entre participantes, condiciones de devengo, anulaciones, devoluciones y topes. Se diferenciarán comisión estimada, ganada, aprobada, pagadera y pagada.
+
+Una comisión no se calculará simplemente sobre el importe facturado si la política depende de cobro, margen, entrega o cumplimiento de objetivos. El pago y su contabilización corresponderán a Nóminas, Cuentas por Pagar u otro proceso propietario según la relación jurídica y política aplicable. La fiscalidad y normativa laboral deberán validarse antes de implementar.
+
+### 6W.10. Distribución, cumplimiento y entrega de pedidos
+
+La distribución deberá coordinar pedidos con Inventario y Logística, que conservarán la propiedad de reservas, movimientos, preparación, bultos, transporte y prueba de entrega.
+
+El sistema comercial consultará:
+- Cantidad pedida, reservada, preparada, despachada y entregada.
+- Entregas parciales, pendientes, rechazadas y devueltas.
+- Almacén de origen, destino y modalidad de despacho.
+- Fecha prometida, fecha real y causa de retraso.
+- Incidencias de transporte y evidencia de recepción.
+
+La entrega podrá ser en establecimiento, recogida por cliente, reparto propio, transportista externo o entrega directa de proveedor. La transferencia de propiedad y el reconocimiento de ingresos no se inferirán solo de la salida física; dependerán de las reglas comerciales, contractuales y contables aprobadas.
+
+### 6W.11. Devoluciones, cambios y garantías comerciales
+
+Las devoluciones se vincularán al pedido, entrega y documento original. Se distinguirán devolución física, cambio, sustitución, rechazo en entrega, bonificación, nota de crédito y reembolso.
+
+El destino del producto —reintegrable, cuarentena, reparación, reproceso, merma o destrucción— lo determinarán Inventario y Calidad. El ajuste financiero será propiedad de Facturación, Cuentas por Cobrar, Caja/Bancos y Contabilidad según corresponda.
+
+Las garantías comerciales y políticas de devolución tendrán vigencia, condiciones, excepciones y evidencia. No se permitirá que una devolución cree automáticamente existencias vendibles sin inspección cuando la naturaleza del producto exija evaluación.
+
+### 6W.12. Integración transversal y propiedad de los datos
+
+- **Datos maestros:** clientes, organizaciones, contactos, productos, servicios, unidades y direcciones con identidad común.
+- **CRM:** prospectos, oportunidades, actividades, campañas y previsiones; no sustituye pedidos ni resultados contables.
+- **Help Desk y Servicios:** consultas, casos, reclamaciones y seguimiento posventa.
+- **Facturación:** ofertas fiscales, facturas, recibos, notas de crédito y documentos emitidos.
+- **Inventario:** catálogo maestro, existencias, lotes, series, costos, reservas y movimientos.
+- **Logística:** almacenes, preparación, expedición, transporte, entregas y devoluciones físicas.
+- **Compras y Proveedores:** abastecimiento y reposición, sin convertir automáticamente una sugerencia de demanda en orden de compra.
+- **Caja y Bancos / Cuentas por Cobrar:** pagos, anticipos, crédito, aplicaciones y saldos.
+- **Contabilidad General:** ingresos, descuentos, impuestos, costos y demás efectos conforme a reglas de reconocimiento.
+- **Contratos:** precios, compromisos, condiciones de suministro, exclusividad, territorios y niveles de servicio.
+- **Personal y Nóminas:** representantes, asignaciones, incentivos y comisiones cuando corresponda.
+- **Costos y Presupuestos:** márgenes, rentabilidad por canal, producto, cliente y territorio.
+- **Informes y Auditoría:** resultados consolidados, trazabilidad y evidencia de autorizaciones.
+
+Cada canal utilizará el mismo núcleo de pedidos y operaciones. POS, ventas asistidas y pedidos importados no mantendrán inventarios, clientes o cajas paralelos. Las integraciones externas deberán validar identidad, origen, duplicados, precios, impuestos y estado antes de confirmar.
+
+### 6W.13. Hallazgos de la auditoría de Everything
+
+**POS**
+- `src/pos/README.md` documenta un punto de venta para comercio minorista: catálogo, búsqueda, códigos de barras, opciones, carrito, descuentos, pagos divididos, ventas suspendidas/reanudables, recibos, devoluciones, fidelización, crédito de tienda, caja, arqueos e informes.
+- Incluye una bandeja local para completar ventas offline y sincronizarlas exactamente una vez; conserva snapshots de costo y tasa fiscal en líneas de recibo para que cambios posteriores no reescriban resultados históricos.
+- El cliente puede asociarse a una venta, acumular sellos o saldo de recompensas y consultar movimientos de crédito. El inventario opcional del POS y sus datos de clientes/caja son propios, no el modelo compartido de Inventory y Accounting.
+- Aporta patrones útiles para caja rápida, pagos mixtos, ventas suspendidas, devoluciones, fidelización y continuidad offline; no cubre por sí solo venta mayorista, distribución, pedidos complejos ni integración financiera transversal.
+
+**Inventory**
+- `src/inventory/README.md` ofrece productos, variantes, kits, códigos, precios, costos, proveedores múltiples, listas de abastecimiento, mínimos, demanda, stock por ubicación, lotes y movimientos.
+- Sus fuentes por producto conservan códigos, precios, tamaños de empaque y plazos por proveedor. Los pedidos sugeridos se revisan antes de emitir y la recepción actualiza existencias y costos.
+- Es referencia para disponibilidad y reposición, pero no constituye un motor completo de canales, precios promocionales, pedidos de cliente, crédito comercial o distribución.
+
+**Invoicing**
+- `src/invoicing/README.md` gestiona ofertas, facturas, recurrencia, listas de artículos, clientes, pagos y documentos compartibles. Es referencia para cotización y formalización documental, no para el ciclo completo de pedido, reserva, preparación y entrega.
+
+**CRM**
+- `src/crm/README.md` proporciona embudo, etapas, cuentas, contactos, oportunidades, previsiones, seguimiento, metas y modelos de suscripción. Es útil para captar y desarrollar demanda, pero una oportunidad ganada no representa automáticamente un pedido entregado, una factura ni un cobro.
+
+**Field Service**
+- `src/field-service/README.md` muestra ofertas, trabajos, visitas, materiales, gastos, facturación por trabajo o visita y seguimiento de pagos. Es referencia para comercialización de servicios, no para distribución general de mercancías.
+
+**Contracts**
+- `src/contracts/README.md` conserva contrapartes, términos, monedas, obligaciones, renovaciones y documentos. Puede sustentar acuerdos de suministro, territorios y condiciones negociadas, pero no ejecuta pedidos ni despachos.
+
+**Conclusión:** Everything contiene piezas comerciales útiles, sobre todo POS, Inventory, Invoicing, CRM y Field Service, pero no se identifica en el árbol auditado un sistema unificado de canales, pedidos mayoristas, listas de precios multicanal y distribución. Sus aplicaciones tienen modelos separados y dependencias de Puter. ContaMovil ++ deberá integrar el ciclo comercial mediante un único pedido y operaciones trazables, sin trasladar esas separaciones.
+
+### 6W.14. Criterios de diseño para ContaMovil ++
+
+1. Diferenciar canal, segmento, sucursal, representante, distribuidor, pedido, entrega, factura y cobro.
+2. Mantener identidad única de clientes, contactos, productos, servicios y ubicaciones.
+3. Reutilizar un modelo de pedido común para POS, ventas asistidas, mayoristas y entradas externas.
+4. Conservar snapshots de precios, descuentos, impuestos, moneda y condiciones aplicadas.
+5. No tratar cotizaciones, previsiones ni pedidos pendientes como ingresos contables.
+6. Controlar disponibilidad y reservas desde Inventario/Logística, con vencimiento y liberación explícitos.
+7. Admitir entregas parciales, múltiples orígenes y destinos, sustituciones y pendientes.
+8. Separar precio, descuento, bonificación, promoción, crédito y comisión.
+9. Aplicar límites de descuento y autorización según rol, canal y política.
+10. Consultar el crédito del cliente en una fuente financiera única.
+11. Vincular cada factura, pago, devolución y entrega al pedido y líneas de origen.
+12. No contabilizar dos veces ventas originadas en POS, pedidos externos o facturación.
+13. Calcular margen usando costos y descuentos reales, con datos faltantes identificados.
+14. Distinguir comisiones estimadas, devengadas, aprobadas y pagadas.
+15. Proteger ventas offline con identificadores persistentes, idempotencia y recuperación.
+16. Mantener la trazabilidad de cambios, aprobaciones, descuentos y excepciones.
+17. No incorporar tienda en línea, marketplace o pasarela de pago sin evaluación y aprobación independientes.
+18. Probar duplicados de pedidos, cambios de precio, reservas concurrentes, entregas parciales, devoluciones, pagos divididos, desconexión y sincronización.
+
+### 6W.15. Decisiones pendientes
+
+- Qué canales se necesitan realmente y cuáles pueden quedar representados como origen del pedido.
+- Si POS será una interfaz del núcleo de ventas o una experiencia operativa especializada sobre el mismo modelo.
+- Qué diferencias funcionales habrá entre venta minorista, mayorista, institucional y de servicios.
+- Cómo se organizarán sucursales, puntos de venta, territorios, agentes y distribuidores.
+- Qué listas de precios, monedas, unidades y vigencias serán necesarias.
+- Qué reglas de descuento, promoción, bonificación y autorización se permitirán.
+- Si se requieren precios específicos por cliente, canal, volumen o contrato.
+- Cómo se registrarán pedidos externos, portales, comercio electrónico y marketplaces, si se aprueban.
+- Qué estados y reservas aplicarán a pedidos y entregas parciales.
+- Qué políticas de crédito y bloqueo se consultarán antes de confirmar pedidos.
+- Cómo se calcularán y liquidarán comisiones e incentivos.
+- Qué modalidades de entrega, recogida y transporte se priorizarán.
+- Qué reglas de sustitución, devolución, garantía y rechazo de mercancía se aplicarán.
+- Cómo se determinará el momento de facturación y reconocimiento contable.
+- Qué indicadores serán prioritarios: ventas, margen, conversión, cumplimiento, rotación, devoluciones y rentabilidad por canal.
+- Qué funciones pertenecen a una primera etapa y cuáles son ampliaciones futuras.
 
 ## 14. Mantenimiento del documento
 
