@@ -1870,6 +1870,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Personal y Nóminas | Gestión de personal, asistencia, tiempo, nómina y costos laborales coordinados | Propuesto como diseño; alcance pendiente |
 | Impuestos y obligaciones fiscales | Modelo tributario común para operaciones, créditos, retenciones, declaraciones y pagos | Propuesto como diseño; jurisdicción y alcance pendientes |
 | Comercio exterior | Importaciones/exportaciones, monedas, tipos de cambio y costos puestos en almacén | Propuesta de estudio; necesidad y alcance pendientes |
+| Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
 
 
 ## 6K. Diseño integrado de Comercio Exterior, Importaciones y Exportaciones
@@ -1963,6 +1964,111 @@ La operación compartirá identificadores y referencias de origen con el núcleo
 - Documentos, permisos, validaciones y reportes requeridos por jurisdicción.
 - Relación con presupuestos, proyectos, costos y aprobaciones.
 - Alcance inicial, permisos, auditoría, almacenamiento documental y operación sin conexión.
+
+
+## 6L. Diseño integrado de Producción, Transformación y Trazabilidad
+
+**Estado: propuesta de diseño; alcance y prioridad pendientes de análisis.** La auditoría de Everything no encontró un módulo de fabricación o producción integral. Sí encontró funciones parciales de kits, lotes, inventario, órdenes de trabajo y costos de servicios. Esta sección estudia lo que faltaría construir sin asumir que toda empresa necesita un módulo industrial completo.
+
+### 6L.1. Planificación y estructura de producción
+
+- Catálogo de productos terminados, semielaborados, materias primas, materiales auxiliares, envases y subproductos.
+- Fórmulas o listas de materiales (BOM) versionadas, con cantidades, unidades, mermas previstas, sustitutos autorizados y vigencia.
+- Rutas de fabricación y operaciones: etapas, centros de trabajo, equipos, tiempos estándar, responsables y controles.
+- Órdenes de producción con producto, cantidad planificada, fecha, prioridad, fórmula y ruta congeladas como snapshot.
+- Planificación según pedidos, inventario disponible, reservas, plazos, capacidad y materiales pendientes.
+- Producción bajo pedido, para inventario, por lotes o continua, según el tipo de actividad.
+- Reprogramaciones y cambios de fórmula documentados y autorizados.
+
+### 6L.2. Ejecución y movimientos de materiales
+
+- Reserva de materias primas sin confundir reserva con consumo físico.
+- Entrega de materiales a producción, consumo real, devoluciones al almacén y sustituciones justificadas.
+- Producción parcial, pausas, cierre, rechazo y reproceso.
+- Registro de producto terminado, semielaborados, subproductos, residuos y mermas reales.
+- Lotes de entrada y lotes resultantes vinculados, con cantidades y fechas.
+- Separación entre consumo teórico, consumo real y variación.
+- Transferencias entre almacén, zona de producción, cuarentena y almacén de producto terminado.
+- No permitir que una orden cerrada vuelva a consumir materiales al reintentarse; toda corrección se registra como operación compensatoria o reapertura autorizada.
+
+### 6L.3. Costos de producción
+
+- Materias primas y componentes realmente consumidos.
+- Mano de obra directa desde partes de tiempo aprobados, sin duplicar el costo de nómina.
+- Costos indirectos asignados mediante centros, tasas y bases de distribución configurables.
+- Costos de energía, uso de equipos, servicios y otros conceptos atribuibles, conforme a la política aprobada.
+- Costos reales frente a estándar o planificados; análisis de variaciones de consumo, rendimiento, precio y tiempo.
+- Producción en proceso y transferencia de su valor al producto terminado al reconocer la producción.
+- Tratamiento explícito de desperdicios normales/anormales, reproceso, subproductos y producción conjunta.
+- Distribución de costos conjuntos por métodos configurables, sin imponer una regla universal.
+- Conciliación de consumos, producción obtenida, inventario y asientos contables.
+
+### 6L.4. Lotes, trazabilidad y calidad
+
+- Identidad de lote/serie para materias primas, semielaborados y productos terminados cuando la actividad lo requiera.
+- Relación de genealogía: qué lotes de entrada se usaron para obtener cada lote de salida y dónde terminó cada lote.
+- Fechas de fabricación, recepción, vencimiento, inspección y liberación.
+- Atributos de calidad, muestras, resultados, tolerancias, certificados y responsable de aprobación.
+- Estados: pendiente de inspección, aprobado, rechazado, cuarentena, liberado, bloqueado y retirado.
+- No permitir que mercancía en cuarentena o rechazada se consuma o venda sin autorización trazable.
+- No conformidades, causas, acciones correctivas/preventivas y reprocesos.
+- Trazabilidad hacia adelante y hacia atrás para inmovilizar existencias, localizar clientes/proveedores afectados y documentar retiradas.
+- La calidad puede ser un componente transversal de Compras, Inventario, Producción y Ventas; un módulo dedicado dependerá de la complejidad requerida.
+
+### 6L.5. Integración con otros módulos
+
+| Hecho | Efectos coordinados |
+|---|---|
+| Pedido confirmado | Ventas, planificación, reservas y previsión de materiales |
+| Orden de producción aprobada | Producción, capacidad, materiales reservados y costos previstos |
+| Entrega de materiales | Inventario, lotes consumidos y costo en proceso |
+| Registro de tiempo | Personal, mano de obra y costo de la orden |
+| Consumo real y merma | Inventario, producción en proceso y variaciones de costo |
+| Producción parcial/terminada | Lotes resultantes, existencias, calidad y costo transferido |
+| Rechazo o reproceso | Cuarentena, inventario, costos y acciones correctivas |
+| Venta/despacho | Reserva, trazabilidad del lote, salida y costo de ventas |
+| Devolución/retiro | Cliente, lote, inventario, calidad, costos y efectos contables |
+| Cierre de período | Producción en proceso, variaciones, inventario, costos y Contabilidad General |
+
+Los eventos deberán conservar la orden de producción y el origen de cada movimiento. La integración utilizará una única operación identificable, con idempotencia, reversos y recuperación. No se mantendrán existencias ni costos independientes dentro del módulo productivo.
+
+### 6L.6. Hallazgos de la auditoría de Everything
+
+- **Inventory / kits:** permite definir componentes de un kit, calcular disponibilidad y costo a partir de sus componentes, consumir componentes y producir existencias del kit. La implementación limita las recetas a un solo nivel y está orientada a kits comerciales o ensamblajes sencillos; no es un planificador ni un sistema de órdenes de producción industrial. Su cálculo de costo utiliza redondeo de dos decimales.
+- **Inventory / lots:** mantiene cantidades por fecha de vencimiento y aplica FEFO (primero en vencer, primero en salir). Su modelo de lote es deliberadamente ligero: no conserva número de lote del proveedor, costo individual ni genealogía completa de transformación.
+- **Inventory / stock:** distingue ubicaciones y movimientos, con historial y recuperación de operaciones. Puede servir de base conceptual para movimientos entre almacenes y zonas productivas, pero no representa por sí solo un proceso de fabricación.
+- **Fleet:** las órdenes de trabajo coordinan mano de obra, piezas, gastos, historial de servicio y consumo de piezas al completar el trabajo. Es una referencia de ejecución y costos de trabajos, no de transformación de materias primas.
+- **Field Service:** enlaza solicitudes, ofertas, trabajos, visitas, tiempos, gastos y facturas. Aporta ideas para planificación, asignación y costeo de servicios, pero no incluye fabricación.
+- No se encontró en las áreas revisadas un flujo completo de BOM multinivel, órdenes de producción, planificación de capacidad, producción en proceso, genealogía de lotes, calidad industrial y liquidación integral de costos.
+- Las aplicaciones mantienen datos y persistencia independientes, y dependen de Puter. Se aprovechan los patrones funcionales, no esa separación ni la dependencia tecnológica.
+
+### 6L.7. Criterios de diseño para ContaMovil ++
+
+1. Distinguir kits comerciales, ensamblaje sencillo y producción formal; no forzar todos los casos al mismo flujo.
+2. Las fórmulas, rutas, unidades y parámetros deben tener versiones y vigencias; una orden conserva la versión usada.
+3. Diferenciar reservas, entregas, consumos, devoluciones y producción real.
+4. Registrar cantidades y unidades con precisión apropiada, sin redondeo monetario o físico global arbitrario.
+5. Mantener genealogía entre lotes de entrada y salida cuando la trazabilidad sea necesaria.
+6. Separar control de calidad, liberación de inventario y contabilización de costos.
+7. La producción en proceso debe poder conciliarse con consumos, tiempos, costos y productos obtenidos.
+8. No duplicar mano de obra ya registrada en Personal/Nóminas ni gastos ya capturados en otros módulos.
+9. Las mermas, rechazos, reprocesos y subproductos requieren clasificación, motivo y autorización.
+10. Las correcciones preservan la operación original y generan movimientos trazables.
+11. Las reglas de producción, calidad y costeo serán configurables según actividad y jurisdicción.
+12. El diseño debe permitir empezar por ensamblajes simples y crecer sin bloquear un modelo multinivel futuro.
+
+### 6L.8. Decisiones pendientes
+
+- Actividades productivas que se desean cubrir y si existe una necesidad real en la primera versión.
+- Diferencia entre kits, ensamblaje, fabricación por lotes y producción continua.
+- BOM multinivel, versiones, sustitutos, coproductos y subproductos.
+- Planificación de materiales y capacidad, calendarios y centros de trabajo.
+- Métodos de costeo y tratamiento de producción en proceso.
+- Registro de tiempos, máquinas, energía y costos indirectos.
+- Reglas de merma, rendimiento, reproceso y desperdicio.
+- Requisitos de lote, serie, vencimiento, calidad y retirada.
+- Aprobaciones, segregación de funciones, permisos y auditoría.
+- Alcance inicial y módulos que deben soportar estas capacidades de forma transversal.
 
 ## 14. Mantenimiento del documento
 
