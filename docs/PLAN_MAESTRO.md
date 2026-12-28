@@ -1873,6 +1873,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
 | Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
 | Mantenimiento de activos y equipos | Solicitudes, inspecciones, planes preventivos, averías, órdenes de trabajo, repuestos, costos y ciclo de vida | Propuesta de estudio; alcance y prioridad pendientes |
+| Gestión de proyectos y contratos | Proyectos, fases, hitos, contratos, recursos, presupuestos, compromisos, avances, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
 
 
 ## 6K. Diseño integrado de Comercio Exterior, Importaciones y Exportaciones
@@ -2444,6 +2445,314 @@ Los eventos deberán conservar la orden de producción y el origen de cada movim
 - Alcance inicial para vehículos, maquinaria, instalaciones, herramientas y equipos informáticos.
 - Integración con proyectos, producción, calidad y logística.
 - Qué funciones avanzadas —sensores, mantenimiento predictivo y optimización— quedan fuera de la primera etapa.
+
+
+
+## 6O. Diseño integrado de Gestión de Proyectos y Contratos
+
+**Estado: propuesta de diseño; alcance, prioridad y profundidad funcional pendientes de análisis.** Esta sección estudia capacidades para proyectos internos, inversiones, obras, prestación de servicios, iniciativas productivas y acuerdos comerciales. No aprueba por sí sola un módulo completo para la primera versión. Según el uso real, algunas funciones podrán residir en módulos existentes y otras justificar un espacio especializado.
+
+La finalidad es disponer de una visión común del proyecto y de sus compromisos sin crear copias de facturas, movimientos de inventario, partes de tiempo, órdenes de trabajo, pagos ni asientos contables.
+
+### 6O.1. Conceptos que deben mantenerse diferenciados
+
+1. **Proyecto:** esfuerzo temporal o de alcance definido, con objetivo, responsables, planificación, recursos, presupuesto, resultados esperados y seguimiento.
+2. **Contrato:** acuerdo con una contraparte que establece derechos, obligaciones, condiciones, importes, plazos, garantías, entregables y consecuencias.
+3. **Presupuesto:** previsión económica aprobada o en revisión. Puede existir a nivel de proyecto, fase, actividad, contrato o partida, pero debe identificarse su versión y alcance.
+4. **Centro de costo:** dimensión analítica para acumular y analizar costos de una unidad organizativa. No es necesariamente un proyecto ni tiene que finalizar cuando este termina.
+5. **Orden de trabajo:** autorización y registro operativo de una actividad concreta. Puede pertenecer a un proyecto o contrato, pero conserva su flujo propio.
+6. **Tarea o actividad:** unidad de trabajo que contribuye a una fase, entregable o resultado. No sustituye una operación económica ni una orden especializada.
+7. **Hito:** punto verificable de control, entrega, aceptación, aprobación o facturación. No debe confundirse con una tarea de duración.
+8. **Compromiso:** obligación futura o reserva de recursos —por ejemplo, una orden de compra aprobada— que afecta la previsión disponible, pero todavía no equivale necesariamente a un gasto contabilizado.
+9. **Certificación o avance valorado:** evidencia de una cantidad de trabajo ejecutada y aceptada, que puede servir de base a una factura, estimación o pago según las condiciones contractuales.
+10. **Expediente:** conjunto organizado de documentos, versiones, evidencias, aprobaciones y comunicaciones relacionadas con un proyecto o contrato.
+
+Estas entidades deben poder relacionarse mediante identificadores y referencias comunes. No se debe forzar que todo proyecto tenga contrato, que todo contrato sea un proyecto o que todo gasto pertenezca a uno.
+
+### 6O.2. Tipos de proyectos y escenarios
+
+El modelo debe ser suficientemente general para contemplar:
+
+- Proyectos de inversión y adquisición de activos.
+- Obras civiles, instalaciones, ampliaciones y rehabilitaciones.
+- Proyectos agrícolas, productivos y de transformación.
+- Desarrollo de productos, servicios o mejoras internas.
+- Servicios prestados a clientes y trabajos contratados a terceros.
+- Proyectos de mantenimiento mayor y paradas planificadas.
+- Proyectos financiados por presupuestos propios, créditos, subvenciones o aportes.
+- Proyectos compartidos entre departamentos, unidades o entidades, cuando la organización lo requiera.
+
+Las plantillas podrán ofrecer estructuras iniciales distintas sin crear sistemas incompatibles. Un proyecto agrícola, una obra y un servicio pueden utilizar fases, tareas y controles diferentes, pero deben compartir identidad, presupuesto, compromisos, costos, documentos, estados y trazabilidad.
+
+### 6O.3. Estructura, fases, actividades y dependencias
+
+Se propone estudiar una estructura jerárquica configurable:
+
+- Proyecto.
+- Fases o etapas.
+- Paquetes de trabajo o componentes.
+- Actividades y tareas.
+- Entregables y criterios de aceptación.
+- Hitos de control.
+
+Cada elemento podrá tener código, nombre, descripción, responsable, fechas previstas y reales, duración, estado, prioridad, porcentaje de avance, dependencias, evidencias y relaciones con otros registros.
+
+Las dependencias deberán distinguir, al menos, actividades que no pueden comenzar antes de otra, actividades que requieren una aprobación y tareas que pueden desarrollarse en paralelo. El sistema deberá advertir ciclos, fechas incompatibles y cambios que afecten la ruta de ejecución.
+
+La planificación podrá representarse mediante listas, tableros y cronogramas. Un diagrama de Gantt avanzado o la nivelación automática de recursos se consideran capacidades posteriores, no requisitos obligatorios de la primera etapa.
+
+El porcentaje de avance no debe aceptarse como un dato aislado sin contexto: podrá proceder de tareas terminadas, cantidades ejecutadas, entregables aceptados o certificaciones, según el método definido para el proyecto.
+
+### 6O.4. Contratos y acuerdos relacionados
+
+El sistema deberá poder gestionar contratos con clientes, proveedores, contratistas, trabajadores y otras contrapartes, según el alcance que se apruebe.
+
+Información a estudiar:
+
+- Tipo, número, objeto, contraparte, responsables y proyecto relacionado.
+- Fechas de preparación, firma, entrada en vigor, vencimiento y terminación.
+- Moneda, importe, periodicidad, impuestos y condiciones de pago.
+- Alcance, anexos, cláusulas, garantías, seguros, penalizaciones y retenciones.
+- Anticipos, pagos por hitos, certificaciones, entregas y obligaciones.
+- Renovaciones, prórrogas, modificaciones, suspensiones y terminación.
+- Documentos firmados, adendas, comunicaciones y evidencias.
+- Responsables de revisión, aprobación y seguimiento.
+
+Las modificaciones contractuales deberán conservar versiones y fechas de vigencia. Una adenda no debe reescribir las condiciones que regían operaciones anteriores.
+
+Se distinguirán contratos marco, contratos específicos, órdenes derivadas y acuerdos de servicio cuando corresponda. La relación entre ellos deberá ser explícita y no crear obligaciones duplicadas.
+
+### 6O.5. Obligaciones, entregables y cumplimiento
+
+Cada contrato o proyecto podrá generar obligaciones asignadas a una parte responsable, con fecha prevista, condición de cumplimiento, evidencia y estado.
+
+Se contemplan:
+
+- Entregas de bienes, servicios, informes y documentación.
+- Pagos, anticipos, certificaciones y garantías.
+- Avisos previos, renovaciones y vencimientos.
+- Inspecciones, pruebas, aprobaciones y aceptación.
+- Hitos de ejecución y compromisos de calidad.
+- Obligaciones recurrentes o periódicas.
+
+Una obligación podrá estar pendiente, en curso, cumplida, vencida, suspendida, disputada o cancelada, conservando el historial de cambios. Cumplir una obligación deberá requerir la evidencia adecuada cuando su naturaleza lo exija.
+
+Las alertas y calendarios podrán reunir vencimientos de contratos, hitos, tareas, garantías y entregables, sin duplicar los registros originales.
+
+### 6O.6. Presupuesto, versiones y control de cambios
+
+Cada proyecto podrá tener un presupuesto base aprobado y versiones posteriores, con motivo, fecha, responsable y autorización.
+
+La estructura podrá contemplar:
+
+- Ingresos previstos y financiación.
+- Mano de obra propia y contratada.
+- Materiales, suministros y repuestos.
+- Equipos, alquileres y uso de activos.
+- Servicios externos, transporte y logística.
+- Gastos indirectos y costos administrativos.
+- Impuestos, seguros, garantías y contingencias.
+- Reservas y partidas no distribuidas.
+
+Se distinguirán presupuesto original, presupuesto vigente, modificaciones aprobadas, compromisos, costos reales, estimación al término y desviaciones.
+
+El sistema no deberá cambiar silenciosamente el presupuesto original cuando se apruebe una modificación. La comparación histórica debe poder responder qué se aprobó inicialmente, qué cambió, quién lo autorizó y cuál es la previsión vigente.
+
+La disponibilidad presupuestaria se calculará teniendo en cuenta los compromisos válidos y los consumos reales, sin contabilizar dos veces una misma obligación. Las reglas de bloqueo, advertencia o autorización por exceso quedarán configurables.
+
+### 6O.7. Recursos, asignaciones y capacidad
+
+Los proyectos podrán requerir recursos compartidos:
+
+- Personal, responsables, técnicos y cuadrillas.
+- Materiales, productos, herramientas y repuestos.
+- Maquinaria, vehículos, equipos e instalaciones.
+- Servicios de proveedores y contratistas.
+- Espacios, almacenes y capacidades productivas.
+
+La asignación indicará recurso, cantidad, período, responsable, proyecto, fase o actividad y estado. Debe diferenciarse lo planificado, solicitado, reservado, entregado, consumido y devuelto.
+
+El sistema podrá advertir conflictos de calendario, sobreasignación de personal, indisponibilidad de equipos o falta de materiales. La planificación avanzada de capacidad y optimización automática queda pendiente de estudiar.
+
+Los datos maestros y las existencias se consultarán desde sus módulos propietarios. El proyecto no mantendrá un catálogo paralelo de productos, empleados, activos o proveedores.
+
+### 6O.8. Costos, compromisos y rentabilidad
+
+La consulta económica del proyecto deberá reunir información originada en los módulos correspondientes:
+
+- Costos de materiales a partir de movimientos y consumos reales de Inventario.
+- Mano de obra a partir de partes de tiempo y registros aprobados de Personal.
+- Servicios externos desde Compras, contratos y facturas de proveedores.
+- Gastos desde Gastos y Caja/Bancos, cuando corresponda.
+- Uso, alquiler, mantenimiento y depreciación de activos según las reglas contables.
+- Ingresos desde facturación, certificaciones y otros documentos válidos.
+- Costos indirectos distribuidos desde Contabilidad de Costos.
+
+Se mostrarán por separado:
+
+1. Presupuesto vigente.
+2. Compromisos aprobados aún no ejecutados o facturados.
+3. Costos devengados o reconocidos.
+4. Pagos realizados y saldos pendientes.
+5. Ingresos facturados, reconocidos y cobrados.
+6. Estimación de costo e ingreso al finalizar.
+7. Desviación y resultado esperado.
+
+No se considerará que un pago equivale siempre a un costo del período ni que una factura equivale automáticamente a avance físico. Las bases contables y analíticas deberán respetar las reglas de cada operación.
+
+La rentabilidad podrá analizarse por proyecto, fase, contrato, cliente, tipo de actividad y período, evitando sumar importes de monedas distintas sin una conversión identificada y fechada.
+
+### 6O.9. Ejecución, avances, certificaciones y entregas
+
+Para proyectos donde el avance físico o técnico sea importante, se estudiará el registro de:
+
+- Cantidades previstas, ejecutadas, verificadas y aceptadas.
+- Unidades de medida y precios contractuales.
+- Partes diarios, informes de actividad y evidencias.
+- Mediciones, inspecciones, pruebas y controles de calidad.
+- Certificaciones parciales y acumuladas.
+- Trabajos adicionales, cambios de alcance y trabajos rechazados.
+- Entregas parciales, recepción provisional y recepción definitiva.
+
+Una certificación deberá conservar período, alcance, cantidades, precios, deducciones, retenciones, anticipos aplicados, aprobaciones y documentos de soporte.
+
+La certificación técnica, la factura, la cuenta por cobrar y el cobro son hechos distintos. Cuando una certificación autorice facturar, se generará una referencia hacia el documento correspondiente; no se duplicará el ingreso ni se creará un cobro ficticio.
+
+### 6O.10. Facturación, pagos y condiciones económicas
+
+Los contratos podrán definir anticipos, pagos periódicos, pagos por hitos, pagos por cantidades ejecutadas, retenciones, garantías y liquidaciones finales.
+
+El sistema deberá relacionar las condiciones con:
+
+- Ofertas, pedidos y facturas de Ventas.
+- Facturas de proveedores y obligaciones de Compras.
+- Cuentas por Cobrar y Cuentas por Pagar.
+- Cobros, pagos y anticipos.
+- Caja, bancos y conciliaciones.
+- Impuestos, retenciones y Contabilidad General.
+
+Se distinguirán importe contratado, importe certificado, importe facturado, importe reconocido, importe cobrado o pagado y saldo pendiente. Los anticipos y retenciones deberán aplicarse mediante registros explícitos y conciliables.
+
+Las penalizaciones, descuentos, reclamaciones y cambios de alcance requerirán motivo, aprobación y efecto documentado. No se modificarán documentos ya emitidos para simular una liquidación posterior.
+
+### 6O.11. Documentos, expediente y comunicaciones
+
+Cada proyecto y contrato podrá disponer de un expediente organizado por categorías:
+
+- Contratos, anexos y adendas.
+- Presupuestos y sus revisiones.
+- Planos, diseños, especificaciones y memorias.
+- Órdenes, solicitudes y autorizaciones.
+- Informes, partes, mediciones y certificaciones.
+- Facturas, comprobantes y liquidaciones.
+- Fotografías, inspecciones y evidencias de entrega.
+- Actas, comunicaciones y decisiones.
+
+Los documentos conservarán fecha, autor, versión, clasificación, relación con el registro de origen y permisos de acceso. Las sustituciones no deberán borrar la versión que justificó una aprobación o una operación histórica.
+
+El expediente podrá permitir búsqueda y filtros por proyecto, contrato, contraparte, fase, tipo documental y período. El almacenamiento de archivos debe seguir las reglas de seguridad y copia de respaldo del sistema, sin depender de servicios externos obligatorios.
+
+### 6O.12. Seguimiento, riesgos, cambios y cierre
+
+El seguimiento deberá permitir identificar retrasos, desviaciones presupuestarias, compromisos vencidos, falta de recursos, entregables pendientes y riesgos.
+
+Se estudiarán:
+
+- Registro de riesgos, probabilidad, impacto, responsable y respuesta.
+- Incidencias, problemas, decisiones y solicitudes de cambio.
+- Aprobación de cambios de alcance, costo y plazo.
+- Registro de causas de retraso y medidas correctivas.
+- Indicadores de avance, cumplimiento, costo y calidad.
+- Alertas por vencimientos, desviaciones y bloqueos.
+
+El cierre del proyecto deberá verificar entregables, aceptación, liquidación económica, contratos, anticipos, garantías, inventario de materiales sobrantes, activos incorporados, documentos y obligaciones pendientes.
+
+El cierre operativo del proyecto no sustituye el cierre contable del período ni autoriza a eliminar saldos pendientes. Podrán existir proyectos terminados que mantengan garantías, reclamaciones o pagos por liquidar.
+
+### 6O.13. Hallazgos de la auditoría de Everything
+
+**Contracts**
+- Mantiene acuerdos con tipo, contraparte, importe, moneda, plazo, etiquetas, notas y documentos adjuntos.
+- Controla renovaciones, períodos contractuales, avisos de no renovación, decisiones y un historial de términos anteriores.
+- Registra obligaciones de ambas partes, pagos, entregables y avisos; admite recurrencia y conserva ocurrencias cumplidas.
+- Puede extraer sugerencias de obligaciones desde documentos o texto, que deben revisarse antes de guardarse.
+- Genera calendarios de vencimientos y avisos.
+- Sus límites: no es un gestor integral de proyectos, no modela fases, dependencias, recursos, presupuesto de ejecución ni costos reales. Su almacenamiento está centrado en contratos y contactos y depende de Puter.
+
+**Time Tracking (Hourly)**
+- Relaciona clientes y proyectos, con tareas, horas, notas, tiempos facturables y no facturables.
+- Las tarifas pueden heredarse desde el valor general, cliente o proyecto, y conservar períodos de vigencia.
+- Incluye presupuestos por horas o importe, totales mensuales o globales, alertas de consumo y reportes por cliente, proyecto y tarea.
+- Permite facturar tiempo, bloquear tarifas y condiciones usadas en facturas, incluir gastos trasladables y registrar pagos parciales.
+- Conserva historial al archivar proyectos y clientes.
+- Sus límites: el proyecto se orienta a facturación de horas; no ofrece una EDT completa, dependencias, hitos contractuales, compras, inventario compartido ni presupuesto integral de inversión. La sincronización y persistencia dependen de Puter.
+
+**Field Service**
+- Aporta el flujo solicitud → presupuesto/oferta → trabajo → visitas → factura → pago.
+- Los trabajos pueden ser recurrentes, asignarse a equipos, contener tareas, visitas, materiales, tiempos y gastos.
+- Calcula rentabilidad considerando líneas, mano de obra y gastos vinculados; permite facturar el trabajo completo o visitas terminadas.
+- Incluye agenda, partes de tiempo, gastos con comprobantes, adjuntos e informes.
+- Sus límites: está orientado a empresas de servicios y trabajos operativos; no sustituye la planificación general de proyectos, el control completo de contratos ni el modelo común de costos. Los registros y persistencia son propios de la aplicación.
+
+**Property Management**
+- Incluye presupuestos anuales por entidad y cuenta, planificación mensual y comparación presupuesto-real.
+- Mantiene tareas con responsables, prioridad, vencimiento, estado y relaciones con propiedades, contratos de arrendamiento, solicitudes y órdenes de trabajo.
+- Las órdenes de mantenimiento registran mano de obra, piezas, proveedores y facturas relacionadas.
+- Su libro contable y sus dimensiones están adaptados a propiedades y unidades; no constituyen un gestor de proyectos genérico ni un presupuesto integrado con todos los módulos.
+- Su persistencia y modelo son independientes.
+
+**CRM**
+- Aporta clientes, empresas, contactos, actividades, oportunidades, etapas, historial y previsiones comerciales.
+- Los valores de oportunidades y previsiones permiten estudiar el vínculo entre captación comercial, contratos y proyectos.
+- No equivale a la ejecución de proyectos ni al registro financiero de contratos; sus datos no deben convertirse en una segunda fuente de clientes o ingresos.
+
+**Accounting y Expense**
+- Accounting ofrece facturas, facturas de proveedores, pagos, gastos, líneas imputables a clientes, presupuestos, informes y libro mayor.
+- Expense permite agrupar gastos en informes, adjuntar recibos, aprobarlos y relacionarlos con extractos.
+- Estos datos pueden alimentar el costo de un proyecto mediante referencias, pero las aplicaciones no proporcionan una dimensión de proyecto universal ni coordinación completa con todas las demás.
+- Los importes y mecanismos de persistencia de estas aplicaciones no deben trasladarse sin adaptación: existen modelos de centavos enteros y dependencias de Puter.
+
+**Conclusión de la auditoría:** Everything contiene patrones funcionales útiles para contratos, seguimiento comercial, horas, trabajos, presupuestos y costos. Sin embargo, no ofrece un sistema único de gestión de proyectos y contratos con recursos, ejecución, certificaciones y contabilidad coordinados. Se estudiarán sus reglas y experiencias, no su fragmentación, su stack web ni sus dependencias externas.
+
+### 6O.14. Criterios de diseño para ContaMovil ++
+
+1. Mantener identidades únicas para proyectos, contratos, fases, actividades, hitos, entregables, presupuestos y expedientes.
+2. No confundir proyecto, contrato, centro de costo, presupuesto, tarea, orden de trabajo, factura ni certificación.
+3. Permitir proyectos sin contrato y contratos sin proyecto, así como relaciones de uno a varios o varios a varios cuando tengan sentido.
+4. Relacionar las operaciones de cada módulo con el proyecto y la fase correspondientes, sin copiar sus registros.
+5. Conservar versiones de contratos, presupuestos, planes, tarifas y condiciones vigentes al aprobar cada operación.
+6. Separar presupuesto, compromiso, costo real, pago, ingreso facturado, ingreso reconocido y cobro.
+7. Registrar los recursos planificados, reservados, entregados, consumidos y devueltos como estados distintos.
+8. Relacionar horas y costos laborales con Personal y los partes de tiempo, sin convertir una tarifa interna en salario ni en factura automáticamente.
+9. Consultar materiales, existencias y movimientos desde Inventario; no mantener existencias paralelas por proyecto.
+10. Coordinar compras, facturas, certificaciones, cobros, pagos y asientos mediante el núcleo común, con identificadores de origen e idempotencia.
+11. Las operaciones que afecten varios módulos deben confirmarse de forma coordinada o recuperarse sin dejar efectos parciales incoherentes.
+12. Las modificaciones de alcance, presupuesto y contrato requieren motivo, versión, autorización y trazabilidad.
+13. Mantener monedas originales y conversiones identificadas por fecha, par, fuente y tipo de cambio; nunca sumar monedas distintas sin regla explícita.
+14. Permitir informes históricos reproducibles a una fecha de corte, sin recalcular el pasado con tarifas o presupuestos actuales.
+15. Aplicar permisos por proyecto, contrato, información financiera y documentos sensibles.
+16. Diseñar el uso cotidiano para equipos modestos y trabajo offline, con carga progresiva de cronogramas, expedientes e historiales extensos.
+17. Empezar por una base útil de proyectos, fases, tareas, responsables, fechas, presupuesto y vínculos; dejar planificación avanzada, portafolios, nivelación de recursos y analítica predictiva para etapas posteriores.
+
+### 6O.15. Decisiones pendientes
+
+- Qué tipos de proyectos se necesitan realmente en el ámbito inicial y cuáles serán plantillas posteriores.
+- Si la primera versión requiere proyectos completos o solo una dimensión de seguimiento asociada a operaciones.
+- Estructura jerárquica, profundidad de fases y paquetes de trabajo.
+- Métodos de planificación, dependencias, calendarios y cálculo de avance.
+- Tipos de contratos, cláusulas, garantías, renovaciones, retenciones y penalizaciones.
+- Aprobaciones, firmas, permisos y segregación de funciones.
+- Versionado de presupuestos, reservas, compromisos y tolerancias de desviación.
+- Reglas de asignación y disponibilidad de personal, equipos, materiales y servicios.
+- Métodos de certificación, medición, aceptación y facturación por hitos.
+- Distribución de costos indirectos y cálculo de rentabilidad.
+- Tratamiento de anticipos, retenciones, monedas y diferencias cambiarias.
+- Expediente documental, tamaños, formatos, búsqueda y respaldo offline.
+- Indicadores y reportes mínimos necesarios.
+- Relación con centros de costo, presupuestos generales, producción, mantenimiento, activos y comercio exterior.
+- Requisitos de operación concurrente, recuperación, auditoría y cierre.
+- Qué capacidades quedan fuera de la primera etapa para preservar simplicidad y rendimiento.
+
 
 ## 14. Mantenimiento del documento
 
