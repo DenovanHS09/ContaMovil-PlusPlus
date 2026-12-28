@@ -115,6 +115,7 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 | Datos maestros compartidos | Identidades comunes de clientes, proveedores, productos y demás entidades | Propuesto |
 | Operaciones, validaciones y auditoría | Coordinación, trazabilidad, integridad y prevención de duplicados | Definido como necesidad; diseño pendiente |
 | Informes y análisis integrado | Indicadores, estados financieros, análisis operativo, consultas transversales, comparaciones y trazabilidad hasta los registros de origen | Propuesta de estudio; criterios funcionales documentados en la sección 6S |
+| Integración externa, intercambio de datos y migración | Importación guiada, exportación, migración histórica, respaldos, restauración e interoperabilidad controlada | Propuesta de estudio; criterios funcionales documentados en la sección 6T |
 
 ### 5.2 Módulos operativos a estudiar
 
@@ -1859,6 +1860,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Funcionamiento | Local, sin dependencia obligatoria de nube | Definido |
 | Seguridad e identidad | Base de datos y archivos cifrados, usuarios, sesiones, roles, permisos, aprobaciones, auditoría y recuperación | Cifrado de base de datos definido; resto propuesto y pendiente de especificación |
 | Informes y análisis empresarial | Catálogo común, estados financieros, paneles, indicadores operativos, comparativos, previsiones, filtros y exportaciones trazables | Núcleo contable definido; consolidación transversal propuesta y pendiente de especificación |
+| Integración, intercambio y migración | Formatos versionados, importación revisada, portabilidad, respaldos verificables y operación local independiente | Propuesta de estudio; alcance y formatos iniciales pendientes |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -4105,6 +4107,259 @@ Los snapshots históricos tendrán políticas explícitas de retención y no sus
 - Indicadores regulatorios o fiscales según jurisdicción.
 - Validaciones de conciliación entre auxiliares, inventario, caja, bancos y mayor.
 - Prioridad y secuencia de incorporación de informes de módulos futuros.
+
+
+
+## 6T. Diseño integrado de Integración Externa, Intercambio de Datos y Migración
+
+### 6T.1. Propósito y límites
+
+Esta área debe permitir incorporar, extraer, trasladar y comunicar información con otros sistemas sin convertir ContaMovil ++ en una aplicación dependiente de servicios remotos. La operación ordinaria seguirá siendo local y offline. Las conexiones externas, cuando se incorporen, serán opcionales, explícitas, configurables y subordinadas a los controles de seguridad, permisos, trazabilidad y consistencia del núcleo.
+
+Se distinguen cinco capacidades que no deben confundirse:
+
+1. **Importación operativa:** incorporar registros que se utilizarán en el trabajo diario, como terceros, productos, saldos, documentos o movimientos.
+2. **Migración histórica:** trasladar información de ContaMovil anterior, hojas de cálculo u otros programas, conservando en lo posible identificadores, fechas, referencias, saldos y procedencia.
+3. **Intercambio con otros sistemas:** enviar o recibir datos para procesos externos, sin convertir archivos de intercambio en el mecanismo de comunicación entre módulos internos.
+4. **Exportación e informes:** producir archivos legibles y reutilizables, diferenciando informes de datos estructurados.
+5. **Copia de seguridad y restauración:** conservar y recuperar el estado completo de la aplicación, incluyendo relaciones, configuración, historial y versiones compatibles.
+
+Una exportación no equivale a una copia de seguridad; un archivo CSV no constituye una migración completa; y una importación no debe contabilizar automáticamente hechos cuya naturaleza o estado no estén confirmados.
+
+### 6T.2. Formatos y alcance de los archivos
+
+El sistema deberá evaluar los formatos según el tipo de información y el uso previsto:
+
+- **CSV y TSV:** intercambio tabular de terceros, productos, movimientos, documentos resumidos, saldos e informes. Debe admitir separadores habituales, codificación UTF-8, BOM, comillas, saltos de línea dentro de celdas y convenciones regionales de números y fechas.
+- **XLSX:** importación de libros de cálculo cuando aporte valor práctico. Debe distinguir texto, números, fechas, porcentajes y fórmulas; nunca asumir que una fórmula importada es segura o que su resultado almacenado está actualizado.
+- **JSON:** formato estructurado para copias de seguridad, migraciones controladas e intercambio de entidades y relaciones. Debe llevar identificación de producto, versión de formato, fecha, alcance y metadatos de procedencia.
+- **OFX/QFX/QBO:** formatos a evaluar para extractos bancarios y movimientos financieros. Su compatibilidad no implica que todos los bancos los generen ni que una línea importada deba considerarse conciliada o contabilizada.
+- **XML y formatos fiscales/contables:** estudiar según las exigencias reales de la jurisdicción y de los sistemas externos con los que se necesite interoperar. No adoptar un estándar solo por su disponibilidad.
+- **PDF:** conservarlo como documento de lectura, impresión o evidencia. No tratarlo como formato primario de intercambio de datos estructurados; la extracción de datos desde PDF requerirá revisión y confirmación.
+- **ZIP u otros contenedores:** valorar para paquetes de migración y respaldo que incluyan datos y adjuntos, con límites de tamaño, validación de rutas y protección frente a archivos comprimidos maliciosos.
+
+Cada formato tendrá una especificación de campos, tipos, precisión, fechas, codificación, obligatoriedad y tratamiento de valores vacíos. No se utilizará una interpretación universal de fechas ambiguas como 03/04/2026: la configuración o el usuario deberán determinar el orden aplicable y el sistema señalará los valores que no pueda interpretar con seguridad.
+
+### 6T.3. Importación guiada y mapeo de campos
+
+La importación de datos externos deberá realizarse mediante un flujo controlado:
+
+1. Selección del archivo y detección de formato, codificación y estructura.
+2. Identificación del tipo de entidad o conjunto de datos.
+3. Detección de encabezados y propuesta de mapeo entre columnas y campos internos.
+4. Revisión y corrección manual del mapeo, con muestras de valores.
+5. Normalización de fechas, números, monedas, unidades, identificadores y estados.
+6. Validación de campos obligatorios, relaciones, referencias y reglas de negocio.
+7. Presentación de una vista previa con altas, actualizaciones, coincidencias, duplicados, rechazos y advertencias.
+8. Confirmación expresa del usuario y ejecución según la política elegida.
+9. Resumen final, errores descargables o consultables y registro de la operación.
+
+El mapeo automático será una sugerencia, nunca una autorización para escribir. Los campos desconocidos no se asignarán por aproximación peligrosa. Debe distinguirse entre columna ausente, celda vacía, valor inválido y valor explícitamente destinado a borrar un dato. Una celda ilegible no se convertirá silenciosamente en cero, fecha actual, valor predeterminado o campo vacío.
+
+El usuario podrá guardar perfiles de importación reutilizables, con versión y ámbito, sin almacenar innecesariamente información sensible del archivo original.
+
+### 6T.4. Duplicados, coincidencias y actualizaciones
+
+La detección de duplicados será específica por entidad y contexto:
+
+- Terceros: identificadores fiscales cuando proceda, correo, teléfono, código externo y coincidencias de nombre, sin fusionar automáticamente personas o empresas por similitud textual.
+- Productos: código/SKU, código de barras, identificador externo y unidad de medida.
+- Documentos: tipo, serie, número, emisor, fecha, moneda y referencia externa.
+- Movimientos bancarios: identificador bancario estable cuando exista; en su ausencia, coincidencia contextual por cuenta, fecha, importe y descripción, con revisión de falsos positivos.
+- Saldos y movimientos históricos: entidad, período, documento de origen y clave de migración.
+
+Las coincidencias deben clasificarse como registro nuevo, coincidencia exacta, posible duplicado, actualización propuesta, conflicto o dato insuficiente. Las opciones de insertar, actualizar, omitir, fusionar o rechazar dependerán del tipo de entidad y sus dependencias. Nunca se fusionarán automáticamente registros financieros, documentos contabilizados o movimientos con historia propia.
+
+La importación repetida del mismo archivo debe poder detectarse mediante huella del archivo, identificador de lote y claves de origen. Una segunda ejecución no deberá duplicar efectos ni volver a contabilizar operaciones.
+
+### 6T.5. Ejecución, errores y consistencia
+
+La vista previa deberá representar el mismo plan que se ejecutará. Se distinguirán dos políticas:
+
+- **Lote atómico:** todas las filas y efectos relacionados se confirman juntos o no se confirma ninguno. Será obligatorio cuando el conjunto represente una única operación económica o cuando la consistencia entre módulos lo exija.
+- **Lote parcial controlado:** se aceptan registros válidos y se rechazan los inválidos, únicamente cuando el tipo de importación lo permita. Cada fila tendrá resultado individual, motivo y referencia al lote.
+
+Los errores no podrán quedar ocultos en un mensaje genérico. Deben incluir fila o registro, campo, causa y orientación para corregirlo. Se conservará un resumen reproducible del lote sin guardar indefinidamente el archivo original si no es necesario.
+
+Para importaciones que generen efectos en varios módulos, la coordinación utilizará el núcleo común de operaciones: identidad única, idempotencia, validación previa, confirmación coordinada, referencias cruzadas y recuperación. No se harán escrituras independientes que puedan dejar inventario, cuentas por cobrar, caja o contabilidad en estados incompatibles.
+
+Las importaciones extensas deberán poder reanudarse de forma segura, mostrando qué se confirmó y qué falta. Reanudar no equivale a repetir indiscriminadamente el lote.
+
+### 6T.6. Migración desde sistemas anteriores y hojas de cálculo
+
+La migración se tratará como un proyecto controlado, no como una importación ordinaria. Antes de trasladar información deberá definirse:
+
+- Sistema de origen, versión, estructura y alcance temporal.
+- Entidades, relaciones, identificadores, documentos y adjuntos disponibles.
+- Correspondencia de cuentas, categorías, unidades, almacenes, impuestos, monedas y estados.
+- Tratamiento de registros eliminados, anulados, incompletos, duplicados o sin contraparte.
+- Fechas de operación, contabilización, vencimiento, pago y corte.
+- Saldos iniciales y documentos pendientes a la fecha de transición.
+- Datos que se conservarán como historia consultable y datos que se convertirán en registros operativos.
+- Diferencias que no puedan reproducirse y decisiones de aceptación de esas diferencias.
+
+La migración contable deberá permitir importar un plan de cuentas mapeado, saldos iniciales por cuenta y dimensión, auxiliares de clientes/proveedores, documentos pendientes, caja/bancos e inventarios según el alcance. Los saldos iniciales no se convertirán en ventas, compras, cobros, pagos ni movimientos de inventario ficticios. Deben identificarse como apertura o migración, con fecha de corte, fuente, responsable y asiento de apertura cuando corresponda.
+
+Se conservarán números y referencias originales como datos históricos, aunque el sistema genere identificadores internos nuevos. La numeración futura se iniciará según reglas aprobadas y no se renumerará silenciosamente el historial importado.
+
+Antes de aceptar una migración se generará un informe de conciliación: conteos por tipo, totales monetarios por moneda, saldos de auxiliares, inventario por ubicación, documentos pendientes y diferencias. La migración solo se considerará terminada tras validar y aprobar las conciliaciones y conservar el paquete de procedencia.
+
+### 6T.7. Exportación, portabilidad y compatibilidad
+
+Las exportaciones deberán responder a finalidades distintas:
+
+- Exportación tabular para análisis y hojas de cálculo.
+- Exportación estructurada para migración o intercambio entre aplicaciones.
+- Exportación documental para impresión, presentación y archivo.
+- Exportación de respaldo integral para recuperación.
+
+Cada archivo incluirá, cuando corresponda, fecha de generación, versión, moneda, período, filtros, zona horaria, unidades, precisión y definiciones relevantes. Los informes exportados deberán coincidir con los valores mostrados en pantalla y respetar los mismos permisos y filtros.
+
+La exportación de entidades relacionadas debe poder incluir identificadores y referencias estables, no solo nombres visibles. Cuando se exporten documentos o movimientos, se distinguirán importes originales, importes convertidos, estados, fechas y referencias de origen. Los datos sensibles se excluirán salvo que el usuario tenga permiso y los seleccione expresamente.
+
+Se estudiará la compatibilidad con otros programas contables, administrativos y hojas de cálculo mediante perfiles o formatos específicos. No se prometerá compatibilidad universal si no existe una especificación comprobada.
+
+### 6T.8. Copias de seguridad, restauración y evolución de esquemas
+
+El respaldo integral deberá ser coherente y autocontenido, con metadatos como producto, versión del formato, versión de esquema, fecha, alcance, moneda o configuración relevante y comprobación de integridad. Cuando incluya archivos adjuntos, estos deberán quedar vinculados y verificados.
+
+Antes de restaurar:
+- Validar estructura, versión, integridad, identificadores, referencias y compatibilidad.
+- Comprobar que el archivo pertenece a la aplicación o formato esperado.
+- Mostrar qué datos serán sustituidos, añadidos o conservados.
+- Advertir si el respaldo es más reciente, más antiguo o incompatible.
+- Crear, cuando sea viable, un punto de recuperación previo a la sustitución.
+
+La restauración deberá completarse íntegramente o dejar intacto el estado anterior. No podrá reemplazar primero las tablas y descubrir después que los adjuntos o las relaciones no pueden recuperarse.
+
+Las migraciones de esquema de la base de datos se diferenciarán de la importación de archivos. Cada versión deberá contar con migraciones explícitas, pruebas de avance, validación posterior y estrategia de recuperación. No se degradará automáticamente un respaldo de una versión futura ni se descartarán campos desconocidos sin una política documentada.
+
+### 6T.9. Intercambio externo, API y automatización
+
+Se estudiará una capa de integración externa para escenarios justificados: intercambio con sistemas de terceros, dispositivos, herramientas de gestión, servicios fiscales, bancos o aplicaciones complementarias. La existencia de una API, webhook o sincronización no se considera requisito aprobado para la primera versión.
+
+Los criterios serán:
+- Interfaces documentadas y versionadas, con contratos de datos explícitos.
+- Autenticación, autorización por alcance, revocación y auditoría.
+- Idempotencia y claves de correlación para solicitudes repetidas.
+- Validación de origen, integridad y permisos antes de aceptar cambios.
+- Límites de frecuencia, tamaño, tiempo y concurrencia.
+- Registro de intentos, errores, reintentos y resultados.
+- Posibilidad de desactivar cada conexión sin afectar el funcionamiento local.
+- Sin exponer la base de datos interna ni permitir que una integración omita reglas de dominio.
+- No incorporar Puter.js ni depender de una nube externa para el funcionamiento ordinario.
+
+Los webhooks, si se adoptan, deberán ser notificaciones de eventos confirmados y no una vía paralela para modificar directamente el estado interno. Una cola de salida o bandeja de integración deberá registrar eventos pendientes, entregados, fallidos y reintentables sin repetir sus efectos.
+
+### 6T.10. Hardware y aplicaciones del entorno
+
+Se evaluará la interacción local con impresoras, lectores de códigos de barras, escáneres, cámaras, archivos compartidos y otras aplicaciones Android. Se priorizarán mecanismos compatibles con el sistema operativo y formatos estándar, evitando dependencias innecesarias de fabricantes.
+
+Los dispositivos podrán facilitar captura o salida de información, pero no serán autoridad independiente sobre saldos o existencias. La lectura de un código deberá resolverse contra el catálogo compartido; una impresión deberá derivarse de un documento confirmado; y una captura escaneada será evidencia o borrador hasta que sea revisada y aceptada.
+
+La compatibilidad con hardware se validará en el dispositivo de referencia y en versiones Android admitidas. Los controladores o servicios que requieran conexión, permisos especiales o componentes propietarios se documentarán como dependencias opcionales.
+
+### 6T.11. Seguridad y protección de datos
+
+Los archivos importados se considerarán datos no confiables. El sistema deberá protegerse frente a:
+- Fórmulas maliciosas en CSV y hojas de cálculo.
+- Archivos comprimidos manipulados, rutas de extracción indebidas y bombas de descompresión.
+- XML o JSON malformados, estructuras excesivas y referencias circulares.
+- Archivos de tamaño desproporcionado o consumo excesivo de memoria.
+- Datos diseñados para provocar desbordamientos, errores numéricos o corrupción de registros.
+- Sustitución de adjuntos, referencias a rutas ajenas y archivos ejecutables no necesarios.
+
+Se aplicarán límites de tamaño, profundidad, filas, columnas y tiempo; validación estricta; normalización segura; escape de fórmulas en exportaciones; aislamiento de la lectura; y comprobaciones de integridad. Las importaciones, exportaciones, restauraciones y migraciones quedarán registradas con usuario, fecha, tipo, alcance, resultado y autorización, evitando incluir datos sensibles innecesarios en el log.
+
+Los respaldos y archivos exportados con información protegida deberán cifrarse o permitir cifrado antes de salir del dispositivo. La protección de archivos no sustituye la seguridad de la base de datos ni los permisos de acceso.
+
+### 6T.12. Hallazgos de la auditoría de Everything
+
+**Accounting**
+- `src/accounting/src/lib/backup.js` implementa respaldo integral en JSON con nombre de formato y versión. Valida el contenido antes de reemplazar colecciones y agrupa las escrituras mediante `store.batch()`; la configuración se guarda después, por lo que el código no demuestra por sí solo una transacción durable única entre colecciones y ajustes.
+- `src/accounting/src/lib/bankimport.js` admite CSV con mapeo de columnas y OFX, incluidos nombres QFX y QBO. Normaliza fecha, descripción e importe, contempla débitos/créditos separados, inversión de signo, varias cuentas en un archivo y deduplicación mediante FITID o coincidencias de fecha/importe/descripción.
+- `src/accounting/src/lib/csv.js` ofrece lectura y escritura CSV con comillas, delimitadores y saltos de línea. La detección de delimitador se basa en la primera línea, menos robusta que los parsers que analizan el estado de comillas.
+- El importador bancario genera líneas normalizadas para revisión/conciliación; importar un extracto no significa que cada movimiento quede contabilizado o conciliado automáticamente.
+
+**Invoicing**
+- `src/invoicing/src/lib/import-csv.js` separa lectura y preparación de registros. Incluye mapeo por encabezados, normalización de números y fechas, preparación de clientes y facturas abiertas, detección de conflictos y resumen de importación.
+- `src/invoicing/src/ui/import-wizard.js` presenta selección de archivo, mapeo editable y vista previa antes de escribir. Admite CSV, TSV y XLSX.
+- `src/invoicing/src/lib/xlsx.js` lee la primera hoja de un libro XLSX, reconoce cadenas, números, booleanos y valores almacenados de fórmulas; interpreta celdas con formato de fecha y porcentaje. No es un lector general de todas las características de Excel y limita el tamaño descomprimido de cada parte.
+- El propio asistente advierte que una fila fallida durante la escritura no revierte automáticamente las filas anteriores: informa lo que se escribió y lo que no. Es un ejemplo de lote parcial visible, no de atomicidad.
+- `src/invoicing/src/lib/backup.js` valida identidad de aplicación, versión, ajustes, documentos, pagos, líneas, impuestos y adjuntos antes de restaurar. Los metadatos de adjuntos viajan en el respaldo, pero los archivos permanecen en el sistema de archivos; por tanto, no es un paquete autosuficiente de todos los binarios. También retira tokens de páginas compartidas que no pueden restaurarse como archivos.
+
+**Inventory**
+- `src/inventory/src/lib/csv.js` importa y exporta productos, unidades, códigos, categorías, ubicaciones, proveedores, existencias, precios y otros campos. Detecta coma, punto y coma, tabulador o barra vertical, maneja BOM, campos entrecomillados y saltos de línea.
+- El mapeo de columnas usa alias, y las filas producen borradores y advertencias. Distingue columna ausente de celda vacía; evita borrar datos existentes por valores ilegibles; valida cantidades según unidades; y protege exportaciones frente a fórmulas de hojas de cálculo.
+- `src/inventory/src/lib/backup.js` genera respaldo JSON de productos, ubicaciones, proveedores, actividad, órdenes, familias, conteos, snapshots y, cuando se suministran, archivos históricos de actividad. La validación admite algunos formatos antiguos o simplificados, rechaza archivos sin colecciones reconocibles y normaliza registros.
+- El CSV de productos no sustituye el respaldo completo: pierde historia, ajustes y configuración. Los dos formatos responden a objetivos diferentes.
+
+**Expense**
+- `src/expense/src/lib/csv.js` y `src/expense/src/lib/export.js` permiten exportar gastos en CSV y datos de respaldo en JSON. La exportación tabular incluye comerciante, importe, moneda, categoría, método de pago, estado del informe, conciliación, presencia de recibo y notas.
+- La exportación CSV representa datos del módulo, no un archivo de migración empresarial que reconstruya por sí solo pagos, movimientos bancarios y asientos.
+
+**CRM**
+- `src/crm/src/lib/csv.js` contiene parser y serializador CSV, detección de separadores, normalización de importes y fechas, especificaciones de campos y protección contra fórmulas. Se utiliza como vía de migración desde hojas de cálculo.
+- `src/crm/src/lib/backups.js` realiza respaldos JSON automáticos en el almacenamiento de Puter, conserva un número limitado de copias y programa su creación al abrir la aplicación según la antigüedad. Es un mecanismo remoto propio del módulo, no trasladable como dependencia a ContaMovil ++.
+
+**Contracts**
+- `src/contracts/src/lib/csv.js` analiza tablas con separadores habituales, mapea columnas de contratos, interpreta fechas según orden regional y prepara registros para revisión antes de escribir. Confirma el patrón de importadores independientes por módulo.
+
+**Fleet**
+- `src/fleet/src/core/csv.js` ofrece parser y serializador CSV con comillas, BOM y protección básica contra fórmulas. `src/fleet/src/views/importers.js` contiene flujos de importación especializados. La auditoría debe conservar esta distinción: que exista un parser común dentro del módulo no implica que Fleet comparta el modelo de Inventory.
+
+**Field Service**
+- `src/field-service/src/core/backup.js` valida formato, colecciones, identificadores y ajustes antes de restaurar. Es una validación previa útil, pero cada aplicación define su propio formato y reglas de respaldo.
+
+**Conclusión de la auditoría:** Everything contiene patrones valiosos —formatos versionados, validación previa, importadores puros, mapeo editable, vista previa, errores por fila, detección de duplicados, protección contra fórmulas y respaldo JSON—, pero cada módulo conserva formatos, versiones, criterios de validación y alcances diferentes. No se observa en los componentes estudiados un contrato empresarial común que integre automáticamente los datos importados con los demás módulos. Los respaldos de algunos módulos dependen de Puter o de archivos separados, por lo que no deben copiarse como arquitectura local.
+
+### 6T.13. Criterios de diseño para ContaMovil ++
+
+1. La operación ordinaria será local y no dependerá de conectividad externa.
+2. Importación, migración, intercambio, exportación e integridad de respaldo tendrán flujos y contratos diferenciados.
+3. Cada formato tendrá versión, esquema, tipos, precisión, codificación y reglas explícitas.
+4. El mapeo automático será editable y requerirá revisión antes de escribir.
+5. La vista previa y el plan ejecutado deberán ser equivalentes.
+6. Los errores se identificarán por fila, campo y causa; no se convertirán silenciosamente en ceros o valores predeterminados.
+7. Los duplicados se resolverán mediante claves específicas por entidad y no por similitud indiscriminada.
+8. Las operaciones repetidas serán idempotentes y conservarán identificador de lote y procedencia.
+9. La atomicidad o aceptación parcial se definirá antes de ejecutar y se mostrará al usuario.
+10. Las importaciones multi-módulo utilizarán el núcleo común y no crearán registros aislados.
+11. La migración conservará referencias originales, fechas, estados, relaciones y diferencias conocidas.
+12. Los saldos de apertura no se transformarán en movimientos operativos ficticios.
+13. Las conciliaciones y totales deberán validarse antes de declarar terminada una migración.
+14. Los respaldos serán coherentes, cifrados, verificables y restaurables como unidad.
+15. Los adjuntos deberán incluirse o identificarse explícitamente como externos al paquete.
+16. Las migraciones de esquema de la base de datos serán distintas de la importación de archivos.
+17. Las exportaciones respetarán permisos, filtros, monedas, precisión y definiciones oficiales.
+18. Los archivos externos se tratarán como no confiables y se limitarán por tamaño y complejidad.
+19. Las integraciones externas serán opcionales, versionadas, auditables y desactivables.
+20. Los dispositivos de captura e impresión no podrán modificar directamente el estado económico sin pasar por las validaciones del dominio.
+21. Los formatos CSV/Excel no se utilizarán como mecanismo de integración interna entre módulos.
+22. Los parsers, mapeos, validaciones, deduplicación, migraciones y restauraciones tendrán pruebas automatizadas con archivos válidos, defectuosos, ambiguos y maliciosos.
+
+### 6T.14. Decisiones pendientes
+
+- Entidades y operaciones que admitirán importación en la primera versión.
+- Formatos obligatorios iniciales: CSV, XLSX, JSON y formatos bancarios.
+- Esquema de intercambio JSON y política de compatibilidad entre versiones.
+- Catálogo de perfiles de importación y mapeos guardados.
+- Claves de coincidencia y políticas de actualización por entidad.
+- Política de lotes atómicos o parciales para cada tipo de importación.
+- Límites de filas, tamaño, memoria, adjuntos y tiempo de procesamiento.
+- Alcance y prioridad de migración desde ContaMovil anterior.
+- Formatos de terceros y programas contables que se necesitará soportar.
+- Procedimiento de apertura de saldos, auxiliares, inventario y documentos pendientes.
+- Conservación de adjuntos, evidencias y archivos originales.
+- Cifrado, contraseña y recuperación de copias exportadas.
+- Versionado, validación y compatibilidad de respaldos antiguos y futuros.
+- API local o externa, webhooks y automatización, si se justifican.
+- Conectividad con bancos, sistemas fiscales y otras aplicaciones.
+- Impresoras, lectores, escáneres y compatibilidad de hardware.
+- Tratamiento de conflictos y sincronización si en el futuro se incorpora operación multi-dispositivo.
+- Retención de archivos, historial de transferencias y protección de datos personales.
+- Requisitos legales y formatos oficiales según jurisdicción.
+- Orden de implementación y pruebas de aceptación de cada capacidad.
 
 
 ## 14. Mantenimiento del documento
