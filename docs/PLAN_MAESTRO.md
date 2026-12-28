@@ -1856,7 +1856,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 |---|---|---|
 | Plataforma inicial | Android primero; Windows más adelante | Definido |
 | Funcionamiento | Local, sin dependencia obligatoria de nube | Definido |
-| Seguridad | Base de datos cifrada | Definido |
+| Seguridad e identidad | Base de datos y archivos cifrados, usuarios, sesiones, roles, permisos, aprobaciones, auditoría y recuperación | Cifrado de base de datos definido; resto propuesto y pendiente de especificación |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -3690,6 +3690,183 @@ Cada módulo será responsable de sus datos de negocio y solicitará al núcleo 
 - Relación con auditoría, cierres, calidad, proyectos y contratos.
 - Capacidad de almacenamiento y controles de rendimiento para el dispositivo de referencia.
 - Qué capacidades serán esenciales, posteriores o futuras y qué requisitos legales deberán validarse antes de implementarlas.
+
+
+## 6R. Diseño integrado de Seguridad, Usuarios, Roles, Permisos y Auditoría
+
+**Estado: propuesta de diseño; políticas, alcance multiusuario y controles definitivos pendientes de análisis.** La seguridad no se limita al cifrado de la base de datos. Debe proteger identidad, acceso, operaciones, archivos, sesiones, respaldos y trazabilidad de todo el sistema. Esta sección define criterios para el núcleo común; no aprueba por sí sola un sistema multiempresa, sincronización en nube ni una administración compleja para la primera versión.
+
+### 6R.1. Objetivos y modelo de amenazas
+
+La aplicación deberá proteger la confidencialidad, integridad, disponibilidad y trazabilidad de la información contable, comercial, financiera, laboral y operativa. Se analizarán el acceso por terceros al dispositivo, pérdida o robo, sesiones abiertas, credenciales débiles, suplantación, abuso de permisos, manipulación de datos o respaldos, archivos temporales expuestos, conflictos offline, restauraciones incorrectas, alteración de la hora y compromiso del sistema operativo.
+
+El cifrado local reduce la exposición de datos en reposo, pero no garantiza protección absoluta cuando el dispositivo está desbloqueado, comprometido o bajo control de un atacante con privilegios suficientes.
+
+### 6R.2. Identidad, usuario y organización
+
+Se distinguirán persona, usuario, organización, cuenta de acceso, dispositivo, sesión, rol, permiso, alcance, aprobación y actor de auditoría. Los identificadores serán estables y no dependerán de nombres visibles. Los registros históricos conservarán la identidad y descripción del actor vigentes al momento de la operación, incluso si luego cambia su nombre o se desactiva su cuenta.
+
+Una persona podrá tener varios roles o acceder a más de una organización si esa capacidad se aprueba en el futuro. No se presupone que la primera versión deba incluir multiempresa o sincronización.
+
+### 6R.3. Autenticación y credenciales
+
+La autenticación deberá funcionar sin exigir una cuenta externa ni conexión permanente. Se estudiarán el alta del propietario, creación e invitación de usuarios, credenciales locales protegidas mediante derivación de clave con sal individual, intentos fallidos con espera progresiva, cambio de contraseña o PIN, cierre de sesiones y recuperación de acceso.
+
+No se almacenarán contraseñas en texto claro ni se incluirán credenciales o claves maestras en el código, repositorio, registros o respaldos sin protección. Un PIN corto no deberá ser la única barrera criptográfica. La recuperación de credenciales y la recuperación de datos cifrados son problemas diferentes; el usuario deberá conocer qué ocurre si pierde las credenciales o la clave de recuperación.
+
+La biometría del dispositivo podrá estudiarse como comodidad para desbloquear una clave protegida, no como sustituto de identidad ni de permisos.
+
+### 6R.4. Sesiones y dispositivos
+
+Se estudiarán bloqueo manual y automático por inactividad, autenticación al volver desde segundo plano, cierre explícito, revocación de sesiones, límites de intentos, dispositivos autorizados y protección de vistas recientes y notificaciones. El bloqueo no deberá confirmar borradores por accidente. Al cerrar sesión o cambiar de usuario se limpiarán datos temporales sensibles según una política definida.
+
+### 6R.5. Roles y perfiles de referencia
+
+Se proponen perfiles personalizables para estudiar: propietario, administrador, contabilidad, ventas y facturación, caja y cobros, almacén e inventario, compras y proveedores, personal y nóminas, auditor/consulta y perfiles especializados para mantenimiento, producción, calidad o proyectos.
+
+Estos nombres no son roles cerrados ni permisos aprobados. Una persona podrá acumular funciones compatibles, pero no se permitirá que la combinación anule controles de separación de funciones. Administrar usuarios no concederá automáticamente acceso a información financiera, laboral o confidencial.
+
+### 6R.6. Permisos por acción y alcance
+
+Los permisos se definirán por acción y recurso, no únicamente por pantalla. Se estudiarán consultar, crear, editar, importar, exportar, confirmar, contabilizar, emitir, entregar, cerrar, cobrar, pagar, transferir, conciliar, ajustar, aprobar, anular, revertir, reabrir y administrar configuración.
+
+La autorización podrá depender del módulo, entidad, organización, sucursal, caja, cuenta, almacén, ubicación, centro de costo, responsable, importe, moneda, estado, período y sensibilidad de los datos. Los alcances podrán limitarse a una sucursal, caja, almacén, proyecto, área, cliente, proveedor o conjunto de registros.
+
+Ejemplos: un cajero opera solo las cajas asignadas; un almacenero mueve existencias en ubicaciones autorizadas, sin cambiar la valoración; un vendedor no consulta nóminas; un responsable de nómina no obtiene acceso general a datos financieros; un auditor consulta evidencias sin modificarlas.
+
+La interfaz podrá ocultar acciones no permitidas, pero la validación real se ejecutará en la capa de dominio antes de modificar datos. Las restricciones alcanzarán búsquedas, informes, exportaciones, adjuntos y notificaciones.
+
+### 6R.7. Separación de funciones y aprobaciones
+
+Se estudiará el doble control para pagos o transferencias importantes, cambios de datos bancarios de proveedores, ajustes de inventario, cierres, reaperturas, reglas fiscales, cuentas críticas, administración de permisos, restauraciones y eliminaciones definitivas.
+
+Una operación sensible podrá pasar por borrador, pendiente de revisión, aprobada, rechazada, ejecutada, anulada o revertida. La aprobación quedará vinculada al contenido exacto revisado. Si cambian importe, tercero, cuenta, fecha, líneas o cantidades relevantes, la aprobación podrá invalidarse y requerir una nueva.
+
+No todas las operaciones necesitarán doble aprobación. Los umbrales y excepciones deberán ser configurables y conservar motivo, autorizador y evidencia.
+
+### 6R.8. Protección de información y cifrado
+
+La base de datos cifrada ya es un criterio definido. La protección deberá extenderse a archivos, adjuntos, fotografías, miniaturas, índices, texto OCR, temporales, exportaciones, configuración, credenciales y respaldos. Se distinguirán claves de cifrado, credenciales y secretos de sesión. Se estudiará Android Keystore y un mecanismo de recuperación de claves.
+
+El cifrado de la base de datos no implica que los archivos externos estén cifrados. Cada tipo de contenido requiere una política explícita. Se evitará mostrar datos sensibles en registros técnicos, errores, notificaciones o vistas recientes.
+
+### 6R.9. Auditoría y registro de eventos
+
+Se propone un registro transversal de solo adición para usuarios ordinarios, separado de los datos operativos y del libro mayor. Los eventos relevantes incluirán identificador de evento y operación, usuario y rol efectivos, acción, entidad, módulo, fecha/hora, dispositivo, origen, resultado, motivo, autorización y estado anterior/posterior cuando corresponda.
+
+Se registrarán inicios y cierres de sesión, fallos de autenticación, cambios de permisos, accesos a información especialmente protegida, operaciones económicas confirmadas, aprobaciones, anulaciones, cierres, restauraciones y exportaciones sensibles. Las correcciones serán eventos nuevos; no se borrará silenciosamente un evento confirmado.
+
+Se estudiará el encadenamiento de huellas y secuencias para detectar alteraciones. Esto aporta evidencia, pero no convierte por sí solo un dispositivo local en un registro inmutable frente a un atacante con control total.
+
+Se distinguirán historial de una entidad, eventos de seguridad, auditoría de operaciones, libro mayor, registros de inventario e historial de aprobaciones. Cada capa responde a una pregunta diferente. El acceso a los propios registros de auditoría también será auditable.
+
+### 6R.10. Períodos cerrados y excepciones
+
+Los bloqueos contables y fiscales se integrarán con permisos, pero no se confundirán con ellos. Tener permiso general de edición no permitirá modificar un período cerrado. Toda excepción indicará período, alcance, motivo, autorización y efecto. Las correcciones posteriores conservarán referencia al hecho original y fecha de corrección. Reabrir un período será una acción privilegiada y auditable; el bloqueo abarcará efectos dependientes de otros módulos.
+
+### 6R.11. Respaldos, restauración y continuidad
+
+El respaldo deberá proteger confidencialidad e integridad e incluir datos, archivos, relaciones, configuración y auditoría según el alcance definido. Se estudiarán copias completas e incrementales, cifrado, validación de formato y versión, comprobación de relaciones y huellas, vista previa, restauración de prueba y registro de responsable, fecha, origen y resultado.
+
+Una restauración no será satisfactoria si recupera registros pero deja adjuntos ausentes, relaciones rotas o claves inutilizables. La recuperación deberá prevenir sobrescrituras accidentales y permitir verificar el resultado.
+
+### 6R.12. Importación, exportación y canales de fuga
+
+Se validarán formatos, tamaños, identificadores, relaciones y tipos antes de escribir. La exportación mostrará su alcance, respetará permisos y registrará salidas de datos confidenciales. Una importación no podrá crear usuarios o privilegios por sí misma. Se protegerán archivos temporales y se advertirá cuando se exporten nóminas, documentos personales o datos bancarios. Abrir un archivo en otra aplicación no significa que siga protegido por ContaMovil ++.
+
+### 6R.13. Trabajo offline y seguridad multiusuario
+
+Cada operación local deberá validar permisos antes de guardarse y conservar actor, alcance efectivo, identificador idempotente y estado. Se distinguirán borradores, operaciones pendientes y confirmadas. Se estudiará cómo revalidar permisos tras cambios administrativos, cómo tratar revocaciones mientras el dispositivo está desconectado y cómo evitar que una copia antigua restaure privilegios retirados.
+
+Una revocación remota no puede hacerse efectiva instantáneamente en un dispositivo sin conexión. La política deberá definir límites de uso offline, vencimiento de autorizaciones y acciones prohibidas hasta reconectar.
+
+### 6R.14. Hallazgos de la auditoría de Everything
+
+**Accounting: autenticación y trazabilidad básica**
+- La pantalla de acceso delega la autenticación en Puter. El README describe un registro de cambios recientes, cierre de libros por fecha, respaldo y restauración.
+- El store inspeccionado conserva marcas de creación y última modificación y permite modificar y eliminar registros; no se encontró un módulo independiente de auditoría inmutable en los archivos revisados.
+- El bloqueo por fecha no constituye un modelo de roles, permisos por recurso ni separación de funciones.
+- El respaldo valida formato, versión, colecciones, identificadores y algunos tipos antes de restaurar. Las escrituras agrupadas en el store no demuestran atomicidad durable ante fallos de persistencia.
+
+**Property Management: equipo e invitaciones**
+- El propietario puede activar acceso de equipo; un worker se despliega en su cuenta y recibe los datos compartidos.
+- Cada integrante se autentica con su propia cuenta; el worker identifica al solicitante desde su sesión, no desde el cuerpo de la petición.
+- Las invitaciones son de un solo uso, expiran, almacenan el hash del token y permiten retirar integrantes o cambiar roles. Las operaciones se validan en el worker.
+- Los roles owner, admin y member distinguen la administración del equipo, pero member puede leer y modificar colecciones generales del negocio. No se encontró una matriz granular por módulo, entidad, sucursal o importe.
+- Se validan identificadores, rutas y tamaños de archivos; las pruebas cubren sesiones ausentes, usuarios ajenos, invitaciones, cambios de rol y rutas manipuladas.
+- Depende de Puter workers y KV; no es una solución local/offline reutilizable directamente.
+
+**Field Service: acceso de equipo**
+- Reutiliza worker, sesión individual, invitaciones de un solo uso y roles owner/admin/member.
+- Los miembros pueden operar sobre los datos de la aplicación; owner/admin administran el equipo. No se encontró una matriz granular de permisos de negocio.
+- El patrón de validar cada solicitud y rechazar personas ajenas es útil, pero el almacenamiento y despliegue siguen ligados a Puter.
+
+**Fleet: permisos diferenciados**
+- Ofrece owner, admin, member y driver.
+- Driver puede consultar datos, pero sus escrituras se limitan a inspecciones, combustible, incidencias, medidores y comentarios. Los cambios de vehículo se restringen a lecturas de medidor y fecha.
+- Driver no puede cambiar configuración ni administrar el equipo y solo puede eliminar sus propios comentarios. Las pruebas verifican restricciones y campos prohibidos.
+- Owner/admin administran miembros, invitaciones y configuración; member tiene permisos operativos más amplios.
+- Es el ejemplo más útil para demostrar que los permisos deben comprobarse en el servidor y limitar campos concretos, no solo ocultar controles. Sigue sin ofrecer permisos universales por módulo, importe, sucursal o aprobación.
+
+**Invoicing, Inventory y POS: acceso y respaldos**
+- Sus pantallas de acceso también delegan el inicio de sesión en Puter; no se encontró un sistema local común de usuarios y permisos.
+- Invoicing valida versión y estructura del respaldo, pero los metadatos de adjuntos viajan en el JSON mientras los archivos permanecen en el sistema de archivos.
+- Inventory valida colecciones y conserva actividad, órdenes y ubicaciones en sus respaldos, pero no demuestra una política común de permisos.
+- POS valida cuidadosamente las copias y advierte que las fotografías pueden no estar incluidas: referencias o marcas de foto no equivalen a conservar los archivos.
+- Los formatos son independientes y no garantizan una recuperación integral del sistema.
+
+**Projects, CRM y otras aplicaciones**
+- Projects ofrece miembros y asignaciones por proyecto, no seguridad empresarial general. Su ZIP puede incluir bytes de adjuntos y regenerar identificadores al importar.
+- CRM incorpora respaldos automáticos periódicos en la cuenta del usuario, pero no una política central de recuperación.
+- Shifts maneja roles laborales para clasificar turnos y empleados; no son roles de seguridad.
+- Las demás aplicaciones revisadas suelen apoyarse en autenticación de Puter o controles propios, sin un modelo transversal.
+
+**Conclusión de la auditoría:** Everything aporta patrones de autenticación delegada, invitaciones protegidas, autorización en servidor, permisos funcionales limitados, validación de respaldos y pruebas de acceso denegado. No ofrece un sistema de identidad, permisos, auditoría y recuperación común que podamos trasladar directamente. ContaMovil ++ deberá diseñar esta capacidad desde el núcleo común y mantenerla compatible con el funcionamiento local/offline.
+
+### 6R.15. Criterios de diseño para ContaMovil ++
+
+1. Separar identidad, autenticación, sesión, rol, permiso, alcance y aprobación.
+2. Mantener identidad estable por usuario y organización, sin depender de una cuenta externa.
+3. Proteger credenciales y no guardar contraseñas en texto claro.
+4. Aplicar bloqueo por inactividad, cierre y revocación de sesiones.
+5. Comprobar permisos en la capa de dominio antes de cualquier cambio.
+6. Definir permisos por acción, recurso y alcance, no por visibilidad de pantalla.
+7. Evitar que administrar usuarios conceda automáticamente acceso a datos confidenciales.
+8. Aplicar separación de funciones donde el riesgo lo justifique.
+9. Vincular aprobaciones al contenido exacto revisado.
+10. Mantener auditoría transversal de solo adición para usuarios ordinarios.
+11. Diferenciar auditoría, historial de entidad, libro mayor y registros operativos.
+12. Proteger base de datos, archivos, miniaturas, OCR, índices, temporales y respaldos.
+13. No permitir que importaciones o restauraciones otorguen privilegios.
+14. Registrar exportaciones y accesos especialmente sensibles.
+15. Coordinar permisos con períodos cerrados y operaciones multi-módulo.
+16. Preservar actor, autorización y origen en operaciones offline y sincronizadas.
+17. Definir límites reales de revocación mientras un dispositivo está desconectado.
+18. Verificar integridad y relaciones de los respaldos antes y después de restaurar.
+19. Mantener pruebas negativas de sesiones, roles, campos y operaciones no autorizadas.
+20. Mantener el diseño ligero para el Redmi A2 Plus ARM32, sin exigir autenticación repetida para cada acción cotidiana.
+
+### 6R.16. Decisiones pendientes
+
+- Si la primera versión será de un usuario por instalación o permitirá varios usuarios locales.
+- Si se permitirá una organización por instalación o varias organizaciones.
+- Alta del propietario, creación de usuarios y recuperación de acceso.
+- Protección de credenciales, intentos fallidos y política de bloqueo.
+- Biometría, PIN y Android Keystore.
+- Duración de sesiones y datos visibles en segundo plano.
+- Roles predeterminados y roles personalizados.
+- Catálogo de permisos por módulo, entidad, acción y alcance.
+- Restricciones por sucursal, caja, almacén, proyecto, cuenta y período.
+- Umbrales monetarios y reglas de doble aprobación.
+- Acciones que exigen motivo, evidencia o autorización adicional.
+- Modelo, retención, exportación y verificación del registro de auditoría.
+- Protección frente a alteraciones locales y límites de integridad.
+- Cifrado de archivos y respaldos, gestión y recuperación de claves.
+- Revocación, dispositivos perdidos y trabajo offline.
+- Conservación de identidad histórica de cuentas desactivadas.
+- Requisitos de privacidad laboral y fiscal según jurisdicción.
+- Pruebas de seguridad, revisión de dependencias y análisis de amenazas.
+- Alcance administrativo y de auditoría de la primera versión.
 
 
 ## 14. Mantenimiento del documento
