@@ -11276,9 +11276,11 @@ Las mediciones se realizarán en compilaciones de lanzamiento y se conservarán 
 
 #### 15.33.9. Certificación de sistemas contables-financieros en Cuba
 
-La Resolución 351/2021 MFP dispone que los sistemas contables-financieros TIC utilizados por MIPYMES para procesar su contabilidad deben estar certificados. Esta obligación debe tratarse específicamente para ese segmento y no extenderse sin análisis a todos los tipos de entidad.
+La Resolución 351/2021 MFP dispone expresamente que los sistemas contables-financieros TIC utilizados por las MIPYMES para procesar su contabilidad deben estar certificados.
 
-La información pública del procedimiento de certificación indica evaluación de seguridad, calidad y correspondencia contable, así como tratamiento distinto según la magnitud del cambio de versión. Sin embargo, el procedimiento deberá verificarse directamente contra las disposiciones oficiales vigentes, incluyendo Resolución 166/2017 MINCOM y normas posteriores.
+Además, la Resolución 166/2017 MINCOM regula el procedimiento de certificación y, en sus apartados segundo y cuarto, se refiere a sistemas contable-financieros TIC utilizados por personas jurídicas. Por tanto, la obligación no debe analizarse únicamente desde la Resolución 351/2021 ni presentarse como exclusiva de MIPYMES. Deben determinarse el ámbito, las modalidades de uso y las disposiciones vigentes aplicables a cada tipo de entidad.
+
+La Resolución 166/2017 prevé dictámenes de seguridad, calidad y correspondencia con las normas contables cubanas, certificado con vigencia de dos años y reglas específicas para cambios de versión. Su Anexo No. 4 define criterios para distinguir versiones mayores, menores, de corrección, opcionales y no estables. El esquema de versionado del producto deberá compatibilizarse con esos criterios cuando la certificación resulte exigible. La vigencia consolidada, los procedimientos actuales y la autoridad competente para tramitarlo deben confirmarse antes de cualquier distribución o comercialización sujeta a certificación.
 
 El producto no podrá anunciarse como certificado ni como apto para uso regulado por el mero hecho de cumplir pruebas internas. La certificación, cuando resulte exigible, será una puerta de lanzamiento del segmento correspondiente.
 
