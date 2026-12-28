@@ -1295,6 +1295,154 @@ La revisión de `src/accounting` y `src/inventory` muestra dos conjuntos de func
 - Antes de reutilizar código, comprobar licencia, avisos de copyright, dependencias y diferencias entre el fork y el proyecto original.
 - La licencia MIT identificada en la raíz del repositorio no debe interpretarse como autorización automática para ignorar licencias particulares de componentes o dependencias.
 
+## 6H. Diseño integrado de Contabilidad de Costos y Presupuestos
+
+### Objetivo y alcance
+
+La contabilidad de costos debe explicar cuánto cuesta operar, prestar un servicio, ejecutar un proyecto o producir un bien; dónde se originan esos costos, quién responde por ellos y cómo se comparan con lo planificado. El presupuesto debe servir para planificar, autorizar, controlar y revisar, no convertirse en un registro financiero paralelo.
+
+Se distinguen tres planos relacionados, pero no intercambiables:
+
+- **Contabilidad financiera:** registra los hechos económicos en el libro mayor, con sus cuentas, fechas, importes y documentos de origen.
+- **Contabilidad de gestión y costos:** clasifica y analiza esos hechos por centros de responsabilidad, actividades, productos, servicios, proyectos, órdenes de trabajo o producción y otros objetos de costo.
+- **Presupuestación:** registra previsiones aprobadas y sus revisiones; permite compararlas con ejecución, compromisos y pronósticos.
+
+Los tres planos deben compartir identificadores y trazabilidad, pero conservar su finalidad y reglas. Una asignación analítica no debe crear por sí sola un segundo gasto ni duplicar un asiento contable.
+
+### Hallazgos de la auditoría de Everything
+
+**Accounting**
+
+- La aplicación mantiene un libro mayor de partida doble y permite clasificar líneas de facturas, gastos y cuentas por pagar en cuentas contables.
+- Conserva en los documentos datos históricos de cuentas de artículos e impuestos para que los cambios posteriores no reescriban períodos anteriores.
+- Sus informes de resultados, mayor, balance y otros estados se calculan desde los apuntes contables.
+- Las líneas pueden conservar referencias como contacto y cliente facturable, pero en el modelo revisado no se identificó un sistema general de centros de costos, proyectos u órdenes de producción con distribución de costos indirectos.
+- Los importes se manejan en centavos enteros y no deben trasladarse sin adaptar la precisión decimal requerida por ContaMovil ++.
+
+**Property Management**
+
+- Dispone de presupuestos anuales asociados a una propiedad y líneas por cuenta contable.
+- Cada línea puede utilizar un importe mensual uniforme o una lista de doce importes mensuales.
+- El informe de presupuesto frente a ejecución compara los apuntes reales de las cuentas de ingresos y gastos, filtrados por propiedad y período.
+- La desviación se presenta con signo favorable positivo: mayor ingreso real que presupuestado o menor gasto real que presupuestado.
+- El libro mayor conserva dimensiones de propiedad y unidad; las facturas de proveedores pueden distribuir líneas por propiedad/unidad y los pagos mantienen esa distribución.
+- Es una referencia útil para presupuestos segmentados y dimensiones analíticas, pero su modelo no equivale a una estructura empresarial general de centros de costos ni a un sistema de costos de producción.
+
+**Field Service**
+
+- Las cotizaciones estiman beneficios utilizando el costo unitario de productos o servicios.
+- Los trabajos disponen de una vista de rentabilidad que contempla costo de líneas, mano de obra obtenida de partes de horas y gastos vinculados al trabajo.
+- Las líneas permiten separar cantidad, precio de venta y costo unitario; las hojas de tiempo registran horas por trabajador y pueden asociarse a un trabajo.
+- Es una referencia para costear servicios y trabajos concretos, aunque sus cálculos monetarios usan centavos y su aplicación mantiene datos propios, sin integración contable transversal con Accounting.
+
+**Fleet**
+
+- Las órdenes de trabajo y entradas de servicio separan mano de obra y piezas.
+- La mano de obra se calcula por horas y tarifa o mediante un costo fijo; las piezas conservan cantidad y costo unitario.
+- Al completar una orden, se registra el servicio, se resuelven incidencias/recordatorios y se descuentan las piezas utilizadas.
+- Los informes calculan costos de combustible, mantenimiento y otros gastos por vehículo, costos por distancia y costo total de propiedad durante la vida útil.
+- Aporta patrones de costeo operativo y consumo de materiales, pero no un modelo general de costos empresariales ni depreciación contable de activos.
+
+**Conclusión de la auditoría:** Everything aporta ejemplos aprovechables de presupuesto por dimensión, rentabilidad de trabajos y costos operativos. En los módulos inspeccionados no se encontró un ciclo integrado de centros de costos, distribución general de gastos indirectos, costos de producción, trabajo en proceso y costo unitario de producción. Estas capacidades deberán diseñarse para ContaMovil ++ y no considerarse resueltas por copiar uno de esos módulos.
+
+### Modelo propuesto para ContaMovil ++
+
+**1. Centros de costos y objetos de costo**
+
+- Permitir una estructura jerárquica de centros de costos, con código, nombre, responsable, vigencia, estado y centro superior.
+- Diferenciar el centro de responsabilidad del objeto cuyo costo se calcula. Un centro puede acumular gastos; un proyecto, servicio, producto, orden de trabajo, orden de producción, cultivo/campaña o activo puede recibir costos.
+- Mantener dimensiones compartidas y reutilizables: sucursal, departamento, área, actividad, proyecto, contrato, producto/servicio, almacén, activo y orden.
+- No obligar a que toda operación tenga un centro de costos. Definir qué operaciones requieren dimensión, cuáles la permiten y cómo se tratan las excepciones.
+- Permitir distribuciones entre varios centros u objetos cuando exista una regla documentada, conservando el importe original y el detalle de la distribución.
+
+**2. Clasificación de costos**
+
+- Distinguir costos directos e indirectos, fijos y variables, controlables y no controlables, así como costos de período y costos incorporables al producto o servicio.
+- Registrar materiales, mano de obra, servicios contratados, uso de equipos, depreciación y otros componentes.
+- Mantener separadas la cuenta contable, la naturaleza del costo, el centro responsable y el objeto de costo. Una cuenta contable no sustituye estas dimensiones.
+- Conservar cantidades, unidades de medida, tarifas, costos unitarios, moneda y precisión aplicable, además del importe monetario.
+- Diferenciar costo presupuestado, estándar, estimado y real. No reemplazar el costo histórico real por un estándar actualizado.
+
+**3. Distribución de costos indirectos**
+
+- Definir reglas configurables de distribución por período, con origen, centros emisores y receptores, base de reparto, tasa o ponderación, vigencia y autorización.
+- Considerar bases como horas de trabajo, horas-máquina, unidades producidas, superficie, consumo, volumen, personal u otra magnitud justificable.
+- Permitir distribuciones escalonadas cuando un centro auxiliar presta servicios a otros centros.
+- Conservar la versión de la regla, la base utilizada, los importes distribuidos y los redondeos; los residuos deben asignarse de manera determinista.
+- Evitar ciclos de distribución y dobles aplicaciones.
+- La distribución analítica debe ser trazable y no generar nuevos gastos financieros. Si una política exige reclasificar apuntes del mayor, esa reclasificación será una operación contable explícita y balanceada.
+
+**4. Costeo de productos, servicios y producción**
+
+- Integrar materiales y consumos con Inventario, respetando lotes, unidades, almacenes, devoluciones y método de valoración que finalmente se apruebe.
+- Integrar mano de obra con partes de trabajo/tiempo y sus tarifas, distinguiendo horas productivas, improductivas, extraordinarias y tiempos indirectos cuando corresponda.
+- Incorporar servicios externos, uso de equipos, mantenimiento y depreciación de activos cuando sean atribuibles.
+- Permitir órdenes de producción o trabajo con materiales previstos y reales, operaciones, mano de obra, costos indirectos, cantidades producidas, mermas, desperdicios, subproductos y resultados.
+- Diferenciar costos acumulados en proceso de los costos transferidos a productos terminados; no reconocer como inventario un gasto que no cumpla los criterios contables aplicables.
+- Calcular costo unitario a partir de cantidades e importes acumulados, conservando la precisión interna y la política de redondeo.
+- Comparar costo estándar/estimado con costo real y explicar variaciones por precio, consumo, rendimiento, tarifa, eficiencia y volumen cuando los datos estén disponibles.
+- Tratar producción agrícola, pecuaria u otros procesos sectoriales como una posible ampliación especializada; sus reglas, unidades, ciclos, cosechas, activos biológicos y criterios de valoración requieren investigación propia y no deben imponerse al modelo general sin aprobación.
+
+**5. Presupuestos**
+
+- Permitir presupuestos por ejercicio y período, con líneas por cuenta, centro de costos y dimensiones u objetos seleccionados.
+- Admitir importes anuales, mensuales uniformes y distribuciones mensuales diferentes; contemplar presupuestos por cantidad y precio cuando el tipo de operación lo justifique.
+- Mantener versiones, escenarios y revisiones: borrador, revisión, aprobado, vigente, sustituido y cerrado, con responsable, fecha, motivo y autorización.
+- Permitir presupuestos operativos, de inversión y de caja, relacionados pero no intercambiables.
+- Definir límites, tolerancias y alertas; distinguir aviso, bloqueo y autorización excepcional. Una orden o gasto no debe bloquearse automáticamente hasta definir las políticas y permisos.
+- Distinguir presupuesto aprobado, compromisos pendientes (por ejemplo, órdenes autorizadas), ejecución real y pronóstico al cierre.
+- Comparar por período y acumulado: presupuesto, comprometido, real, saldo disponible, desviación absoluta y porcentual.
+- Conservar el presupuesto vigente en cada momento y la versión que autorizó una operación; una modificación posterior no debe reescribir el control histórico.
+
+**6. Integración transversal**
+
+- **Contabilidad General:** los importes reales se obtienen de los apuntes del mayor; las dimensiones analíticas deben acompañar la operación y sus apuntes cuando correspondan.
+- **Compras y Proveedores:** solicitudes y órdenes autorizadas pueden generar compromisos presupuestarios; recepción y factura actualizan el estado y el costo real sin duplicar el gasto.
+- **Inventarios:** los consumos de materiales alimentan el costo del objeto receptor; las entradas, salidas, transferencias y devoluciones conservan origen y valoración.
+- **Ventas y Facturación:** ingresos, descuentos, devoluciones y costo de venta se relacionan con producto, servicio, proyecto o centro cuando proceda.
+- **Caja y Bancos / CxP / CxC:** pagos y cobros actualizan tesorería y saldos, pero no vuelven a contabilizar un costo o ingreso ya reconocido.
+- **Activos Fijos:** depreciación y costos de mantenimiento pueden atribuirse a centros u objetos; las mejoras capitalizables deben distinguirse de gastos de mantenimiento.
+- **Personal y operaciones:** partes de tiempo y tarifas alimentan costos de mano de obra, evitando crear gastos o nóminas duplicadas.
+- **Proyectos, órdenes de trabajo y producción:** reciben costos de las operaciones de origen y muestran acumulación, avance, costo previsto y real.
+- **Auditoría y cierres:** distribuciones, revisiones presupuestarias, cambios de dimensión, ajustes y cierres deben quedar autorizados y trazables.
+
+**7. Informes y control**
+
+- Presupuesto frente a ejecución por cuenta, centro, proyecto, producto/servicio y período.
+- Costos por centro, objeto, actividad, orden y unidad producida.
+- Costos directos/indirectos, fijos/variables y análisis de contribución cuando proceda.
+- Rentabilidad por producto, servicio, cliente, contrato o proyecto, distinguiendo facturación, cobro y costo.
+- Variaciones de precio, consumo, rendimiento, mano de obra, distribución y volumen.
+- Compromisos pendientes, saldo presupuestario, proyección de cierre y tendencias.
+- Conciliación entre costos analíticos, inventario en proceso/terminado y cuentas del mayor.
+- Informes reproducibles a una fecha de corte, con detalle hasta los documentos y operaciones que originaron cada importe.
+
+### Reglas de integridad y criterios de aceptación
+
+- Un hecho económico se registra una sola vez; sus dimensiones y relaciones se propagan por referencias comunes.
+- Las operaciones de distribución, cierre de costos y transferencia de producción deben ser idempotentes, trazables y recuperables.
+- Una operación que afecta inventario, producción, costos y contabilidad debe coordinar sus efectos como una unidad lógica, sin dejar estados parciales.
+- Los costos reales deben poder rastrearse hasta su documento, movimiento, tiempo, consumo o asiento de origen.
+- Las reglas de distribución, tarifas, métodos de valoración y versiones presupuestarias deben conservar vigencia histórica.
+- Las correcciones posteriores se realizan mediante reversos o ajustes autorizados, no alterando silenciosamente períodos cerrados.
+- Las sumas distribuidas deben coincidir exactamente con el importe de origen conforme a la política de precisión y redondeo.
+- Los informes de costos deben poder conciliarse con el mayor y con los subregistros operativos correspondientes.
+- No se impondrá una única estructura de centros de costos, un método de valoración o una política de presupuesto a todos los tipos de organización.
+
+### Pendientes de definición
+
+- Estructura y jerarquía de centros de costos; dimensiones obligatorias y opcionales.
+- Catálogo de objetos de costo y alcance de la primera versión.
+- Bases, secuencia, periodicidad y autorizaciones de distribución indirecta.
+- Métodos de costeo de inventario y producción; tratamiento de mermas, subproductos y trabajo en proceso.
+- Tarifas de mano de obra, capacidad normal, tiempos improductivos y costos de equipos.
+- Tipos de presupuesto, versiones, escenarios, responsables, tolerancias y compromisos.
+- Políticas de control preventivo frente a alertas y autorizaciones.
+- Integración con nómina, proyectos y producción especializada.
+- Tratamiento fiscal y contable según el marco aplicable.
+- Informes mínimos y criterios de conciliación.
+- Qué capacidades pertenecen a la primera versión y cuáles se reservan para ampliaciones.
+
 ## 11. Etapas de trabajo propuestas
 
 El orden es orientativo; las etapas y su alcance deberán revisarse al terminar la investigación.
@@ -1318,6 +1466,7 @@ La auditoría funcional debe continuar, como mínimo, con:
 - Cuentas por cobrar y pagar: estudiar anticipos, pagos parciales, aplicaciones entre documentos, saldos a favor y vencimientos.
 - Cierres y períodos contables: definir restricciones, correcciones, ajustes y trazabilidad de períodos cerrados.
 - Activos Fijos y Depreciación: primera ronda documentada en la sección 6G; siguen pendientes las políticas contables y fiscales, métodos, umbrales, componentes, arrendamientos, deterioros, revaluaciones y alcance inicial.
+- Contabilidad de Costos y Presupuestos: primera ronda documentada en la sección 6H; siguen pendientes la estructura de centros de costos, reglas de distribución, costeo de producción, versiones presupuestarias, controles y alcance inicial.
 - Caja, Bancos y Conciliación: primera ronda documentada en la sección 6F; siguen pendientes las políticas de sesiones, depósitos en tránsito, liquidaciones, autorizaciones, formatos bancarios y recuperación offline.
 - Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
 - Revisión de licencias y dependencias de cada componente que se considere reutilizar.
@@ -1340,6 +1489,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Coordinación multi-módulo | Operaciones coherentes, trazables y protegidas contra duplicados | Definido como requisito |
 | Precisión decimal | No imponer dos decimales globales; precisión según el dato | Definido |
 | Compras | Evaluar como módulo, sin asumir su inclusión inicial | Pendiente de análisis |
+| Costos y presupuestos | Modelo integrado de costos, dimensiones analíticas y presupuestos por definir | Propuesto como diseño; alcance pendiente |
 
 ## 14. Mantenimiento del documento
 
