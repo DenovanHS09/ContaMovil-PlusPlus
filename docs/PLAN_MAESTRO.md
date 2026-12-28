@@ -217,6 +217,26 @@ El repositorio de referencia es `DenovanHS09/everything`, un fork de `HeyPuter/e
 - Referencia útil para presupuestos, facturas, pagos parciales, planes de pago, vencimientos, devoluciones, notas de crédito y cuentas por cobrar.
 - Sus mecanismos de exportación/importación entre aplicaciones no representan la integración transversal deseada para ContaMovil ++.
 
+### Compras y proveedores
+
+La revisión de `src/accounting` y `src/inventory` muestra dos conjuntos de funciones relacionados, pero no integrados entre sí:
+
+- Inventory mantiene proveedores, varios proveedores por producto, códigos y precios por proveedor, plazos de entrega, mínimos de pedido y comparación de precios.
+- Sus órdenes de compra conservan una instantánea de los datos del producto y del precio acordado. Admiten recepción por líneas, recepciones parciales, actualización del costo promedio, cierre de faltantes y cancelación con historial.
+- La recepción de una orden de Inventory actualiza las existencias y el costo del producto, pero no crea por sí misma una factura de proveedor, una cuenta por pagar ni un movimiento de caja/banco en Accounting.
+- Accounting contempla facturas de proveedores, vencimientos, pagos parciales, aplicación de pagos y créditos de proveedor. Sus órdenes de compra son documentos no contabilizables; al guardar una factura vinculada mediante `poId`, el formulario puede cerrar la orden, pero no se encontró una recepción de inventario coordinada con ella.
+- Los datos de proveedor tampoco forman un maestro compartido: Inventory mantiene su propia colección de proveedores y Accounting usa contactos del tipo proveedor.
+
+**Conclusión:** son referencias útiles para diseñar el ciclo completo, pero la separación es precisamente lo que ContaMovil ++ debe corregir. En nuestro sistema, orden, recepción, factura, obligación, pago, existencias, costo y asiento contable deberán compartir referencias y coordinar sus efectos cuando corresponda.
+
+### Fleet: compras de piezas y mantenimiento
+
+- Fleet mantiene proveedores, piezas, órdenes de compra de piezas, ubicaciones, cantidades recibidas y costos.
+- La recepción parcial añade las piezas al inventario y actualiza su costo unitario.
+- Las órdenes de trabajo pueden convertirse en registros del historial de servicio, resolver incidencias y recordatorios, y descontar las piezas utilizadas.
+- El módulo ofrece trazabilidad entre proveedor, orden, vehículo, servicio y piezas, pero es una gestión especializada de flota, no un registro general de activos fijos.
+- Las operaciones se realizan mediante varias escrituras de registros; no se debe asumir atomicidad entre orden, existencias, servicio y mantenimiento.
+
 ### Expense y POS
 
 - Expense aporta ideas para estados de revisión, clasificación y relación de gastos con cuentas y reembolsos.
@@ -256,7 +276,7 @@ No se considera aprobado un calendario ni una lista cerrada de entregas por el s
 
 La auditoría funcional debe continuar, como mínimo, con:
 
-- Compras y proveedores: órdenes, recepción parcial, costos, obligaciones, pagos y devoluciones.
+- Compras y proveedores: completar el diseño integrado de órdenes, recepción, facturas, obligaciones, pagos, devoluciones y conciliación de diferencias.
 - Activos fijos y mantenimiento: altas, depreciación, reparaciones, piezas y gastos.
 - Conciliación y control interno: arqueos, conciliación bancaria, cierres, anulaciones y recuperación.
 - Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
