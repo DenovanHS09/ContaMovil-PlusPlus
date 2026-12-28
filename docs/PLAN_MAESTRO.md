@@ -7109,3 +7109,203 @@ El saldo de una cuenta de control deberá poder conciliarse con su auxiliar. Una
 #### Fuente normativa consultada
 
 - Gaceta Oficial de la República de Cuba, No. 39 Extraordinaria, 5 de diciembre de 2016, Resolución 494/2016, Anexo No. 2, especialmente páginas 508–515 y concordantes: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
+
+
+### 15.17. Matriz funcional de activos a largo plazo, activos fijos e inversiones
+
+#### 15.17.1. Objetivo y alcance del estudio
+
+Esta matriz amplía el estudio de las cuentas de activo circulante de la sección 15.16 hacia los activos a largo plazo, las inversiones financieras permanentes, los activos fijos tangibles e intangibles, las inversiones en proceso y sus cuentas reguladoras. Se utiliza como referencia inicial el Anexo No. 2 de la Resolución 494/2016, contrastándolo con la Norma Cubana de Contabilidad No. 7 sobre Activos Fijos Tangibles, aprobada por la Resolución 1038/2017, y con las disposiciones financieras publicadas posteriormente.
+
+El contenido describe necesidades funcionales y controles candidatos para ContaMovil ++. No constituye dictamen contable, confirmación de vigencia integral de cada cuenta ni aprobación de implementación o alcance de primera versión. Antes de parametrizar reglas definitivas deberá verificarse el texto oficial vigente, sus modificaciones y las normas específicas de cada perfil de entidad.
+
+#### 15.17.2. Derechos de cobro y préstamos a largo plazo: cuentas 215–224
+
+El clasificador distingue efectos por cobrar, cuentas por cobrar y préstamos concedidos cuyo vencimiento excede un año. Cada saldo debe conservar su naturaleza documental y su relación con el tercero:
+
+- **215–217, efectos por cobrar a largo plazo:** documento mercantil de crédito, cliente, fecha de emisión, vencimiento, importe, moneda, garantías y estado de cobro. Al aproximarse el vencimiento, el sistema debe permitir reclasificar la parte correspondiente a corto plazo sin perder el documento ni duplicar el derecho.
+- **218–220, cuentas por cobrar a largo plazo:** facturas, certificaciones de avance de obra y demás documentos emitidos por ventas o servicios con vencimiento superior a un año. Se requiere auxiliar por cliente y documento, con cobros parciales, vencimientos, saldos pendientes y reclasificaciones.
+- **221–224, préstamos concedidos a largo plazo:** contrato o documento de respaldo, prestatario, principal, calendario de amortización, intereses cuando correspondan, cuotas vencidas, cobros y reclasificación de vencimientos.
+
+La clasificación temporal no debe depender de una etiqueta manual aislada: debe derivarse de las fechas y condiciones del documento, admitir ajustes autorizados y conservar el historial de reclasificaciones. Un cobro debe reducir el documento y el saldo auxiliar y producir los efectos de tesorería y contabilidad que correspondan, mediante una única operación vinculada.
+
+#### 15.17.3. Inversiones financieras permanentes: cuentas 225–234
+
+Estas cuentas representan inversiones mantenidas como fuente de ingresos futuros y no como disponibilidad para atender pasivos u operaciones corrientes. El sistema debe diferenciarlas de efectivo, inversiones temporales, préstamos por cobrar y activos utilizados directamente en la actividad.
+
+Datos funcionales candidatos:
+
+- Tipo de instrumento o inversión; entidad emisora o participada; contrato, título o certificado.
+- Fecha de adquisición, importe, moneda, participación o nominal, vencimiento si existe y finalidad.
+- Derechos económicos, ingresos devengados, cobros, ventas, liquidaciones y documentos de respaldo.
+- Valor contable, criterios de valoración aplicables y ajustes autorizados.
+- Vínculos con la entidad participada y operaciones relacionadas, sin confundir inversión financiera con control operativo de sus activos.
+
+Las reglas de reconocimiento, valoración, deterioro, presentación y revelación deben quedar asociadas al perfil normativo aplicable. No se impondrá un tratamiento universal a acciones, bonos, propiedades no operativas y fondos con fines específicos.
+
+#### 15.17.4. Activos fijos tangibles: cuentas 240–251
+
+Se consideran bienes físicos de uso duradero en las operaciones, normalmente no adquiridos para la venta. El clasificador menciona, entre otros, terrenos cuando proceda legalmente, plantaciones permanentes, animales productivos y de trabajo, edificios, construcciones, maquinaria, equipos, transporte, mobiliario, laboratorio y determinados desarrollos.
+
+El registro auxiliar debe identificar cada activo individual o componente significativo, según la política de la entidad, y conservar como mínimo:
+
+- Código patrimonial único, descripción, clase, marca/modelo, número de serie o identificación física cuando exista.
+- Entidad propietaria, unidad organizativa/UEB, establecimiento, ubicación, centro de costo y responsable o custodio.
+- Documento de adquisición, construcción, donación, asignación o transferencia; proveedor/contraparte y expediente.
+- Fecha de adquisición, fecha de recepción, fecha de disponibilidad para el uso y fecha de alta contable, que no deben confundirse.
+- Costo inicial y componentes del costo; moneda y soporte de valoración; valor residual, vida útil y método de depreciación adoptados.
+- Estado físico y operativo: en recepción, pendiente de instalación, disponible, en uso, temporalmente fuera de servicio, en reparación, transferido, en proceso de baja o dado de baja.
+- Depreciación acumulada, deterioro reconocido, importe en libros y movimientos posteriores.
+
+El costo debe recoger las erogaciones que, de acuerdo con la norma aplicable, sean necesarias para situar el activo en el lugar y condiciones para operar, como transporte, instalación y montaje. La Norma Cubana de Contabilidad No. 7 establece criterios de reconocimiento basados en beneficios económicos futuros probables y medición fiable; también define vida útil, valor residual, importe depreciable e importe recuperable.
+
+El sistema debe distinguir adquisición directa de activo listo para uso, adquisición que requiere montaje, construcción con medios propios, recepción por donación y activos provenientes de una inversión en proceso. No debe activar automáticamente como activo fijo todo desembolso relacionado con una reparación: la distinción entre mantenimiento/gasto y mejora o sustitución capitalizable requiere reglas normativas, evidencia y autorización.
+
+#### 15.17.5. Clases especiales y controles patrimoniales
+
+El nomenclador identifica también cuentas específicas que requieren tratamiento diferenciado:
+
+- **252, fondos bibliotecarios:** control de dotaciones y adquisiciones, ubicación y estado; el texto del clasificador indica que estos fondos no se deprecian. Debe evitarse aplicarles automáticamente el cálculo general.
+- **253, medios y equipos para alquilar:** inventario patrimonial por unidad, estado disponible/en alquiler, contrato, cliente, entrega, devolución, daños y baja. El clasificador contempla análisis separado de bienes alquilados y disponibles.
+- **254, monumentos y obras de arte:** identificación, procedencia, valoración documentada, ubicación, custodia, conservación y baja conforme a las disposiciones aplicables.
+- **Plantaciones permanentes y animales productivos:** requieren una ficha sectorial y reglas diferenciadas, no una ficha genérica de maquinaria.
+
+La custodia física y el registro contable deben ser auxiliares relacionados, pero no equivalentes. Los traslados entre UEB, almacenes, centros de costo o responsables deben generar documentos, autorizaciones y trazabilidad; no deben crear una nueva adquisición ni alterar el costo histórico por el mero cambio de ubicación.
+
+#### 15.17.6. Activos fijos intangibles y derechos: cuentas 255–264 y 292
+
+Los intangibles se apoyan en derechos o instrumentos jurídicos y no tienen forma física. El clasificador menciona patentes, marcas, nombres comerciales, franquicias, propiedad intelectual, derechos de superficie y ciertas mejoras en propiedades arrendadas, entre otros. También contempla intangibles en proceso y cuentas de adquisición.
+
+La ficha debe contener:
+
+- Tipo de derecho o activo, titular, documento legal, número de registro o contrato.
+- Fecha de adquisición/desarrollo, inicio y vencimiento del derecho, territorio y alcance de uso.
+- Costo de adquisición o desarrollo, pagos asociados y evidencia de titularidad.
+- Vida útil o plazo contractual, método y calendario de amortización cuando proceda.
+- Restricciones, renovaciones, licencias, cesiones, litigios, pérdida de derechos y baja.
+
+No todo software, marca, gasto de investigación o desarrollo debe capitalizarse por defecto. La elegibilidad, medición y amortización dependen de la norma contable específica, de la titularidad demostrable y de los criterios de reconocimiento. La cuenta 264 debe mantener separados los costos de intangibles en desarrollo de los derechos ya obtenidos; la transferencia a activo intangible exige evidencia de que se obtuvo la titularidad o el derecho correspondiente.
+
+#### 15.17.7. Inversiones en proceso y preparación de inversiones: cuentas 265–279
+
+Las inversiones en proceso acumulan gastos de inversiones materiales ejecutadas con medios propios o por terceros, incluyendo certificaciones de avance, equipos instalados, materiales utilizados y estimaciones de trabajos ejecutados pendientes de facturar. El clasificador exige análisis por componentes de la inversión.
+
+El expediente de cada proyecto debe contemplar:
+
+- Código único de inversión, denominación, objeto, ubicación, entidad/UEB responsable y autoridad que la aprueba.
+- Estudio, proyecto, factibilidad, presupuesto, plan anual, fuente de financiamiento y cronograma.
+- Contratos, contratistas, certificaciones de avance, facturas, recepción de materiales, equipos y actas.
+- Componentes de construcción y montaje, equipos, otros gastos y componentes sectoriales cuando correspondan.
+- Costos acumulados, compromisos, pagos, anticipos, estimaciones pendientes de facturar y desviaciones.
+- Estado: preparación, aprobado, ejecución, suspendido, terminado, liquidado o cancelado, con motivo y autorización.
+- Acta de puesta en marcha, recepción, disponibilidad para uso y transferencia final al activo correspondiente.
+
+La cuenta 279 de preparación de inversiones debe mantenerse separada de la inversión en ejecución: estudios y proyectos previos no deben mezclarse sin control con componentes ya aprobados y ejecutados. Al aprobarse el paso a ejecución, los importes se incorporan al componente correspondiente conforme a la norma aplicable.
+
+Las cuentas 280–289 registran equipos por instalar y materiales destinados al proceso inversionista. Se requiere control de recepción, almacén, identificación del proyecto, entrega para montaje/contratista, consumo, devolución y conciliación con el costo de la obra. Las cuentas 290–292 contemplan adquisiciones de activos tangibles e intangibles; sus saldos transitorios deben liquidarse hacia el activo definitivo de acuerdo con el clasificador y el período de registro.
+
+La terminación del proyecto no debe ser una simple acción de cambiar su estado. Debe exigir conciliación de costos, documentos de recepción, componentes activables, aprobación, fecha de disponibilidad para uso y generación coordinada del alta patrimonial y del asiento contable. Las obras parciales o componentes utilizables de forma independiente requerirán evaluación específica y no se activarán por una regla automática general.
+
+#### 15.17.8. Depreciación, amortización y deterioro: cuentas 375–399
+
+El clasificador separa la depreciación de activos fijos tangibles (375–388), el desgaste de medios y equipos para alquilar (389, con carácter opcional según el propio texto) y la amortización de activos fijos intangibles (390–399).
+
+El módulo debe permitir una política de depreciación/amortización por entidad y perfil, con parámetros por activo o clase:
+
+- Método de cálculo, tasa, vida útil y período de aplicación.
+- Base depreciable/amortizable y valor residual cuando proceda.
+- Fecha de inicio, pausas o situaciones especiales autorizadas y fecha final.
+- Distribución del cargo a costo, gasto, centro de costo, unidad o actividad.
+- Calendario, cálculo periódico, asiento generado, acumulado, saldo pendiente y reversos autorizados.
+- Cambios de estimación, método, tasa o vida útil con fecha de vigencia, motivo, autorización y efecto prospectivo o tratamiento que establezca la norma.
+
+La Resolución 332/2025, publicada en la Gaceta Oficial No. 95 Ordinaria de 2025, establece para los sujetos comprendidos en su procedimiento que la política de depreciación y amortización se adopta descentralizadamente por cada entidad y que debe incluir, como mínimo, método, tasas vinculadas a vida útil y características productivas o de servicio, y años a depreciar o amortizar. La aplicación concreta debe validarse por tipo de entidad y por las reglas tributarias vigentes; no se debe convertir una política contable en una regla fiscal universal.
+
+El deterioro debe ser un proceso diferenciado de la depreciación ordinaria. Se requiere registrar indicios, evaluación, importe recuperable cuando corresponda, evidencia, aprobación, pérdida reconocida y reversiones permitidas. No debe reducirse el costo histórico ni confundirse con faltantes físicos, mantenimiento o depreciación acumulada.
+
+La baja debe retirar costo y depreciación/amortización acumulada, reconocer el resultado y los importes pendientes que correspondan, documentar la causa y conservar la ficha histórica. Motivos diferenciados: venta, donación, transferencia, desmantelamiento, obsolescencia, pérdida, siniestro, deterioro irreversible u otra causa autorizada. Una baja no debe borrar el historial ni los documentos del activo.
+
+#### 15.17.9. Particularidad agropecuaria: plantas productoras y activos biológicos
+
+La NCC No. 7 incluye las plantas productoras permanentes dentro de su definición de activo fijo tangible, pero excluye de su alcance los activos biológicos relacionados con la actividad agropecuaria que no sean plantas productoras permanentes, así como los productos obtenidos de estas. Por tanto, ContaMovil ++ no debe registrar automáticamente cultivos, animales, cosechas y plantaciones bajo un único esquema de activo fijo.
+
+Se requiere estudiar y aplicar las normas cubanas específicas de agricultura y activos biológicos antes de diseñar su contabilización. Como mínimo, la arquitectura debe poder distinguir:
+- Plantas productoras permanentes utilizadas para producir durante más de un período.
+- Activos biológicos destinados a transformación o venta.
+- Productos agrícolas en el punto de cosecha.
+- Activos fijos rurales, instalaciones, maquinaria, sistemas de riego y equipos.
+- Fomentos agrícolas, forestales y ganaderos acumulados en inversiones en proceso.
+
+Este apartado es una previsión de arquitectura y estudio sectorial; no define todavía el tratamiento contable completo de activos biológicos ni aprueba un módulo agropecuario.
+
+#### 15.17.10. Integración con los demás módulos y núcleo común
+
+Los activos e inversiones deben integrarse con Compras/Recepción, Inventarios, Proveedores, Tesorería, Contabilidad General, Presupuestos/Planificación, Mantenimiento y Auditoría, en la medida en que esos módulos se incorporen y se aprueben.
+
+Ejemplos de operaciones coordinadas:
+1. Compra directa de una máquina: documento de adquisición, recepción, alta patrimonial, obligación con proveedor o pago, y asiento contable.
+2. Compra de un equipo que requiere montaje: recepción en equipos por instalar, asignación a proyecto, instalación, acta de puesta en marcha y alta definitiva.
+3. Obra ejecutada por contratista: contrato, certificaciones de avance, cuentas por pagar, acumulación por componente y liquidación final.
+4. Construcción con medios propios: materiales, mano de obra y costos atribuibles vinculados al proyecto, sin duplicar consumos ni costos.
+5. Depreciación mensual: cálculo por activo, distribución a centros de costo y asiento único, con posibilidad de revisar y revertir mediante operación autorizada.
+6. Traslado entre UEB o centros: documento de movimiento, actualización de ubicación y custodio, sin alterar el valor contable salvo que exista otro hecho económico.
+7. Venta o baja: autorización, documento de salida, cobro o deuda cuando corresponda, baja patrimonial, cancelación de depreciación acumulada y resultado contable.
+8. Deterioro o siniestro: expediente, investigación y aprobación, efecto patrimonial y contable coordinado.
+
+Cada operación tendrá identificador único, referencias a documentos de origen, estado, fecha efectiva, actor responsable y trazabilidad de sus efectos. Reintentos no deben duplicar activos, costos, pagos ni asientos. Las correcciones deben conservar el original y generar movimientos compensatorios o de ajuste.
+
+#### 15.17.11. Informes y conciliaciones
+
+Informes candidatos:
+- Registro de activos por clase, unidad, ubicación, responsable y estado.
+- Altas, bajas, transferencias y cambios de valor del período.
+- Costo histórico, depreciación/amortización acumulada, deterioro e importe en libros.
+- Depreciación/amortización mensual, anual, planificada y ejecutada.
+- Activos totalmente depreciados que continúan en uso, sin asumir que deban darse de baja automáticamente.
+- Activos sin custodio, ubicación o documento suficiente.
+- Inventario físico patrimonial y diferencias con el auxiliar contable.
+- Inversiones aprobadas, ejecutadas, pendientes, desviaciones, fuentes de financiamiento y certificaciones.
+- Equipos por instalar, materiales asignados y pendientes de entregar/consumir.
+- Cuentas por cobrar y préstamos a largo plazo, con vencimientos y reclasificaciones.
+- Conciliación entre auxiliares patrimoniales, proyectos y cuentas de mayor.
+
+El sistema debe permitir informes por empresa, UEB, establecimiento y centro de costo, así como consolidación de la entidad cuando corresponda, sin atribuir personalidad jurídica propia a una UEB por el mero hecho de disponer de auxiliares o facultades delegadas.
+
+#### 15.17.12. Escenarios mínimos de aceptación funcional
+
+1. Registrar una factura de adquisición de un activo listo para uso y generar su alta con vínculo al proveedor y al pago o deuda.
+2. Recibir un equipo que requiere montaje, mantenerlo en equipos por instalar y transferirlo al proyecto correcto.
+3. Registrar una certificación de avance de obra y conciliarla con contrato, proveedor, componente y cuenta de inversión.
+4. Incorporar materiales de almacén a una inversión sin duplicar existencias ni costo.
+5. Finalizar una inversión, conciliar su costo y dar de alta los componentes aceptados con fecha de disponibilidad para uso.
+6. Registrar una donación de activo con soporte y valoración autorizada.
+7. Transferir un activo entre UEB, ubicaciones o custodios conservando costo, depreciación e historial.
+8. Calcular depreciación con política vigente y generar una sola contabilización por período.
+9. Modificar una estimación de vida útil con autorización, fecha de vigencia e historial de cálculo.
+10. Registrar deterioro, venta, siniestro o baja, cancelar los saldos relacionados y conservar el expediente.
+11. Reclasificar a corto plazo una cuenta por cobrar o préstamo al aproximarse el vencimiento, sin duplicar el derecho.
+12. Gestionar un intangible con documento de titularidad, vigencia, amortización y baja.
+13. Conciliar registro físico, auxiliar patrimonial y mayor contable, identificando diferencias sin corregirlas silenciosamente.
+14. Gestionar una plantación productora y un activo biológico no productor mediante tratamientos diferenciados, una vez validadas las normas sectoriales.
+15. Repetir la importación o recepción de un mismo documento sin duplicar el activo, el costo, el pago ni el asiento.
+
+#### 15.17.13. Pendientes de validación normativa y funcional
+
+- Verificar vigencia, modificaciones y ámbito de aplicación de la Resolución 494/2016, la Resolución 1038/2017 y la Resolución 332/2025, así como de las NCIF y normas complementarias aplicables al cierre de 2026 y ejercicio 2027.
+- Obtener y estudiar el texto íntegro oficial de la NCC No. 7 y las normas específicas de intangibles, deterioro, instrumentos financieros, inversiones y agricultura.
+- Confirmar el tratamiento de activos fijos y políticas de depreciación para empresa estatal, UEB autorizadas, MIPYMES, cooperativas y otros perfiles; no trasladar automáticamente una regla entre segmentos.
+- Precisar reglas fiscales de depreciación y amortización, tasas autorizadas, documentación, conciliación contable-fiscal y tratamiento de cambios de estimación.
+- Validar el reconocimiento de reparaciones capitales, componentes, mejoras, sustituciones, activos recibidos sin contraprestación y activos totalmente depreciados en uso.
+- Completar el estudio de cuentas 225–234, 252–254, 279–292 y 375–399, incluidas sus subcuentas obligatorias y cuentas de orden relacionadas.
+- Investigar normas y procedimientos de inversiones materiales, aprobación de proyectos, recepción de obras, certificaciones y liquidación.
+- Estudiar el marco específico de activos biológicos, productos agrícolas y plantas productoras permanentes.
+- Validar documentos reales no confidenciales: modelos de alta, tarjeta de responsabilidad, actas de recepción, traslado, inventario físico, puesta en marcha, depreciación, inversión y baja.
+- Determinar qué funciones pertenecen a la primera versión y cuáles deben quedar como ampliaciones, sin convertir esta matriz en aprobación automática de módulos.
+
+**Estado:** matriz funcional inicial elaborada para derechos de cobro a largo plazo, inversiones financieras permanentes, activos tangibles e intangibles, inversiones en proceso, depreciación/amortización y bajas. Es material de análisis y diseño, no implementación aprobada ni dictamen contable definitivo.
+
+#### Fuente normativa consultada
+
+- Gaceta Oficial de la República de Cuba, No. 39 Extraordinaria, 5 de diciembre de 2016, Resolución 494/2016, Anexos Nos. 1 y 2, cuentas 215–399: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
+- Resolución 1038/2017, que aprueba la Norma Cubana de Contabilidad No. 7, Activos Fijos Tangibles (GOC-2018-120-O6): https://cuba.vlex.com/vid/resolucion-no-1038-2017-706215177
+- Gaceta Oficial de la República de Cuba, No. 95 Ordinaria, 20 de diciembre de 2025, Resolución 332/2025, procedimiento para el sistema de relaciones financieras: https://www.directoriocubano.com/servicios/gaceta-oficial/2025/ordinaria/95/
