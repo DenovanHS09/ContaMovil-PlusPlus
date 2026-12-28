@@ -9007,3 +9007,424 @@ La clasificación no permite omitir obligaciones normativas aplicables al segmen
 - Gaceta Oficial de la República de Cuba, No. 72 Ordinaria, 2 de septiembre de 2026, Decreto-Ley 120/2026 «Del Sistema Empresarial Estatal Cubano»: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
 - Gaceta Oficial de la República de Cuba, No. 72 Ordinaria, 2 de septiembre de 2026, Resolución 170/2026 del MFP, procedimiento financiero y tributario para el sistema empresarial estatal: https://www.cibercuba.com/s/gacetaoficial/resolucion-170-de-2026-de-ministerio-de-finanzas-y-precios
 
+### 15.23. Matriz funcional de control interno, prevención de riesgos, auditoría y cumplimiento
+
+#### 15.23.1. Objetivo y principio de diseño
+
+ContaMovil ++ debe incorporar capacidades que ayuden a las entidades a diseñar, ejecutar, documentar, supervisar y mejorar sus controles internos. El control no será un módulo aislado ni una auditoría automática posterior: debe acompañar el ciclo completo de cada operación, desde su preparación y autorización hasta su ejecución, registro, conciliación, revisión y conservación de evidencias.
+
+El sistema debe proporcionar seguridad razonable, no prometer la eliminación de errores, fraudes o incumplimientos. La dirección y el personal de la entidad conservan sus responsabilidades. El software facilita procedimientos, alertas, trazabilidad y evaluación, pero no sustituye el juicio profesional, las decisiones de los responsables ni las funciones de los órganos de control.
+
+Se diferenciarán:
+
+- **Control interno:** proceso integrado a la gestión, realizado por la dirección y el personal para contribuir al cumplimiento de objetivos, la legalidad, la fiabilidad de la información y la protección de recursos.
+- **Autocontrol:** revisión sistemática que realizan los responsables y trabajadores sobre sus propios procesos y controles.
+- **Supervisión administrativa:** comprobación por responsables jerárquicos o funcionales.
+- **Auditoría interna:** actividad independiente dentro de la organización, según la estructura y las normas aplicables, con enfoque preventivo y de evaluación.
+- **Auditoría externa y acciones de prevención y control:** actuaciones de órganos o entidades facultadas, con procedimientos y competencias propios.
+- **Cumplimiento:** observancia de obligaciones legales, normativas, contractuales y de políticas internas aplicables a la entidad.
+
+El sistema no debe presentar una alerta automática como una conclusión de auditoría, ni clasificar a una persona como responsable de fraude o delito a partir de patrones estadísticos.
+
+#### 15.23.2. Marco cubano de referencia y cautelas de vigencia
+
+La Ley 158/2022, publicada en la Gaceta Oficial No. 21 Ordinaria de 28 de febrero de 2023, es la referencia legal central para la Contraloría General, el Sistema de Control Superior de los Fondos Públicos y la Gestión Administrativa. Su ámbito de aplicación comprende, en lo atinente, empresas, UEB, sociedades mercantiles, cooperativas y otras organizaciones y entidades enumeradas en su artículo 2.
+
+Sus artículos 96 a 101 establecen el concepto de control interno, la obligación de diseñarlo, implementarlo y mantenerlo actualizado, la responsabilidad de la máxima autoridad, la participación de trabajadores y socios y la documentación de las acciones de prevención y control.
+
+El Decreto Presidencial 674/2023 desarrolla el Reglamento de la Ley 158. Sus artículos 151 y siguientes describen objetivos del sistema, deberes de la administración y participación de los trabajadores. Debe estudiarse el texto íntegro y sus modificaciones antes de transformar cada disposición en una regla de producto.
+
+La Resolución 60/2011 de la Contraloría General constituye una referencia histórica y metodológica importante: describe cinco componentes —ambiente de control, gestión y prevención de riesgos, actividades de control, información y comunicación, y supervisión y monitoreo— y un modelo de plan de prevención de riesgos. La Ley 158/2022 contiene disposiciones transitorias sobre continuidad de normas que no se opongan a ella hasta su sustitución. Por tanto, no se debe afirmar sin cotejo jurídico actualizado que cada artículo, anexo o formulario de la Resolución 60/2011 conserva plena vigencia y aplicación idéntica.
+
+La Ley 158/2022 deroga expresamente la Ley 107/2009 y, en su disposición transitoria tercera, la Resolución 340/2012, Anexo II, sobre disposiciones generales de auditoría interna y sociedades civiles de servicio. La Resolución 76/2020 había modificado el Anexo I de la Resolución 340/2012, relativo a Normas Cubanas de Auditoría, y la propia Ley 158 actualizó posteriormente el marco legal. No se debe seguir citando el Anexo II de la Resolución 340 como norma vigente después de la entrada en vigor de la Ley 158. La vigencia y adaptación actual de las Normas Cubanas de Auditoría modificadas por la Resolución 76/2020 requieren revisión jurídica específica.
+
+La Resolución 364/2023 aprueba el Manual de procedimientos de las acciones de prevención y control aplicable a quienes ejecutan esas acciones por la Contraloría General y el Sistema Nacional de Auditoría. No debe confundirse ese manual de actuación de los órganos de control con el manual de control interno propio de una empresa ni utilizarse como sustituto de los procedimientos internos de la entidad.
+
+La biblioteca normativa deberá conservar organismo, número, fecha, publicación, ámbito, vigencia, disposiciones modificativas y derogatorias, relación con otras normas y evidencia del texto consultado. Ninguna regla legal se codificará como universal si depende del tipo de entidad, sector, facultades o fecha.
+
+#### 15.23.3. Modelo de control interno y sus componentes
+
+Como modelo funcional inicial se utilizarán los cinco componentes reconocidos en la metodología cubana de control interno, contrastándolos continuamente con la Ley 158, su Reglamento y las disposiciones complementarias vigentes:
+
+1. **Ambiente de control:** estructura organizativa, ética, competencias, responsabilidades, facultades, políticas y procedimientos.
+2. **Gestión y prevención de riesgos:** identificación, evaluación, tratamiento, responsables, medidas preventivas y seguimiento.
+3. **Actividades de control:** autorizaciones, separación de funciones, verificaciones, conciliaciones, controles físicos y controles de sistemas.
+4. **Información y comunicación:** documentación fiable, registros oportunos, canales, reportes, conservación y rendición de cuentas.
+5. **Supervisión y monitoreo:** seguimiento continuo, evaluaciones puntuales, autocontrol, revisión de deficiencias y mejora.
+
+Los componentes deben relacionarse con procesos concretos y evidencias observables. El sistema podrá ayudar a documentarlos y evaluar su ejecución, pero no declarar por sí solo que el sistema de control interno de la entidad es eficaz o está legalmente validado.
+
+#### 15.23.4. Catálogo de procesos, riesgos y objetivos de control
+
+La entidad podrá mantener un inventario de procesos y subprocesos, por ejemplo:
+
+- Dirección, planificación y aprobación.
+- Contabilidad General y cierres.
+- Caja, bancos y tesorería.
+- Ventas, facturación, clientes y cobros.
+- Compras, proveedores y pagos.
+- Recepción, almacenamiento, inventarios y despacho.
+- Producción, costos y servicios.
+- Activos fijos e inversiones.
+- Nóminas, personal y obligaciones laborales.
+- Tributos, aportes y obligaciones con el Estado.
+- Contratos, financiamiento y operaciones en divisas.
+- Tecnología, datos, respaldos y seguridad.
+- Gestión documental y conservación de evidencias.
+
+Cada proceso podrá tener objetivos, riesgos, causas, consecuencias, controles existentes, responsables, frecuencia, evidencias, indicadores y medidas correctivas. El catálogo debe ser configurable por actividad y tamaño de entidad; una UEB comercial no necesita exactamente el mismo mapa de riesgos que una unidad agrícola o industrial.
+
+#### 15.23.5. Gestión y prevención de riesgos
+
+Se requiere un registro estructurado de riesgos que permita:
+
+- Identificar riesgos internos y externos por proceso, actividad, operación y objetivo.
+- Documentar causas, eventos, consecuencias y vulnerabilidades.
+- Estimar probabilidad e impacto con escalas configurables.
+- Registrar controles preventivos, detectivos y correctivos.
+- Valorar riesgo inherente y residual, explicando el método utilizado.
+- Asignar responsable del riesgo, responsable de la medida y plazo.
+- Crear medidas preventivas y objetivos de control.
+- Revisar riesgos ante cambios organizativos, tecnológicos, normativos o de actividad.
+- Registrar incidentes, pérdidas, errores y condiciones que originaron la revisión.
+- Evaluar la efectividad de las medidas sin confundir ejecución formal con reducción real del riesgo.
+
+El plan de prevención de riesgos debe permitir estructurar áreas o actividades, riesgos, posibles manifestaciones negativas, medidas, responsables, ejecutantes y fechas de cumplimiento, conforme al formato y a la metodología que resulten vigentes para el perfil de entidad. El sistema debe conservar las versiones y evidencias de revisión.
+
+#### 15.23.6. Matriz de controles y pruebas de funcionamiento
+
+Cada control deberá describirse mediante:
+
+- Identificador y nombre.
+- Objetivo de control y riesgo asociado.
+- Proceso, módulo y operación cubierta.
+- Tipo: preventivo, detectivo o correctivo.
+- Naturaleza: manual, automatizado o mixto.
+- Responsable de ejecutar y responsable de revisar.
+- Frecuencia o evento que lo activa.
+- Población o conjunto de operaciones cubiertas.
+- Regla, tolerancia o criterio de revisión.
+- Evidencia esperada.
+- Resultado, excepción y medida adoptada.
+- Fecha de vigencia y versión.
+
+Las pruebas deben evaluar diseño y funcionamiento. Un control configurado pero nunca ejecutado no debe mostrarse como realizado. Un control ejecutado sin evidencia suficiente debe identificarse como incompleto. La entidad debe poder documentar controles alternativos cuando la separación de tareas no sea viable por limitación de personal, con autorización y revisión compensatoria.
+
+#### 15.23.7. Segregación de funciones y matriz de facultades
+
+La aplicación debe permitir definir roles y permisos por empresa, UEB, establecimiento, almacén, caja, cuenta bancaria, módulo, operación, importe y estado documental.
+
+Se estudiarán conflictos de funciones, entre ellos:
+
+- Crear un proveedor y aprobar sus pagos.
+- Crear o modificar un producto y autorizar ajustes de inventario.
+- Preparar y aprobar una misma operación.
+- Registrar un cobro y efectuar la conciliación bancaria del mismo movimiento.
+- Preparar nómina y aprobar su pago.
+- Crear o modificar cuentas contables y aprobar asientos que las utilicen.
+- Preparar, revisar y aprobar cierres contables.
+- Administrar usuarios y modificar registros de auditoría.
+- Autorizar una devolución y aprobar su liquidación cuando exista conflicto de interés.
+
+Los conflictos no se resolverán con una lista rígida idéntica para toda entidad. Se configurarán según responsabilidades, tamaño, estructura y facultades legales. Cuando no sea posible separar tareas, se exigirá un control compensatorio documentado y una revisión independiente posterior.
+
+#### 15.23.8. Autorizaciones y límites de operación
+
+Se requiere un motor de autorizaciones que considere:
+
+- Tipo de operación y documento.
+- Importe, moneda y condiciones.
+- Unidad organizativa y centro de responsabilidad.
+- Usuario, cargo, rol y delegación vigente.
+- Presupuesto o disponibilidad, cuando corresponda.
+- Riesgo o excepción detectada.
+- Estado del documento y secuencia de aprobación.
+
+Las delegaciones deben tener alcance, vigencia, límites y autoridad que las concede. Una autorización no puede exceder las facultades del otorgante. Las aprobaciones deben conservar identidad, fecha, decisión, observaciones y evidencia.
+
+Las operaciones rechazadas, devueltas para corrección, aprobadas con excepción o anuladas conservarán su historial. El sistema no debe permitir que una modificación posterior cambie el contenido aprobado sin reiniciar el flujo requerido.
+
+#### 15.23.9. Controles transversales sobre operaciones económicas
+
+Toda operación económica relevante debe tener controles comunes:
+
+- Identificador único y referencia a documentos de origen.
+- Validación de integridad y campos obligatorios.
+- Comprobación de duplicidad e idempotencia.
+- Verificación de período, entidad, unidad y moneda.
+- Autorización conforme a facultades.
+- Registro oportuno y vínculo con asiento contable cuando proceda.
+- Trazabilidad de modificaciones, anulaciones y reversos.
+- Restricción de edición tras contabilización o cierre.
+- Conciliación con los módulos y auxiliares relacionados.
+- Evidencia de revisión y tratamiento de excepciones.
+
+Los controles deben respetar la integración del núcleo común: una operación que afecta varios módulos debe completar sus efectos coordinadamente o quedar en un estado recuperable y visible, sin dejar saldos contradictorios.
+
+#### 15.23.10. Controles específicos por área
+
+**Caja y tesorería**
+- Apertura y cierre de caja, fondos autorizados y responsables.
+- Arqueos y conteos sorpresivos documentados.
+- Separación entre custodia, registro, aprobación y revisión.
+- Validación de recibos, pagos, anticipos y comprobantes.
+- Conciliación de movimientos y saldos bancarios.
+- Investigación de diferencias y seguimiento de partidas pendientes.
+- Control de transferencias entre cuentas propias y prevención de duplicados.
+
+**Inventarios y almacenes**
+- Recepción contra documentos y autorizaciones.
+- Conteos físicos periódicos y selectivos.
+- Ajustes con causa, evidencia y aprobación.
+- Control de lotes, series, caducidad, ubicación y custodia cuando aplique.
+- Restricción de movimientos retroactivos no autorizados.
+- Detección de existencias negativas, duplicidades y movimientos atípicos.
+- Investigación de faltantes, sobrantes, mermas y lento movimiento.
+
+**Clientes, proveedores y documentos**
+- Validación de identidad y datos maestros.
+- Detección de terceros duplicados.
+- Control de límites, vencimientos, anticipos y saldos.
+- Confirmaciones y conciliaciones de cuentas.
+- Relación entre pedido, recepción, factura y pago.
+- Control de notas de crédito, devoluciones, litigios y castigos.
+- Evidencia de aprobación de altas y cambios sensibles.
+
+**Nóminas y personal**
+- Control de altas, bajas, incidencias, tiempo trabajado y tarifas.
+- Separación entre preparación, revisión y aprobación.
+- Comprobación de duplicidad de trabajadores y cuentas de pago.
+- Conciliación de nómina con pagos, retenciones y contabilidad.
+- Protección de datos personales y acceso limitado.
+
+**Activos e inversiones**
+- Registro de alta, ubicación, custodio y responsable.
+- Inventarios físicos y conciliación con registros contables.
+- Autorización de transferencias, bajas y deterioros.
+- Control de proyectos, contratos, certificaciones, pagos y recepción.
+- Investigación de activos no localizados o sin uso.
+
+**Contabilidad y cierres**
+- Validación de asientos, documentos, períodos y cuentas.
+- Revisión de asientos manuales y ajustes extraordinarios.
+- Conciliación de auxiliares con mayor.
+- Control de cuentas transitorias y saldos inusuales.
+- Separación entre preparación, revisión y aprobación.
+- Protección de períodos cerrados y reapertura autorizada.
+- Reproducción de informes y asientos con su versión normativa.
+
+#### 15.23.11. Auditoría y trazabilidad de la información
+
+El registro de auditoría de la aplicación deberá ser independiente de las funciones ordinarias de edición y consulta. Como mínimo conservará:
+
+- Usuario o identidad técnica que realizó la acción.
+- Fecha y hora.
+- Dispositivo o sesión, cuando sea técnicamente justificable y respetando la privacidad.
+- Operación, entidad, módulo y registro afectados.
+- Acción realizada y motivo.
+- Valores anteriores y posteriores en los campos relevantes.
+- Autorización y flujo de aprobación relacionado.
+- Documento o evidencia asociada.
+- Resultado de la acción y errores producidos.
+
+Los eventos críticos deben protegerse frente a modificación o eliminación por usuarios ordinarios. Se estudiarán mecanismos de encadenamiento criptográfico o sellado de registros, verificaciones de integridad y exportación de evidencias. No se afirmará que un registro es inalterable en términos absolutos: administradores con acceso al dispositivo, almacenamiento o claves pueden constituir riesgos que deben analizarse.
+
+La auditoría debe poder navegar desde un asiento hasta el documento, operación y aprobaciones de origen, y recorrer los efectos relacionados en otros módulos. Las consultas deben respetar permisos y registrar accesos a información especialmente sensible cuando corresponda.
+
+#### 15.23.12. Incidencias, excepciones y acciones correctivas
+
+Se necesita un registro de incidencias que permita clasificar errores, incumplimientos de procedimientos, diferencias de conciliación, fallas de control, pérdidas, interrupciones y observaciones.
+
+Cada incidencia incluirá:
+
+- Descripción objetiva y fecha de detección.
+- Proceso, operación y activos o registros relacionados.
+- Evidencia disponible.
+- Riesgo o impacto estimado, sin atribuir responsabilidad antes de investigar.
+- Responsable de análisis y plazo.
+- Causa identificada o hipótesis pendiente.
+- Medida inmediata y medida correctiva.
+- Aprobación, ejecución y verificación de efectividad.
+- Estado, fecha de cierre y reincidencias relacionadas.
+
+Los estados podrán incluir nueva, en análisis, pendiente de evidencia, medida aprobada, en ejecución, pendiente de verificación, cerrada y reabierta. El cierre requiere documentar la verificación y no debe borrar el historial de la incidencia.
+
+#### 15.23.13. Supervisión, autocontrol y seguimiento
+
+El sistema debe apoyar revisiones periódicas y evaluaciones puntuales:
+
+- Listas de comprobación por proceso.
+- Calendario de arqueos, conteos y conciliaciones.
+- Revisión de operaciones excepcionales.
+- Seguimiento de controles no ejecutados o vencidos.
+- Autoevaluación de riesgos y controles.
+- Evaluación de medidas correctivas.
+- Seguimiento de observaciones de auditorías anteriores.
+- Informes para responsables de área y dirección.
+
+Los cuestionarios y listas de verificación deben ser configurables y versionados. Una respuesta afirmativa no demuestra por sí sola que el control sea eficaz; debe poder adjuntarse evidencia y una valoración razonada.
+
+#### 15.23.14. Expedientes y evidencias documentales
+
+La Ley 158/2022 contempla el expediente «De las Acciones de Prevención y Control». El sistema debe estudiar cómo apoyar su organización y conservación, sin afirmar que una carpeta electrónica generada por la aplicación sustituye automáticamente el expediente oficial o cumple todos los requisitos de autenticidad, firma, soporte y conservación.
+
+Se podrá organizar evidencia por:
+
+- Riesgo, control y objetivo.
+- Incidencia y medida correctiva.
+- Acción de autocontrol o supervisión.
+- Auditoría o acción de prevención y control.
+- Acta, informe, requerimiento y respuesta.
+- Documento contable, operación y aprobación.
+- Responsable, fecha, unidad y período.
+
+Los archivos deben conservar metadatos, versión, autor, fecha de incorporación, integridad y relación con el expediente. Se definirán políticas de respaldo, retención, exportación y eliminación conforme a la normativa aplicable. La eliminación de evidencias sujetas a conservación debe bloquearse o someterse a autorización formal.
+
+#### 15.23.15. Seguridad informática, continuidad y protección de datos
+
+El control interno también debe abarcar la aplicación y el dispositivo:
+
+- Autenticación y gestión segura de credenciales.
+- Permisos de mínimo privilegio.
+- Protección de la base de datos y claves.
+- Cifrado de respaldos y control de exportaciones.
+- Registro de sesiones y eventos críticos.
+- Bloqueo por inactividad y protección frente a acceso no autorizado.
+- Validación de integridad de datos y restauraciones.
+- Copias de seguridad verificables y pruebas de recuperación.
+- Procedimiento ante pérdida, daño o sustitución del dispositivo.
+- Actualización segura de la aplicación y verificación de paquetes.
+- Gestión de vulnerabilidades y dependencias.
+- Protección de información personal, laboral, bancaria y comercial.
+
+El modo local/offline no elimina los riesgos: el acceso físico al dispositivo, la extracción de respaldos, la pérdida de claves, los fallos de almacenamiento y la manipulación del sistema operativo deben contemplarse. Se debe evitar la telemetría innecesaria y no transmitir información empresarial a servicios externos sin autorización expresa y una justificación clara.
+
+#### 15.23.16. Gestión de cumplimiento normativo
+
+El sistema debe permitir un catálogo de obligaciones aplicables a cada perfil:
+
+- Norma y artículo o apartado.
+- Organismo emisor y jurisdicción.
+- Entidad, actividad y proceso alcanzados.
+- Fecha de entrada en vigor y período de aplicación.
+- Obligación, frecuencia y responsable.
+- Evidencia requerida y estado de cumplimiento.
+- Norma modificativa, derogatoria o sustituta.
+- Evaluación de impacto sobre procedimientos y datos.
+
+Las obligaciones se clasificarán como legales, regulatorias, contractuales o internas. Las reglas de cumplimiento deben ser versionadas y revisadas por personal competente. El software puede advertir sobre plazos, documentos faltantes y cambios normativos registrados, pero no emitir una certificación jurídica automática.
+
+#### 15.23.17. Integración con módulos y núcleo común
+
+- Contabilidad: integridad de asientos, períodos, autorizaciones, conciliaciones y cierres.
+- Tesorería: arqueos, pagos, cobros, conciliaciones y custodia.
+- Inventarios: recepción, despacho, conteos y ajustes.
+- Ventas y clientes: precios, descuentos, crédito, facturación y cobros.
+- Proveedores y obligaciones: altas, contratos, recepción, facturas y pagos.
+- Nóminas: incidencias, cálculos, autorizaciones y liquidación.
+- Activos e inversiones: altas, custodia, bajas y ejecución.
+- Costos y producción: consumos, rendimientos, mermas y desviaciones.
+- Presupuesto: autorizaciones, modificaciones y ejecución.
+- Administración de usuarios: roles, delegaciones, sesiones y privilegios.
+- Informes: alertas, excepciones, conciliaciones y seguimiento.
+
+El núcleo común debe proporcionar identidad única de operación, referencias de origen, estados, autorizaciones, auditoría e idempotencia. Ningún módulo podrá crear su propio historial paralelo que contradiga la operación original.
+
+#### 15.23.18. Roles y responsabilidades
+
+El sistema podrá configurar perfiles como preparador, ejecutor, custodio, revisor, aprobador, supervisor, auditor interno, administrador técnico y consultor de solo lectura. Estos perfiles son roles de aplicación, no equivalencias automáticas con cargos legales.
+
+La asignación de roles debe vincularse a las facultades reales y a la estructura organizativa. Los auditores deben disponer de acceso de consulta y obtención de evidencia conforme a su competencia, sin alterar los registros que examinan. La administración técnica no debe otorgar automáticamente facultad para aprobar operaciones económicas.
+
+La máxima autoridad conserva la responsabilidad que establece la Ley 158 y su Reglamento. La aplicación no puede asumirla ni transferirla a un administrador informático.
+
+#### 15.23.19. Escenarios mínimos de aceptación funcional
+
+1. Configurar un proceso y asociarle objetivos, riesgos y controles.
+2. Crear un riesgo con causa, impacto, probabilidad, responsable y medida.
+3. Elaborar un plan de prevención por área y consolidarlo para la entidad.
+4. Versionar el plan de prevención y conservar las revisiones anteriores.
+5. Definir un control preventivo sobre pagos y comprobar que se ejecuta antes de autorizar la operación.
+6. Configurar un control detectivo de pagos duplicados y generar una excepción verificable.
+7. Impedir que un usuario sin facultades apruebe una operación.
+8. Detectar un conflicto entre creación de proveedor y aprobación de pago, según la matriz de funciones configurada.
+9. Permitir un control compensatorio documentado cuando la entidad no pueda separar tareas.
+10. Modificar una operación aprobada y exigir una nueva aprobación cuando cambien sus datos relevantes.
+11. Registrar arqueo de caja y documentar diferencias.
+12. Ejecutar conciliación bancaria y dar seguimiento a partidas pendientes.
+13. Realizar conteo físico de inventario y aprobar un ajuste con evidencia.
+14. Detectar movimientos de inventario atípicos sin declarar automáticamente que existe fraude.
+15. Conciliar auxiliar de clientes y proveedores con el mayor contable.
+16. Revisar cambios de cuentas bancarias o datos maestros sensibles.
+17. Verificar que la nómina preparada no pueda ser aprobada por el mismo usuario cuando exista segregación obligatoria.
+18. Consultar la trazabilidad de un asiento hasta el documento, operación y aprobaciones de origen.
+19. Comprobar que un usuario ordinario no puede alterar ni borrar eventos críticos de auditoría.
+20. Registrar una incidencia, asignar medida correctiva y verificar su efectividad antes del cierre.
+21. Adjuntar evidencia a una acción de autocontrol y conservar autor, fecha y versión.
+22. Crear una lista de comprobación periódica para caja, inventarios y cierres.
+23. Registrar una obligación normativa con vigencia y responsable.
+24. Actualizar una regla normativa sin cambiar retrospectivamente la evaluación histórica ya emitida.
+25. Crear un expediente documental de acciones de prevención y control y exportar su índice y evidencias.
+26. Restaurar un respaldo y comprobar la integridad de la base y de los registros de auditoría.
+27. Intentar acceder a información bancaria o laboral sin permiso y verificar que el acceso sea denegado.
+28. Revisar una alerta de riesgo, documentar la explicación y conservar su historial.
+29. Ejecutar controles con varios módulos afectados por una misma operación sin duplicar eventos ni generar inconsistencias.
+30. Operar con una estructura empresa–UEB y aplicar facultades diferenciadas sin atribuir personalidad jurídica independiente a la UEB.
+31. Exportar un informe de control con filtros, período, responsable, evidencias y versión de reglas.
+32. Ejecutar consultas y controles en Android ARM32 sin bloquear la interfaz ni comprometer el funcionamiento offline.
+
+#### 15.23.20. Clasificación preliminar por etapas
+
+**Capacidades fundamentales de la primera versión:**
+
+- Usuarios, roles, permisos y facultades.
+- Flujos de autorización configurables.
+- Historial de operaciones y cambios relevantes.
+- Controles básicos de duplicidad, integridad y períodos.
+- Conciliaciones y revisiones de caja, bancos e inventarios.
+- Registro básico de riesgos, incidencias y medidas correctivas.
+- Evidencias y trazabilidad desde operación hasta asiento.
+- Protección de respaldos, datos y registros críticos.
+
+**Ampliaciones posteriores:**
+
+- Matriz avanzada de riesgos y controles por proceso.
+- Plan de prevención de riesgos con modelos adaptados al perfil.
+- Autoevaluaciones y seguimiento de controles.
+- Expedientes amplios de acciones de prevención y control.
+- Analítica de excepciones y patrones inusuales con revisión humana.
+- Gestión de cumplimiento normativo versionada.
+- Informes avanzados para auditoría interna y acciones de control.
+- Integración con herramientas de gestión documental y firma, si se justifica y se aprueba.
+
+La priorización no puede eliminar controles legalmente exigibles para el segmento atendido. Los controles fundamentales de integridad, autorización, trazabilidad, respaldo y protección de datos deben existir desde las primeras operaciones reales.
+
+#### 15.23.21. Pendientes de validación normativa y funcional
+
+- Obtener y estudiar íntegramente el Decreto Presidencial 674/2023, especialmente los artículos 151 a 158 y las disposiciones sobre expediente de acciones de prevención y control.
+- Verificar las modificaciones posteriores del Reglamento de la Ley 158 y las disposiciones emitidas por la Contraloría General hasta el corte de diseño.
+- Confirmar qué partes de la Resolución 60/2011 y sus anexos se mantienen aplicables tras la Ley 158, su Reglamento y las disposiciones posteriores; no asumir vigencia íntegra solo por su uso histórico.
+- Confirmar las Normas Cubanas de Auditoría vigentes y su relación con la Resolución 76/2020, la Ley 158 y las normas que la desarrollan.
+- No utilizar el Anexo II de la Resolución 340/2012 como marco vigente: la Ley 158 lo deroga expresamente en su disposición transitoria tercera.
+- Diferenciar la Resolución 364/2023, que regula el manual de procedimientos de las acciones de prevención y control del Sistema Nacional de Auditoría, de los procedimientos de control interno de cada entidad.
+- Determinar los requerimientos de conservación, autenticidad, firma, digitalización y valor probatorio de expedientes y documentos electrónicos.
+- Precisar las obligaciones de protección de datos personales, información laboral, bancaria y comercial, así como las reglas de acceso y conservación.
+- Validar modelos y escalas de riesgos, controles, autoevaluación y planes de prevención por tipo de entidad y sector.
+- Estudiar las reglas de arqueos, conteos físicos, conciliaciones, custodia, rotación de responsables y controles sorpresivos por actividad.
+- Determinar las obligaciones de auditoría interna según estructura, tamaño, forma jurídica y normativa aplicable; no imponer un departamento de auditoría a toda entidad.
+- Validar las matrices de incompatibilidad de funciones y controles compensatorios con contadores, auditores y responsables de control interno.
+- Obtener ejemplos no confidenciales de planes de prevención, matrices de riesgos, actas de autocontrol, informes de auditoría y expedientes de acciones de prevención y control.
+- Evaluar los riesgos de un sistema local/offline en dispositivos Android, especialmente extracción de respaldos, pérdida de claves, alteración del reloj y manipulación del dispositivo.
+- Realizar pruebas de integridad, restauración, rendimiento y resistencia a fallos en Android ARM32.
+- Determinar qué informes pueden denominarse auxiliares internos y cuáles requieren formato, firma, aprobación o presentación oficial.
+
+**Estado:** matriz funcional inicial elaborada para control interno integrado, prevención de riesgos, autorizaciones, segregación de funciones, auditoría y trazabilidad, incidencias, supervisión, evidencias, seguridad y cumplimiento. Se utiliza la Ley 158/2022 y el Decreto Presidencial 674/2023 como marco central, y se tratan con cautela las normas anteriores cuya vigencia o compatibilidad debe verificarse. Es material de estudio y diseño; no constituye dictamen jurídico, auditoría, certificación del sistema de control interno ni garantía de cumplimiento normativo.
+
+##### Fuentes normativas consultadas
+
+- Gaceta Oficial de la República de Cuba, No. 21 Ordinaria, 28 de febrero de 2023, Ley 158/2022 «De la Contraloría General de la República de Cuba y del Sistema de Control Superior de los Fondos Públicos y de la Gestión Administrativa»: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2023-181-o21/
+- Gaceta Oficial de la República de Cuba, No. 90 Ordinaria, 27 de septiembre de 2023, Decreto Presidencial 674/2023, Reglamento de la Ley 158: https://api-gaceta.eltoque.com/files/goc-2023-o90.pdf
+- Gaceta Oficial de la República de Cuba, No. 13 Extraordinaria, 3 de marzo de 2011, Resolución 60/2011 de la Contraloría General, Normas del Sistema de Control Interno: https://www.cibercuba.com/s/gacetaoficial/resolucion-60-de-2011-de-contraloria-general-de-la-republica
+- Gaceta Oficial de la República de Cuba, No. 18 Extraordinaria, 9 de abril de 2020, Resolución 76/2020 de la Contraloría General, modificación de las Normas Cubanas de Auditoría: https://www.cibercuba.com/s/gacetaoficial/resolucion-76-de-2020-de-contraloria-general-de-la-republica
+- Gaceta Oficial de la República de Cuba, No. 119 Ordinaria, 1 de diciembre de 2023, Resolución 364/2023 de la Contraloría General, Manual de procedimientos de las acciones de prevención y control: https://www.cibercuba.com/s/gacetaoficial/resolucion-364-de-2023-de-contraloria-general-de-la-republica
+
