@@ -6312,7 +6312,7 @@ La auditoría funcional amplia de Everything y el diseño conceptual de áreas s
 | Compras | Evaluar como módulo, sin asumir su inclusión inicial | Pendiente de análisis |
 | Costos y presupuestos | Modelo integrado de costos, dimensiones analíticas y presupuestos por definir | Propuesto como diseño; alcance pendiente |
 | Personal y Nóminas | Gestión de personal, asistencia, tiempo, nómina y costos laborales coordinados | Propuesto como diseño; alcance pendiente |
-| Impuestos y obligaciones fiscales | Modelo tributario común para operaciones, créditos, retenciones, declaraciones y pagos | Propuesto como diseño; jurisdicción y alcance pendientes |
+| Impuestos y obligaciones fiscales | Modelo tributario común para operaciones, créditos, retenciones, declaraciones y pagos | Propuesto como diseño; Cuba es la jurisdicción inicial definida, pero reglas, segmentos, sujetos, vigencias y alcance funcional pendientes de validación |
 | Comercio exterior | Importaciones/exportaciones, monedas, tipos de cambio y costos puestos en almacén | Propuesta de estudio; necesidad y alcance pendientes |
 | Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
 | Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
@@ -6366,7 +6366,7 @@ El objetivo sería entregar una solución Android local que permita administrar 
 | Gastos | Registro y clasificación de gastos, vínculo con medio de pago y cuenta contable | Flujos complejos de reembolso y aprobación para etapas posteriores |
 | Auditoría operativa | Historial de operaciones, referencias de origen, anulaciones, correcciones e identificación de duplicados | Registro central desde el inicio; controles avanzados de gobierno para etapas posteriores |
 | Informes esenciales | Diario, mayor, balance de comprobación, saldos por cobrar/pagar, ventas, compras básicas y existencias | Informes reproducibles desde los registros oficiales; no mantener totales paralelos |
-| Seguridad y continuidad | Cifrado, bloqueo de acceso, respaldo/restauración verificados y migraciones de esquema | Usuarios múltiples, permisos granulares y aprobaciones avanzadas según diseño y validación |
+| Seguridad y continuidad | Cifrado, control de acceso, credenciales individuales, trazas, alertas, respaldo/restauración verificados y migraciones | Diseñar desde el inicio capacidad multiusuario y trabajo en red local sin Internet, con permisos por módulo y roles; son requisitos del Anexo 1 de la Resolución 166/2017 para el sistema contable-financiero sujeto a certificación. El alcance y la topología concretos deben validarse antes de fijar la arquitectura de despliegue |
 | Experiencia Android | Material You, navegación global, búsqueda, formularios, listados, filtros y estados claros | Interfaz compacta y optimizada para dispositivos modestos; sin diseñar todavía una plataforma Windows paralela |
 
 **Condición de integridad:** una venta de artículos no se considerará terminada si actualiza la factura pero deja sin resolver los efectos de inventario, cobro/cuenta por cobrar y contabilidad que correspondan. La misma regla se aplicará a compras, recepciones, pagos, gastos, devoluciones y correcciones.
@@ -6430,7 +6430,7 @@ La secuencia de implementación debe respetar, como mínimo, estas relaciones:
 
 Antes de congelar el alcance inicial deben resolverse explícitamente:
 
-- **Jurisdicción inicial definida:** Cuba. La primera versión se orientará a la actividad económica y empresarial cubana; las normas contables, fiscales, documentales y operativas concretas deberán investigarse y validarse antes de implementarse.
+- **Jurisdicción inicial definida:** Cuba. La primera versión se orientará a la actividad económica y empresarial cubana; las normas contables, fiscales, documentales y operativas concretas deberán investigarse y validarse antes de implementarse. El primer perfil de referencia es empresa estatal con UEB, sin excluir otros tipos de entidad de la visión general.
 - **Expansión futura:** otros países y jurisdicciones podrán incorporarse posteriormente, sin asumir que sus reglas son equivalentes a las cubanas.
 - Si la primera versión atenderá una sola entidad legal o varias.
 - Si se necesita operar con sucursales desde la primera entrega o basta con preparar el modelo para incorporarlas después.
@@ -6440,7 +6440,7 @@ Antes de congelar el alcance inicial deben resolverse explícitamente:
 - Tratamiento de operaciones en efectivo, banco, crédito, anticipos y saldos no aplicados.
 - Alcance mínimo de devoluciones, anulaciones, ajustes y cierres.
 - Qué datos y saldos históricos deben poder migrarse.
-- Modelo de usuarios: uso individual inicial o varios usuarios/dispositivos.
+- Necesidad real de impresión, PDF, escáner, lector de códigos y periféricos en la primera entrega.
 - Necesidad real de impresión, PDF, escáner, lector de códigos y periféricos en la primera entrega.
 - Criterios medibles de rendimiento y aceptación en el dispositivo de referencia.
 
@@ -6451,7 +6451,7 @@ No se debe resolver ninguno de estos puntos mediante supuestos ocultos. Si una d
 La matriz solo podrá convertirse en alcance aprobado cuando:
 
 1. Se confirme el público y tipo de entidad al que se dirige la primera versión, tomando Cuba como jurisdicción inicial ya definida.
-2. Se validen los documentos, perfiles de entidad y políticas contables, fiscales y operativas esenciales aplicables en Cuba; la jurisdicción inicial ya está definida.
+2. Se validen los documentos, perfiles de entidad y políticas contables, fiscales y operativas esenciales aplicables en Cuba.
 3. Se revisen los flujos completos de venta, compra/recepción, cobro, pago, gasto, devolución y cierre.
 4. Se compruebe que cada flujo tiene propietario de datos, efectos, referencias y reglas de reversión.
 5. Se establezcan las capacidades obligatorias de seguridad, respaldo y recuperación.
@@ -10463,7 +10463,7 @@ Estas etapas son una propuesta de planificación, no una aprobación automática
 
 #### 15.26.27. Pendientes de validación normativa y funcional
 
-- Verificar en fuentes oficiales el texto consolidado, vigencia y alcance de las normas contables sobre moneda extranjera, especialmente NEC 17, Resolución 113/2023 y modificación 1 aprobada por Resolución 373/2025.
+- La Resolución 373/2025 MFP (GOC-2026-102-O6) aprobó la Modificación 1 de la NEC 17, derogó la Resolución 113/2023 y se aplica a operaciones desde el 18/12/2025. Verificar el alcance por segmentos cambiarios y sujetos autorizados, las tasas aplicables y su relación con las cuentas bancarias y la moneda de registro; no tratarla como una regla universal para toda operación en divisas.
 - Precisar qué segmentos cambiarios y sujetos quedan comprendidos en cada regla, sin generalizarla a todas las entidades cubanas.
 - Revisar las disposiciones posteriores sobre gestión, control y asignación de divisas y su relación con las operaciones interempresariales, mayoristas y minoristas.
 - Contrastar las reglas de moneda, ejercicio y presentación con las NCIF vigentes y con los perfiles de empresa estatal, sociedades, MIPYMES, cooperativas y entidades presupuestadas.
@@ -10619,6 +10619,8 @@ No se reutilizarán componentes de ContaMovil, Everything u otros repositorios s
 Se adoptará una política explícita de versiones mayores, menores y correctivas, con criterios documentados para cambios incompatibles, funciones nuevas y correcciones.
 
 La versión de la aplicación no será la única referencia: se versionarán por separado el esquema de base de datos, los formatos de intercambio, catálogos normativos y contratos de integración.
+
+Cuando el sistema se someta a certificación contable-financiera en Cuba, la política de versiones también deberá respetar la Resolución 166/2017 MINCOM y su Anexo No. 4. La inclusión de módulos o cambios funcionales/visuales de impacto pueden constituir versión mayor a efectos de certificación aunque el equipo utilice otra convención de versionado. La clasificación regulatoria se documentará por separado de la versión técnica y se confirmará con la autoridad competente.
 
 Cada publicación identificará versión legible, código interno creciente, commit fuente, fecha, notas, compatibilidad, cambios de datos y artefactos.
 
@@ -11729,9 +11731,15 @@ También debe determinarse, según el modelo de operación real, quién actúa c
 
 Se localizó también la Resolución 23/2022 MININT (GOC-2022-1034-EX70), sobre servicios de firma digital basados en técnicas criptográficas, certificados de llave pública y sello electrónico. La imagen de una firma manuscrita, un nombre impreso o una rúbrica dibujada en un PDF no deben anunciarse como firma digital con validez jurídica. La incorporación de firma digital reconocida requiere estudiar los certificados, prestadores autorizados, formatos, verificación y ámbito subjetivo de la norma. La Ley 169/2024 contiene reglas para documentos administrativos electrónicos; su ámbito administrativo no debe extenderse automáticamente a todos los documentos comerciales privados.
 
-**Resolución 166/2017 MINCOM (Gaceta Oficial No. 40 Extraordinaria de 21/09/2017):** se localizó y revisó su texto íntegro. Sus apartados segundo y cuarto se refieren a sistemas contable-financieros TIC utilizados por personas jurídicas y exigen el cumplimiento de los requisitos y la obtención del certificado correspondiente. La Resolución 351/2021 confirma expresamente la certificación para los sistemas que usan las MIPYMES. Por ello, no debe presentarse la certificación como una obligación exclusiva de MIPYMES; debe analizarse el alcance de la Resolución 166/2017 para cada modalidad de uso y tipo de entidad.
+**Resolución 166/2017 MINCOM (GOC-2017-541-EX40, Gaceta Oficial No. 40 Extraordinaria de 21/09/2017):** el texto íntegro confirma que las personas que desarrollen o comercialicen sistemas contable-financieros TIC utilizados por personas jurídicas deben cumplir el procedimiento (apartado segundo), y que los sistemas utilizados por personas jurídicas deben contar con certificado (apartado cuarto). Por tanto, la certificación no debe presentarse como una obligación exclusiva de MIPYMES: la Resolución 351/2021 la reitera expresamente para ese segmento, mientras que la Resolución 166/2017 establece el marco general para los sistemas usados por personas jurídicas. El alcance concreto para cada modalidad de distribución, uso y entidad deberá confirmarse jurídicamente antes de la puesta en explotación.
 
-La Resolución 166/2017 establece una vigencia de dos años para el certificado, renovación y tratamiento distinto de cambios mayores, menores y de corrección. Su Anexo No. 4 define un esquema de versionado de cuatro niveles y versiones no estables. Esto deberá cotejarse con el esquema de versiones del producto antes de fijar una política de publicación; no se debe asumir que SemVer por sí solo resuelve la clasificación regulatoria. El cambio de módulos o modificaciones funcionales importantes puede ser considerado cambio de versión mayor según los criterios del anexo.
+El Anexo No. 1 de la Resolución 166/2017 establece, entre otros requisitos: trazas; control de acceso y cifrado; alertas ante intentos de violación o alteración; trabajo en red y multiusuario; credenciales individuales; usabilidad; posibilidad de actualización con documentación y código fuente; interoperabilidad entre módulos con accesos personalizados; protección frente a exportaciones modificables fuera de las funciones del sistema; y administrador de roles y permisos. La calidad se evalúa con referencia a las normas cubanas SQuaRE y comprende adecuación funcional, desempeño, fiabilidad, portabilidad, seguridad y usabilidad.
+
+**Implicación arquitectónica crítica:** el requisito de red y multiusuario puede entrar en tensión con una implementación limitada a una única instalación aislada en un solo teléfono. El funcionamiento offline no equivale necesariamente a funcionamiento monousuario: una modalidad de red local sin Internet podría conservar la operación local, pero su diseño, topología, autoridad de datos y aceptación regulatoria deben estudiarse antes de cerrar la arquitectura. No se debe añadir una nube obligatoria ni dar por resuelta esta condición con múltiples perfiles en el mismo dispositivo.
+
+La Resolución 166/2017 fija una vigencia de dos años para la autorización y el certificado, prevé renovación, exige informar actualizaciones y establece que los cambios de versión mayor requieren un nuevo certificado; las versiones menores, de corrección y opcionales se consideran para la renovación. Su Anexo No. 4 define cuatro niveles de numeración y criterios de cambio: agregar módulos clave, cambios funcionales/visuales notables o cambiar el gestor de base de datos pueden constituir versión mayor. El sistema debe mantener una clasificación regulatoria de cambios además de su versionado técnico.
+
+La ruta de certificación requiere dictámenes favorables de seguridad, calidad y adaptación a las Normas Contables Cubanas, y la entrega del paquete ejecutable, manual de explotación con relaciones de la base de datos y manual de usuario. El procedimiento público de CubaTrámite detalla etapas y requisitos, pero se conserva como fuente auxiliar: cualquier diferencia entre plazos o vigencias descritos en el trámite y el texto de la resolución debe aclararse con la autoridad competente.
 
 **Pendiente de cierre normativo:** confirmar la vigencia consolidada de la Resolución 166/2017 y si existen modificaciones, procedimientos posteriores o cambios institucionales en el organismo que tramita el certificado; obtener criterio jurídico sobre el ámbito de la Resolución 58/2022 respecto a una aplicación estrictamente local y sus posibles modalidades futuras; confirmar las disposiciones complementarias y tablas de retención aplicables a los documentos contables y empresariales; precisar el alcance de la Resolución 23/2022 para cada tipo de documento y entidad; verificar las normas contables complementarias afectadas por el nuevo marco empresarial. Los textos localizados sirven para orientar el diseño, pero no sustituyen un dictamen jurídico ni la confirmación de vigencia consolidada.
 
@@ -11762,6 +11770,105 @@ El diseño no se considerará listo para especificación técnica de un módulo 
 
 ### 16.9. Conclusión de esta primera pasada
 
-La estructura documental y el mapa conceptual de dominios permiten continuar con una consolidación más detallada, pero todavía no justifican declarar cerrado el estudio funcional. Los bloqueos principales son la validación contable y normativa, la definición del público inicial, la especificación de contratos entre dominios y la aprobación expresa del alcance de primera versión.
+La estructura documental y el mapa conceptual de dominios permiten continuar con una consolidación más detallada, pero todavía no justifican declarar cerrado el estudio funcional. Los bloqueos principales son la validación contable y normativa, la definición del público inicial, la especificación de contratos entre dominios, la modalidad multiusuario/en red necesaria para la ruta de certificación y la aprobación expresa del alcance de primera versión.
 
 La siguiente ronda deberá profundizar en las operaciones de extremo a extremo y cotejar las reglas cubanas contra fuentes oficiales, sin crear nuevas matrices salvo que se identifique un vacío real que no pueda resolverse en las secciones existentes.
+
+
+## 17. Segunda auditoría normativa y consecuencias para la arquitectura
+
+### 17.1. Certificación contable-financiera: condición que afecta al diseño desde el inicio
+
+La revisión del texto íntegro de la Resolución 166/2017 MINCOM (GOC-2017-541-EX40) permite precisar los siguientes puntos:
+
+1. El apartado segundo se refiere a las personas que desarrollen o comercialicen sistemas contable-financieros TIC utilizados por personas jurídicas.
+2. El apartado cuarto establece que los sistemas contable-financieros TIC utilizados por personas jurídicas deben contar con certificado de la autoridad competente.
+3. El Anexo No. 1 exige trabajo en red y multiusuario, credenciales individuales, control de acceso, cifrado, trazas, alertas, administración de roles, accesos personalizados por módulo e interoperabilidad.
+4. El sistema debe impedir la exportación de datos susceptibles de modificación fuera de las funcionalidades previstas.
+5. La evaluación de calidad considera usabilidad, adecuación funcional, eficiencia de desempeño, fiabilidad, portabilidad y seguridad, con referencia a las normas cubanas SQuaRE.
+6. El procedimiento requiere dictámenes favorables de seguridad, calidad y adaptación a las Normas Contables Cubanas, además de paquete ejecutable y manuales.
+7. El certificado tiene vigencia de dos años. La inclusión de módulos u otros cambios de impacto pueden considerarse versión mayor y exigir un nuevo certificado conforme al Anexo No. 4.
+
+La Resolución 351/2021 MFP reafirma expresamente la certificación para sistemas utilizados por MIPYMES. No debe extrapolarse esa disposición aislada ni limitarse a ella la lectura del procedimiento general de la Resolución 166/2017.
+
+**Decisión de arquitectura pendiente y prioritaria:** confirmar con la autoridad competente y asesoría jurídica el alcance de la certificación para el modelo de distribución previsto y definir cómo se ofrecerá trabajo multiusuario en red sin Internet. Una aplicación estrictamente monodispositivo no demuestra por sí sola el cumplimiento del requisito de trabajo en red y multiusuario. Se recomienda conservar un modo local individual para operación desconectada y diseñar la capacidad de red local como una modalidad explícita, con autoridad de datos y transacciones seguras, siempre que la validación técnica y normativa confirme que satisface el requisito. No se autoriza por ello nube pública, sincronización remota ni servidor externo.
+
+### 17.2. Empresa estatal y UEB: personalidad jurídica frente a contabilidad descentralizada
+
+El Decreto-Ley 120/2026 establece que la empresa posee personalidad jurídica y que las UEB son unidades organizativas internas sin personalidad jurídica propia, con funciones y facultades delegadas por la empresa y límites definidos por esta.
+
+Este criterio debe combinarse con las normas contables de consolidación:
+
+- La Resolución 120/2021 MFP aprueba la Norma Cubana de Contabilidad No. 11 sobre consolidación de estados financieros.
+- La Resolución 121/2021 MFP aprueba la NEC No. 16 y sus proformas de estados financieros consolidados para empresas estatales, sociedades mercantiles de capital 100 % cubano y organizaciones superiores de dirección empresarial con contabilidad descentralizada a UEB autorizadas a emitir estados financieros.
+- Por tanto, la aplicación debe distinguir personalidad jurídica, unidad organizativa, centro de responsabilidad, contabilidad descentralizada y autorización para emitir estados financieros. No debe convertir automáticamente cada UEB en una entidad legal independiente ni asumir que toda UEB está autorizada a emitir estados financieros propios.
+- El diseño debe permitir subregistros por UEB, delegación de facultades, cierres y reportes por unidad, y consolidación a nivel de empresa cuando el perfil y la autorización normativa lo requieran. La configuración concreta debe ser validada para cada entidad.
+
+### 17.3. Nomenclador y estados financieros
+
+La Resolución 494/2016 MFP establece el clasificador de cuentas para la actividad empresarial, unidades presupuestadas con tratamiento especial y sector cooperativo agropecuario y no agropecuario, con anexos para el nomenclador y el uso/contenido de cuentas. Se localizaron modificaciones posteriores, entre ellas las Resoluciones 371/2019 y 407/2019. El nomenclador no debe codificarse como un catálogo universal e inmutable: la entidad debe poder adoptar el plan aplicable, mantener subcuentas y análisis permitidos y conservar la versión normativa y configuración usada en cada período.
+
+La Resolución 351/2021 aplica a MIPYMES y no debe confundirse con el perfil empresarial estatal. Los estados financieros, nomencladores, políticas y obligaciones de cada perfil deben cargarse desde su marco normativo propio y con fecha de vigencia.
+
+### 17.4. Procedimiento financiero y tributario estatal desde 2027
+
+La Resolución 170/2026 MFP (GOC-2026-480-O72), publicada en la Gaceta Oficial No. 72 Ordinaria, entra en vigor el 1 de enero de 2027 y establece el procedimiento financiero y tributario para empresas estatales, filiales, sociedades mercantiles, MIPYMES estatales y grupos empresariales. Deroga la Resolución 332/2025 indicada en sus disposiciones finales y mantiene un tratamiento transitorio específico para el cierre fiscal de 2026.
+
+Entre los procesos que el sistema deberá poder modelar, cuando correspondan al tipo de entidad y a las disposiciones aplicables, se encuentran:
+- Provisión obligatoria para subsidios de seguridad social a corto plazo.
+- Provisión para cuentas incobrables y su método de cálculo basado en información de tres ejercicios económicos, con requisitos de expediente y aprobación para cancelaciones.
+- Reserva obligatoria para pérdidas y contingencias.
+- Aporte por el rendimiento de la inversión estatal, pagos a cuenta trimestrales y liquidación anual.
+- Declaración de dividendos de sociedades mercantiles y pagos correspondientes.
+- Declaración jurada de ingresos no tributarios.
+- Política descentralizada de depreciación y amortización de activos, con los mínimos que establece la norma.
+
+Estos elementos no se deben convertir en asientos automáticos universales. Cada regla necesita perfil de sujeto, condición de aplicación, cuenta y base de cálculo, autoridad de aprobación, calendario, vigencia, evidencia y fuente normativa. El cierre fiscal de 2026 debe conservar la regla transitoria; las operaciones del ejercicio 2027 deben aplicar la Resolución 170/2026 desde su entrada en vigor.
+
+### 17.5. Moneda extranjera y perfiles cambiarios
+
+La Resolución 373/2025 MFP, publicada en la Gaceta Oficial No. 6 Ordinaria de 20/01/2026 como GOC-2026-102-O6, aprueba la Modificación 1 de la NEC No. 17, deroga la Resolución 113/2023 y se aplica a operaciones desde el 18/12/2025. Su alcance diferencia entidades por segmentos cambiarios y operaciones autorizadas.
+
+El modelo de moneda debe distinguir moneda funcional, moneda para el registro contable, moneda de transacción, moneda de presentación, tasa aplicada, fuente, fecha efectiva, segmento cambiario y tipo de partida. No se debe asumir una tasa única ni aplicar las reglas de un segmento a sujetos que no estén comprendidos. La conversión y las diferencias de cambio deben conservar la información original y permitir reconstruir el cálculo histórico.
+
+### 17.6. Matriz de normas revisadas y estado de validación
+
+| Norma | Materia y consecuencia de diseño | Estado |
+|---|---|---|
+| Decreto-Ley 120/2026 | Personalidad jurídica de la empresa, UEB internas, facultades delegadas, control y contabilidad | Texto de Gaceta localizado; revisar disposiciones complementarias y transición |
+| Resolución 1/2026 INAEES | Movimientos organizativos y objeto social del sistema empresarial estatal | Publicada en la misma Gaceta; revisar los procedimientos que afecten el modelo organizativo |
+| Resolución 2/2026 INAEES | Relaciones financieras del sistema empresarial estatal con el Estado | Publicada en la misma Gaceta; alcance operativo requiere estudio |
+| Resolución 3/2026 INAEES | Régimen de organización, integración y funcionamiento de juntas de gobierno | Publicada en la misma Gaceta; revisar efectos documentales y de aprobación |
+| Resolución 170/2026 MFP | Procedimiento financiero y tributario estatal desde 01/01/2027 | Texto localizado; reglas por sujeto y cuentas requieren validación contable |
+| Resolución 120/2021 MFP | Consolidación de estados financieros | Texto localizado; aplicación según estructura y contabilidad descentralizada |
+| Resolución 121/2021 MFP | NEC 16, proformas de estados financieros consolidados | Texto localizado; revisar vigencia y modificaciones |
+| Resolución 494/2016 MFP y modificaciones 371/2019 y 407/2019 | Nomenclador y uso/contenido de cuentas | Textos localizados; falta cotejo de todas las modificaciones vigentes |
+| Resolución 351/2021 MFP | Marco contable y certificación de sistemas para MIPYMES | Texto localizado; ámbito específico de MIPYMES |
+| Resolución 166/2017 MINCOM | Procedimiento y requisitos de certificación de sistemas contable-financieros TIC usados por personas jurídicas | Texto íntegro localizado; confirmar autoridad y procedimiento operativo actual |
+| Resolución 373/2025 MFP | Modificación 1 de NEC 17, moneda extranjera y segmentos cambiarios | Texto localizado; aplicar desde 18/12/2025 y validar sujetos/operaciones |
+| Ley 149/2022 y Resolución 58/2022 MINCOM | Protección y seguridad de datos personales en soporte electrónico | Textos localizados; criterio jurídico sobre modalidades concretas de tratamiento pendiente |
+| Decreto-Ley 3/2020 y Decreto 7/2020 | Gestión documental, archivos, metadatos, retención y preservación | Textos localizados; tablas y aplicación por entidad pendientes |
+| Resolución 23/2022 MININT y Ley 169/2024 | Firma digital y documentos administrativos electrónicos | Referencias localizadas; alcance por documento y sujeto pendiente |
+
+### 17.7. Consecuencias que deben reflejarse en las especificaciones
+
+1. Separar entidad legal, UEB, almacén, caja, centro de costo y centro de responsabilidad; no reutilizar una sola dimensión para todos.
+2. Soportar contabilidad descentralizada y consolidación configurables sin convertir cada unidad interna en persona jurídica.
+3. Versionar plan de cuentas, uso y contenido, reglas contables, perfiles fiscales, monedas, segmentos y proformas.
+4. Mantener las reglas de la Resolución 170/2026 con vigencia desde 01/01/2027 y la transición específica del cierre 2026.
+5. Diseñar roles, credenciales individuales, auditoría, alertas y acceso personalizado por módulo.
+6. Resolver el requisito de red y multiusuario como decisión de arquitectura antes de cerrar la persistencia y la distribución.
+7. Evitar automatizar obligaciones fiscales o contables sin validar el tipo de sujeto, su autorización y la regla vigente.
+8. Mantener la aplicación local/offline como principio; cualquier red local debe poder operar sin Internet y no implica sincronización cloud.
+
+### 17.8. Bloqueos que permanecen abiertos tras la segunda auditoría
+
+- Dictamen jurídico sobre el ámbito de certificación aplicable al modo de distribución y explotación que se elija.
+- Confirmación con la autoridad competente de la topología multiusuario/red aceptable para la certificación.
+- Perfil de primera implantación: empresa estatal con UEB como referencia de diseño, pero falta concretar si el primer piloto será una empresa con contabilidad centralizada o descentralizada y qué UEB están autorizadas a emitir estados financieros.
+- Validación de nomencladores, proformas y reglas de estados financieros con un especialista contable del segmento.
+- Determinación de qué obligaciones de la Resolución 170/2026 entran en el primer alcance y cuáles quedan como reglas parametrizadas posteriores.
+- Validación de las operaciones en moneda extranjera según segmento y autorización.
+- Confirmación de la vigencia consolidada de todas las normas contables y de las disposiciones posteriores que puedan modificarlas.
+- Aprobación expresa del usuario del alcance funcional de primera versión.
+
