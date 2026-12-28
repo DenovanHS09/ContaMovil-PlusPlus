@@ -994,6 +994,183 @@ Los cierres de períodos deberán considerar también sesiones de caja, depósit
 - Políticas de operación offline, sincronización local y recuperación ante fallos.
 - Permisos, doble autorización y conservación de evidencias según el contexto de uso.
 
+
+## 6G. Diseño integrado de Activos Fijos y Depreciación
+
+### 6G.1 El activo como entidad y como saldo contable
+
+Un activo fijo no puede reducirse a una cuenta del plan contable ni a una ficha descriptiva. Cada bien deberá contar con un registro individual o por componentes homogéneos, vinculado a sus documentos de origen y a las cuentas que representan su valor, depreciación acumulada y deterioro.
+
+Se distinguirán:
+
+- **Ficha del activo:** identidad, descripción, clase, ubicación, custodio, responsable, estado, número de inventario, serie, fabricante y demás datos físicos o administrativos.
+- **Valor contable:** costo reconocido, componentes, depreciación acumulada, deterioro, valor neto en libros y movimientos de valor.
+- **Datos fiscales:** base fiscal, método y vida útil fiscal, incentivos o reglas particulares, cuando el marco aplicable los requiera.
+- **Historial operativo:** mantenimiento, reparaciones, inspecciones, traslados, asignaciones, seguros y documentación.
+- **Trazabilidad documental:** solicitud, orden, recepción, factura, pago, contrato, acta de puesta en servicio, mejoras, venta o baja.
+
+La ficha identifica el bien; el libro mayor refleja su valor agregado por cuentas. Ambos deben poder conciliarse. Ninguna pantalla de activos mantendrá un saldo paralelo independiente de la contabilidad.
+
+### 6G.2 Clasificación y alcance
+
+El diseño deberá permitir clasificar, al menos, bienes muebles, equipos, maquinaria, vehículos, mobiliario, edificios, instalaciones y otros activos de uso duradero. También se estudiará el tratamiento de activos intangibles, terrenos, activos en construcción y activos biológicos, sin asumir que todos pertenecerán a la primera versión.
+
+Cada clase podrá definir cuentas y políticas por defecto, pero las reglas contables y fiscales deberán ser configurables según la normativa y el tipo de entidad. El sistema no impondrá una vida útil, tasa o método universal.
+
+Se distinguirán los activos propios, arrendados, recibidos en comodato, bajo custodia y de terceros. La posesión física no demuestra por sí sola la propiedad ni el reconocimiento contable. Los contratos de arrendamiento y sus posibles activos y pasivos asociados requerirán reglas específicas según el marco contable elegido.
+
+### 6G.3 Alta y reconocimiento inicial
+
+El alta podrá originarse en:
+
+- Compra directa de un bien.
+- Recepción de una compra de inventario que se destina a uso propio.
+- Construcción, fabricación o montaje interno.
+- Aporte de propietarios, donación, transferencia o incorporación autorizada.
+- Regularización documentada de un bien existente.
+
+El proceso deberá enlazar el activo con su origen y evitar que el mismo importe permanezca simultáneamente como inventario, gasto y activo fijo. Una factura de proveedor podrá incluir varias unidades o componentes y dar origen a varios registros de activos, conservando el reparto del costo y la referencia al documento original.
+
+El costo inicial podrá incluir precio de adquisición y costos directamente atribuibles a dejar el bien en condiciones y ubicación para su uso previsto, de acuerdo con la política contable aplicable. Descuentos, impuestos recuperables, financiación, gastos posteriores y costos no atribuibles deberán tratarse mediante reglas explícitas, no mediante una suma indiscriminada.
+
+Se contemplarán anticipos, recepción pendiente de factura, activos en tránsito y obras en curso. Mientras el bien no esté disponible para su uso, su costo podrá permanecer en una cuenta de construcción o montaje en proceso. La transferencia a la clase definitiva se realizará al cumplirse las condiciones de puesta en servicio, con fecha, evidencia y autorización.
+
+### 6G.4 Ficha, componentes y ciclo de vida
+
+La ficha conservará código interno, descripción, clase, ubicación, responsable, custodio, proveedor, documento de origen, fecha de adquisición, fecha de puesta en servicio, serie o identificación física, estado y adjuntos.
+
+Un activo complejo podrá dividirse en componentes significativos cuando tengan vidas útiles, patrones de consumo o sustituciones diferentes. La sustitución de un componente deberá permitir dar de baja su valor contable anterior e incorporar el nuevo, evitando mantener ambos valores.
+
+Los movimientos de ubicación, responsable, custodia o estado no modificarán por sí solos el valor contable. Se conservará el historial de cada cambio, con fecha efectiva y responsable.
+
+### 6G.5 Depreciación contable
+
+La depreciación distribuirá sistemáticamente el importe depreciable durante la vida útil estimada del activo o componente. Como mínimo, el cálculo considerará:
+
+- Costo reconocido y componentes.
+- Valor residual estimado.
+- Importe depreciable.
+- Fecha en que queda disponible para su uso.
+- Vida útil y unidad de medida.
+- Método de depreciación.
+- Convención de inicio y fin del cálculo.
+- Frecuencia y período de contabilización.
+- Cambios posteriores de estimaciones y su fecha de aplicación.
+
+Se estudiarán métodos como línea recta, saldo decreciente y unidades de producción o uso. La selección dependerá del patrón de consumo de beneficios económicos, no de una preferencia visual ni de una tasa fija universal.
+
+El cálculo deberá contemplar altas durante el período, activos totalmente depreciados que continúan en uso, suspensiones justificadas, componentes, cambios de vida útil, valor residual y bajas parciales. La depreciación no comenzará automáticamente en la fecha de factura si el bien aún no está disponible para su uso.
+
+Cada período generará un detalle reproducible por activo y componente. La contabilización será identificable, equilibrada y vinculada al cálculo que la originó. Una segunda ejecución del mismo período no podrá duplicar el gasto ni la depreciación acumulada.
+
+### 6G.6 Estimaciones, deterioro y revaluación
+
+La vida útil, el valor residual y el método podrán revisarse cuando existan evidencias que lo justifiquen. Los cambios de estimación deberán conservar el valor anterior, el nuevo, el motivo, la autorización y la fecha desde la que se aplican. No se reescribirá silenciosamente la depreciación de períodos cerrados.
+
+Se estudiará el reconocimiento de deterioros, pérdidas por daño, obsolescencia o reducción recuperable del valor, así como las reversiones permitidas por el marco contable aplicable. La revaluación, cuando proceda, tendrá un tratamiento separado de la depreciación ordinaria y deberá respetar las políticas de la clase de activo.
+
+Los eventos de seguro, siniestro, reparación, desuso o pérdida física podrán iniciar una revisión, pero no modificarán automáticamente el valor contable sin evaluación y autorización.
+
+### 6G.7 Mantenimiento, reparaciones y mejoras
+
+El historial de mantenimiento deberá relacionarse con el activo correspondiente, órdenes de trabajo, piezas, servicios, proveedores, responsables, costos y comprobantes.
+
+Se diferenciarán:
+
+- **Mantenimiento y reparación ordinarios:** conservan el bien en condiciones de funcionamiento y, por regla general, se reconocen como gasto del período según la política aplicable.
+- **Mejoras o sustituciones capitalizables:** incrementan beneficios futuros, capacidad, calidad o vida útil y pueden incorporarse al valor del activo cuando cumplen los criterios de reconocimiento.
+- **Inspecciones y mantenimiento preventivo:** generan historial operativo y costos; no se capitalizan automáticamente por estar asociados a un activo.
+- **Sustitución de componentes:** puede requerir baja del componente sustituido y alta del nuevo.
+
+La clasificación requerirá criterios y límites configurables, revisión de la naturaleza económica del trabajo y autorización cuando corresponda. El hecho de consumir piezas del inventario no determinará por sí solo si el costo es gasto o mejora capitalizable.
+
+### 6G.8 Traslado, venta y baja
+
+El ciclo de vida deberá admitir traslado, cambio de custodio, puesta fuera de servicio, venta, donación, pérdida, destrucción y baja por obsolescencia.
+
+La baja conservará fecha efectiva, causa, autorización, documento, importe recibido si existe, costos de disposición, valor neto en libros y resultado de la operación. El costo histórico y la depreciación acumulada se retirarán de las cuentas correspondientes. La diferencia entre contraprestación neta y valor contable dará lugar al resultado que corresponda según las reglas aplicables.
+
+Una venta de activo no se confundirá con una venta ordinaria de inventario. La operación deberá relacionar el comprobante de venta, cobro, salida física, baja del activo y resultado contable sin duplicar ingresos o movimientos financieros.
+
+Las bajas parciales y la sustitución de componentes deberán ser posibles sin eliminar el historial del activo principal. Una baja anulada o corregida se resolverá mediante reverso trazable y no mediante borrado de la operación original.
+
+### 6G.9 Integración transversal
+
+- **Compras y proveedores:** la orden, recepción, factura y obligación originan o completan el costo del activo; se evita duplicar inventario o gasto.
+- **Inventario:** un bien comprado para comercialización que se destina a uso interno debe transferirse mediante una operación identificable a la categoría de activo correspondiente.
+- **Caja y Bancos:** los pagos, anticipos, préstamos, depósitos y cobros por venta se registran en sus cuentas financieras; la depreciación no genera salida de efectivo.
+- **Contabilidad General:** altas, transferencias, depreciaciones, deterioros, revaluaciones y bajas generan los asientos correspondientes una sola vez.
+- **Mantenimiento:** órdenes, piezas, mano de obra, inspecciones y reparaciones se vinculan al activo y se clasifican como gasto o mejora conforme a reglas autorizadas.
+- **Cuentas por pagar:** la factura del proveedor conserva su saldo y sus aplicaciones aunque el bien ya esté recibido o puesto en servicio.
+- **Presupuestos y proyectos:** se podrá identificar inversión aprobada, costo comprometido, costo ejecutado y desviación por proyecto o centro de costo.
+- **Auditoría y períodos:** las altas, cambios de estimación, contabilizaciones, traslados, autorizaciones y bajas respetan los cierres y dejan evidencia.
+
+### 6G.10 Informes, conciliación y control físico
+
+Se contemplarán registros de activos, altas y bajas del período, movimientos de costo, depreciación por período, depreciación acumulada, valor neto en libros, activos totalmente depreciados en uso, activos sin ubicación o custodio, obras en curso y conciliación entre subregistro y mayor.
+
+El inventario físico de activos permitirá verificar existencia, identificación, estado, ubicación y responsable. Las diferencias no modificarán automáticamente el registro contable: generarán incidencias para investigación, autorización y ajuste documentado.
+
+Los informes podrán consultarse a una fecha histórica y reproducir los valores a esa fecha. Se conservarán los parámetros y resultados de los cálculos utilizados en cada cierre.
+
+### 6G.11 Lecciones concretas de Everything
+
+**Accounting**
+
+- El plan contable contempla una clase de cuenta `fixedAsset`, una cuenta de ejemplo para activos fijos, otra para depreciación acumulada y una cuenta de gasto de depreciación.
+- El balance general agrupa las cuentas de tipo activo fijo, y el flujo de efectivo clasifica movimientos de activos como actividades de inversión.
+- Las cuentas permiten registrar saldos y movimientos contables, pero no constituyen un subregistro por bien.
+- En los tipos y generadores de asientos revisados no se identificó un ciclo específico de altas, depreciación periódica, cambios de estimación, deterioro, revaluación y baja. Un asiento manual puede registrar importes, pero no sustituye un módulo de activos ni su calendario.
+- La estructura contable sirve como referencia para la relación entre costo, depreciación acumulada, gasto y resultado de baja, no como implementación funcional suficiente.
+
+**Fleet**
+
+- La ficha de vehículos conserva propiedad, fecha de puesta en servicio, vida útil operativa estimada en meses o lecturas, valor de reventa estimado, fecha y precio de compra.
+- Mantiene historial de combustible, mantenimiento, reparaciones, piezas, órdenes de trabajo, asignaciones y gastos.
+- El informe de costo total de propiedad suma compra y costos operativos y resta el valor estimado de reventa. Es una medida de gestión y no calcula depreciación contable.
+- Las vidas útiles y recordatorios de Fleet se orientan al mantenimiento por tiempo o medidor, no a la asignación sistemática del importe depreciable.
+- La compra de vehículos y el historial operativo no generan por sí solos un alta contable coordinada con Accounting.
+
+**Property Management**
+
+- Aporta un libro mayor de doble partida y dimensiones para relacionar operaciones con propiedades, unidades, contratos y proveedores.
+- Permite clasificar compras y gastos en cuentas, pero en la estructura funcional revisada no se identificó un subregistro general de activos con depreciación y baja.
+- Sus órdenes de mantenimiento, facturas y costos vinculados a propiedades pueden inspirar la trazabilidad de trabajos, pero no reemplazan el ciclo de vida contable de un activo.
+
+**Conclusión de la auditoría:** Everything aporta datos operativos y cuentas contables de referencia, pero no un módulo general de Activos Fijos. ContaMovil ++ deberá diseñar este ciclo y conectarlo al núcleo común, en lugar de considerar suficiente una cuenta de activo o un informe de costos.
+
+### 6G.12 Criterios propuestos para ContaMovil ++
+
+1. Cada activo o componente tendrá identidad persistente y trazabilidad documental.
+2. El subregistro de activos y el mayor contable deberán conciliarse a cualquier fecha.
+3. La adquisición, recepción, capitalización y puesta en servicio serán etapas diferenciadas.
+4. La depreciación se calculará por activo/componente con parámetros explícitos y reglas configurables.
+5. La contabilización será idempotente y coordinada con el cierre del período.
+6. Se distinguirán depreciación contable y fiscal, sin mezclar bases ni calendarios.
+7. Mantenimiento, reparación y mejora tendrán tratamientos diferentes y justificados.
+8. Deterioros, revaluaciones, cambios de estimación y bajas conservarán su historial.
+9. La venta o baja del activo coordinará documento, cobro, salida física y resultado contable.
+10. La verificación física generará incidencias y ajustes autorizados, nunca cambios silenciosos.
+11. Los informes deberán ser reproducibles y conservar sus parámetros de cálculo.
+12. El diseño será suficientemente flexible para activos muebles, inmuebles, equipos y otras clases que se aprueben.
+
+### 6G.13 Decisiones pendientes
+
+- Alcance inicial: activos tangibles, intangibles, terrenos, obras en curso y activos biológicos.
+- Marcos contables y fiscales que se soportarán, así como sus diferencias y prioridades.
+- Umbral de capitalización y tratamiento de bienes de bajo valor o vida corta.
+- Métodos de depreciación, convenciones de inicio, frecuencia y calendario.
+- Tratamiento de componentes, sustituciones y bajas parciales.
+- Cuentas contables por clase y reglas de contabilización.
+- Costo inicial, impuestos, intereses, costos atribuibles y anticipos.
+- Obras en curso, fabricación propia y activos recibidos sin factura definitiva.
+- Deterioro, revaluación, seguros y pérdidas.
+- Tratamiento de arrendamientos, comodatos y activos de terceros.
+- Reglas para mejoras, reparaciones y mantenimiento.
+- Autorizaciones, inventarios físicos, evidencia y doble control.
+- Migración de activos ya existentes y saldos iniciales de costo y depreciación acumulada.
+- Integración del módulo con presupuestos, proyectos, centros de costo y mantenimiento.
+
 ## 7. Requisitos de importes y cálculos
 
 - **Definido:** no imponer dos decimales como escala global para todos los valores.
@@ -1140,7 +1317,7 @@ La auditoría funcional debe continuar, como mínimo, con:
 - Ventas y devoluciones: primera ronda documentada en la sección 6C; siguen pendientes las políticas de reconocimiento, fiscalidad, valoración, autorizaciones y liquidaciones.
 - Cuentas por cobrar y pagar: estudiar anticipos, pagos parciales, aplicaciones entre documentos, saldos a favor y vencimientos.
 - Cierres y períodos contables: definir restricciones, correcciones, ajustes y trazabilidad de períodos cerrados.
-- Activos fijos y mantenimiento: definir un ciclo completo de activos, depreciación, reparaciones, piezas, gastos y vínculo con contabilidad.
+- Activos Fijos y Depreciación: primera ronda documentada en la sección 6G; siguen pendientes las políticas contables y fiscales, métodos, umbrales, componentes, arrendamientos, deterioros, revaluaciones y alcance inicial.
 - Caja, Bancos y Conciliación: primera ronda documentada en la sección 6F; siguen pendientes las políticas de sesiones, depósitos en tránsito, liquidaciones, autorizaciones, formatos bancarios y recuperación offline.
 - Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
 - Revisión de licencias y dependencias de cada componente que se considere reutilizar.
