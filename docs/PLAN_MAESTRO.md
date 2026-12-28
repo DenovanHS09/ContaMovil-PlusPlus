@@ -7550,3 +7550,379 @@ Controles:
 - Resolución 494/2016, ficha normativa y ámbito de aplicación: https://www.cibercuba.com/s/gacetaoficial/resolucion-494-de-2016-de-ministerio-de-finanzas-y-precios
 - Decreto-Ley 120/2026, del Sistema Empresarial Estatal Cubano, Gaceta Oficial No. 72 Ordinaria de 2 de septiembre de 2026: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
 
+
+
+### 15.19. Matriz funcional de costos, gastos, ingresos, ventas y determinación del resultado
+
+#### 15.19.1. Objetivo y marco del estudio
+
+Esta matriz aborda el ciclo económico que transforma recursos en productos y servicios, registra los ingresos derivados de su entrega y determina el resultado del período. Comprende las cuentas de producción (700–739), las cuentas nominales deudoras (800–873), las cuentas nominales acreedoras (900–953) y la cuenta de cierre 999 del Anexo No. 2 de la Resolución 494/2016.
+
+La referencia normativa complementaria principal es la Norma Específica de Contabilidad No. 12, «Contabilidad de Gestión», aprobada por la Resolución 935/2018. Esta norma define el sistema de costos como un conjunto de métodos, normas y procedimientos de planificación, determinación, análisis y registro de gastos interrelacionados con los subsistemas de producción y control de recursos. Se aplica a entidades productivas y de servicios, incluyendo comercializadoras mayoristas y minoristas, instituciones financieras y entidades de seguro.
+
+La Resolución 494/2016 excluye expresamente impuestos, tasas y contribuciones del costo de producción, y la NEC 12 precisa otros conceptos que no deben incorporarse al costo. Por tanto, ContaMovil ++ debe separar los conceptos que forman costo, los gastos del período, las partidas de presentación y los importes que constituyen obligaciones o ingresos de otra naturaleza.
+
+Este documento es una matriz de análisis y diseño. No sustituye la revisión de modificaciones normativas posteriores ni define por sí solo la política de costos de una entidad concreta.
+
+#### 15.19.2. Principios estructurales: elementos, partidas, centros y objetos de costo
+
+La NEC 12 exige clasificar los gastos por elementos según su naturaleza económica y agrupar por partidas los que forman parte del costo, atendiendo a su origen y destino. El centro de costo es la unidad mínima de recopilación de gastos; el objeto de costo puede ser un producto, servicio, actividad, área o cualquier unidad sobre la que la entidad necesita calcular costos.
+
+El sistema debe mantener dimensiones distintas, relacionadas pero no confundidas:
+
+1. **Cuenta contable:** clasificación del hecho económico en el plan de cuentas adoptado.
+2. **Elemento de gasto:** naturaleza económica del consumo.
+3. **Partida/subpartida de costo:** origen, destino y forma directa o indirecta en que el consumo se incorpora al costo.
+4. **Centro de costo:** unidad mínima de acumulación y análisis.
+5. **Área de responsabilidad:** unidad organizativa o funcional con responsable facultado para actuar sobre los gastos.
+6. **Actividad/proceso:** proceso productivo, auxiliar, de servicio, comercial o administrativo.
+7. **Objeto de costo:** producto, lote, servicio, pedido, proyecto, cultivo, actividad o agrupación cuyo costo se desea calcular.
+8. **Período y versión de política:** fecha de vigencia de la ficha, norma, presupuesto, método y parámetros aplicados.
+
+La entidad determina el nivel de análisis que mejor responda a su organización y sistema productivo. La NEC 12 permite que el orden de desglose sea primero por centro de costo y luego por elemento, o a la inversa, y que la codificación de partidas/subpartidas se determine por cada entidad. ContaMovil ++ debe soportar ambas presentaciones sin duplicar el gasto original.
+
+#### 15.19.3. Elementos obligatorios de gasto
+
+La NEC 12 establece seis elementos obligatorios:
+
+- Materias primas y materiales.
+- Combustibles y lubricantes.
+- Energía.
+- Gasto de personal, incluyendo salario y acumulación de vacaciones según legislación laboral.
+- Depreciación y amortización.
+- Otros gastos monetarios.
+
+Dentro de otros gastos monetarios se desglosan servicios comprados entre entidades, incluyendo mantenimiento y reparación constructivos, reparación y mantenimiento de viales, otros mantenimientos y reparaciones corrientes, importación de servicios y viáticos.
+
+La aplicación debe permitir configurar subelementos adicionales para el análisis interno, sin romper la agregación a los seis elementos exigidos. Cada apunte de gasto debe conservar cuenta, importe, moneda, fecha, documento, tercero, centro de costo, elemento y demás dimensiones aplicables. Si una operación se distribuye entre centros o productos, el desglose debe conservar la suma exacta del documento fuente.
+
+#### 15.19.4. Partidas de costo y distinción entre directo e indirecto
+
+La norma permite que cada entidad establezca las partidas y subpartidas necesarias según su proceso y la significación de cada grupo de gastos. Sin embargo, la agregación debe permitir identificar como mínimo:
+
+- Materias primas y materiales.
+- Gastos de personal.
+- Otros gastos directos.
+- Gastos indirectos de producción.
+
+Los gastos directos son identificables con un producto o servicio específico: materias primas, materiales directos, combustible, energía, salarios directos, servicios productivos y depreciación de activos que intervienen directamente. Los indirectos no se identifican con un producto o servicio particular y deben asignarse mediante bases razonables: mantenimiento general, depreciación de equipos compartidos, dirección y servicios auxiliares, entre otros.
+
+El sistema debe permitir:
+- Crear partidas/subpartidas por entidad y período.
+- Declarar su naturaleza directa o indirecta y los objetos a los que se aplica.
+- Definir bases de distribución por tipo de gasto.
+- Documentar el origen de cada cuota o porcentaje de reparto.
+- Versionar la regla y la fecha de vigencia.
+- Ejecutar una simulación antes de contabilizar la distribución.
+- Conservar el detalle original y el cálculo resultante.
+- Revertir una distribución errónea mediante un movimiento compensatorio autorizado.
+
+No debe existir una única base universal de prorrateo. La NEC 12 indica que las bases deben definirse por la entidad según el tipo de gasto y su afinidad; menciona como base habitual el salario de trabajadores directos, pero no lo impone para todos los gastos.
+
+#### 15.19.5. Planificación de costos, presupuestos y fichas de costo
+
+La planificación del costo debe apoyarse en normas de consumo, series históricas, capacidades utilizadas, medidas de eficiencia y análisis por unidad organizativa. La norma destaca el método normativo, mediante presupuestos de gastos por área de responsabilidad, y admite el método analítico cuando existan datos históricos y condiciones suficientes.
+
+ContaMovil ++ debe prever:
+- Presupuesto de compras y abastecimiento.
+- Presupuesto de ventas y entregas.
+- Presupuesto de costo de producción o bienes vendidos.
+- Presupuesto de gastos de operación.
+- Presupuesto del estado de rendimiento financiero.
+- Presupuesto de gastos por elementos.
+- Presupuesto de capital y efectivo, vinculados con el resto del sistema.
+- Fichas de costo planificado por producto, servicio o grupo homogéneo.
+- Historial de costos planificados y reales por período.
+
+La ficha de costo debe permitir expresar cantidades y normas de consumo, mano de obra, tarifas, cuotas de gastos indirectos y costo unitario por partidas. Debe poder confeccionarse para productos/servicios finales e intermedios. Los presupuestos y fichas se aprueban por responsables facultados y se versionan: una modificación no debe alterar retroactivamente la base con la que se evaluó un período anterior.
+
+La comparación plan-real debe identificar desviaciones por cantidad, precio, rendimiento, eficiencia, capacidad, tiempo, consumo y asignación de gastos indirectos cuando los datos permitan separarlas.
+
+#### 15.19.6. Registro de gastos y acumulación de producción: cuentas 700–739
+
+El grupo 700–724 recoge la producción en proceso: gastos que se incluyen directamente en el costo de producciones y servicios ejecutados por la entidad, incluyendo actividades principales, auxiliares, agrícolas y cría/desarrollo/ceba de animales en desarrollo. La producción en proceso debe analizarse por las subcuentas obligatorias y por las dimensiones del sistema de costos.
+
+La cuenta 725 recoge producción propia para insumo. Las cuentas 726–728 registran gastos de reparaciones capitales e inversiones ejecutadas con medios propios, que se trasladan a inversiones en proceso según avance y componente. Las cuentas 731–739 acumulan gastos asociados a la producción que no son identificables con un producto o servicio específico y se distribuyen conforme al sistema de costos.
+
+El modelo funcional debe permitir:
+- Orden de producción, lote, servicio, proyecto o actividad.
+- Producto y variante, cantidad planificada, iniciada, terminada, transferida y pendiente.
+- Receta, norma de consumo, materiales reales y devoluciones.
+- Mano de obra directa, tiempo, tarifa y acumulación laboral.
+- Maquinaria, equipos, horas de uso, depreciación y consumo energético.
+- Servicios auxiliares y gastos indirectos.
+- Centro de costo emisor y receptor.
+- Fases, operaciones y transferencias entre departamentos.
+- Producción defectuosa, reprocesos, mermas dentro de norma y pérdidas extraordinarias.
+- Unidades equivalentes y porcentaje de avance cuando corresponda.
+- Costos acumulados, costo unitario y conciliación con inventarios.
+
+Los costos de producción en proceso y de producción propia para insumo pueden permanecer como activo al cierre del período cuando representen inventario final de producción en proceso o producción propia pendiente de consumo. No se deben llevar automáticamente a gasto por el mero cierre mensual.
+
+#### 15.19.7. Cálculo de costos reales, planificados, estimados y estándares
+
+La NEC 12 distingue costos reales y predeterminados; estos últimos pueden ser estimados o estándares. Los costos estimados se basan en experiencia y conocimiento; los estándares requieren normas rigurosamente fundamentadas de materiales, tiempo, fuerza de trabajo y gastos indirectos.
+
+El sistema debe permitir diferentes técnicas de valoración según las condiciones de la entidad:
+- Costo real.
+- Costo predeterminado/estimado.
+- Costo estándar, cuando se haya adoptado y se cumplan las condiciones.
+- Costo planificado o precio fijo de registro durante el período, con ajuste al real cuando proceda.
+
+La norma dispone que las existencias de producción en proceso, producción propia para insumo y producción terminada se valoren al costo real, con ajustes al final de cada mes, salvo cuando se aplique costo estándar. En entidades con muchos surtidos, el cálculo puede realizarse por grupos homogéneos o familias cuando el cálculo por cada surtido no resulte práctico, manteniendo un criterio consistente entre planificación, registro, valoración y cálculo.
+
+El motor de costos debe conservar:
+- Valor inicial y movimientos de costos por objeto.
+- Costo planificado/estimado/estándar vigente.
+- Costo real calculado y diferencia.
+- Método y versión de reglas aplicadas.
+- Distribuciones de gastos indirectos.
+- Ajustes de cierre y motivos.
+- Costo unitario por unidad de medida y unidades equivalentes.
+- Evidencia de cálculo y detalle de los componentes.
+
+No se debe imponer costo estándar a una entidad que no dispone de normas técnicas suficientes. Tampoco se debe permitir que un costo planificado permanezca como valoración final cuando la política exige ajuste a costo real.
+
+#### 15.19.8. Producción equivalente, procesos por etapas y productos intermedios
+
+En producciones con unidades incompletas al cierre, la producción equivalente permite expresar el trabajo incorporado como unidades terminadas equivalentes. Debe calcularse cuando proceda y según el grado de avance de cada componente de costo, pues materiales, mano de obra y gastos indirectos pueden incorporarse en etapas diferentes.
+
+Cuando un producto o servicio pasa de un departamento a otro, debe trasladarse con sus costos unitarios directos correctamente calculados. El sistema debe registrar:
+- Cantidad recibida y entregada por etapa.
+- Unidades iniciadas, terminadas y en proceso.
+- Porcentaje de terminación por elemento o componente.
+- Costo transferido desde la etapa anterior.
+- Costos agregados en la etapa actual.
+- Pérdidas normales y anormales.
+- Producción equivalente y método utilizado.
+- Conciliación entre unidades físicas y costos.
+
+La agregación por genéricos, subgenéricos o familias debe ser consistente a lo largo del tiempo. El sistema no debe combinar en una misma unidad productos con diferencias significativas de costo sin una regla de agrupación documentada.
+
+#### 15.19.9. Costos agrícolas, pecuarios y agroindustriales
+
+La NEC 12 contempla explícitamente actividad agrícola y gastos de cría, desarrollo y ceba de animales en desarrollo dentro del análisis de producción en proceso. Por ello, el diseño debe permitir objetos de costo adaptados al ciclo biológico y productivo, sin pretender resolver con una ficha industrial genérica todas las particularidades del sector.
+
+Dimensiones sectoriales que deberán poder configurarse:
+- Campaña, finca, unidad productiva, campo, parcela, lote o área de cultivo.
+- Cultivo, variedad, ciclo, fecha de siembra, cosecha y rendimiento.
+- Preparación del suelo, semillas, fertilizantes, fitosanitarios, combustible, riego, labores y servicios contratados.
+- Mano de obra por actividad y etapa.
+- Maquinaria, equipos y horas de uso.
+- Producción agrícola en proceso, cosechada, almacenada y transferida.
+- Ganado por especie, categoría, lote o unidad productiva; nacimientos, desarrollo, ceba, alimentación, atención veterinaria, mortalidad y transferencias.
+- Productos agrícolas, subproductos, residuos recuperables y mermas.
+- Costos por hectárea, unidad animal, tonelada, quintal u otra unidad técnica pertinente.
+- Costos de transformación agroindustrial y productos intermedios.
+
+Debe distinguirse el costo acumulado de producción del tratamiento contable de activos biológicos y productos agrícolas, que requiere normas específicas y fue señalado como pendiente en la sección 15.17. Los datos físicos de producción y rendimiento son necesarios para el cálculo, pero no sustituyen el reconocimiento contable definido por la norma aplicable.
+
+#### 15.19.10. Gastos que no se incorporan al costo de producción
+
+La NEC 12 excluye del costo, entre otros, impuestos, tasas y contribuciones; multas, sanciones, morosidad e indemnizaciones por incumplimiento; pérdidas por variación de tasas de cambio; gastos por estadía; gastos financieros; gastos generales y de administración; gastos de distribución y ventas; gastos de capacitación; faltantes y pérdidas de bienes; pérdidas por desastres y determinadas paralizaciones.
+
+El sistema debe disponer de reglas de clasificación y validación para evitar que estos conceptos se incorporen a la producción por error. No obstante, excluir un gasto del costo no significa omitir su registro: debe clasificarse en la cuenta y categoría de gasto que corresponda, conservar documento y centro/área responsable y reflejarse correctamente en el resultado.
+
+Las reglas deben ser configurables y versionadas según perfil y normativa vigente. No se debe inferir la clasificación únicamente por el nombre de una factura o proveedor: debe atenderse a la naturaleza real del hecho económico, su destino y la política contable aprobada.
+
+#### 15.19.11. Costos de calidad y gastos medioambientales
+
+La NEC 12 incorpora apartados específicos para costos de calidad y gastos medioambientales. ContaMovil ++ debe permitir su identificación analítica sin convertirlos automáticamente en un tipo de costo capitalizable.
+
+Para calidad, pueden requerirse registros de prevención, evaluación, inspección, ensayos, fallos internos, reprocesos, devoluciones y fallos externos. Para medioambiente, pueden requerirse gastos de prevención, control, tratamiento, recuperación, cumplimiento y contingencias. Cada entidad debe definir los elementos, partidas y centros pertinentes y determinar el tratamiento contable de acuerdo con las normas aplicables.
+
+Estos datos pueden apoyar informes de eficiencia, calidad, sostenibilidad y cumplimiento, pero no deben alterar la clasificación contable ni los estados financieros sin una regla aprobada.
+
+#### 15.19.12. Costo de ventas y salida de inventario: cuentas 810–818
+
+El clasificador diferencia:
+- 810–813: costo de ventas de la producción.
+- 814–817: costo de ventas de mercancías.
+- 818: costo por exportación de servicios.
+
+El costo de ventas debe vincularse con la entrega real al cliente, la salida del inventario o la prestación del servicio. El documento de venta no debe reconocer únicamente el ingreso: cuando se produce la entrega, el sistema debe reconocer también la salida de existencias y el costo correspondiente, según el método de valoración adoptado.
+
+La Resolución 494/2016 admite que durante el mes las entregas se registren a costo planificado o precio fijo de registro, con los ajustes necesarios al final del mes para reflejar el costo real. Para mercancías controladas a precio de venta a la población, el clasificador describe un tratamiento particular de descuentos comerciales e impuesto de circulación, que debe validarse con las normas y el perfil vigentes antes de parametrizarlo.
+
+El sistema debe asegurar:
+- Vínculo entre factura/entrega y salida de inventario.
+- Cantidad, lote, almacén, unidad de medida y costo de salida.
+- Costo unitario aplicado y método de valoración.
+- Ajuste de costo planificado a real.
+- Devolución del cliente con reintegro físico y reversión del costo, cuando proceda.
+- Rebaja comercial diferenciada de devolución física.
+- Prohibición de duplicar costo de ventas por reintentos o reemisión documental.
+- Conciliación entre inventario auxiliar, costo de ventas y mayor contable.
+
+#### 15.19.13. Gastos de distribución, administración, operación y otros: cuentas 819–873
+
+El clasificador diferencia:
+- **819–821, distribución y ventas:** gastos posteriores a la terminación del proceso productivo vinculados al almacenamiento, entrega y distribución de la producción terminada.
+- **822–824, generales y administración:** gastos administrativos y generales, excluyendo los del personal de dirección vinculado a la producción cuando corresponda.
+- **825, gastos de proyectos:** proyectos en los que no existe producción en proceso.
+- **826–833, gastos de operación:** actividades sin producción en proceso ni cálculo de costo por producto/servicio, como comercio, gastronomía y determinados servicios.
+- **834, administración de OSDE:** cuenta de uso específico.
+- **835–838, gastos financieros:** intereses, comisiones y otros conceptos definidos por el clasificador.
+- **839, pérdidas por tasas de cambio.**
+- **840, financiamiento entregado a OSDE:** uso específico.
+- **841 y 843, gastos por estadía:** con análisis por hechos causantes y responsabilidades.
+- **845–848, pérdidas; 849, pérdidas por desastres; 850–854, faltantes de bienes.**
+- **855–864, otros impuestos, tasas y contribuciones.**
+- **865–866, otros gastos; 867, gastos de eventos; 873, recuperación de desastres.**
+
+El sistema debe conservar la causa, responsable, documento, área, proyecto, tercero y autorización de estos gastos. Los conceptos específicos de OSDE, importadores, seguros u otros segmentos deben habilitarse solo en el perfil aplicable. Los gastos de distribución y administración no deben incorporarse al costo fabril por una regla automática general.
+
+#### 15.19.14. Reconocimiento de ingresos, ventas y subvenciones: cuentas 900–953
+
+El clasificador contempla:
+- **900–913, ventas:** entregas a clientes de productos terminados, trabajos, servicios y mercancías.
+- **914, ventas de bienes destinados a exportación:** análisis por el sistema armonizado de clasificación de productos vigente.
+- **915, exportación de servicios:** análisis por el Clasificador de Productos de Cuba vigente.
+- **916–919, subvenciones:** ingresos a recibir del Presupuesto del Estado por conceptos aprobados, excluyendo la subvención por pérdida.
+- **920–922, ingresos financieros:** intereses, multas e indemnizaciones a terceros, ganancias financieras y otros conceptos.
+- **923, financiamiento recibido por OSDE:** uso exclusivo.
+- **924, ingresos por variación de tasas de cambio.**
+- **925, dividendos ganados.**
+- **926–927, ingresos por estadía de navieras y operadores; 928–929, recobros de estadía.**
+- **930–939, ingresos por sobrantes una vez investigados y asumidos.**
+- **950–952, otros ingresos.**
+- **953, donaciones recibidas**, con excepción de recursos destinados a financiar adquisición de activos fijos tangibles, que el clasificador trata en patrimonio/capital contable.
+
+El sistema debe separar el hecho de facturar, la entrega o prestación, el devengo, el cobro y la liquidación fiscal. No debe reconocer ingreso únicamente porque se emitió una proforma, oferta o anticipo, ni posponerlo automáticamente hasta el cobro. La regla de reconocimiento depende del hecho económico y la norma aplicable.
+
+Cada ingreso debe relacionarse con cliente/contraparte, contrato, pedido, entrega, aceptación del servicio, factura, moneda, precio, descuentos, impuestos, vencimiento y cobro. Las subvenciones, donaciones y financiamientos deben conservar su fundamento, entidad otorgante, destino, condiciones y cumplimiento, evitando tratarlos como ventas ordinarias.
+
+#### 15.19.15. Devoluciones, rebajas, impuestos incluidos en ventas y notas de crédito: cuentas 800–809
+
+Las cuentas 800–804 registran devoluciones, rebajas y bonificaciones sobre ventas previamente reconocidas. Las cuentas 805–809 recogen los impuestos incluidos en precios de venta conforme a las disposiciones financieras vigentes.
+
+El flujo debe diferenciar:
+- Devolución física de mercancía/producto.
+- Reintegro de inventario y reversión del costo de ventas.
+- Nota de crédito sin devolución física.
+- Rebaja o bonificación comercial.
+- Corrección de precio o cantidad.
+- Anulación total o parcial de la operación.
+- Impuesto incluido en precio y obligación fiscal asociada.
+
+Una nota de crédito debe referenciar el documento original, motivo, artículos/cantidades, importes, impuestos, costo y autorización. No debe borrar ni reescribir la factura original. Las reglas de impuesto por ventas requieren validación de vigencia y perfil; el sistema debe evitar asumir que todos los precios o actividades utilizan el mismo tratamiento.
+
+#### 15.19.16. Cierre contable y determinación del resultado: cuenta 999
+
+La cuenta 999 refleja al cierre el resultado obtenido por la entidad, utilidad o pérdida, derivado del cierre de los saldos de cuentas nominales. El clasificador dispone que, una vez efectuado el cierre, el saldo positivo se transfiera a utilidades retenidas y el negativo a pérdidas, según corresponda al perfil.
+
+El cierre debe ser un proceso controlado, no una acción irreversible:
+1. Verificar que los documentos del período estén registrados o identificados como pendientes.
+2. Conciliar caja, bancos, clientes, proveedores, inventarios, activos, pasivos, nóminas, impuestos y auxiliares.
+3. Completar costeo, ajustes de inventarios y producción en proceso.
+4. Calcular costo real y costo de ventas, registrar ajustes de costos planificados/estándar cuando proceda.
+5. Registrar depreciación, amortización, provisiones, devengos, diferencias de cambio y otros ajustes de cierre.
+6. Revisar ingresos, devoluciones, subvenciones, gastos y clasificación de partidas.
+7. Generar balance de comprobación y estados financieros preliminares.
+8. Ejecutar validaciones y aprobar el cierre por persona facultada.
+9. Cerrar cuentas nominales contra la cuenta de resultado y transferir el saldo conforme al perfil.
+10. Bloquear modificaciones ordinarias del período cerrado, permitiendo reapertura o ajustes posteriores únicamente con autorización, motivo y trazabilidad.
+
+El sistema debe distinguir cierre mensual/intermedio de cierre anual y conservar el detalle de asientos y cálculos. El cierre de un período no debe borrar datos auxiliares ni impedir consultas históricas. Debe poder reproducirse el resultado a partir de operaciones, reglas y versiones vigentes en ese período.
+
+#### 15.19.17. Estado de rendimiento financiero e informes de gestión
+
+La Resolución 498/2016 aprueba la Norma Específica de Contabilidad No. 5 sobre proformas de estados financieros. La estructura de rendimiento recoge, entre otras líneas, ventas, devoluciones y rebajas, impuestos por ventas, ventas netas, costo de producción y mercancías, utilidad bruta, gastos de distribución y ventas, gastos generales y administrativos, gastos de operación, gastos financieros y resultado.
+
+ContaMovil ++ debe generar informes a partir de cuentas y movimientos, no de cifras digitadas manualmente. Se requiere:
+- Estado de rendimiento financiero por período.
+- Comparativo real/plan y período actual/anterior.
+- Ventas brutas, devoluciones, rebajas, impuestos y ventas netas.
+- Costo de producción/servicios y costo de mercancías.
+- Margen o resultado bruto.
+- Distribución/ventas, administración, operación y gastos financieros.
+- Resultado antes/después de conceptos que exijan presentación separada.
+- Análisis por producto, servicio, cliente, actividad, centro de costo y UEB cuando proceda.
+- Fichas de costo y márgenes por producto/servicio.
+- Ejecución presupuestaria y desviaciones.
+- Indicadores de productividad, rendimiento, consumo, costo unitario y eficiencia.
+- Exportación e impresión de estados con notas y desgloses exigidos por las normas.
+
+Las líneas y fórmulas deben asociarse a la proforma y versión normativa aplicable, no codificarse como un informe inmutable. La Resolución 498/2016 y sus modelos requieren revisión de vigencia y cambios antes de cerrar el diseño de los estados.
+
+#### 15.19.18. Integración transversal de operaciones: desde el recurso hasta el resultado
+
+Los procesos deben conectar módulos sin duplicar datos:
+
+1. **Compra de insumos:** Compras crea el documento, recepción aumenta inventario, Proveedores registra deuda y Contabilidad reconoce el hecho.
+2. **Consumo productivo:** Orden de producción solicita materiales, Inventario entrega, el costo acumula consumo en el objeto y centro de costo.
+3. **Nómina productiva:** el gasto de personal se distribuye a centros/órdenes conforme al tiempo y función, generando obligaciones laborales y costos.
+4. **Depreciación productiva:** el cálculo del activo genera gasto distribuible al centro/objeto según uso; no se vuelve a registrar manualmente.
+5. **Gastos indirectos:** se acumulan por centro y se distribuyen con base aprobada y versionada.
+6. **Terminación:** se calcula costo de producción, se transfiere a inventario de productos terminados y se concilia cantidad/costo.
+7. **Venta:** se reconoce ingreso y obligación fiscal que corresponda; la entrega reduce inventario y reconoce costo de ventas.
+8. **Devolución:** se emite nota de crédito, se ajusta cuenta por cobrar/ingreso/impuesto y se reintegra inventario/revierte costo cuando la mercancía retorna.
+9. **Cobro:** se liquida el documento por cobrar y se actualiza caja/bancos; no se vuelve a reconocer ingreso.
+10. **Cierre:** se completan costos, conciliaciones, ajustes y resultado del período.
+
+Cada operación económica debe tener identificador único, documentos de origen, estado, fecha efectiva, actor, reglas aplicadas y relaciones con los efectos secundarios. La ejecución repetida debe ser idempotente. Las correcciones deben conservar el registro original y generar movimientos compensatorios autorizados.
+
+#### 15.19.19. Reglas de validación y controles de integridad
+
+- No permitir imputar el mismo gasto simultáneamente como costo directo y como gasto indirecto.
+- No distribuir gastos indirectos sin una base, período y regla aprobados.
+- No cambiar una ficha de costo histórica sin crear una nueva versión.
+- Detectar consumo de materiales superior a existencias o normas, con flujo de autorización para excepciones.
+- Conciliar cantidades físicas con costos acumulados.
+- Detectar producción terminada sin transferencia de costo o inventario.
+- Impedir costo de ventas sin documento de entrega/servicio o excepción autorizada.
+- Impedir una devolución superior a cantidades o importes efectivamente vendidos, salvo ajuste justificado.
+- Evitar que el cobro duplique el ingreso ya devengado.
+- Evitar que anticipos, depósitos, préstamos o donaciones se registren como ventas sin fundamento.
+- Alertar gastos potencialmente excluidos del costo por su naturaleza.
+- Mantener separación de funciones entre registro, distribución, aprobación y cierre.
+- Bloquear el cierre con conciliaciones críticas pendientes, salvo excepción documentada y autorizada.
+- Mantener balance de comprobación y ecuación contable coherentes después de cada operación y al cierre.
+
+#### 15.19.20. Escenarios mínimos de aceptación funcional
+
+1. Registrar el consumo de materiales, salario y energía en una orden de producción y acumularlos en su centro de costo.
+2. Distribuir gastos indirectos entre dos productos utilizando bases diferentes, con trazabilidad de la regla.
+3. Calcular una ficha de costo planificado y compararla con el costo real.
+4. Registrar producción en proceso al cierre de mes y calcular unidades equivalentes cuando proceda.
+5. Transferir producción entre dos etapas productivas conservando el costo acumulado.
+6. Registrar producción agrícola por parcela/campaña, consumo de insumos, labores y cosecha.
+7. Registrar cría y desarrollo de animales con costos por categoría/lote y movimientos físicos.
+8. Registrar producción terminada y transferir su costo al inventario.
+9. Vender mercancías, reducir inventario y reconocer el costo de ventas asociado a la entrega.
+10. Registrar una venta con costo planificado durante el mes y ajustar al costo real al cierre.
+11. Registrar una devolución parcial, nota de crédito, reintegro de inventario y reversión de costo.
+12. Registrar una rebaja comercial sin devolución física y conservar el vínculo con la factura original.
+13. Registrar un servicio prestado, devengar el ingreso y después cobrarlo sin duplicar ingresos.
+14. Clasificar un gasto administrativo y comprobar que no se incorpora al costo de producción.
+15. Registrar impuestos, sanciones o gastos financieros sin distribuirlos indebidamente al costo.
+16. Registrar depreciación de maquinaria productiva y distribuirla al centro/objeto que corresponda.
+17. Comparar presupuesto de gastos con ejecución real y explicar desviaciones.
+18. Generar el estado de rendimiento financiero con datos contables y proforma vigente.
+19. Ejecutar cierre mensual con conciliación de producción en proceso, inventario y costo de ventas.
+20. Ejecutar cierre anual, transferir cuentas nominales a resultado y conservar el detalle del período.
+21. Repetir una entrega, consumo o cierre sin duplicar movimientos ni asientos.
+22. Reabrir un período cerrado mediante autorización, motivo, auditoría y asiento de ajuste, sin borrar el cierre original.
+
+#### 15.19.21. Pendientes de validación normativa y funcional
+
+- Confirmar vigencia, modificaciones y ámbito de aplicación de la Resolución 494/2016 y de la NEC 12 aprobada por Resolución 935/2018.
+- Verificar las actualizaciones posteriores de las Normas Cubanas de Información Financiera, modelos de estados y proformas, especialmente la Resolución 498/2016 y cualquier sustitución o modificación.
+- Revisar los cambios de marco financiero y empresarial que entran en vigor en 2027 y su repercusión en cuentas de ingresos, gastos, subvenciones, financiamiento y resultado.
+- Obtener y estudiar los textos oficiales completos de las normas de ingresos, inventarios, instrumentos financieros, subvenciones, agricultura, activos biológicos y presentación de estados financieros.
+- Confirmar el tratamiento vigente de precios fijos de registro, costo planificado, costo real, costo estándar y mercancías a precio de venta a la población.
+- Validar los elementos obligatorios de gastos y partidas por perfil de entidad y las reglas de exclusión del costo.
+- Investigar sistemas de costos aplicables a empresas agrícolas, pecuarias, agroindustriales, comerciales, gastronómicas y de servicios.
+- Precisar la integración entre costo contable, presupuestos, plan económico, formación de precios y obligaciones fiscales.
+- Estudiar modelos reales no confidenciales de órdenes de producción, vales de salida, partes de producción, nóminas, fichas de costo, hojas de cálculo de costo, entregas, devoluciones y cierres.
+- Determinar las capacidades mínimas de costeo para primera versión y separar las técnicas avanzadas (costeo por procesos complejo, coproductos/subproductos, producción conjunta, estándares avanzados, calidad y medioambiente) para etapas posteriores.
+- Definir los requisitos de rendimiento en Android ARM32 para cálculos por lotes y cierres de períodos extensos, manteniendo cálculos decimales exactos y procesos reanudables.
+
+**Estado:** matriz funcional inicial elaborada para contabilidad de gestión, costos, producción, gastos, ventas, ingresos y resultado. Establece dimensiones y flujos que deberán integrarse con inventarios, nóminas, activos, compras, ventas, tesorería y Contabilidad General. Es material de estudio y diseño, no implementación aprobada ni dictamen contable definitivo.
+
+#### Fuente normativa consultada
+
+- Gaceta Oficial de la República de Cuba, No. 39 Extraordinaria, 5 de diciembre de 2016, Resolución 494/2016, Anexo No. 2, cuentas 700–953 y cuenta 999: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
+- Gaceta Oficial de la República de Cuba, No. 15 Ordinaria, 21 de febrero de 2019, Resolución 935/2018, que aprueba la Norma Específica de Contabilidad No. 12 «Contabilidad de Gestión»: https://www.cibercuba.com/s/gacetaoficial/resolucion-935-de-2018-de-ministerio-de-finanzas-y-precios
+- Gaceta Oficial de la República de Cuba, Resolución 498/2016, que aprueba la Norma Específica de Contabilidad No. 5 sobre proformas de los Estados Financieros: https://www.cibercuba.com/s/gacetaoficial/resolucion-498-de-2016-de-ministerio-de-finanzas-y-precios
+
