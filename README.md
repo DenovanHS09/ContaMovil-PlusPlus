@@ -25,7 +25,7 @@ No se contempla un módulo de Compras ni se requiere una cuenta en la nube para 
 | KSP | 2.3.16 |
 | JDK | 17 |
 | Compile SDK | 37.1 |
-| Min SDK | 23 |
+| Min SDK | 24 |
 | Room | 3.0.3 |
 | SQLCipher for Android | 4.18.0 |
 | Compose BOM | 2026.12.00 |
