@@ -6769,3 +6769,180 @@ La investigación preliminar del procedimiento de certificación identifica la R
 7. ¿Qué obligaciones de impresión anual, conservación de registros y soporte electrónico resultan aplicables al tipo de entidad y modalidad de explotación?
 
 **Estado:** requisito de certificación para MIPYMES identificado en la Resolución 351/2021; procedimiento técnico y jurídico actual pendiente de confirmación oficial. No constituye dictamen jurídico ni afirmación de certificación del producto.
+
+
+### 15.15. Estudio del uso y contenido de las cuentas: criterios funcionales y reglas de contabilización
+
+**Fuentes principales examinadas:** Anexo No. 2 de la Resolución 494/2016 del Ministerio de Finanzas y Precios, publicado en la Gaceta Oficial No. 39 Extraordinaria de 5 de diciembre de 2016; modificaciones incorporadas por la Resolución 407/2019, publicada en la Gaceta Oficial No. 78 Ordinaria de 11 de octubre de 2019.
+
+El Anexo No. 2 desarrolla el significado económico de las cuentas y describe, para cada grupo o cuenta, los hechos que producen débitos y créditos, así como los análisis auxiliares que deben mantenerse. La propia Resolución 494/2016 advierte que las exigencias de revelación de las Normas Cubanas de Contabilidad prevalecen sobre el uso y contenido descritos en el nomenclador. En consecuencia, las reglas aquí estudiadas deben interpretarse junto con las NCIF aplicables y la versión normativa correspondiente al período.
+
+#### 15.15.1. Estructura general del clasificador y grupos estudiados
+
+El clasificador diferencia, entre otros, los siguientes grandes grupos funcionales:
+
+- Activos, incluidos activos circulantes, de largo plazo, activos fijos, otros activos y cuentas reguladoras.
+- Pasivos, separados en circulantes y de largo plazo.
+- Patrimonio o capital contable, con tratamientos que varían según el tipo de entidad.
+- Gastos de producción y otras cuentas relacionadas con costos.
+- Cuentas nominales deudoras y acreedoras, que recogen gastos, costos, ingresos, devoluciones y otros resultados del período.
+- Cuentas de orden y cuentas de carácter transitorio o regulador, cuyo uso depende de su finalidad y de las reglas aplicables.
+
+La estructura no debe confundirse con un plan universal que todas las entidades deban utilizar sin adaptación. El catálogo normativo y el plan realmente adoptado por cada entidad deben permanecer diferenciados.
+
+#### 15.15.2. Activos: representación y seguimiento
+
+El Anexo contempla efectivo en caja, efectivo en bancos y otras instituciones, inversiones temporales, efectos y cuentas por cobrar, anticipos, adeudos de organismos y del Presupuesto del Estado, inventarios, producción terminada, producción para insumo o autoconsumo, activos fijos y otros recursos.
+
+Los ejemplos estudiados muestran reglas de movimiento distintas según la naturaleza del activo:
+
+- **Efectivo en caja:** se debita al crear o aumentar fondos y al recibir cobros; se acredita por utilización, disminución o cancelación de fondos y por depósitos bancarios.
+- **Efectivo en bancos:** se debita por depósitos y se acredita por extracciones y pagos. Su análisis se realiza por cuentas bancarias.
+- **Cuentas por cobrar a corto plazo:** se debitan por facturas o certificaciones emitidas y se acreditan por cobros, cancelaciones y reclasificaciones previstas.
+- **Anticipos a justificar:** se debitan al conceder anticipos y se acreditan al liquidarlos.
+- **Ingresos acumulados por cobrar:** se debitan por ingresos devengados pendientes de cobro al cierre del período y se acreditan al cobrarlos.
+- **Inventarios:** sus movimientos dependen de la clase de recurso; entradas, sobrantes, consumos, ventas, bajas, mermas, roturas y traspasos no deben tratarse como un único movimiento genérico.
+
+**Consecuencias funcionales:**
+
+1. Caja y bancos necesitan cuentas y fondos diferenciados, conciliación, arqueo, movimientos vinculados y seguimiento por moneda y cuenta bancaria.
+2. Clientes y cobros necesitan relacionar cada saldo con tercero, factura/documento, vencimiento, cobros parciales, cancelaciones y litigios cuando proceda.
+3. Inventarios necesita identificar producto, almacén, ubicación, unidad de medida, cantidad, costo, tipo de movimiento y documento de origen.
+4. Los anticipos deben tener responsable, finalidad, importe entregado, comprobantes y liquidación; no se deben confundir automáticamente con gastos definitivos.
+5. Los ingresos devengados aún no facturados requieren un proceso distinto de la factura emitida y de la cuenta por cobrar comercial ordinaria.
+
+#### 15.15.3. Pasivos: obligaciones y estados documentales
+
+El clasificador distingue sobregiros, efectos por pagar, cuentas por pagar a corto y largo plazo, cobros anticipados, depósitos recibidos, obligaciones con el Presupuesto del Estado, nóminas, retenciones, préstamos, gastos acumulados y provisiones.
+
+La regla funcional debe reconocer que una obligación puede atravesar diferentes estados sin dejar de ser la misma obligación económica. Por ello:
+
+- El pasivo debe vincularse al proveedor, beneficiario o tercero correspondiente.
+- Debe conservarse el documento que origina la obligación, su importe, vencimiento, pagos parciales y saldo.
+- Los anticipos recibidos de clientes y los cobros por cuenta de terceros no deben confundirse con ingresos realizados.
+- Las nóminas y retenciones necesitan desglose por trabajador, concepto y beneficiario, además de su posterior liquidación.
+- Los préstamos requieren seguimiento por contrato, calendario, vencimiento, intereses y pagos.
+- Las provisiones requieren método, fundamento, período, cálculo, revisión y reversión o aplicación documentada.
+
+#### 15.15.4. Dimensiones auxiliares exigidas por el contenido de las cuentas
+
+El estudio confirma que el análisis auxiliar no es idéntico para todas las cuentas. Según el caso, el nomenclador exige o describe análisis por:
+
+- Cliente y documento de obligación.
+- Proveedor, beneficiario o tercero.
+- Cuenta bancaria.
+- Contrato o asociación económica.
+- Documento emitido, cobrado o pendiente.
+- Clasificación del recurso o concepto tributario.
+- Unidad, órgano, organismo, grupo empresarial, sector cooperativo o persona natural.
+- Sistema Armonizado de Clasificación de Productos (SACLAP), en la cuenta de ventas de bienes con destino a la exportación.
+
+**Criterio de diseño propuesto:** cada cuenta o regla de contabilización podrá declarar dimensiones auxiliares obligatorias, opcionales y no aplicables. La validación se realizará al registrar el hecho económico, evitando tanto la ausencia de datos requeridos como la imposición indiscriminada de campos que no corresponden a esa cuenta.
+
+Las dimensiones organizativas —empresa, UEB, centro de costo, almacén, caja o establecimiento— deberán mantenerse separadas de las dimensiones de terceros y documentos. Una dimensión organizativa no sustituye el análisis por cliente o contrato cuando la norma lo exige.
+
+#### 15.15.5. Cuentas reguladoras, provisiones y reclasificaciones
+
+El clasificador incluye cuentas reguladoras de activos y provisiones, por ejemplo, provisiones para cuentas incobrables y cuentas relacionadas con depreciación, desgaste o amortización. Su función puede ser minorar o ajustar el valor presentado de un activo sin borrar el costo o saldo bruto que lo originó.
+
+Por tanto, el sistema debe diferenciar:
+
+- Valor bruto del activo o derecho.
+- Cuenta reguladora asociada.
+- Importe de depreciación, amortización, desgaste o provisión acumulado.
+- Gasto o efecto del período.
+- Reversión, baja o aplicación de la provisión.
+- Valor neto que se presenta en los estados financieros.
+
+No se debe implementar la provisión como una simple edición del saldo de la cuenta por cobrar ni reducir el costo histórico del activo sin conservar su trazabilidad.
+
+#### 15.15.6. Costos, producción y resultado
+
+El clasificador contempla cuentas de producción en proceso, producción propia para insumos, reparaciones e inversiones con medios propios, gastos asociados a la producción, costo de ventas de la producción y costo de ventas de mercancías.
+
+Las reglas estudiadas indican que determinados costos pueden registrarse provisionalmente durante el mes a costo planificado o precio fijo de registro, siempre que se efectúen los ajustes necesarios al cierre para reflejar el costo real. Los saldos de cuentas nominales de costo se cancelan al final del ejercicio contra la cuenta de resultado, conforme al tratamiento aplicable.
+
+**Consecuencias funcionales:**
+
+1. Distinguir inventario de materiales, producción en proceso, producción terminada y mercancías para la venta.
+2. Mantener trazabilidad desde el consumo de materiales y otros costos hasta la producción obtenida y su posterior salida.
+3. Permitir métodos y bases de costo compatibles con la normativa y la política autorizada de la entidad.
+4. Diferenciar costo planificado, costo provisional y costo real, con ajustes identificables y auditables.
+5. No calcular el costo de ventas como una simple resta de existencias cuando el método aplicable exige acumulación y distribución de costos.
+6. Mantener las reglas de cierre y transferencia de saldos en procesos controlados, fechados y reversibles mediante asientos correctivos.
+
+#### 15.15.7. Patrimonio y particularidades por tipo de entidad
+
+El clasificador incluye cuentas de inversión estatal y otras cuentas patrimoniales para determinados perfiles, así como un grupo de capital contable indicado expresamente para entidades no estatales, sociedades mercantiles, entidades cooperativas y sector privado.
+
+Esto refuerza que el sistema no debe presentar una estructura patrimonial idéntica para todos los perfiles. El plan de cuentas, los formularios, los procesos de distribución de utilidades, reservas y aportaciones deben seleccionarse según la forma organizativa, el régimen y la normativa vigente.
+
+Las operaciones entre dependencias y las cuentas transitorias requieren tratamiento especial: deben permitir identificar la operación interna, su contraparte, su posterior conciliación y el cierre de saldos cuando corresponda. No deben utilizarse como cuentas genéricas para ocultar diferencias sin resolver.
+
+#### 15.15.8. Modificación de 2019: litigios, sentencias firmes y exportaciones
+
+La Resolución 407/2019 modificó los anexos de la Resolución 494/2016 e incorporó, entre otras, las siguientes cuentas:
+
+- **350 — Cuentas por Cobrar con Sentencia Firme:** se reconoce cuando existe sentencia firme y el importe no ha podido cobrarse; se analiza por cliente y documento de obligación.
+- **576 — Efectos por Pagar en Litigio:** recoge efectos por pagar en fase de reclamación o litigio entre entidades sin trámite ante tribunales.
+- **577 — Cuentas por Pagar en Litigio:** cuenta incorporada en el nomenclador para obligaciones reclamadas en litigio.
+- **578 — Efectos por Pagar Protestados.**
+- **579 — Cuentas por Pagar en Proceso Judicial:** recoge obligaciones cuyo proceso reclamatorio se encuentra ante tribunal.
+- **580 — Cuentas por Pagar con Sentencia Firme:** obligaciones reconocidas por sentencia firme que aún no han podido pagarse.
+- **914 — Ventas de Bienes con destino a la Exportación:** se analiza por SACLAP, cliente y documento, con subcuentas para productores y exportadores.
+
+La modificación establece además el desglose de los saldos de estas cuentas en las notas a los estados financieros y su presentación en las partidas correspondientes de la proforma del Estado de Situación.
+
+**Consecuencia funcional:** el sistema debe distinguir reclamación extrajudicial, litigio, proceso judicial y sentencia firme como estados documentados, no como simples etiquetas intercambiables. Las reclasificaciones deben conservar la cuenta anterior, la nueva, el documento que justifica el cambio, la fecha efectiva y el historial. La resolución de un litigio o el cobro/pago posterior debe actualizar la obligación o derecho sin perder el expediente de origen.
+
+#### 15.15.9. Reglas automatizables y reglas configurables
+
+**Candidatas a validación automática:**
+
+- Naturaleza deudora, acreedora o mixta y sentido ordinario de los movimientos.
+- Exigencia de tercero, documento, contrato u otra dimensión declarada obligatoria.
+- Jerarquía y aceptación de movimientos de las cuentas.
+- Coherencia entre cuenta, perfil de entidad y período de vigencia.
+- Integridad de los vínculos entre documento de origen, movimiento auxiliar y asiento.
+- Control de saldos, duplicación, reversos y reclasificaciones.
+- Cierre de cuentas nominales y verificación de cuentas transitorias cuando proceda.
+
+**Aspectos que requieren configuración o decisión de la entidad:**
+
+- Plan de cuentas realmente adoptado y sus subcuentas internas.
+- Correspondencia entre productos, servicios, operaciones y cuentas.
+- Centros de costo, unidades y dimensiones adicionales aplicables.
+- Método de costo, depreciación, amortización y provisiones dentro del marco permitido.
+- Reglas de autorización, materialidad y tratamiento de operaciones especiales.
+- Perfil contable, régimen y normas aplicables a cada entidad y período.
+
+La automatización no debe sustituir el juicio contable cuando la norma exige estimación, evaluación, autorización o revelación.
+
+#### 15.15.10. Requisitos funcionales derivados para el núcleo contable
+
+1. Mantener un catálogo normativo versionado, separado del plan de cuentas adoptado.
+2. Permitir que cada cuenta defina naturaleza, tipo, jerarquía, aceptación de movimientos, vigencia y dimensiones auxiliares requeridas.
+3. Mantener reglas de contabilización vinculadas a eventos económicos y documentos de origen, no únicamente a pantallas o módulos.
+4. Permitir que una misma operación genere varios asientos o efectos coordinados cuando corresponda, sin duplicar el hecho económico.
+5. Conservar el detalle auxiliar y la trazabilidad necesaria para explicar cada saldo.
+6. Gestionar reclasificaciones y correcciones mediante operaciones documentadas, sin modificar silenciosamente asientos históricos.
+7. Generar informes y estados financieros desde los saldos y dimensiones verificables, respetando la norma vigente del período.
+8. Mantener notas y desgloses requeridos por las normas, incluyendo saldos litigiosos y otras revelaciones específicas.
+9. Aplicar reglas distintas según perfil de entidad, sin convertir las particularidades de una forma organizativa en reglas universales.
+10. Permitir auditoría desde el saldo presentado hasta el asiento, documento, operación y módulo de origen.
+
+#### 15.15.11. Límites del estudio y asuntos pendientes
+
+- El análisis realizado constituye una primera lectura funcional de grupos y ejemplos de cuentas; no representa todavía una transcripción ni una validación exhaustiva de las 85 páginas del Anexo No. 2.
+- Debe completarse el examen cuenta por cuenta, incluyendo activos fijos, pasivos, patrimonio, cuentas de orden, cuentas nominales, cierres y particularidades sectoriales.
+- Deben verificarse todas las modificaciones posteriores a 2019 y las normas que alteren uso, contenido, clasificación o revelación de las cuentas.
+- Debe revisarse la compatibilidad del clasificador de 2016 y sus modificaciones con el marco normativo cubano vigente a partir de 2026/2027, especialmente para el sistema empresarial estatal.
+- Las reglas contables concretas deberán validarse frente a las NCIF y proformas de estados financieros aplicables al perfil y período; no se debe implementar basándose exclusivamente en la descripción aislada de una cuenta.
+- La configuración de reglas y dimensiones no implica que el producto esté certificado ni sustituye el proceso de certificación identificado en la sección 15.14.
+
+**Estado:** primera fase del estudio funcional del Anexo No. 2 completada a nivel de estructura, grupos y criterios transversales. Los requisitos derivados se incorporan como dirección de diseño; no se consideran implementación ni aprobación automática del alcance de la primera versión.
+
+#### Fuentes normativas consultadas
+
+- Resolución 494/2016 del MFP, Gaceta Oficial No. 39 Extraordinaria, 5 de diciembre de 2016, GOC-2016-977-EX39. PDF de la Gaceta: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
+- Resolución 407/2019 del MFP, Gaceta Oficial No. 78 Ordinaria, 11 de octubre de 2019, GOC-2019-871-O78. Texto de consulta: https://www.cibercuba.com/s/gacetaoficial/resolucion-407-de-2019-de-ministerio-de-finanzas-y-precios
