@@ -24,7 +24,7 @@ No se contempla un módulo de Compras ni se requiere una cuenta en la nube para 
 | Kotlin | 2.4.21 |
 | KSP | 2.3.16 |
 | JDK | 17 |
-| Compile SDK | 37 |
+| Compile SDK | 37.1 |
 | Min SDK | 23 |
 | Room | 3.0.3 |
 | SQLCipher for Android | 4.18.0 |
@@ -34,7 +34,7 @@ Las versiones están centralizadas en `gradle/libs.versions.toml`. Las compilaci
 
 ## Compilar
 
-Requisitos: JDK 17 y Android SDK con plataforma 37.
+Requisitos: JDK 17 y Android SDK con plataforma 37.1.
 
 En Linux/macOS:
 
@@ -53,6 +53,10 @@ Ejecutar pruebas:
 ```bash
 ./gradlew :app:testDebugUnitTest :core:domain:test
 ```
+
+## Diseño visual
+
+Material You (Material 3) es la base de diseño. Android 12+ aprovecha colores dinámicos del sistema; versiones anteriores utilizan la paleta Quantum. Tabler Icons es la familia de iconos estándar. La interfaz prioriza ligereza, compacidad, accesibilidad y fluidez.
 
 ## Arquitectura
 
