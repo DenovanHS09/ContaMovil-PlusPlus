@@ -462,6 +462,168 @@ La cantidad devuelta acumulada no puede superar la cantidad vendida y aún susce
 7. Reglas para ventas en moneda extranjera y diferencias de cambio.
 8. Integración de POS, caja, depósitos, comisiones y liquidaciones de medios de pago.
 
+
+## 6D. Diseño integrado de Cuentas por Cobrar y Cuentas por Pagar
+
+Esta ronda estudia el control de las obligaciones de clientes y proveedores. El objetivo es que los saldos se expliquen mediante documentos, pagos, créditos y aplicaciones identificables, no mediante cifras editables o registros duplicados.
+
+### 6D.1 Conceptos que deben mantenerse separados
+
+- **Documento por cobrar:** factura u otro documento válido que origina un derecho de cobro.
+- **Documento por pagar:** factura de proveedor u otro documento que origina una obligación.
+- **Cobro o pago:** movimiento de dinero recibido o entregado, con su fecha, importe, moneda, medio y cuenta de destino/origen.
+- **Aplicación:** vínculo que indica qué parte de un cobro, pago, anticipo o crédito cancela qué documento.
+- **Crédito disponible:** importe recibido o reconocido que todavía no se ha aplicado a una obligación concreta.
+- **Saldo pendiente:** parte del documento que continúa abierta después de todas sus aplicaciones válidas.
+- **Vencimiento:** fecha contractual o calculada en que debe cumplirse la obligación; no debe confundirse con la fecha de emisión, recepción o pago.
+
+Un cobro no debe crear una segunda factura ni un pago a proveedor debe modificar el documento original. La aplicación conecta los registros y permite reconstruir el estado de cada obligación.
+
+### 6D.2 Modelo de cobros y cuentas por cobrar
+
+**Propuesto:** el sistema debe permitir:
+
+- Registrar cobros totales o parciales de un cliente.
+- Aplicar un mismo cobro a varias facturas, incluso cuando ninguna quede totalmente saldada.
+- Recibir anticipos sin factura asociada y conservarlos como crédito disponible del cliente.
+- Aplicar posteriormente el anticipo a una o varias facturas del mismo cliente.
+- Mantener importes no aplicados cuando el cobro exceda las facturas pendientes, sin inventar una factura ni reconocer un ingreso adicional.
+- Registrar notas de crédito y otros créditos del cliente, aplicándolos total o parcialmente.
+- Deshacer una aplicación mediante una operación trazable, sin borrar el cobro ni alterar su importe original.
+- Distinguir cobro recibido, cobro depositado y cobro conciliado; cada estado responde a un hecho diferente.
+
+El saldo por cobrar de una factura se obtendrá del total exigible menos las aplicaciones válidas. El crédito disponible del cliente se obtendrá de los cobros y créditos todavía no aplicados, con su tratamiento contable correspondiente.
+
+### 6D.3 Modelo de pagos y cuentas por pagar
+
+**Propuesto:** aplicar los mismos principios a los proveedores:
+
+- Registrar pagos totales y parciales de facturas.
+- Distribuir un pago entre varias facturas del mismo proveedor.
+- Registrar anticipos entregados antes de recibir la factura o la mercancía.
+- Mantener pagos no aplicados como anticipos/créditos disponibles del proveedor.
+- Aplicar posteriormente esos importes a facturas u obligaciones reconocidas.
+- Registrar notas de crédito del proveedor y aplicarlas a una o varias facturas.
+- Permitir pagos combinados o liquidaciones parciales sin perder el detalle por documento.
+- Revertir aplicaciones de forma trazable, conservando el pago y el historial.
+- Distinguir pago emitido, confirmado por el medio de pago y conciliado con banco/caja.
+
+Un anticipo a proveedor no debe reducir arbitrariamente una cuenta por pagar que todavía no existe. Debe conservarse como activo o saldo anticipado según la política contable y aplicarse cuando corresponda.
+
+### 6D.4 Reglas de aplicación y validación
+
+1. Cada aplicación debe identificar el documento origen del saldo, el cobro/pago o crédito utilizado, el importe aplicado, la fecha y la operación que la registró.
+2. Un cobro solo puede aplicarse a obligaciones del mismo cliente; un pago o crédito de proveedor, a obligaciones del mismo proveedor.
+3. Una aplicación no puede superar el saldo pendiente del documento ni el crédito disponible del movimiento que se aplica.
+4. La suma de aplicaciones de un cobro/pago no puede superar su importe válido; las notas de crédito tampoco pueden utilizarse por encima de su saldo disponible.
+5. Deben admitirse aplicaciones parciales, múltiples y sucesivas, conservando el saldo remanente.
+6. Los reintentos no pueden duplicar cobros, pagos, aplicaciones ni asientos.
+7. Una modificación o anulación debe recalcular los saldos afectados y validar de nuevo las aplicaciones relacionadas.
+8. No se deben eliminar documentos o movimientos que ya tengan aplicaciones confirmadas; se corregirán mediante reversos o movimientos compensatorios.
+9. Las aplicaciones y sus reversos deben pertenecer a una única operación coordinada con los efectos contables y de caja/banco que correspondan.
+10. La fecha de aplicación, la fecha del movimiento monetario y la fecha del documento deben conservarse por separado.
+
+**Control adicional propuesto:** antes de confirmar una aplicación, mostrar el saldo disponible del movimiento y el saldo pendiente de cada documento. Si una operación deja crédito sin aplicar, informarlo claramente en lugar de descartarlo o distribuirlo silenciosamente.
+
+### 6D.5 Vencimientos, estados y antigüedad de saldos
+
+**Propuesto:** cada factura y obligación debe conservar fecha de emisión/registro, condiciones de pago, fecha de vencimiento y moneda. La fecha de vencimiento podrá calcularse desde los términos acordados, pero debe poder registrarse una fecha contractual explícita cuando corresponda.
+
+Los estados deben derivarse de los importes y fechas, no mantenerse como cifras independientes:
+
+- Borrador o pendiente de aprobación, cuando aplique.
+- Abierto: saldo pendiente y aún no vencido.
+- Parcial: tiene aplicaciones, pero conserva saldo pendiente.
+- Vencido: conserva saldo pendiente y pasó su fecha de vencimiento.
+- Pagado/cobrado: saldo pendiente igual a cero.
+- Anulado: documento invalidado mediante el procedimiento correspondiente.
+- En disputa o retenido: estado de control propuesto, sin confundirlo con pago o anulación.
+
+Los informes de antigüedad deben poder calcularse a una fecha de corte y agrupar el saldo pendiente, por ejemplo, en no vencido, 1–30, 31–60, 61–90 y más de 90 días. Los intervalos definitivos serán configurables o aprobados durante el diseño.
+
+El informe debe permitir consultar:
+- Total pendiente por cliente o proveedor.
+- Documentos y vencimientos individuales.
+- Importe original, importe aplicado y saldo restante.
+- Días de atraso a la fecha de corte.
+- Créditos y anticipos no aplicados, presentados por separado.
+- Moneda original y, si se habilita consolidación, su equivalente en moneda base con la tasa y fecha utilizadas.
+
+Un saldo a favor no debe ocultarse dentro de una factura ni compensarse automáticamente con documentos de otro tercero.
+
+### 6D.6 Estados de cuenta y seguimiento
+
+**Propuesto:** generar estados de cuenta cronológicos por cliente y proveedor que muestren, como mínimo:
+
+- Saldo inicial a la fecha seleccionada.
+- Facturas, notas de débito/crédito y otros documentos.
+- Cobros o pagos recibidos/emitidos.
+- Aplicaciones concretas a cada documento.
+- Reversiones, ajustes y anulaciones.
+- Créditos y anticipos disponibles.
+- Saldo final y documentos todavía pendientes.
+
+Cada línea debe poder abrir su documento u operación de origen. El estado de cuenta es una vista derivada de los registros; no será una fuente paralela de saldos.
+
+También se estudiarán recordatorios de vencimiento, promesas de pago, disputas y acuerdos de liquidación, sin asumir que todos deban formar parte de la primera versión.
+
+### 6D.7 Compensaciones, notas de crédito y castigos
+
+- Las notas de crédito de clientes y proveedores deben ser documentos identificables, vinculados al documento que corrigen cuando exista, y aplicables por partes.
+- La devolución física de mercancía, la nota de crédito y el reintegro de dinero son hechos distintos que deben relacionarse, no confundirse.
+- La compensación entre cuentas por cobrar y por pagar de un mismo tercero requiere una operación explícita, autorización y soporte; no debe realizarse automáticamente por el mero hecho de compartir identidad.
+- Las compensaciones entre terceros diferentes no se permitirán como regla general sin una relación jurídica y autorización documentadas.
+- Un descuento, condonación o castigo de deuda no es un cobro. Debe registrarse como ajuste específico, con motivo, autorización y efecto contable.
+- Los anticipos y saldos a favor deben poder devolverse, aplicarse o mantenerse disponibles según el procedimiento autorizado, sin transformarse silenciosamente en ingresos o gastos.
+
+### 6D.8 Lecciones concretas de Everything
+
+**Accounting — `src/accounting/src/lib/txn.js` y `src/accounting/src/lib/store.js`**
+
+- Distingue facturas, pagos, facturas de proveedor, pagos a proveedor, notas de crédito y créditos de proveedor.
+- Los cobros y pagos contienen una lista de aplicaciones a documentos, por lo que un movimiento puede liquidar varias obligaciones.
+- Calcula en una vista derivada los importes totales, aplicaciones acumuladas, saldos abiertos y vínculos entre documentos y movimientos.
+- Comprueba que una aplicación no exceda el saldo disponible y que el tercero coincida; también limita el uso de notas de crédito y créditos de proveedor a su importe.
+- Conserva importes no aplicados como crédito pendiente del tercero. En el esquema de caja, la parte no aplicada mantiene su tratamiento en cuentas por cobrar o pagar hasta que se aplique.
+- Distingue base contable de devengo y base de caja; los informes y asientos deben respetar la base seleccionada.
+- Define condiciones de pago y vencimientos, y deriva estados como abierto, parcial, vencido y pagado.
+- La revisión también muestra límites que deben verificarse y corregirse al diseñar nuestro modelo: importes en centavos enteros, dos decimales, y aplicaciones almacenadas como vínculos dentro de transacciones sin constituir por sí solas un registro independiente de asignaciones y reversos con garantías de atomicidad multi-módulo.
+
+**Invoicing — `src/invoicing/src/lib/store.js`**
+
+- Registra pagos parciales por factura, recibos numerados y reembolsos negativos.
+- Serializa los registros de pago de una misma factura y vuelve a validar el límite de reembolso después de esperar la reserva del número del recibo.
+- Limita el reembolso a lo efectivamente cobrado, neto de reembolsos anteriores.
+- Mantiene pagos eliminados temporalmente en una papelera recuperable.
+- Su estructura está centrada en pagos de una factura; no sustituye un submayor integrado que permita distribuir libremente un cobro entre varias facturas, proveedores y créditos.
+- La exportación de pagos hacia Accounting no equivale a una única operación económica compartida.
+
+**Conclusión:** Everything aporta reglas valiosas para aplicaciones, saldos, anticipos, vencimientos y controles de sobreaplicación, pero ContaMovil ++ debe elevarlas a un modelo común de obligaciones y asignaciones. Los saldos por cobrar y pagar deben poder explicarse desde sus documentos y movimientos relacionados, sin duplicar el registro del dinero ni la contabilización.
+
+### 6D.9 Criterios propuestos para ContaMovil ++
+
+- Mantener un submayor de obligaciones por cobrar y por pagar, conectado con el núcleo contable y los terceros maestros compartidos.
+- Registrar cobros, pagos, créditos y aplicaciones como hechos identificables y trazables.
+- Permitir asignaciones parciales y múltiples, anticipos y saldos disponibles.
+- Derivar saldos y estados desde documentos, aplicaciones y reversos confirmados.
+- Proteger las aplicaciones contra exceso, duplicación, tercero incorrecto y concurrencia.
+- Coordinar en una sola operación los cambios necesarios en obligaciones, caja/bancos, créditos y contabilidad.
+- Mantener moneda, escala decimal, tasa de cambio y redondeo según reglas explícitas; no adoptar el límite global de dos decimales de Everything.
+- Distinguir deuda, crédito disponible, dinero recibido/entregado, conciliación y castigo.
+- Proporcionar antigüedad de saldos y estados de cuenta reconstruibles a una fecha de corte.
+- Conservar el historial y permitir auditoría desde el saldo hasta los documentos y movimientos de origen.
+
+### 6D.10 Decisiones pendientes
+
+1. Definir políticas de anticipos de clientes y proveedores y las cuentas contables que los representarán.
+2. Establecer reglas de aplicación automática sugerida frente a aplicación manual confirmada.
+3. Determinar si se admitirán compensaciones entre saldos de cliente y proveedor del mismo tercero y bajo qué autorizaciones.
+4. Definir tratamiento de diferencias de cambio, pagos en moneda distinta y redondeos.
+5. Establecer períodos, tolerancias y permisos para modificar aplicaciones después de cierres contables.
+6. Definir procedimientos de castigo, condonación, disputas y acuerdos de pago.
+7. Aprobar los intervalos de antigüedad, estados y formato de los estados de cuenta.
+8. Especificar reversión, recuperación y pruebas de concurrencia para cobros, pagos y aplicaciones múltiples.
+
 ## 7. Requisitos de importes y cálculos
 
 - **Definido:** no imponer dos decimales como escala global para todos los valores.
