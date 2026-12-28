@@ -6741,3 +6741,31 @@ Por tanto, se adoptará esta estrategia:
 - **Pendiente:** validar la correspondencia entre variantes estatal/no estatal del modelo original y los perfiles normativos vigentes, sin asumir que esos dos nombres cubren todos los regímenes.
 
 **Estado:** análisis del modelo original completado a nivel de código consultado; diseño funcional de interoperabilidad definido como dirección; formato real de intercambio CSV de ContaMovil no localizado y pendiente de confirmación.
+
+### 15.14. Certificación y condiciones de utilización del sistema contable-financiero en Cuba
+
+**Hallazgo normativo crítico:** la Resolución 351/2021 del Ministerio de Finanzas y Precios dispone que los sistemas contables-financieros soportados sobre tecnologías de la información y las comunicaciones utilizados por las MIPYMES para procesar su contabilidad tienen que estar certificados. Por tanto, la compatibilidad contable y la calidad técnica del producto no bastan, por sí solas, para afirmar que ContaMovil ++ está habilitado para su explotación por ese segmento.
+
+La investigación preliminar del procedimiento de certificación identifica la Resolución 166/2017 del Ministerio de Comunicaciones y los requisitos de seguridad, calidad y adaptación a las normas contables cubanas. La información pública de CubaTrámite describe dictámenes especializados de seguridad, calidad y adaptación contable, evaluación por una comisión interministerial y emisión del certificado. Sin embargo, antes de establecer el procedimiento aplicable al proyecto deberán verificarse en fuentes oficiales la vigencia de estas disposiciones, las autoridades actualmente competentes, los formularios, requisitos técnicos, plazos y condiciones para un producto Android local/offline.
+
+#### Consecuencias para el proyecto
+
+- No presentar el producto como sistema contable certificado ni afirmar que puede utilizarse legalmente por MIPYMES para procesar su contabilidad hasta obtener evidencia formal de la certificación aplicable.
+- Incorporar desde el diseño requisitos verificables de seguridad, trazabilidad, control de acceso, protección de datos, auditoría, respaldo, recuperación, calidad, documentación y correspondencia con las NCIF.
+- Mantener manual de usuario, manual de explotación, documentación de arquitectura, datos de prueba y registro de versiones como entregables del ciclo de desarrollo.
+- Evaluar la posibilidad de auditoría técnica y dictámenes externos antes de decidir el modelo de distribución y comercialización.
+- Determinar si la certificación se exige de igual manera a cada modalidad de distribución, instalación y actualización; no asumir que el funcionamiento local/offline exime del requisito.
+- Mantener separada la obligación normativa del segmento MIPYME de las condiciones aplicables a empresas estatales y otros actores; el ámbito debe comprobarse para cada perfil.
+- Incluir la certificación como puerta de lanzamiento para los segmentos donde sea exigible, no como una tarea documental que pueda posponerse después de publicar el sistema.
+
+#### Preguntas pendientes de validación oficial
+
+1. ¿La Resolución 166/2017 y sus anexos continúan vigentes sin modificaciones relevantes?
+2. ¿Qué organismo y comisión son actualmente competentes para recibir y emitir la certificación?
+3. ¿Qué entidades están autorizadas a emitir los dictámenes de seguridad, calidad y adaptación contable?
+4. ¿Qué exigencias actuales aplican a una aplicación Android local, cifrada y sin servidor central?
+5. ¿Cómo se clasifican las versiones mayores, menores y correctivas a efectos de certificación o renovación?
+6. ¿Qué condiciones se aplican a la distribución gratuita, de código abierto o sin comercialización directa?
+7. ¿Qué obligaciones de impresión anual, conservación de registros y soporte electrónico resultan aplicables al tipo de entidad y modalidad de explotación?
+
+**Estado:** requisito de certificación para MIPYMES identificado en la Resolución 351/2021; procedimiento técnico y jurídico actual pendiente de confirmación oficial. No constituye dictamen jurídico ni afirmación de certificación del producto.
