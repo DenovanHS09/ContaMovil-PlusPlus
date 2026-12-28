@@ -7309,3 +7309,244 @@ El sistema debe permitir informes por empresa, UEB, establecimiento y centro de 
 - Gaceta Oficial de la República de Cuba, No. 39 Extraordinaria, 5 de diciembre de 2016, Resolución 494/2016, Anexos Nos. 1 y 2, cuentas 215–399: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
 - Resolución 1038/2017, que aprueba la Norma Cubana de Contabilidad No. 7, Activos Fijos Tangibles (GOC-2018-120-O6): https://cuba.vlex.com/vid/resolucion-no-1038-2017-706215177
 - Gaceta Oficial de la República de Cuba, No. 95 Ordinaria, 20 de diciembre de 2025, Resolución 332/2025, procedimiento para el sistema de relaciones financieras: https://www.directoriocubano.com/servicios/gaceta-oficial/2025/ordinaria/95/
+
+
+### 15.18. Matriz funcional de pasivos, obligaciones laborales y fiscales, provisiones y patrimonio
+
+#### 15.18.1. Objetivo y criterios de interpretación
+
+Esta matriz estudia el grupo 20 (pasivos), sus subdivisiones de corto y largo plazo, pasivos diferidos y otros pasivos, así como el grupo 30 (patrimonio neto/capital contable) del Anexo No. 2 de la Resolución 494/2016. Se consideran además los vínculos operativos con proveedores, compras, inventarios, nóminas, tesorería, activos, inversiones, contabilidad y cierre.
+
+El clasificador de 2016 se aprobó para la actividad empresarial, unidades presupuestadas de tratamiento especial y sector cooperativo agropecuario y no agropecuario. Sus cuentas y descripciones son una referencia inicial, no un catálogo universal para cualquier entidad ni una confirmación de que todas las subcuentas sigan vigentes sin modificaciones. El propio texto establece que las exigencias de revelación de las Normas Cubanas de Contabilidad prevalecen sobre el uso y contenido definido para las cuentas.
+
+Por tanto, el diseño debe separar:
+1. La naturaleza económica y jurídica de la obligación o partida patrimonial.
+2. El documento que la origina y sus partes relacionadas.
+3. La cuenta y subcuenta del plan adoptado por la entidad.
+4. La regla contable, tributaria, laboral o financiera vigente en la fecha del hecho.
+5. El vencimiento, liquidación, conciliación y evidencia de cumplimiento.
+6. El efecto coordinado sobre tesorería, inventarios, activos, nóminas, resultados y estados financieros.
+
+#### 15.18.2. Obligaciones comerciales corrientes: cuentas 400–415
+
+El clasificador diferencia sobregiros bancarios, efectos por pagar y cuentas por pagar a proveedores:
+
+- **400, sobregiro bancario:** solo debe reconocerse como tal cuando exista un contrato que autorice al banco a entregar fondos por encima de la disponibilidad. El sistema debe almacenar el contrato, límite, banco, cuenta, moneda, período y saldo utilizado. Un saldo bancario negativo no debe convertirse automáticamente en sobregiro si no existe acuerdo que lo respalde.
+- **401–404, efectos por pagar a corto plazo:** letras de cambio, pagarés y otros documentos de crédito aceptados. Cada efecto debe enlazarse con proveedor, documento de origen, fecha de emisión, aceptación, vencimiento, moneda, importe, endosos, renovaciones y pagos. Debe distinguirse la obligación comercial original del efecto formal que la documenta, evitando duplicar la deuda.
+- **405–415, cuentas por pagar a corto plazo:** obligaciones con proveedores por mercancías, materiales y servicios recibidos o aceptados. Se requiere auxiliar por proveedor y por cada documento recibido, elaborado y pagado, con recepción, factura, vencimiento, notas de crédito, pagos parciales, retenciones y saldo.
+
+La conciliación proveedor–recepción–factura debe permitir detectar mercancía recibida sin factura, factura sin recepción cuando esta sea exigible, diferencias de cantidades/precios, facturas duplicadas, pagos no aplicados y notas de crédito pendientes. El sistema no debe liquidar una deuda solo porque se haya registrado una transferencia bancaria: debe identificar el documento y el importe al que se aplica.
+
+#### 15.18.3. Obligaciones vinculadas a operaciones especiales: cuentas 416–439
+
+- **416, cobros por cuenta de terceros:** el dinero recibido no es ingreso propio por defecto. Debe identificarse el tercero beneficiario, servicio o venta que originó el cobro, documento, importe recaudado, comisión si procede, fecha de liquidación y pago al beneficiario.
+- **417, dividendos y participaciones por pagar:** registrar la decisión formal de distribución, beneficiario, participación, importe, fecha de exigibilidad, pagos y retenciones aplicables. La declaración del dividendo y su pago son hechos distintos.
+- **418–420, cuentas en participación:** auxiliar por contrato o asociación, aportes de cada participante, ingresos, gastos, tributos, obligaciones, resultados, liquidaciones y devolución de aportes. No se debe confundir con una cuenta corriente ordinaria de proveedor.
+- **421–424, cuentas por pagar por activos fijos tangibles:** obligaciones con suministradores de activos fijos. Deben vincularse con expediente de adquisición, recepción patrimonial, activo individual, factura, proveedor y pago.
+- **425–429, cuentas por pagar del proceso inversionista:** obligaciones de contratistas y proveedores relacionadas con obras, equipos y demás componentes de la inversión. Deben conciliarse con contratos, certificaciones, actas de recepción, proyecto y componente de costo.
+- **430–433, cobros anticipados:** importes recibidos antes de entregar bienes, mercancías o servicios. Deben asociarse a contrato, cliente, pedido, factura futura, calendario de cumplimiento y aplicaciones parciales. El anticipo no se reconocerá automáticamente como venta o ingreso devengado.
+- **434, materiales recibidos de forma anticipada:** recursos materiales recibidos de clientes antes de la contraprestación o entrega comprometida. Controlar propiedad, custodia, cantidades, calidad, documento, obligación de uso/devolución y aplicación posterior.
+- **435–439, depósitos recibidos:** garantías y fondos recibidos para efectuar pagos por cuenta del depositante. Diferenciarlos de anticipos de clientes. Deben registrarse depositante, propósito, condiciones de devolución, fecha, moneda, aplicación autorizada y saldo pendiente.
+
+Estas categorías muestran que el sistema necesita un subregistro de obligaciones por contrato y documento, no solamente una lista de saldos por proveedor.
+
+#### 15.18.4. Obligaciones tributarias y financieras con el Estado: cuentas 440–449
+
+El clasificador define estas cuentas como importes pendientes de aportar directamente al Presupuesto del Estado, incluyendo impuestos, tasas y contribuciones, y exige análisis por subcuentas de uso obligatorio en correspondencia con el Clasificador de Recursos Financieros.
+
+Requisitos funcionales:
+- Catálogo de obligaciones fiscales por entidad, actividad, régimen, jurisdicción y período de vigencia.
+- Identificación del concepto tributario, base, tasa o fórmula, período de liquidación, vencimiento, declaración, documento de cálculo y referencia normativa.
+- Diferenciar obligación calculada, declarada, exigible, pagada, compensada, impugnada y pendiente de conciliación.
+- Controlar pagos a cuenta, retenciones, créditos fiscales, reintegros y ajustes cuando la normativa los permita.
+- Mantener historial de declaraciones y rectificaciones, sin sobrescribir el original.
+- Conciliar la obligación contable con la declaración, el pago bancario y la cuenta de mayor.
+
+No codificar tasas, bases ni calendarios fiscales como constantes universales. Las reglas deben tener vigencia desde/hasta, ámbito de entidad, actividad y tipo de obligación. La normativa tributaria cubana cambia y debe verificarse para el ejercicio correspondiente; los datos del clasificador 2016 no sustituyen la legislación fiscal vigente.
+
+#### 15.18.5. Obligaciones con órganos, nóminas y retenciones: cuentas 450–469
+
+- **450–453, obligaciones con el órgano u organismo:** importes pendientes de transferir a órganos, organismos o uniones conforme a la regulación financiera. En determinados esquemas, pueden incluir utilidades de unidades que se liquidan centralizadamente. El sistema debe registrar origen, unidad, concepto, autorización, beneficiario institucional y fecha de transferencia.
+- **455–459, nóminas por pagar:** salarios, vacaciones, estipendios autorizados, subsidios de seguridad social a corto plazo y salarios no reclamados. La nómina debe conservar el detalle por trabajador, período, concepto, devengo, deducciones, neto, forma de pago y comprobante.
+- **460–469, retenciones por pagar:** importes descontados de nóminas para beneficiarios o entidades, como pensiones alimenticias, pagos de vivienda, créditos personales y embargos judiciales, según los supuestos legales aplicables. Deben existir auxiliares por trabajador, concepto, beneficiario, mandato o documento legal, importe retenido, pago y saldo.
+
+La nómina no puede tratarse como un único asiento global sin detalle recuperable. Debe separar salario bruto, deducciones, retenciones de terceros, contribuciones y neto a pagar. El pago al trabajador y el pago de las retenciones a sus beneficiarios son liquidaciones diferentes. Una nómina rectificada debe conservar el cálculo previo, el motivo del ajuste y los efectos contables y de tesorería.
+
+La incorporación futura de un módulo completo de Recursos Humanos/Nóminas requerirá estudiar por separado legislación laboral, seguridad social, tributación del trabajo, escalas, modalidades de pago, contratación y particularidades sectoriales. Esta matriz solo define las conexiones contables mínimas y no aprueba todavía ese módulo.
+
+#### 15.18.6. Préstamos y gastos acumulados: cuentas 470–489
+
+- **470–479, préstamos recibidos y otras operaciones crediticias por pagar:** préstamos bancarios y otras operaciones financieras, incluidas las modalidades mencionadas por el clasificador. Deben analizarse por acreedor y contrato, con principal, moneda, fecha de desembolso, tasa y método de interés, calendario, comisiones, garantías, covenants si proceden, cuotas, vencimientos, pagos, refinanciaciones y saldo.
+- **480–489, gastos acumulados por pagar:** gastos incurridos en el período que están pendientes de pago, como rentas, intereses, comisiones, fletes, almacenaje, seguros y servicios públicos. Debe conservarse el período de devengo, proveedor/beneficiario, cálculo real o estimado, base documental, centro de costo, vencimiento, factura posterior y ajuste.
+
+El reconocimiento de un gasto acumulado no debe esperar necesariamente a que llegue la factura o se pague, si el hecho económico y la norma aplicable exigen reconocerlo en el período. El sistema debe diferenciar estimación de importe definitivo y registrar la regularización cuando se recibe el documento real.
+
+Para préstamos, el pago de una cuota debe desglosarse entre principal, intereses, comisiones y otros conceptos según contrato y norma. No debe reducirse todo el pago al saldo de principal ni contabilizarse nuevamente el interés si ya se devengó y acumuló.
+
+#### 15.18.7. Provisiones y fondos específicos de corto plazo: cuentas 492–501
+
+- **492, provisión para vacaciones:** acumulación de importes para vacaciones devengadas, con base en salarios y reglas laborales vigentes. Debe conciliarse por trabajador y período con vacaciones disfrutadas, saldo pendiente y pago.
+- **493–499, otras provisiones operacionales:** importes acumulados con destinos específicos y fuentes de gastos autorizadas. Deben analizarse por tipo de provisión y moneda, conservando fundamento normativo, cálculo, evento que la origina, responsable, saldo, utilización y reversión.
+- **500, provisión para subsidios de seguridad social a corto plazo:** control de importes destinados a financiar subsidios, con origen, período, beneficiarios, autorización y pagos.
+- **501, fondo de compensación para desbalances financieros:** el clasificador lo identifica como uso exclusivo de la OSDE. No debe habilitarse a todas las entidades como cuenta ordinaria.
+
+Una provisión no es una reserva libre de fondos ni un gasto genérico que pueda utilizarse para cuadrar resultados. Su reconocimiento, estimación, uso y reversión requieren fundamento, documentación, autorización y reglas específicas. El sistema debe impedir consumos ajenos a su finalidad y mostrar los movimientos que expliquen cada saldo.
+
+#### 15.18.8. Pasivos a largo plazo: cuentas 510–541
+
+El clasificador diferencia:
+- **510–514, efectos por pagar a largo plazo:** obligaciones formalizadas mediante documentos de crédito con vencimiento superior a un año.
+- **515–518, cuentas por pagar a largo plazo:** obligaciones comerciales respaldadas por facturas u otros documentos cuyo vencimiento excede un año.
+- **520–524, préstamos recibidos por pagar a largo plazo:** préstamos y sus condiciones contractuales. El clasificador prevé reclasificar al corto plazo, al cierre del año, la parte que corresponda.
+- **525–532, obligaciones a largo plazo:** compromisos destinados a incrementar recursos operacionales o capital de trabajo, refinanciar deudas u otras finalidades descritas en el clasificador. Deben desglosarse por acreedor y subcuenta obligatoria.
+- **533–539, otras provisiones a largo plazo:** obligaciones estimadas o compromisos con vencimiento superior a un año, según fundamento aplicable.
+- **540–541, bonos por pagar y bonos suscritos:** control de emisión, suscripción, tenedores, nominal, condiciones, vencimientos, intereses, amortizaciones y cancelación.
+
+Cada obligación de largo plazo debe contar con contrato o título, acreedor, importe inicial, moneda, vencimiento, calendario, intereses, garantías, condiciones y modificaciones. El sistema debe calcular vencimientos corrientes y no corrientes a partir de la fecha de cierre y las condiciones contractuales, permitiendo reclasificación automática propuesta y validación contable. Refinanciar, prorrogar o novar una obligación debe generar trazabilidad entre el contrato anterior y el nuevo, sin borrar el historial.
+
+#### 15.18.9. Pasivos diferidos y otros pasivos: cuentas 545–575
+
+- **545–548, ingresos diferidos:** importes cuyo reconocimiento como ingreso corresponde a períodos posteriores. Deben vincularse a contrato, cliente, hecho generador, período de prestación/entrega y calendario de reconocimiento.
+- **549, ingresos diferidos por donaciones recibidas:** recursos recibidos cuyo tratamiento debe seguir las condiciones de la donación y las normas aplicables. No confundir recepción de efectivo o bienes con reconocimiento inmediato e incondicional de ingreso.
+- **555–564, sobrantes en investigación:** diferencias positivas detectadas en activos, inventarios, medios monetarios o bienes del proceso inversionista mientras se investiga su causa. Debe mantenerse expediente, bien, fecha, conteo, custodio, evidencia, responsables, resultado de investigación y decisión aprobada.
+- **565–568, cuentas por pagar diversas:** reclamaciones aceptadas, indemnizaciones, alquileres, consignaciones y otros conceptos no clasificados en cuentas comerciales específicas. Deben analizarse por concepto, acreedor, documento, fecha y moneda.
+- **569, cuentas por pagar por compra de monedas:** operación de compraventa de monedas, importe pendiente, monedas de origen/destino, tasa y fecha de operación, contraparte, instrumento de pago y liquidación.
+- **570–574, ingresos de períodos futuros:** derechos o conceptos cuyo reconocimiento se produce en períodos posteriores, según el contenido del clasificador. Debe verificarse su naturaleza concreta y no confundirlos automáticamente con anticipos de clientes ni con ingresos diferidos.
+- **575, obligación con el Presupuesto del Estado por garantía activada:** obligación derivada de una garantía presupuestaria activada, con expediente, importe, beneficiario, fecha, amortizaciones y saldo.
+
+Las cuentas transitorias o en investigación deben tener responsables, plazos de seguimiento, estados y alertas. No deben convertirse en saldos permanentes sin explicación. La investigación debe finalizar con una decisión respaldada: reclasificación, reconocimiento, cobro, pago, ajuste, recuperación o baja conforme a la normativa.
+
+#### 15.18.10. Patrimonio de entidades estatales: cuentas 600–699
+
+El clasificador de 2016 presenta un bloque de patrimonio neto para entidades estatales, con cuentas específicas:
+- **600–612, inversión estatal:** recursos asignados por el Estado a la entidad para desarrollar sus actividades. El clasificador contempla movimientos por asignaciones, recepción autorizada de activos, inventarios, reservas utilizadas y otros conceptos, y exige análisis que identifique claramente el origen de los movimientos.
+- **613–615, revalorización de activos fijos tangibles:** movimientos de revalorización conforme a avalúos y reglas aplicables. No habilitar ajustes libres de valor ni sustituir el costo histórico por decisiones no autorizadas.
+- **617–618, recursos recibidos; 619, recursos entregados:** fondos para gastos de capital y su transferencia/entrega, con liquidación y cierre según las reglas aplicables.
+- **620–621, donaciones recibidas nacionales y del exterior; 626–627, donaciones entregadas:** distinguir origen, destino, naturaleza monetaria o en especie, beneficiario, proyecto, restricciones y autorización.
+- **630–634, utilidades retenidas; 635–639, subvención por pérdida; 640–644, pérdidas:** conservar el vínculo con el resultado aprobado, su destino, financiación, compensación y distribución.
+- **645, reservas para contingencias; 646–654, otras reservas patrimoniales:** cada reserva necesita fuente legal o autorización, finalidad, cálculo, movimientos, uso y saldo.
+- **688, fondo de contravalor para proyectos de inversión:** vincular a proyecto, fuente y destino.
+- **690–691, pagos a cuenta de utilidades/dividendos:** controlar importes anticipados, beneficiarios, períodos, aprobación y compensación con la distribución definitiva.
+- **696–699, operaciones entre dependencias, revaluación de inventarios, ganancias o pérdidas no realizadas y cuenta transitoria del sistema automatizado:** son conceptos con condiciones específicas; no tratarlos como cuentas generales para resolver diferencias.
+
+La cuenta 600–612 no debe modelarse como un capital social genérico. Su significado corresponde al marco de entidades estatales descrito por el clasificador y debe revisarse frente a la normativa empresarial estatal vigente, incluyendo el Decreto-Ley 120/2026 y sus disposiciones complementarias.
+
+#### 15.18.11. Capital contable de entidades no estatales, sociedades mercantiles y cooperativas
+
+El mismo clasificador presenta un bloque separado de capital contable para entidades no estatales, sociedades mercantiles, entidades cooperativas y sector privado. Incluye:
+- **600, patrimonio y fondo común.**
+- **601–603, capital social autorizado.**
+- **604–606, acciones por emitir; 607–609, acciones suscritas; 610, suscriptores de acciones; 611–612, acciones en tesorería.**
+- **613–615, revalorización de activos fijos tangibles; 616–619, otras operaciones de capital.**
+- Cuentas de donaciones recibidas/entregadas, utilidades retenidas, subvención por pérdida, pérdidas, reservas y pagos a cuenta.
+- **693, pagos a cuenta de utilidades del sector cooperativo**, con desgloses para anticipos a cooperativistas, pagos de tributos y otros conceptos.
+- **696, operaciones entre dependencias**, identificada para el sector cooperativo en este bloque.
+
+No se debe aplicar el esquema estatal de inversión estatal a una sociedad mercantil o cooperativa ni imponer el esquema de capital social a una empresa estatal. El modelo de patrimonio debe seleccionar un perfil normativo y una estructura jurídica, y conservar la trazabilidad de aportes, acciones/participaciones, modificaciones de capital, distribuciones, reservas y pérdidas.
+
+#### 15.18.12. Reglas comunes para el módulo de obligaciones y patrimonio
+
+Cada obligación debe disponer, según corresponda, de:
+- Identificador interno único y tipo de obligación.
+- Acreedor, trabajador, beneficiario, organismo, socio o tercero relacionado.
+- Contrato, factura, efecto, nómina, declaración, resolución, acta u otro documento de origen.
+- Fecha del hecho económico, fecha de reconocimiento, fecha de emisión y vencimiento.
+- Importe original, moneda, tasa aplicada, importe pendiente, intereses, recargos, retenciones y pagos.
+- Clasificación corto/largo plazo y calendario de vencimientos.
+- Unidad organizativa/UEB, centro de costo, proyecto y actividad que originan el compromiso.
+- Estado: pendiente de validar, reconocida, declarada, exigible, vencida, parcialmente pagada, pagada, refinanciada, litigiosa, cancelada o en investigación.
+- Responsable, autorizaciones, evidencias, modificaciones y auditoría.
+
+Las cuentas de patrimonio necesitan un auxiliar de movimientos patrimoniales, con concepto, fuente, órgano de aprobación, beneficiario/destino, fecha efectiva, período, cuenta y documento. Los saldos deben derivarse de operaciones registradas, no de edición directa de cifras acumuladas.
+
+#### 15.18.13. Integración con los módulos y el núcleo común
+
+Las obligaciones y el patrimonio conectan múltiples áreas:
+1. **Compras y proveedores:** recepción y factura reconocen deuda; una nota de crédito ajusta el documento; el pago liquida el saldo correspondiente.
+2. **Inventarios:** la recepción de mercancías puede crear obligación comercial; devoluciones y diferencias ajustan inventario y deuda mediante documentos vinculados.
+3. **Activos e inversiones:** adquisición de activos e inversiones crea cuentas por pagar específicas y movimientos patrimoniales o de financiación según la fuente.
+4. **Ventas y clientes:** cobros anticipados, cobros por cuenta de terceros y depósitos deben distinguirse del ingreso propio y del derecho de cobro.
+5. **Nóminas:** cálculo genera salario neto, retenciones y contribuciones; pagos al trabajador y a beneficiarios liquidan obligaciones separadas.
+6. **Tesorería:** cada pago debe aplicarse a una o varias obligaciones identificadas; cada cobro recibido por cuenta de terceros debe generar la obligación de liquidar al beneficiario.
+7. **Contabilidad General:** asientos automáticos propuestos desde eventos confirmados, con reglas versionadas y trazabilidad al documento original.
+8. **Presupuestos/planificación:** compromisos, vencimientos y recursos asignados se comparan con presupuesto y autorizaciones sin confundir ejecución presupuestaria con reconocimiento contable.
+9. **Auditoría:** historial de cambios, anulaciones, pagos, rectificaciones, aprobaciones y conciliaciones.
+
+La integración debe usar una operación económica identificable, con efectos coordinados e idempotentes. Un pago parcial reduce el saldo del documento, el auxiliar del tercero y el medio de pago; no crea una nueva deuda ni altera la factura original. Una anulación debe generar la reversión correspondiente y mantener el rastro del hecho inicial.
+
+#### 15.18.14. Informes, controles y alertas
+
+Informes candidatos:
+- Antigüedad de saldos por proveedor, acreedor, trabajador, organismo y beneficiario.
+- Obligaciones por vencer, vencidas, en litigio, refinanciadas o pendientes de conciliación.
+- Estado de cuentas por pagar por documento, recepción, factura, contrato y moneda.
+- Efectos por pagar, letras y pagarés con vencimientos, renovaciones y protestos.
+- Anticipos de clientes pendientes de aplicar y depósitos pendientes de devolver.
+- Obligaciones fiscales por concepto, período, declaración, vencimiento y pago.
+- Nóminas pendientes, retenciones por beneficiario y subsidios pendientes.
+- Préstamos por contrato, principal, intereses devengados, pagos y vencimientos.
+- Provisiones por tipo, fundamento, importe inicial, utilización, reversión y saldo.
+- Pasivos corrientes/no corrientes y reclasificaciones del cierre.
+- Sobrantes y cuentas diversas en investigación, con antigüedad y responsable.
+- Movimientos de inversión estatal, capital social, donaciones, reservas, utilidades y pérdidas.
+- Distribución de utilidades/dividendos aprobada, pagada y pendiente.
+- Conciliación de auxiliares de terceros y cuentas de mayor.
+- Informe de operaciones entre empresa y UEB, sin confundir movimientos internos con obligaciones frente a terceros.
+
+Controles:
+- No permitir saldos negativos o pagos superiores sin justificación y autorización.
+- Detectar facturas y documentos duplicados por tercero, número, fecha, moneda e importe.
+- Impedir que un anticipo se reconozca como ingreso automáticamente.
+- Impedir que una retención salarial se liquide al trabajador en vez de al beneficiario correspondiente.
+- Alertar vencimientos fiscales y contractuales con calendario configurable.
+- Exigir conciliación y documentación para reclasificaciones y refinanciaciones.
+- Evitar que cuentas exclusivas o subcuentas obligatorias se utilicen fuera del perfil correspondiente.
+- No permitir edición directa de saldos históricos; usar ajustes documentados.
+- Mantener segregación de funciones entre quien registra, aprueba y paga cuando el tamaño de la entidad lo permita y la política lo exija.
+
+#### 15.18.15. Escenarios mínimos de aceptación funcional
+
+1. Registrar recepción y factura de proveedor, crear obligación y pagarla parcialmente en dos fechas diferentes.
+2. Registrar letra o pagaré de proveedor sin duplicar la deuda comercial que sustituye.
+3. Registrar una factura de activo fijo y vincular la deuda con el activo recibido.
+4. Registrar certificación de obra y obligación con contratista vinculada al proyecto.
+5. Registrar un anticipo de cliente, entregar parcialmente mercancías y aplicar solo el importe correspondiente.
+6. Recibir un depósito en garantía y devolverlo, diferenciándolo de un anticipo de venta.
+7. Cobrar por cuenta de un tercero, reconocer el importe que debe liquidársele y registrar el pago.
+8. Declarar una obligación tributaria, efectuar pago parcial, rectificar la declaración y conservar ambos estados.
+9. Calcular nómina, reconocer salario y retenciones, pagar al trabajador y liquidar las retenciones a sus beneficiarios.
+10. Reconocer intereses de préstamo devengados y después pagar una cuota separando principal e intereses.
+11. Acumular un servicio recibido sin factura, recibirla después y ajustar la estimación sin duplicar gasto ni deuda.
+12. Crear una provisión con fundamento y autorización, utilizar una parte y revertir el saldo no necesario.
+13. Reclasificar al corto plazo la parte de un préstamo de largo plazo que vence en el próximo período.
+14. Registrar una obligación en investigación, documentar el resultado y reclasificarla con autorización.
+15. Registrar una asignación de recursos a una empresa estatal y distinguirla de un aporte de capital social de una entidad no estatal.
+16. Aprobar distribución de utilidades/dividendos, registrar pagos a cuenta y liquidar el saldo pendiente.
+17. Registrar una donación recibida con destino específico y demostrar su aplicación sin reconocerla dos veces.
+18. Conciliar saldos de proveedores, nóminas, tributos y préstamos con el mayor contable.
+19. Repetir una solicitud de pago o importación de nómina sin duplicar movimientos ni asientos.
+20. Generar informes consolidados de empresa y desglosados por UEB, conservando la naturaleza jurídica de cada registro.
+
+#### 15.18.16. Pendientes de validación normativa y funcional
+
+- Verificar modificaciones y vigencia actual de la Resolución 494/2016 y de las cuentas 400–699; identificar normas posteriores que hayan sustituido, renombrado o restringido cuentas y subcuentas.
+- Contrastar la clasificación de pasivos y patrimonio con el Decreto-Ley 120/2026 y las resoluciones financieras del sistema empresarial estatal que entran en vigor en 2027; no asumir que las reglas de 2016 describen íntegramente el marco actualizado.
+- Revisar las NCIF vigentes para reconocimiento de pasivos, provisiones, ingresos diferidos, instrumentos financieros, beneficios a empleados, patrimonio, donaciones y presentación de estados financieros.
+- Confirmar el Clasificador de Recursos Financieros vigente y su correspondencia con las subcuentas tributarias de 440–449.
+- Estudiar legislación laboral, seguridad social y tributaria aplicable a nóminas, retenciones, vacaciones y subsidios.
+- Verificar contratos y normativa bancaria para sobregiros, préstamos, efectos de pago, factoraje, garantías y operaciones en monedas.
+- Precisar la estructura patrimonial y los movimientos admitidos para empresa estatal, sociedad mercantil, cooperativa, MIPYME, trabajador por cuenta propia y otros perfiles.
+- Confirmar el alcance y uso actual de las cuentas exclusivas de OSDE, seguro, cooperativas y otras entidades.
+- Estudiar los procesos de distribución de utilidades, dividendos, reservas, aportes, pagos a cuenta y relaciones financieras con el Estado en el marco vigente de 2027.
+- Obtener modelos no confidenciales de facturas, efectos, contratos, declaraciones, nóminas, comprobantes de retención, actas de distribución, pagos y conciliaciones.
+- Determinar qué funciones requieren módulos propios y cuáles pueden ser servicios compartidos del núcleo, sin aprobar todavía la implementación de nóminas, recursos humanos, fiscalidad avanzada o tesorería bancaria integrada.
+- Confirmar controles, permisos, conservación documental y requisitos de certificación aplicables a cada segmento.
+
+**Estado:** matriz funcional inicial elaborada para obligaciones comerciales, fiscales, laborales, financieras, provisiones, pasivos de largo plazo, patrimonio estatal y capital contable no estatal. Es material de estudio y diseño; no constituye dictamen contable, implementación aprobada ni confirmación de vigencia integral del clasificador de 2016.
+
+#### Fuente normativa consultada
+
+- Gaceta Oficial de la República de Cuba, No. 39 Extraordinaria, 5 de diciembre de 2016, Resolución 494/2016, Anexos Nos. 1 y 2, grupo 20 (pasivos) y grupo 30 (patrimonio/capital contable), páginas 500–534 y concordantes: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
+- Resolución 494/2016, ficha normativa y ámbito de aplicación: https://www.cibercuba.com/s/gacetaoficial/resolucion-494-de-2016-de-ministerio-de-finanzas-y-precios
+- Decreto-Ley 120/2026, del Sistema Empresarial Estatal Cubano, Gaceta Oficial No. 72 Ordinaria de 2 de septiembre de 2026: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
+
