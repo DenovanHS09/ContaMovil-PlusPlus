@@ -9763,3 +9763,331 @@ La clasificación no autoriza a omitir obligaciones legales del segmento atendid
 - Gaceta Oficial de la República de Cuba, No. 90 Ordinaria, 25 de agosto de 2022, Ley 149/2022 «De Protección de Datos Personales»: https://www.cibercuba.com/s/gacetaoficial/ley-149-de-2022-de-asamblea-nacional-del-poder-popular
 - Gaceta Oficial de la República de Cuba, No. 70 Extraordinaria, 10 de noviembre de 2022, Resolución 23/2022 del Ministerio del Interior, reglas generales sobre servicios de firma digital: https://www.cibercuba.com/s/gacetaoficial/resolucion-23-de-2022-de-ministerio-del-interior
 - Gaceta Oficial de la República de Cuba, No. 121 Ordinaria, 11 de diciembre de 2024, Ley 169/2024, disposiciones sobre documentos administrativos electrónicos: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2024-661-o121/
+
+
+### 15.25. Matriz funcional de identidad, usuarios, roles, permisos y administración de accesos
+
+#### 15.25.1. Objetivo y alcance
+
+ContaMovil ++ debe identificar de forma inequívoca a las personas que utilizan el sistema, determinar qué operaciones pueden realizar, limitar la información que pueden consultar y conservar evidencia de las acciones relevantes. La seguridad no puede depender de que todos los usuarios compartan una misma contraseña ni de que la aplicación oculte botones sin proteger también las operaciones subyacentes.
+
+La matriz comprende cuentas de usuario, autenticación, sesiones, roles, permisos, ámbitos organizativos, delegaciones, autorizaciones, privilegios administrativos, recuperación de acceso, bloqueo, baja, auditoría y revisión periódica.
+
+Se diferenciarán tres identidades:
+- La identidad del dispositivo y del sistema operativo Android, que controla el acceso al equipo y a sus recursos.
+- La identidad de la persona usuaria dentro de ContaMovil ++, responsable de las acciones realizadas en la aplicación.
+- La identidad de la entidad, empresa, UEB o unidad operativa cuyos datos se gestionan.
+
+El desbloqueo del teléfono, la cuenta de Google o la autenticación biométrica del dispositivo no identifican por sí solos a la persona que ejecuta una operación contable. La aplicación debe disponer de su propio contexto de usuario y permisos.
+
+#### 15.25.2. Marco cubano de referencia y cautelas
+
+- Ley 149/2022 «De Protección de Datos Personales»: exige finalidad legítima, limitación de recogida, salvaguarda de seguridad, confidencialidad y acceso de titulares conforme a las reglas aplicables. Los artículos 10, 20, 21, 44 y 45 son referencias centrales para diseñar el tratamiento y el acceso a información personal.
+- Resolución 58/2022 del Ministerio de Comunicaciones: aprueba el Reglamento para la Seguridad y Protección de los Datos Personales en Soporte Electrónico. Sus artículos 2, 4, 5 y 6 contemplan responsables y encargados, medidas técnicas y administrativas, gestión de aplicaciones, confidencialidad, integridad, respaldo y derechos de titulares. Su alcance concreto y aplicación a cada modalidad de despliegue debe verificarse jurídicamente.
+- Decreto 360/2019 «Sobre la Seguridad de las Tecnologías de la Información y la Comunicación y la Defensa del Ciberespacio Nacional»: incluye el sistema empresarial, cooperativas y otras organizaciones en su ámbito; establece responsabilidades institucionales, gestión de riesgos, sistemas y planes de seguridad TIC. Se estudiarán sus disposiciones aplicables a la instalación, operación y administración del sistema.
+- Ley 151/2022, Código Penal: sus disposiciones sobre acceso no autorizado y afectación de la confidencialidad, integridad o disponibilidad refuerzan la necesidad de impedir y registrar accesos indebidos.
+- Ley 158/2022 y Decreto Presidencial 674/2023: aportan el marco de responsabilidades, control interno, autorizaciones, supervisión y evidencia de las actuaciones.
+- Las normas laborales, organizativas y sectoriales pueden determinar quién está facultado para autorizar, ejecutar, revisar o certificar operaciones específicas.
+
+No se interpretará que estas normas prescriben una matriz universal de roles ni una tecnología concreta de autenticación. Los permisos y controles deberán adaptarse al tipo de entidad, sus facultades internas, la normativa aplicable y el riesgo de cada operación.
+
+#### 15.25.3. Principios de identidad y control de acceso
+
+1. Identidad individual: cada persona debe disponer de una cuenta propia cuando sus acciones deban ser atribuibles.
+2. Mínimo privilegio: cada cuenta recibe únicamente los permisos necesarios para su función.
+3. Necesidad de conocer: el acceso a datos y documentos depende de la finalidad y responsabilidad del usuario.
+4. Denegación por defecto: toda operación no autorizada expresamente se rechaza.
+5. Separación de funciones: quien inicia una operación no debe aprobarla cuando la matriz de incompatibilidades así lo prohíba.
+6. Ámbito limitado: los permisos se restringen a la entidad, unidad, almacén, caja, centro o expediente que corresponda.
+7. Vigencia: roles, delegaciones y permisos tienen fechas y estados.
+8. Trazabilidad: las acciones relevantes se atribuyen al usuario autenticado y conservan contexto.
+9. Revocación efectiva: los permisos retirados dejan de surtir efecto en las sesiones y operaciones futuras.
+10. Responsabilidad compartida: el sistema aplica las reglas configuradas, pero la dirección de la entidad conserva la responsabilidad por asignarlas y revisarlas.
+
+#### 15.25.4. Modelo de usuarios y cuentas
+
+Cada cuenta debe tener identificador interno estable, nombre visible, identificador de inicio de sesión, estado, entidad principal, unidades autorizadas, roles vigentes y datos mínimos de contacto o recuperación cuando sean necesarios.
+
+Se admitirán estados como invitación pendiente, activa, bloqueada temporalmente, suspendida, expirada y deshabilitada. La deshabilitación no borrará el historial de operaciones atribuidas al usuario.
+
+No se reutilizarán identificadores internos de cuentas eliminadas o deshabilitadas para otra persona. Los cambios de nombre, cargo, unidad o responsabilidad conservarán su historial.
+
+Una persona podrá tener más de un rol y pertenecer a varias unidades, pero las combinaciones efectivas de permisos deberán calcularse y mostrarse de forma comprensible para el administrador.
+
+Las cuentas técnicas o de servicio, si fueran necesarias, serán diferenciadas de las cuentas personales, tendrán alcance restringido, propietario responsable, propósito documentado y credenciales gestionadas de forma segura. No se utilizarán para ocultar la autoría de operaciones humanas.
+
+#### 15.25.5. Alta, modificación, suspensión y baja de usuarios
+
+El alta debe requerir una solicitud o autorización de la persona facultada, identificación suficiente, asignación de entidad y unidad, rol inicial, vigencia y aceptación de las condiciones de uso y confidencialidad que correspondan.
+
+Los cambios de cargo, traslado, sustitución, licencia o terminación de vínculo deben activar una revisión de roles y permisos. La modificación de una cuenta no debe cambiar retroactivamente la autoría de las operaciones anteriores.
+
+La suspensión temporal impedirá iniciar nuevas operaciones y deberá permitir mantener evidencia y resolver procesos pendientes mediante sustitución autorizada. La baja revocará sesiones, credenciales y delegaciones, y dejará la cuenta en estado histórico.
+
+No se borrarán usuarios que tengan operaciones, aprobaciones, firmas o eventos de auditoría asociados. Las referencias históricas conservarán un identificador estable y un nombre de presentación histórico cuando sea necesario para interpretar el registro.
+
+#### 15.25.6. Autenticación y credenciales
+
+La aplicación deberá verificar la identidad antes de permitir acceso a información protegida o ejecutar operaciones. La política de credenciales será configurable según el riesgo y las posibilidades del despliegue.
+
+Los secretos de autenticación nunca se almacenarán en texto claro ni en registros de diagnóstico. Se utilizarán mecanismos actuales de derivación y verificación de contraseñas, con sal individual y parámetros adecuados, evitando cifrado reversible o hashes rápidos diseñados para integridad general.
+
+La política contemplará longitud suficiente, bloqueo frente a intentos automatizados, protección contra reutilización cuando resulte viable y cambio obligatorio en credenciales iniciales o comprometidas. No se impondrán reglas de composición que fomenten contraseñas débiles o difíciles de recordar sin mejorar la seguridad.
+
+La biometría del dispositivo podrá facilitar el desbloqueo local cuando esté disponible, pero no sustituirá la identidad individual, la autorización de una operación ni los requisitos de firma digital. Debe existir un mecanismo alternativo seguro.
+
+#### 15.25.7. Sesiones, bloqueo y reautenticación
+
+Cada sesión estará vinculada a una cuenta y a un contexto de entidad/unidad. El sistema permitirá cierre de sesión, bloqueo manual, bloqueo por inactividad y expiración conforme a una política configurable.
+
+Las operaciones de riesgo elevado podrán exigir reautenticación reciente o una aprobación independiente, sin convertir cada acción cotidiana en una barrera innecesaria.
+
+Al cambiar de usuario, la aplicación debe limpiar el contexto visible y los datos en memoria que no deban quedar accesibles a la siguiente persona. Las notificaciones, vistas previas, pantallas recientes y mensajes de error no expondrán datos de usuarios anteriores.
+
+Una sesión bloqueada no podrá continuar ejecutando operaciones sensibles sin autenticación. El cambio de hora del dispositivo no debe permitir prolongar indefinidamente una sesión ni eludir controles de expiración.
+
+#### 15.25.8. Modelo de roles y permisos
+
+Se utilizará un modelo de roles y permisos como base, complementado por atributos de contexto y alcance organizativo cuando sea necesario. El rol agrupa funciones; el permiso representa una acción concreta sobre un recurso; el ámbito determina dónde y sobre qué datos puede ejecutarse.
+
+Los permisos se definirán por acciones como consultar, crear, editar, anular, aprobar, contabilizar, cerrar, reabrir, exportar, imprimir, administrar o auditar. No se reducirá la autorización a categorías genéricas como «acceso al módulo».
+
+Los permisos deberán considerar el estado del objeto y del proceso. Por ejemplo, poder crear una factura no implica poder aprobarla, contabilizarla, anularla después del cierre o eliminar su evidencia.
+
+La interfaz puede ocultar opciones no autorizadas para simplificar el uso, pero cada operación y servicio de dominio debe comprobar los permisos de forma independiente. No se confiará en controles visuales como mecanismo de seguridad.
+
+#### 15.25.9. Catálogo inicial de roles de referencia
+
+Se estudiarán como perfiles configurables, no como cargos obligatorios ni una estructura impuesta:
+
+- Administrador técnico: configura la instalación y sus parámetros técnicos; no recibe automáticamente facultades contables.
+- Administrador funcional: gestiona catálogos, usuarios y parámetros de negocio dentro de la delegación autorizada.
+- Dirección: consulta información de gestión y aprueba operaciones que le correspondan.
+- Contador: registra, revisa y procesa operaciones contables según sus facultades.
+- Especialista económico: prepara análisis, presupuestos, informes y operaciones asignadas.
+- Cajero/tesorero: gestiona caja, cobros, pagos y conciliaciones dentro de sus límites.
+- Almacenero: registra movimientos y consultas de almacenes asignados.
+- Facturador/comercial: crea documentos comerciales y consulta clientes autorizados.
+- Responsable de unidad: consulta y opera dentro de la UEB o unidad delegada.
+- Auditor/control interno: accede a evidencias y registros según su mandato, sin modificar operaciones revisadas.
+- Consulta: accede únicamente a información expresamente autorizada.
+- Responsable de seguridad: administra políticas de acceso y revisa eventos de seguridad, sin adquirir por ello privilegios de negocio.
+
+Una misma persona podrá asumir varias funciones si la entidad lo autoriza y no se vulneran incompatibilidades. El sistema debe advertir conflictos de segregación y exigir controles compensatorios documentados cuando la estructura pequeña de la entidad impida separar funciones.
+
+#### 15.25.10. Alcance organizativo y aislamiento de datos
+
+El modelo debe representar empresa, UEB, establecimiento, área, centro de costo, almacén, caja, cuenta bancaria, proyecto y demás unidades pertinentes, sin confundirlas con identidades jurídicas.
+
+Un usuario podrá tener acceso a una o varias unidades con permisos diferentes. El alcance de una consulta, informe, exportación u operación se limitará a las unidades autorizadas, salvo permiso explícito de consolidación.
+
+Las operaciones entre unidades deberán respetar las facultades de origen y destino. La capacidad de consultar datos de una empresa no implica automáticamente facultad para modificar los datos de todas sus UEB.
+
+Los filtros de interfaz no bastan para aislar información. La capa de dominio y persistencia debe comprobar el ámbito autorizado y evitar que una consulta manipulada revele registros de otra unidad.
+
+#### 15.25.11. Matriz de incompatibilidades y segregación de funciones
+
+La configuración debe permitir definir combinaciones incompatibles por proceso y operación. Se estudiarán, entre otras, las separaciones entre:
+- Alta de proveedor y aprobación de pagos.
+- Creación de factura y aprobación/anulación excepcional.
+- Custodia de efectivo y conciliación independiente.
+- Movimiento de inventario y aprobación de ajustes por faltantes.
+- Preparación de nómina y aprobación del pago.
+- Registro de asiento y autorización de ajustes/cierres sensibles.
+- Administración de usuarios y auditoría independiente de sus propias acciones.
+- Preparación de respaldo y autorización de su restauración sobre datos productivos.
+
+La matriz no será una lista rígida idéntica para toda entidad. Debe poder configurarse por riesgo, tamaño, estructura y exigencias normativas.
+
+Cuando no sea posible la segregación completa, se podrán establecer controles compensatorios: revisión posterior independiente, límites, doble autorización, conciliación, alertas y evidencia reforzada. La excepción tendrá responsable, fundamento, vigencia y aprobación.
+
+#### 15.25.12. Delegaciones, sustituciones y permisos temporales
+
+El sistema permitirá delegar funciones durante ausencias o períodos definidos, especificando delegante, delegado, permisos concretos, ámbito, inicio, vencimiento y aprobación.
+
+La delegación no transferirá la identidad del titular ni hará que el delegado opere como si fuera otra persona. La auditoría identificará al ejecutor real y, además, la delegación bajo la cual actuó.
+
+Los permisos temporales expirarán automáticamente. Las extensiones requerirán nueva autorización. No se permitirán delegaciones circulares o acumulaciones que concedan privilegios superiores a los autorizados.
+
+#### 15.25.13. Autorizaciones y operaciones de riesgo elevado
+
+La autorización de negocio se modelará separadamente del permiso técnico para acceder a una función. Una persona puede tener permiso para preparar una operación, pero no facultad para aprobarla.
+
+Se podrán exigir umbrales por importe, tipo de operación, moneda, unidad, cuenta, riesgo, estado de cierre o naturaleza del documento. Las reglas deberán ser configurables y versionadas.
+
+Las operaciones sensibles podrán requerir doble aprobación, revisión por otra persona o confirmación reforzada. El sistema conservará solicitud, datos sometidos a aprobación, aprobadores, decisión, fecha y cambios posteriores.
+
+La aprobación quedará vinculada a la versión exacta de la operación revisada. Si el contenido cambia materialmente después de aprobarse, la aprobación deberá invalidarse o someterse nuevamente a revisión.
+
+#### 15.25.14. Administración privilegiada y separación técnica/funcional
+
+Los privilegios de administración técnica no implican facultad para contabilizar, aprobar pagos o alterar documentos de negocio. De igual forma, un administrador funcional no debe poder acceder a claves, secretos o mecanismos internos que no necesite.
+
+Las funciones privilegiadas deberán estar limitadas, justificadas, protegidas y auditadas. Los cambios de políticas, roles, permisos, claves y configuración de seguridad requerirán registro de quién los realizó y, cuando proceda, aprobación independiente.
+
+No se permitirá que un administrador ordinario elimine registros de auditoría, altere la autoría histórica o se otorgue permisos sin dejar evidencia. Las acciones excepcionales de recuperación deberán quedar registradas y revisarse posteriormente.
+
+#### 15.25.15. Recuperación de credenciales y acceso de emergencia
+
+La recuperación de acceso debe verificar que quien la solicita está autorizado. No se utilizarán preguntas de seguridad basadas en datos personales fáciles de conocer ni mecanismos que revelen contraseñas existentes.
+
+En una instalación local sin servidor central, la entidad deberá designar responsables de recuperación y conservar procedimientos seguros para no quedar bloqueada si se pierde la única cuenta administradora. El mecanismo no debe permitir que un usuario común eleve sus propios privilegios.
+
+Se estudiará un procedimiento de emergencia con credencial o código de recuperación generado de forma segura, custodiado por la entidad y no almacenado en texto claro dentro de la aplicación. Su uso será excepcional, limitado, auditable y sujeto a revisión.
+
+La recuperación de cuenta no equivale a recuperar la clave de cifrado de la base de datos. Ambas funciones se diseñarán por separado para no crear una puerta de acceso que comprometa los datos protegidos.
+
+#### 15.25.16. Operación local, offline y múltiples dispositivos
+
+El modelo inicial priorizará operación local y sin conexión. No se asumirá que existe un servidor central que pueda validar cada inicio de sesión o revocar permisos en tiempo real.
+
+En un único dispositivo, los cambios de usuarios y permisos se aplicarán localmente y quedarán auditados. Si posteriormente se habilitan varios dispositivos, se deberá estudiar sincronización de identidades, conflictos, revocación, sesiones y permisos sin permitir que una copia antigua restaure accesos ya retirados.
+
+Los respaldos deberán proteger la información de cuentas y permisos, pero la restauración no podrá reactivar usuarios deshabilitados o delegaciones vencidas sin una política explícita de recuperación y reconciliación.
+
+La aplicación deberá advertir las limitaciones de revocación cuando existan copias independientes que no se hayan sincronizado. No se prometerá revocación inmediata entre dispositivos desconectados.
+
+#### 15.25.17. Auditoría de accesos y acciones de usuario
+
+Se registrarán, según el riesgo, inicios y cierres de sesión, intentos fallidos, bloqueos, recuperaciones, cambios de credenciales, altas y bajas, asignación de roles, cambios de permisos, delegaciones, elevaciones privilegiadas, consultas o exportaciones sensibles y operaciones de negocio.
+
+Cada evento incluirá identificador, usuario, fecha/hora, tipo de acción, resultado, recurso afectado, ámbito, dispositivo o instalación cuando corresponda y contexto necesario para la investigación.
+
+No se almacenarán contraseñas, códigos de recuperación, tokens secretos ni datos personales innecesarios en los registros. Los eventos deben ser protegidos contra alteración por usuarios ordinarios y conservarse conforme a la política de auditoría y retención.
+
+El sistema debe distinguir entre una acción realizada por un usuario, una tarea automática y una operación importada. No atribuirá a una persona una acción ejecutada por el sistema o por otro usuario.
+
+#### 15.25.18. Protección de datos personales y transparencia
+
+El catálogo de usuarios y permisos contendrá datos personales y laborales. Se recogerán solo los atributos necesarios para identificar, asignar responsabilidades y proteger el sistema.
+
+La entidad deberá definir finalidad, responsables, personas autorizadas, período de conservación y mecanismos para que los titulares ejerzan los derechos que correspondan. La información de autenticación y los registros de seguridad tendrán acceso restringido.
+
+Los cambios de política de privacidad o condiciones de uso se documentarán y comunicarán conforme a las obligaciones aplicables al despliegue. La aplicación no enviará datos de identidad, credenciales ni registros de actividad a servicios externos por defecto.
+
+#### 15.25.19. Integración con módulos y núcleo común
+
+La autorización será transversal y centralizada en el núcleo común. Cada módulo declarará las acciones y recursos que necesita, pero no implementará un sistema de usuarios independiente.
+
+Los módulos consultarán el contexto de usuario, roles, permisos, ámbito y delegaciones mediante contratos comunes. Una misma operación conservará un único autor y un historial coordinado aunque genere efectos en Contabilidad, Inventario, Tesorería, Clientes, Facturación u otros módulos.
+
+Los permisos se aplicarán tanto a la interfaz como a comandos, procesos automáticos, importaciones, exportaciones, restauraciones y operaciones internas. Las tareas automáticas tendrán identidad técnica explícita y no heredarán privilegios ilimitados del usuario que las inició.
+
+#### 15.25.20. Reglas automáticas y controles de aceptación
+
+- Denegar por defecto cualquier operación sin permiso explícito.
+- Rechazar accesos fuera del ámbito organizativo autorizado.
+- Impedir que ocultar un botón sea la única protección de una operación.
+- No permitir cuentas personales compartidas para operaciones atribuibles.
+- Impedir el uso de cuentas deshabilitadas o suspendidas.
+- Revocar sesiones y delegaciones al suspender o dar de baja una cuenta.
+- Expirar automáticamente permisos temporales y delegaciones vencidas.
+- Verificar incompatibilidades antes de aprobar operaciones sensibles.
+- Invalidar aprobaciones si cambia la versión material de la operación.
+- Separar administración técnica de facultades de negocio.
+- Proteger credenciales y códigos de recuperación frente a lectura o exportación.
+- No permitir que usuarios ordinarios borren o alteren auditorías.
+- Registrar intentos fallidos, bloqueos y recuperaciones.
+- Evitar que el cambio de hora del dispositivo eluda expiraciones.
+- Respetar permisos en búsquedas, informes, documentos, exportaciones y respaldos.
+- Mantener autoría histórica aunque cambie el nombre, rol o unidad de una persona.
+- No convertir autenticación biométrica en autorización contable ni firma digital.
+- Aplicar permisos en las operaciones internas y procesos automáticos, no solo en pantallas.
+- Alertar sobre roles excesivos, combinaciones incompatibles y privilegios sin uso.
+- Exigir revisión periódica de usuarios, roles y delegaciones.
+
+#### 15.25.21. Escenarios mínimos de aceptación funcional
+
+1. Crear dos cuentas personales y demostrar que las operaciones de cada una conservan autoría distinta.
+2. Impedir el inicio de sesión con una cuenta deshabilitada.
+3. Suspender un usuario y revocar sus sesiones activas.
+4. Cambiar el nombre o cargo de un usuario sin modificar la autoría histórica.
+5. Asignar dos roles y mostrar los permisos efectivos resultantes.
+6. Retirar un permiso y comprobar que la operación queda denegada aunque se invoque fuera de la interfaz.
+7. Conceder acceso a una UEB e impedir consultar registros de otra unidad no autorizada.
+8. Permitir consulta consolidada solo a un usuario con facultad explícita.
+9. Crear una factura y exigir que otra persona autorizada la apruebe.
+10. Detectar una incompatibilidad entre custodiar efectivo y conciliar la misma caja.
+11. Configurar un control compensatorio y conservar su justificación y aprobación.
+12. Crear una delegación temporal y comprobar su expiración.
+13. Ejecutar una operación delegada y registrar al ejecutor real y al titular de la delegación.
+14. Cambiar datos de una operación después de su aprobación e invalidar la aprobación anterior.
+15. Impedir que el administrador técnico apruebe un pago sin el permiso de negocio correspondiente.
+16. Impedir que el auditor modifique los registros que está revisando.
+17. Bloquear una sesión por inactividad y exigir autenticación para continuar.
+18. Cambiar de usuario y evitar que queden visibles datos de la sesión anterior.
+19. Registrar intentos fallidos y aplicar la política de protección frente a intentos reiterados.
+20. Recuperar una cuenta mediante el procedimiento autorizado sin revelar la contraseña anterior.
+21. Demostrar que recuperar la cuenta no permite descifrar una base de datos sin la clave correspondiente.
+22. Registrar un acceso de emergencia y generar evidencia para su revisión.
+23. Restaurar un respaldo sin reactivar automáticamente delegaciones vencidas.
+24. Comprobar que las consultas, exportaciones e informes respetan el mismo ámbito de permisos.
+25. Impedir que una consulta manipulada acceda a datos de otra empresa o unidad.
+26. Registrar cambios de roles, permisos y políticas con usuario, fecha y valores anteriores/nuevos.
+27. Impedir que un usuario ordinario borre o altere sus propios eventos de auditoría.
+28. Ejecutar un proceso automático y distinguir su identidad técnica de la persona que lo programó o inició.
+29. Mantener el acceso local y la auditoría básica sin conexión a Internet.
+30. Comprobar el comportamiento de bloqueo, reautenticación y cambio de usuario en Android ARM32 con memoria limitada.
+31. Retirar a un trabajador y verificar que pierde acceso sin destruir sus operaciones históricas.
+32. Detectar una combinación de roles que concede privilegios excesivos y advertir al administrador.
+33. Exportar datos y demostrar que se excluyen registros fuera del ámbito autorizado.
+34. Cambiar la hora del dispositivo y comprobar que no se eluden los controles de sesión.
+35. Impedir que una huella biométrica o el desbloqueo Android se utilicen como sustituto de una autorización de negocio.
+36. Verificar que las notificaciones y vistas previas no revelan información restringida.
+
+#### 15.25.22. Clasificación preliminar por etapas
+
+**Base imprescindible para la primera versión funcional:**
+- Cuentas individuales, autenticación local y cierre de sesión.
+- Roles y permisos básicos, con denegación por defecto.
+- Ámbito por entidad y unidad.
+- Separación entre permisos de consulta, creación, edición, aprobación y administración.
+- Protección de credenciales y bloqueo de sesión.
+- Auditoría de inicios de sesión, cambios de permisos y operaciones sensibles.
+- Baja y suspensión sin borrar historial.
+- Comprobaciones de autorización en la capa de dominio.
+
+**Ampliaciones posteriores:**
+- Matrices avanzadas de incompatibilidades y controles compensatorios.
+- Delegaciones temporales y sustituciones.
+- Doble aprobación y reglas por umbral.
+- Revisión periódica de accesos y alertas de privilegios excesivos.
+- Recuperación de emergencia y administración avanzada.
+- Integración con proveedores de identidad o servicios de autenticación cuando proceda.
+
+**Capacidades especializadas o futuras:**
+- Identidad federada entre instalaciones o entidades.
+- Gestión centralizada de múltiples dispositivos.
+- Sincronización segura de roles y revocaciones.
+- Autenticación reforzada y mecanismos criptográficos institucionales.
+- Informes de cumplimiento y certificación de controles de acceso.
+
+La priorización no elimina controles legales ni permite operar sin atribución, autorización y protección de datos. La primera versión debe contar con una separación real de usuarios, permisos y ámbitos, aunque la administración avanzada se incorpore progresivamente.
+
+#### 15.25.23. Pendientes de validación normativa y funcional
+
+- Verificar el texto íntegro y las disposiciones complementarias vigentes del Decreto 360/2019 y su aplicación a cada perfil de entidad y modalidad de despliegue.
+- Precisar el alcance de la Resolución 58/2022 para aplicaciones instaladas localmente, bases de datos autónomas, respaldos extraíbles y futuras modalidades de sincronización.
+- Revisar las obligaciones de registro y control de bases de datos personales de los artículos 40 y siguientes de la Ley 149/2022, determinando cuáles alcanzan al responsable de cada instalación.
+- Confirmar las medidas técnicas y organizativas mínimas exigibles para datos personales, incidentes, respaldo, acceso, rectificación y cancelación.
+- Estudiar las disposiciones laborales y organizativas que determinan nombramientos, sustituciones, delegaciones y facultades de aprobación en empresas y UEB.
+- Obtener matrices reales no confidenciales de funciones incompatibles, límites de autorización y delegaciones de entidades de referencia.
+- Definir el catálogo inicial de permisos por módulo y operación sin convertirlo en una estructura rígida.
+- Precisar la política de credenciales, intentos fallidos, bloqueo y reautenticación adecuada a dispositivos compartidos y trabajo offline.
+- Evaluar amenazas de extracción física, dispositivos rooteados, depuración, restauración manipulada y acceso al almacenamiento local.
+- Definir cómo proteger claves de autenticación y cifrado sin hacer imposible la recuperación institucional.
+- Diseñar una estrategia de sincronización y revocación solo cuando exista una modalidad multi-dispositivo aprobada.
+- Probar aislamiento de datos, autorización en dominio, auditoría y rendimiento en Android ARM32.
+- Determinar los plazos de conservación de los registros de acceso y seguridad según la normativa y política institucional aplicables.
+- Revisar el tratamiento de cuentas técnicas y procesos automáticos para asegurar que ninguna acción quede atribuida falsamente a una persona.
+
+**Estado:** matriz funcional inicial elaborada para identidad individual, autenticación, sesiones, roles, permisos, ámbitos organizativos, segregación de funciones, delegaciones, administración privilegiada, recuperación, auditoría y protección de datos. Se utilizan como referencias la Ley 149/2022, la Resolución 58/2022, el Decreto 360/2019, la Ley 151/2022 y el marco de control interno de la Ley 158/2022 y su Reglamento. Su aplicación concreta y vigencia complementaria deben verificarse por segmento y despliegue. Es material de estudio y diseño; no constituye dictamen jurídico ni certificación de seguridad.
+
+##### Fuentes normativas consultadas
+
+- Gaceta Oficial de la República de Cuba, No. 90 Ordinaria, 25 de agosto de 2022, Ley 149/2022 «De Protección de Datos Personales»: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2022-832-o90/
+- Gaceta Oficial de la República de Cuba, No. 90 Ordinaria, 25 de agosto de 2022, Resolución 58/2022 del Ministerio de Comunicaciones, Reglamento para la Seguridad y Protección de los Datos Personales en Soporte Electrónico: https://www.cibercuba.com/s/gacetaoficial/resolucion-58-de-2022-de-ministerio-de-comunicaciones
+- Gaceta Oficial de la República de Cuba, No. 45 Ordinaria, 4 de julio de 2019, Decreto 360/2019 «Sobre la Seguridad de las Tecnologías de la Información y la Comunicación y la Defensa del Ciberespacio Nacional»: https://www.oncubanews.com/wp-content/uploads/2019/07/goc-2019-o45.pdf
+- Gaceta Oficial de la República de Cuba, No. 93 Ordinaria, 1 de septiembre de 2022, Ley 151/2022, Código Penal: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2022-861-o93/
+- Gaceta Oficial de la República de Cuba, No. 21 Ordinaria, 28 de febrero de 2023, Ley 158/2022 «De la Contraloría General de la República de Cuba y del Sistema de Control Superior de los Fondos Públicos y de la Gestión Administrativa»: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2023-181-o21/
+- Gaceta Oficial de la República de Cuba, No. 90 Ordinaria, 27 de septiembre de 2023, Decreto Presidencial 674/2023, Reglamento de la Ley 158: https://api-gaceta.eltoque.com/files/goc-2023-o90.pdf
