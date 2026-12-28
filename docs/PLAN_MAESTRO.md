@@ -6564,3 +6564,40 @@ La identidad local de la cuenta no deberá depender de un ID numérico interno d
 - Resolución 39/2023, GOC-2023-270-EX20: https://www.cibercuba.com/s/gacetaoficial/resolucion-39-de-2023-de-ministerio-de-finanzas-y-precios
 
 Estas referencias permiten orientar la investigación, pero antes de convertirlas en reglas de producto se debe verificar el texto íntegro, las modificaciones posteriores, la vigencia, el ámbito subjetivo y las disposiciones complementarias en la Gaceta Oficial y, cuando proceda, mediante criterio de la autoridad competente.
+
+### 15.11. Perfil de referencia para la investigación inicial: empresa estatal y UEB
+
+**Decisión de planificación:** comenzar la validación funcional y normativa tomando como primer caso de referencia una empresa estatal cubana y sus Unidades Empresariales de Base (UEB). Esta prioridad permite estudiar un entorno empresarial concreto y contrastar los flujos integrados con operaciones reales.
+
+**Límite de esta decisión:** seleccionar este perfil como primer caso de estudio no significa excluir a las MIPYMES, cooperativas u otras entidades, ni aprobar que la primera versión atienda exclusivamente a empresas estatales. El público definitivo y el alcance de lanzamiento deberán aprobarse después de comparar necesidades, normativa, complejidad y reutilización del núcleo común.
+
+#### Objetivos del caso de referencia
+
+- Comprender la relación entre la empresa, sus UEB, establecimientos, almacenes, cajas, bancos y centros de costo.
+- Determinar qué operaciones se registran en la empresa y cuáles se originan o ejecutan en una UEB, conservando la responsabilidad y trazabilidad.
+- Estudiar cómo se consolidan los registros y reportes sin duplicar operaciones ni perder el detalle por unidad.
+- Identificar qué datos maestros y nomencladores son comunes y cuáles pueden requerir adaptación por entidad o unidad.
+- Comprobar cómo se aplican los documentos, numeraciones, períodos, autorizaciones y cierres en una estructura con varias unidades.
+- Validar los flujos de ventas, servicios, inventario, recepción, cobros, pagos, gastos y contabilización según las actividades que efectivamente realice la entidad.
+
+#### Preguntas de investigación pendientes
+
+1. ¿La entidad operará en ContaMovil ++ como una sola entidad contable con varias UEB, o existirán casos en que cada unidad mantenga registros contables separados?
+2. ¿Qué operaciones puede iniciar, aprobar, contabilizar o anular cada UEB y cuáles requieren autorización central?
+3. ¿Cómo se identifican los documentos: numeración única empresarial, series por unidad o combinación configurable?
+4. ¿Qué cuentas y subcuentas son comunes y cuáles se habilitan según actividad, unidad o necesidad de análisis?
+5. ¿Cómo se manejan las transferencias internas, entregas entre almacenes, servicios entre unidades y saldos recíprocos?
+6. ¿Qué reportes se requieren por UEB, por empresa y consolidados, y cómo se reconcilian?
+7. ¿Qué períodos, cierres y ajustes son centrales y cuáles pueden gestionarse por unidad?
+8. ¿Qué requisitos de conectividad, trabajo sin conexión, intercambio y sincronización existen si varias unidades utilizan dispositivos distintos?
+
+#### Criterios de diseño que se deben preservar
+
+- El modelo común debe distinguir entidad legal, unidad organizativa, establecimiento, almacén, caja/banco y centro de costo; no deben tratarse como conceptos intercambiables.
+- Cada operación tendrá un propietario y una unidad de origen cuando corresponda, además de las referencias necesarias para consolidar sin duplicar.
+- Los permisos y responsabilidades podrán asignarse por entidad, unidad y función, sin convertir cada UEB en una base de datos aislada por defecto.
+- El nomenclador podrá compartirse, especializarse o asignarse según reglas explícitas; las cuentas y sus códigos no se impondrán de forma universal.
+- La consolidación deberá respetar las reglas contables aplicables y distinguir movimientos internos de operaciones con terceros.
+- La arquitectura no debe exigir conectividad permanente ni asumir sincronización multiusuario antes de que se estudien sus riesgos y necesidades.
+
+**Estado:** caso de referencia seleccionado para la siguiente fase de investigación. Modelo organizativo, reglas normativas, alcance multi-UEB y prioridad definitiva de lanzamiento continúan pendientes de validación.
