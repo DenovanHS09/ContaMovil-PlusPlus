@@ -10,13 +10,16 @@
 6. **Historial íntegro.** Las anulaciones se representan mediante reversos o ajustes auditables; no se elimina el historial contable.
 7. **Offline y local.** La aplicación no depende de una cuenta en la nube ni de servicios externos para sus funciones esenciales.
 8. **Seguridad por diseño.** La base de datos local se cifra con SQLCipher y la clave se protege mediante Android Keystore.
+9. **Diseño Material You.** Material 3 es el sistema visual principal, con colores dinámicos del sistema cuando estén disponibles y una paleta de respaldo coherente.
+10. **Iconografía Tabler.** Tabler Icons es la familia de iconos estándar; se prioriza la variante outline para mantener una interfaz limpia y consistente.
+11. **Ligereza y fluidez.** Interfaces compactas, jerarquía visual clara, animaciones discretas y componentes eficientes. Evitar dependencias visuales innecesarias y pantallas sobrecargadas.
 
 ## Módulos actuales
 
 - `:app`: aplicación Android y punto de entrada.
 - `:core:domain`: tipos y reglas puras de dominio.
 - `:core:database`: Room 3, SQLCipher y persistencia local.
-- `:core:designsystem`: tema y componentes visuales compartidos.
+- `:core:designsystem`: sistema Material You/Material 3, colores dinámicos, componentes compartidos e iconografía Tabler.
 
 ## Módulos funcionales previstos
 
@@ -61,3 +64,9 @@ No se utilizarán `Float` ni `Double` para importes contables. El dominio inicia
 ## Futuro Windows
 
 La expansión a Windows no forma parte de esta etapa. Se mantendrán independientes las reglas de dominio, los contratos de operaciones y la lógica contable para que una futura interfaz de escritorio pueda reutilizarlos sin duplicar reglas.
+
+## Diseño y experiencia de usuario
+
+Material You (Material 3) es la base obligatoria de toda la interfaz Android. En Android 12 y posteriores se priorizan los colores dinámicos del sistema; en versiones anteriores se utiliza la paleta Quantum de respaldo. Los componentes deben respetar formas, estados, accesibilidad, contraste y escalas tipográficas de Material 3.
+
+Tabler Icons será la familia de iconos de la aplicación. Se prioriza el estilo outline, con tamaños y grosores consistentes. El diseño debe ser ligero, compacto y fluido, con animaciones breves y funcionales, evitando efectos costosos, exceso de tarjetas o elementos decorativos.
