@@ -157,6 +157,10 @@ La inclusión de Compras, POS u otros módulos en el mapa no significa que esté
 | Automatización y flujos configurables | Reglas, recurrencias, aprobaciones, acciones, auditoría y recuperación | Propuesta transversal; alcance pendiente (sección 7G) |
 | Registros configurables e interoperabilidad analítica | Tablas auxiliares, fórmulas controladas, importación/exportación y hojas de cálculo | Capacidad complementaria futura; límites pendientes (sección 7H) |
 | Auditoría de cobertura de Everything | Clasificación de aplicaciones, exclusiones, límites técnicos y licencias | Revisión documental registrada en sección 7I |
+| Riesgos y seguros | Matriz de riesgos, pólizas, coberturas, siniestros y recuperaciones | Capacidad futura; necesidad y jurisdicción pendientes (sección 7J) |
+| Suministros y consumos | Servicios, medidores, lecturas, tarifas, prorrateos y eficiencia | Propuesta; alcance pendiente (sección 7K) |
+| Gestión agrícola y agropecuaria | Fincas, parcelas, campañas, cultivos, labores, cosecha, ganadería, trazabilidad y costos | Vertical sectorial en estudio; alcance pendiente (sección 7L) |
+| Planificación de demanda y abastecimiento | Previsión, necesidades netas, reposición, proveedores, transferencias y MRP | Propuesta transversal; métodos pendientes (sección 7M) |
 
 ## 6. Flujos transversales que el diseño debe cubrir
 
@@ -1887,6 +1891,10 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Verticales sectoriales | Extensiones agrícolas u otras solo con procesos y público definidos | Investigación futura; sin aprobación de alcance |
 | Automatización | Reglas y recurrencias con idempotencia, aprobaciones y registro de ejecución | Propuesta; catálogo y límites pendientes |
 | Registros configurables | Tablas auxiliares relacionadas, sin sustituir documentos ni saldos oficiales | Capacidad futura; límites y permisos pendientes |
+| Riesgos y seguros | Pólizas, coberturas, siniestros y reclamaciones enlazados con activos y finanzas | Capacidad futura; necesidad pendiente |
+| Suministros y energía | Consumos medidos, facturas, distribución de costos e indicadores | Propuesta; alcance pendiente |
+| Agricultura y agroindustria | Campañas, parcelas, cultivos, labores, cosecha, trazabilidad y costos | Vertical sectorial; público y alcance pendientes |
+| Planificación y reposición | Necesidades netas, políticas de stock y propuestas de abastecimiento | Propuesta; métodos y prioridades pendientes |
 | Reutilización de Everything | Aprovechar patrones funcionales y revisar licencias por componente; no trasladar Puter como dependencia | Criterio de auditoría |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
@@ -5765,6 +5773,276 @@ Audio Studio, Music Studio, Photo Studio, Video Studio, Vector Studio, Presentat
 - La licencia MIT del repositorio raíz no autoriza ignorar licencias de subproyectos o dependencias. Spreadsheet declara AGPL-3.0-only y Documents mantiene restricciones específicas sobre código y dependencias AGPL.
 - Toda reutilización futura exige revisar licencia, cabeceras, procedencia, versión, dependencias y compatibilidad Android/ARM32.
 - El resultado de esta auditoría es una referencia funcional; no implica que el código de Everything haya sido incorporado a ContaMovil ++.
+
+
+
+## 7J. Diseño integrado de Riesgos, Seguros, Siniestros y Garantías
+
+**Estado: capacidad transversal futura; necesidad, productos asegurables y jurisdicción pendientes.** La gestión de riesgos no debe confundirse con el registro contable de primas, indemnizaciones o provisiones.
+
+### 7J.1. Registro de riesgos
+- Identificar riesgos operativos, financieros, comerciales, laborales, tecnológicos, ambientales, de seguridad, continuidad y cumplimiento.
+- Registrar causa, evento potencial, probabilidad, impacto, nivel inherente, controles existentes, riesgo residual, responsable y fecha de revisión.
+- Mantener matriz de riesgos por entidad, sucursal, proceso, activo, proyecto, contrato o proveedor.
+- Registrar incidentes y pérdidas reales por separado de riesgos hipotéticos.
+- Definir planes de mitigación, responsables, plazos, evidencia y evaluación de eficacia.
+
+### 7J.2. Seguros y coberturas
+- Registrar pólizas, aseguradora, intermediario, tomador, beneficiarios, activos/personas/actividades cubiertas, vigencia, moneda, prima, franquicia, límites, exclusiones y condiciones.
+- Asociar pólizas a vehículos, inmuebles, equipos, inventarios, transporte, responsabilidad, personal y otros bienes o riesgos cuando corresponda.
+- Controlar renovaciones, vencimientos, pagos, cambios, certificados, anexos y documentos.
+- Diferenciar póliza, cobertura, certificado, pago de prima, siniestro y reclamación.
+- Evitar asumir que una póliza cubre un activo por similitud de nombre; las relaciones y límites deben quedar expresos.
+
+### 7J.3. Siniestros y reclamaciones
+- Registrar incidente, fecha, lugar, activos/personas afectados, descripción, evidencia, testigos, estimación de pérdida y medidas inmediatas.
+- Enlazar el siniestro con póliza, cobertura, aseguradora, peritaje, expediente y reclamación.
+- Registrar notificación, documentos requeridos, inspección, reserva estimada, oferta, aceptación, rechazo, pago y cierre.
+- Separar daño físico, reparación, pérdida contable, indemnización y recuperación de terceros.
+- La indemnización no debe reducir automáticamente el costo de reparación ni reconocerse antes de que proceda según política contable.
+
+### 7J.4. Integración y controles
+- Activos y Mantenimiento aportan fichas, daños, reparaciones y disponibilidad.
+- Inventario y Logística aportan pérdidas, mercancías en tránsito, transporte y evidencias.
+- Compras y Contratos aportan aseguradoras, proveedores, servicios y obligaciones.
+- Contabilidad, Caja/Bancos y CxP/CxC registran primas, pagos, indemnizaciones y saldos según su naturaleza.
+- Auditoría conserva cambios, documentos, autorizaciones y conciliación entre estimaciones y pagos.
+
+### 7J.5. Hallazgos de Everything
+- Fleet registra seguro y renovación de vehículos, documentos, gastos de seguro, inspecciones, incidencias y costos operativos.
+- Property Management contempla seguimiento de seguros de proveedores y documentación asociada a mantenimiento.
+- Contracts conserva acuerdos, obligaciones, vencimientos y documentos.
+- No se identificó un registro transversal de riesgos, pólizas multi-activo, siniestros, reclamaciones y recuperación integrado con Contabilidad, Activos y Tesorería.
+- Los datos de Fleet/Property Management viven en aplicaciones propias y dependen de Puter; no son un registro central de pólizas.
+
+### 7J.6. Criterios y decisiones pendientes
+- Definir si se necesita un registro de pólizas y vencimientos sencillo antes de un módulo completo.
+- Determinar riesgos y coberturas que realmente se gestionarán.
+- Definir campos, evidencia, permisos, aprobaciones, retención y responsables.
+- Establecer criterios contables para pérdidas, provisiones, recuperaciones e indemnizaciones según jurisdicción.
+- Evaluar integración con activos, mantenimiento, transporte y contratos.
+
+## 7K. Diseño integrado de Servicios, Suministros, Energía y Consumos Operativos
+
+**Estado: capacidad de control propuesta; alcance, medidores y prioridades pendientes.** Esta área permite conocer y controlar consumos y servicios que afectan costos, activos y operaciones, sin convertir cada factura de suministro en un subsistema independiente.
+
+### 7K.1. Catálogo de servicios y suministros
+- Registrar servicios de electricidad, agua, gas, combustible, telecomunicaciones, conectividad, residuos, alquileres, mantenimiento contratado y otros suministros.
+- Identificar proveedor, contrato, punto de suministro, entidad responsable, ubicación, tarifa, moneda, ciclo de facturación y condiciones.
+- Diferenciar suministro continuo, servicio por evento, consumo medido, cuota fija y servicio por contrato.
+- Vincular cada punto de suministro con uno o varios inmuebles, instalaciones, equipos o centros de costo.
+
+### 7K.2. Medidores y lecturas
+- Registrar medidor, número/serie, magnitud, unidad, ubicación, proveedor, fecha de instalación, calibración y estado.
+- Capturar lecturas iniciales/finales, lectura real/estimada, fecha, fuente, evidencia y usuario.
+- Detectar lecturas invertidas, saltos atípicos, períodos duplicados, consumos negativos y estimaciones.
+- Calcular consumo a partir de lecturas compatibles, conservando factores, multiplicadores y unidades.
+- Permitir medidores principales y submedidores, sin sumar dos veces un mismo consumo.
+- Mantener historial de sustitución, reinicio, rollover y corrección de medidor.
+
+### 7K.3. Facturas, tarifas y costos
+- Enlazar factura de suministro con período de consumo, lecturas, tarifa, impuestos, cargos fijos, penalizaciones y ajustes.
+- Separar importe facturado, importe estimado, importe disputado, importe aprobado y pago.
+- Distribuir costos entre sucursales, departamentos, proyectos, equipos o centros según lectura real, superficie, tiempo, potencia u otra regla aprobada.
+- Versionar tarifas y contratos; no recalcular facturas históricas con precios actuales.
+- Evitar distribuir dos veces cargos compartidos y conservar la base de prorrateo y su aprobación.
+
+### 7K.4. Indicadores y eficiencia
+- Consumo por unidad de producción, superficie, equipo, vehículo, sucursal o período.
+- Costos unitarios, picos, desviaciones, intensidad energética, pérdidas y tendencias.
+- Alertas por consumo inusual, medidor detenido, vencimiento de contrato o factura pendiente.
+- Metas de ahorro y proyectos de eficiencia con costo, inversión, beneficio estimado y resultado real.
+- Diferenciar consumo medido, estimado y proyectado.
+
+### 7K.5. Integración y hallazgos de Everything
+- Expense permite clasificar gastos, adjuntar recibos, extraer datos por OCR y conciliar con extractos, pero no gestiona medidores ni consumo por instalación.
+- Accounting registra facturas, gastos, pagos y proveedores; no ofrece medición operativa de energía/agua.
+- Fleet registra combustible y consumo por vehículo a partir de llenados y lecturas de odómetro; calcula economía y costo por distancia, pero no es un sistema general de suministros.
+- Property Management contempla servicios y gastos por propiedad, pero no un subregistro general de medidores y consumos.
+- No se identificó una aplicación específica de gestión energética o de servicios medidos en el árbol auditado.
+
+### 7K.6. Criterios y decisiones pendientes
+- Decidir si basta con registrar facturas y gastos por ubicación o si se necesitan lecturas y medidores.
+- Identificar suministros y unidades prioritarias.
+- Definir frecuencia, lectura real/estimada, tolerancias y evidencias.
+- Establecer reglas de prorrateo y dimensiones de costo.
+- Determinar qué indicadores y alertas justifican el esfuerzo.
+- No incluir gestión energética avanzada, telemetría o IoT en la primera versión sin necesidad y hardware definidos.
+
+## 7L. Diseño integrado de Gestión Agrícola, Producción Agropecuaria y Activos Biológicos
+
+**Estado: vertical sectorial en estudio; público objetivo, marco contable y alcance pendientes.** No se identificó en Everything un módulo agrícola integral, por lo que el diseño debe basarse en procesos del sector y conectarse con el núcleo empresarial ya documentado. No se aprueba todavía una vertical agrícola para la primera versión.
+
+### 7L.1. Estructura de explotación y unidades productivas
+- Registrar empresa, finca, unidad productiva, parcela, lote de cultivo, potrero, invernadero, instalación, almacén y ubicación geográfica.
+- Diferenciar propiedad, arrendamiento, usufructo, administración y explotación de tierras.
+- Conservar superficie total, superficie útil, área sembrada, pendiente, tipo de suelo, límites, uso y vigencia.
+- Asociar parcelas a campañas, cultivos, rotaciones y responsables; una parcela puede cambiar de cultivo entre campañas sin perder historial.
+- La finca y la parcela no son automáticamente sucursales, almacenes ni activos fijos.
+
+### 7L.2. Campañas, cultivos y ciclos
+- Definir campaña agrícola, ciclo, cultivo, variedad, semilla, fecha prevista/real de siembra, cosecha y cierre.
+- Registrar lotes de cultivo con superficie, densidad, marco de plantación, procedencia de semillas, germinación y objetivo de rendimiento.
+- Planificar rotaciones, asociaciones, sucesión de cultivos y períodos de descanso.
+- Diferenciar planificación, ejecución, observación y cierre de campaña.
+- Conservar datos de cada ciclo para comparar rendimientos y costos entre parcelas, variedades y temporadas.
+
+### 7L.3. Labores y operaciones de campo
+- Planificar y registrar preparación de suelo, siembra, trasplante, riego, fertilización, poda, deshierbe, protección fitosanitaria, cosecha y otras labores.
+- Asociar fecha, parcela, cultivo, superficie, responsable, cuadrilla, maquinaria, insumos, dosis, unidad, tiempo y evidencia.
+- Registrar labores planificadas frente a ejecutadas, retrasos, causas, condiciones y resultados.
+- Gestionar partes de trabajo y asignar mano de obra a campañas y centros de costo.
+- Evitar que una labor planificada consuma existencias o genere costos reales antes de su confirmación.
+
+### 7L.4. Insumos, semillas y productos fitosanitarios
+- Mantener catálogo de semillas, fertilizantes, enmiendas, productos fitosanitarios, materiales, agua y combustibles.
+- Registrar lote, proveedor, fabricante, formulación, concentración, unidad, caducidad, condiciones de almacenamiento y documentación.
+- Controlar dosis autorizadas, período de seguridad, restricciones, compatibilidad y registro de aplicaciones según legislación local.
+- Vincular cada aplicación con parcela, cultivo, fecha, lote de insumo, cantidad, responsable y condiciones.
+- Reservar y consumir insumos desde Inventario común; registrar sobrantes, envases, devoluciones, derrames y mermas.
+- Las recomendaciones agronómicas no deben generarse automáticamente sin datos, validación técnica y normativa.
+
+### 7L.5. Suelo, agua, riego y clima
+- Registrar análisis de suelo, textura, pH, materia orgánica, nutrientes, salinidad y resultados de laboratorio.
+- Registrar fuentes de agua, derechos/condiciones de uso, calidad, disponibilidad, sistema de riego, sectores y caudales.
+- Programar riegos y registrar duración, volumen estimado/medido, método y consumo energético.
+- Incorporar observaciones climáticas, lluvia, temperatura, humedad, viento y eventos extremos mediante captura manual o fuente externa opcional.
+- Distinguir medición, observación, estimación y pronóstico; conservar procedencia y hora.
+
+### 7L.6. Sanidad vegetal, plagas y enfermedades
+- Registrar monitoreos, plagas, enfermedades, malezas, síntomas, severidad, incidencia, distribución y diagnóstico.
+- Mantener umbrales y criterios de intervención configurables según cultivo y jurisdicción.
+- Vincular tratamientos, productos, dosis, responsable, fecha, lote y período de seguridad.
+- Registrar eficacia, resistencia, reinfestación, daños, restricciones y evidencia.
+- Integrar alertas y no conformidades con Calidad, pero conservar la identidad del evento fitosanitario.
+
+### 7L.7. Cosecha, producción y trazabilidad
+- Planificar cosechas por parcela, variedad, lote, fecha, madurez, rendimiento y destino.
+- Registrar cantidades recolectadas, clasificación, calidad, humedad, rechazo, pérdidas y mano de obra.
+- Crear lotes de producto cosechado con genealogía hacia parcela, campaña, insumos, labores y tratamientos.
+- Coordinar pesaje, recepción, secado, limpieza, selección, empaque, transformación, almacenamiento y despacho.
+- Controlar productos frescos, semielaborados, subproductos, residuos y mermas.
+- Mantener trazabilidad desde el lote de insumo hasta la cosecha y desde el producto vendido hasta las parcelas y campañas de origen.
+
+### 7L.8. Ganadería y producción pecuaria
+- Evaluar animales individuales o lotes, especies, razas, identificación, origen, edad, sexo, estado, ubicación y movimientos.
+- Registrar reproducción, partos, crías, alimentación, tratamientos, vacunación, pesajes, producción, mortalidad y bajas.
+- Gestionar pastos, potreros, rotación, carga animal, agua, instalaciones y alimentación.
+- Registrar leche, carne, huevos, lana u otros productos, con calidad, lotes y trazabilidad.
+- Controlar costos de alimentación, medicamentos, mano de obra, servicios y reproducción.
+- Diferenciar animal como activo biológico, producto cosechado, inventario, animal para venta y activo de trabajo según finalidad y política contable.
+
+### 7L.9. Maquinaria, instalaciones y mantenimiento
+- Asociar tractores, implementos, sistemas de riego, bombas, invernaderos, cercas y equipos con fincas y parcelas.
+- Registrar uso por horas, superficie o labor, combustible, mantenimiento, repuestos, averías y disponibilidad.
+- Compartir Mantenimiento, Activos Fijos, Fleet, Personal y Costos, sin crear inventarios de repuestos separados.
+- Distribuir costo de maquinaria entre campañas y cultivos mediante horas, hectáreas u otra base documentada.
+
+### 7L.10. Costos, presupuestos y rendimiento
+- Presupuestar por finca, parcela, campaña, cultivo, lote y actividad.
+- Registrar costos de semillas, fertilizantes, productos fitosanitarios, agua, energía, combustible, mano de obra, maquinaria, servicios y almacenamiento.
+- Diferenciar costos planificados, comprometidos, consumidos, devengados y pagados.
+- Calcular costo por hectárea, tonelada, unidad, lote, animal y producto.
+- Analizar rendimiento, productividad, mermas, calidad, margen y rentabilidad por cultivo, parcela, campaña y destino.
+- Definir tratamiento de costos de cultivos en desarrollo y activos biológicos conforme al marco contable aplicable; no asumir una regla universal.
+
+### 7L.11. Comercialización y cumplimiento
+- Vincular cosechas y productos con pedidos, contratos, listas de precios, compradores, entregas y facturas.
+- Gestionar contratos de producción, entregas programadas, cupos, certificaciones, inspecciones y documentación de origen.
+- Controlar calidad, clasificación, rechazo, devolución, cadena de frío y condiciones de almacenamiento cuando aplique.
+- Registrar certificaciones de buenas prácticas, producción orgánica u otras únicamente cuando existan requisitos y evidencias verificables.
+
+### 7L.12. Integración transversal
+- Datos Maestros: personas, proveedores, clientes, productos, unidades y ubicaciones.
+- Compras/Inventario: insumos, repuestos, lotes, reservas, consumos y existencias.
+- Producción: transformación, productos terminados, subproductos y costos en proceso.
+- Calidad: análisis, inspecciones, liberación, no conformidades y trazabilidad.
+- Personal: cuadrillas, asistencia, partes de tiempo y remuneraciones.
+- Mantenimiento/Activos: maquinaria, equipos, instalaciones y depreciación.
+- Costos/Presupuestos: campañas, parcelas, centros, costos reales y desviaciones.
+- Logística/Ventas: almacenamiento, distribución, pedidos, entregas y devoluciones.
+- Contabilidad/Impuestos/Caja: reconocimiento, activos biológicos, inventarios, obligaciones, pagos y cierres.
+
+### 7L.13. Hallazgos y ausencia de referencia directa en Everything
+- Inventory aporta productos, lotes, vencimientos, FEFO, kits, ubicaciones, costos, movimientos y conteos; no representa campañas, parcelas ni labores agrícolas.
+- Fleet aporta vehículos, medidores, combustible, mantenimiento, inspecciones y costos; puede apoyar maquinaria, pero no la gestión agronómica.
+- Field Service y Projects aportan órdenes, tareas, recursos, tiempos, materiales y gastos; no modelan ciclos de cultivo ni producción agropecuaria.
+- Quality, Documents, Records y Reports aportan patrones auxiliares para formularios, evidencias, lotes, inspecciones y análisis, pero no un dominio agrícola completo.
+- No se identificó en el árbol de Everything un módulo de agricultura, gestión de fincas, cultivos, ganadería o activos biológicos.
+
+### 7L.14. Criterios de diseño para ContaMovil ++
+1. La vertical agrícola reutilizará identidades, inventarios, operaciones, costos, personal, activos, calidad y contabilidad comunes.
+2. Campaña, parcela, lote de cultivo, lote de cosecha, animal y lote pecuario serán conceptos distintos.
+3. Cada consumo real de insumos generará un único movimiento de inventario y una atribución de costo trazable.
+4. Las labores planificadas no se contabilizarán como consumos ejecutados.
+5. La trazabilidad conservará origen, insumos, aplicaciones, responsables, fechas y destinos.
+6. Los datos de medición y pronóstico mostrarán fuente, precisión y momento de captura.
+7. Las reglas agronómicas y fitosanitarias serán configurables por cultivo, zona y jurisdicción y requerirán validación especializada.
+8. El trabajo de campo deberá soportar captura offline, sincronización posterior y resolución de conflictos.
+9. Los informes distinguirán rendimiento físico, valor económico y tratamiento contable.
+10. La vertical se construirá por fases y solo tras definir público, procesos y datos prioritarios.
+
+### 7L.15. Decisiones pendientes
+- Si la primera vertical será agrícola, pecuaria o agroindustrial, y qué tipo de explotación se atenderá.
+- Si se gestionarán fincas propias, arrendadas, administradas o de terceros.
+- Qué mapas, coordenadas y captura geográfica se necesitan.
+- Qué cultivos, especies, campañas, labores e insumos se soportarán primero.
+- Qué unidades, mediciones, conversiones y precisiones se requieren.
+- Qué datos climáticos y agronómicos se capturarán manualmente o mediante integraciones.
+- Qué reglas de sanidad vegetal y trazabilidad serán obligatorias.
+- Qué métodos de costeo y tratamiento contable/fiscal aplican.
+- Qué procesos de cosecha, transformación y comercialización entrarán en el alcance.
+- Qué informes y alertas son prioritarios.
+- Qué capacidades deben operar offline y qué hardware de campo se contempla.
+
+## 7M. Diseño integrado de Planificación de Demanda, Abastecimiento y Reposición
+
+**Estado: capacidad transversal propuesta; métodos, datos y alcance inicial pendientes.** La reposición no debe limitarse a avisar que un producto está bajo mínimo; debe considerar demanda, existencias utilizables, compromisos, plazos y capacidad de suministro.
+
+### 7M.1. Planificación de demanda
+- Consolidar demanda histórica, pedidos confirmados, reservas, previsiones comerciales, consumo productivo, estacionalidad y campañas.
+- Diferenciar demanda real, comprometida, prevista y escenario hipotético.
+- Permitir previsiones manuales y modelos simples configurables; no presentar predicciones como certezas.
+- Identificar datos insuficientes, productos nuevos, estacionalidad, promociones y cambios estructurales.
+- Mantener horizonte, versión, fecha de cálculo, fuente y supuestos.
+
+### 7M.2. Disponibilidad y necesidades netas
+- Calcular disponibilidad a partir de existencias utilizables, reservas, pedidos confirmados, transferencias, recepciones previstas, cuarentenas y stock en tránsito.
+- Separar demanda bruta, demanda neta, stock de seguridad y cantidad a reponer.
+- Evitar que una misma existencia se prometa a varios pedidos, sucursales o planes.
+- Permitir escenarios por almacén, entidad, ubicación, producto, lote y fecha.
+- Mostrar causas de faltantes y excedentes.
+
+### 7M.3. Reposición y abastecimiento
+- Políticas mínimo/máximo, punto de pedido, stock de seguridad, cobertura por días y reposición por calendario.
+- Considerar proveedor preferente, alternativas, plazos, pedido mínimo, múltiplos, empaque, costo, moneda y capacidad.
+- Consolidar necesidades compatibles sin perder el detalle de demanda y destino.
+- Generar propuestas de compra o transferencia interna; la propuesta no se convierte en orden hasta autorización.
+- Evaluar redistribución de excedentes entre almacenes antes de comprar cuando sea procedente.
+
+### 7M.4. Integración con producción y compras
+- Para fabricación, calcular necesidades de materiales a partir de fórmulas/BOM, órdenes, rendimiento, mermas y fechas.
+- Considerar capacidad de producción, tiempos de preparación, mantenimiento y disponibilidad de mano de obra.
+- Diferenciar orden planificada, orden liberada, compra solicitada, compra confirmada y recepción real.
+- Mantener vínculos entre necesidad, propuesta, orden, recepción y consumo.
+
+### 7M.5. Hallazgos de Everything
+- Inventory ofrece mínimos por ubicación, alertas, proveedores múltiples por producto, plazos, pedido mínimo, órdenes, recepción parcial y propuestas de reposición.
+- Su módulo de reposición calcula faltantes y reserva excedentes para no prometer el mismo stock a varios destinos.
+- Inventory no presenta un motor integral de previsión de demanda, planificación de materiales multinivel, capacidad y abastecimiento coordinado con producción.
+- POS aporta ventas y cola offline, pero su catálogo y stock están separados de Inventory.
+- Projects, Fleet y Field Service aportan planificación de tareas/recursos, no planificación de suministro empresarial.
+- Los datos y las propuestas viven en aplicaciones propias dependientes de Puter; no forman una planificación común.
+
+### 7M.6. Criterios y decisiones pendientes
+- Comenzar con mínimos, máximos, plazos y propuestas de reposición explicables.
+- Definir si se necesita previsión estadística o basta con planificación manual al inicio.
+- Establecer políticas por producto, ubicación y temporada.
+- Determinar cómo se calculará stock de seguridad y cobertura.
+- Definir proveedores alternativos, lotes de compra y consolidación de órdenes.
+- Decidir cuándo proponer transferencia interna frente a compra.
+- Evaluar MRP y planificación de capacidad como ampliaciones posteriores.
+- Probar demanda variable, pedidos simultáneos, plazos vencidos, recepciones parciales y desconexión.
 
 
 ## 14. Mantenimiento del documento
