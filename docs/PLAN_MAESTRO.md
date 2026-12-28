@@ -137,6 +137,7 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 | CRM y seguimiento | Historial de clientes, actividades, tareas y recordatorios | Futuro |
 | Control de costos y proyectos | Centros de costo, presupuestos y seguimiento por actividad | Futuro / pendiente de análisis |
 | Personal y Nóminas | Expedientes, asistencia, tiempo, remuneraciones, obligaciones y costo laboral | Futuro / pendiente de análisis |
+| Impuestos y obligaciones fiscales | Catálogo fiscal, cálculo, créditos, retenciones, declaraciones, pagos y conciliación | Futuro / pendiente de análisis |
 | Gestión especializada | Flotas, servicios, inmuebles u otras áreas según utilidad real | Futuro |
 
 La inclusión de Compras, POS u otros módulos en el mapa no significa que estén aprobados para la primera versión.
@@ -1624,6 +1625,199 @@ La inclusión de cada ámbito en una versión deberá decidirse por separado. No
 - Capacidades que pertenecen a la primera versión y cuáles se reservan para ampliaciones.
 
 
+
+## 6J. Diseño integrado de Impuestos y Obligaciones Fiscales
+
+### Objetivo y alcance
+
+El sistema debe determinar el tratamiento fiscal de cada operación, calcular los importes correspondientes, conservar la evidencia y las reglas aplicadas, reconocer saldos fiscales, controlar vencimientos y pagos, y producir información conciliable para declaraciones y revisiones.
+
+Se distinguen funciones que no deben confundirse:
+
+- **Configuración tributaria:** impuestos, tasas, jurisdicción, vigencia, bases, exenciones, sujetos y reglas.
+- **Determinación:** cálculo por línea y documento, incluidos descuentos, devoluciones, anticipos y ajustes.
+- **Registro contable:** reconocimiento de impuestos repercutidos, soportados, retenidos, pendientes, recuperables o por pagar.
+- **Cumplimiento:** reportes, declaraciones, vencimientos, presentación, pagos y evidencia.
+- **Control fiscal:** conciliaciones entre documentos, libros, cuentas fiscales, declaraciones y pagos.
+
+El alcance normativo queda pendiente de definir. No se deben codificar tasas, umbrales, formularios ni tratamientos legales propios de una jurisdicción como reglas universales. Las funciones fiscales deben ser configurables y estar sujetas a validación profesional antes de utilizarse para presentar declaraciones.
+
+### Hallazgos de la auditoría de Everything
+
+**Accounting**
+
+- Mantiene tasas de impuesto sobre ventas identificadas por nombre y porcentaje, y permite aplicarlas a líneas gravables de documentos de venta.
+- Calcula el impuesto sobre la base gravable después de distribuir proporcionalmente el descuento global entre líneas; admite una excepción de importe de impuesto introducido manualmente.
+- Conserva en el documento contabilizado una copia de la tasa aplicada, de modo que modificar la tasa vigente no reescribe operaciones históricas ni períodos cerrados.
+- Los asientos reconocen el impuesto cobrado como pasivo separado de los ingresos.
+- El informe Sales Tax Liability agrupa ventas, base gravable, importes no gravables e impuesto por tasa; las notas reflejan pagos y ajustes registrados en el período.
+- Permite registrar pagos de impuestos y dispone de cierre contable para proteger períodos ya presentados.
+- **Límites:** el enfoque es principalmente impuesto sobre ventas. No equivale a un motor tributario multi jurisdicción ni a un ciclo completo de declaraciones. No se identificó una solución general para impuesto soportado recuperable, retenciones en ambos sentidos, créditos fiscales, declaraciones con múltiples anexos o conciliación fiscal integral. Los importes se calculan en centavos enteros y porcentajes en puntos básicos; no trasladar esa limitación a ContaMovil ++.
+
+**Invoicing**
+
+- Admite una lista de impuestos con nombre y tasa, aplicables a nivel de documento y con tratamientos específicos por línea.
+- Diferencia líneas con impuesto, líneas sin impuesto y documentos con distintas tasas; permite precios con impuesto incluido o impuesto añadido al precio.
+- Mantiene notas explicativas para documentos sin impuesto, con motivos como inversión del sujeto pasivo, tipo cero, exención o régimen de pequeña empresa.
+- Conserva la información tributaria utilizada en documentos emitidos y ofrece una base útil para representar tratamientos distintos.
+- **Límites:** está orientado a facturación y presentación del documento. No constituye un libro fiscal completo ni calcula por sí solo declaraciones, obligaciones tributarias de compras, retenciones o pagos a la administración.
+
+**POS**
+
+- Configura tasas nombradas y asignación fiscal por producto; permite indicar producto sin impuesto o heredar tasa predeterminada.
+- Calcula impuesto por línea, descuentos y dos modalidades: impuesto añadido al precio e impuesto incluido en el precio.
+- Conserva tasa, nombre, importe, base, precio, datos de registro y demás elementos relevantes en la venta; los reembolsos mantienen el tratamiento original.
+- El resumen fiscal separa bases, impuestos y totales por tasa, y distingue operaciones gravadas a tasa cero de operaciones sin impuesto. Excluye ventas anuladas y compensa devoluciones.
+- Genera un documento imprimible de resumen fiscal por período.
+- **Límites:** POS conserva sus propios impuestos, ventas y datos; no comparte un libro fiscal con Accounting ni garantiza que el resumen constituya una declaración legal completa. La precisión monetaria se basa en centavos.
+
+**Conclusión de la auditoría:** Everything aporta patrones sólidos de cálculo por línea, tasas múltiples, descuentos, precios inclusivos, conservación histórica y reportes por tasa. Sus aplicaciones mantienen modelos tributarios separados y no ofrecen, en los módulos revisados, un ciclo fiscal general integrado de compras, ventas, retenciones, créditos, declaraciones, obligaciones y pagos. ContaMovil ++ debe centralizar las reglas y los registros fiscales dentro de su modelo común.
+
+### Modelo propuesto para ContaMovil ++
+
+**1. Perfil fiscal y jurisdicciones**
+
+- Configurar la identidad fiscal de la organización, números de registro, jurisdicciones y establecimientos cuando corresponda.
+- Diferenciar domicilio fiscal, lugar de operación, lugar de entrega, residencia del tercero y otros datos que puedan determinar el tratamiento.
+- Mantener períodos fiscales y calendarios de obligaciones separados cuando no coincidan con los períodos contables.
+- Permitir más de una jurisdicción o régimen si el alcance futuro lo requiere, sin imponer complejidad innecesaria a una instalación sencilla.
+- Los datos de registro y los tratamientos fiscales deben conservar su vigencia histórica.
+
+**2. Catálogo central de tributos y reglas**
+
+Cada tributo debe poder definir, según corresponda:
+
+- Identificador, nombre, descripción, autoridad o jurisdicción.
+- Tipo: impuesto indirecto, impuesto sobre ventas/consumo, impuesto soportado, retención, contribución, tasa o cargo fiscal.
+- Porcentaje, importe fijo, fórmula, escala o combinación autorizada.
+- Base imponible, conceptos incluidos/excluidos y orden de aplicación.
+- Tratamiento: gravado, tasa cero, exento, no sujeto, no aplicable, inversión del sujeto pasivo u otros estados definidos por la normativa.
+- Carácter incluido en precio o añadido al precio.
+- Cuentas contables para impuesto repercutido, soportado, recuperable, retenido y obligación por pagar.
+- Vigencia desde/hasta, estado, jurisdicción y versión de regla.
+- Reglas de redondeo, precisión y momento de cálculo.
+- Requisitos de evidencia y códigos fiscales para documentos o declaraciones.
+
+Una tasa modificada debe generar una nueva versión o vigencia, nunca alterar documentos ya emitidos. La eliminación lógica o desactivación debe impedir nuevas aplicaciones sin destruir referencias históricas.
+
+**3. Determinación fiscal por operación**
+
+- Determinar tratamiento por organización, tercero, producto/servicio, tipo de operación, ubicación, fecha y documento.
+- Permitir que una misma factura contenga líneas con tratamientos diferentes.
+- Separar base imponible, tasa, cuota fiscal y total de la línea.
+- Distribuir descuentos globales entre bases de forma reproducible y conciliable; conservar el método aplicado.
+- Soportar impuestos incluidos en el precio y añadidos al precio sin duplicar la cuota.
+- Definir orden y dependencias cuando existan varios tributos sobre una misma base.
+- Diferenciar tasa cero, exención, no sujeción y ausencia de impuesto; no representarlas todas como tasa 0%.
+- Permitir ajustes manuales solo con motivo, permiso y evidencia, conservando el cálculo original.
+- Aplicar reglas específicas a anticipos, entregas parciales, notas de crédito, devoluciones, anulaciones, descuentos posteriores y diferencias de cambio cuando la normativa lo exija.
+- Guardar en cada documento una instantánea de regla, tasa, base, cuota, tratamiento, jurisdicción, fecha fiscal y cuentas utilizadas.
+
+**4. Impuestos en compras y créditos fiscales**
+
+- Diferenciar impuesto incluido en costo/gasto, impuesto soportado recuperable y no recuperable.
+- Registrar base y cuota por línea de factura de proveedor, vinculadas a la recepción, factura y proveedor cuando corresponda.
+- Determinar recuperabilidad según la naturaleza de la adquisición, uso, documentación y reglas aplicables.
+- Los importes recuperables pueden reconocerse en cuentas fiscales específicas; los no recuperables forman parte del costo, gasto o valor del activo según la operación.
+- Mantener créditos fiscales originados, aplicados, pendientes, vencidos, ajustados o sujetos a revisión.
+- Conciliar factura, recepción, orden y registro fiscal sin duplicar la cuota por recibir mercancía y luego contabilizar la factura.
+- Las notas de crédito y devoluciones deben revertir o ajustar el crédito fiscal de origen según corresponda.
+
+**5. Retenciones y obligaciones de terceros**
+
+- Distinguir retenciones practicadas a proveedores, retenciones sufridas por la organización y deducciones laborales; son relaciones fiscales diferentes aunque todas puedan crear saldos.
+- Configurar sujeto obligado, sujeto retenido, concepto, base, tasa, límites, vigencia, certificado y fecha de exigibilidad.
+- Registrar importe bruto, retención, neto liquidado y obligación frente a la autoridad.
+- Permitir certificados o comprobantes de retención y su vínculo con la factura, pago o nómina de origen.
+- Controlar créditos por retenciones sufridas y obligaciones por retenciones practicadas, sin confundirlas con pagos ordinarios.
+- Evitar que el registro de una retención duplique el gasto, ingreso, obligación o movimiento de caja que ya existe.
+
+**6. Libro fiscal y obligaciones**
+
+- Mantener un subregistro fiscal derivado de documentos y operaciones confirmadas, con referencias al origen y a los apuntes contables.
+- Distinguir impuesto causado, impuesto cobrado, impuesto soportado, crédito recuperable, retención, saldo a favor y obligación pendiente.
+- Mantener saldos por tributo, período, jurisdicción y estado.
+- Registrar ajustes fiscales, diferencias temporales o permanentes y operaciones no deducibles cuando el alcance normativo lo requiera.
+- No asumir que fecha de factura, entrega, pago, contabilización y exigibilidad fiscal son siempre la misma; cada hecho debe conservar su fecha.
+- Los movimientos fiscales deben ser trazables, idempotentes y corregibles mediante reversos o ajustes, no mediante eliminación destructiva.
+
+**7. Declaraciones y cumplimiento**
+
+- Configurar calendarios, frecuencia, vencimientos, responsables y estado de cada obligación.
+- Preparar declaraciones a partir del subregistro fiscal, con totales por casilla, tasa, base y tratamiento.
+- Conservar período, versión del cálculo, datos fuente, ajustes, fecha de preparación, revisión, aprobación y presentación.
+- Diferenciar borrador, revisado, aprobado, presentado, pagado, rectificado y cerrado.
+- Permitir exportación en formatos configurables cuando no exista integración oficial; la exportación no debe convertirse en el registro interno primario.
+- Guardar número de presentación, acuse, justificante y documentos de soporte.
+- Las declaraciones rectificativas deben conservar la original y mostrar qué cambió.
+- La aplicación no debe afirmar que una declaración está presentada por el mero hecho de generar un archivo o informe.
+
+**8. Pagos, compensaciones y saldos**
+
+- Registrar pagos de tributos con fecha, importe, medio, referencia, período y obligación a la que se aplican.
+- Admitir pagos parciales, anticipos, pagos agrupados, créditos a favor, compensaciones autorizadas, devoluciones de la administración, intereses y recargos cuando proceda.
+- Diferenciar saldo declarado, saldo exigible, saldo pagado, saldo a favor y saldo pendiente.
+- Integrar el pago con Caja y Bancos y Contabilidad General sin volver a reconocer el gasto o impuesto ya causado.
+- Mantener conciliación entre obligación fiscal, declaración, movimiento financiero y asiento.
+- Las correcciones posteriores al cierre requieren autorización y registro compensatorio.
+
+**9. Integración transversal**
+
+- **Facturación y Ventas:** determina impuesto repercutido por línea, conserva instantáneas, genera notas de crédito y devuelve cuotas de origen.
+- **Compras y Proveedores:** determina impuesto soportado y recuperabilidad; relaciona factura, recepción, obligación y crédito fiscal.
+- **Inventarios:** separa impuesto recuperable del costo de adquisición y considera impuestos no recuperables en la valoración correspondiente.
+- **Activos Fijos:** trata impuestos recuperables y no recuperables en el costo de alta; enlaza ajustes y bajas.
+- **Nóminas y Personal:** integra retenciones y contribuciones laborales cuando se defina su alcance, sin confundirlas con otros impuestos.
+- **Caja y Bancos / Cobros y Pagos:** registra pagos, anticipos, devoluciones y compensaciones fiscales.
+- **Contabilidad General:** recibe apuntes desde el núcleo fiscal, concilia cuentas y conserva el origen de cada asiento.
+- **Costos y Presupuestos:** distingue impuestos recuperables, no recuperables, obligaciones y cargas fiscales previstas.
+- **Cierres y Auditoría:** controla períodos, bloqueos, rectificaciones, evidencias y trazabilidad.
+
+**10. Informes y controles**
+
+- Ventas por tasa, base imponible, cuota, tasa cero, exención y no sujeción.
+- Compras por tributo soportado, recuperable y no recuperable.
+- Retenciones practicadas y sufridas, certificados pendientes y créditos por aplicar.
+- Obligaciones fiscales por período, jurisdicción y vencimiento.
+- Declaraciones preparadas, presentadas, rectificadas y pendientes.
+- Pagos, anticipos, saldos a favor, devoluciones y deudas.
+- Conciliación entre subregistro fiscal, documentos, cuentas contables, declaraciones y bancos.
+- Operaciones sin clasificación fiscal, con tasa vencida o regla ausente.
+- Diferencias entre cálculo original y ajuste posterior.
+- Acceso restringido a datos de identificación fiscal y documentación sensible.
+
+### Reglas de integridad y criterios de aceptación
+
+- Todos los módulos utilizan el mismo catálogo de tributos y las mismas versiones de reglas.
+- Cada operación económica genera un único efecto fiscal por concepto y origen; los reintentos no duplican cuotas ni obligaciones.
+- Los documentos emitidos conservan la tasa y regla vigentes al momento de su confirmación.
+- La base, cuota y total de cada línea y documento deben conciliar después de descuentos, redondeos, devoluciones y ajustes.
+- Tasa cero, exento, no sujeto y no gravado permanecen diferenciados.
+- Un impuesto recuperable no incrementa indebidamente el costo; uno no recuperable se incorpora al costo o gasto que corresponda.
+- La contabilización fiscal no duplica ingresos, gastos, cuentas por cobrar/pagar ni movimientos de caja.
+- Declaraciones y pagos se vinculan a su período y obligación, con trazabilidad hasta las operaciones de origen.
+- Los cambios posteriores a un período cerrado se resuelven con rectificaciones, reversos o ajustes autorizados.
+- Las reglas legales se versionan y requieren validación para la jurisdicción y período aplicables.
+- Las cifras fiscales deben poder reconstruirse con las reglas, documentos y evidencias que existían al confirmar cada operación.
+
+### Pendientes de definición
+
+- Jurisdicción o jurisdicciones iniciales y marco legal que se aplicará.
+- Tributos que se soportarán en la primera versión y sus regímenes.
+- Catálogo de tratamientos, exenciones, tasas cero y operaciones no sujetas.
+- Reglas de localización, momento de exigibilidad, base imponible y descuentos.
+- Tratamiento de impuestos incluidos en precios y múltiples tributos.
+- Recuperabilidad de impuestos en compras, inventarios y activos.
+- Retenciones, contribuciones laborales y certificados.
+- Calendarios, modelos y formatos oficiales de declaración.
+- Pagos parciales, anticipos, compensaciones, devoluciones, intereses y recargos.
+- Precisión, redondeo y moneda para cada tributo.
+- Cuentas contables y políticas de conciliación.
+- Evidencias, permisos, conservación documental y aprobación de declaraciones.
+- Exportaciones o integraciones oficiales que realmente estén disponibles.
+- Funciones iniciales frente a futuras ampliaciones; no se asumirá una plataforma de presentación electrónica sin estudiar disponibilidad y requisitos.
+
+
 ## 11. Etapas de trabajo propuestas
 
 El orden es orientativo; las etapas y su alcance deberán revisarse al terminar la investigación.
@@ -1649,6 +1843,7 @@ La auditoría funcional debe continuar, como mínimo, con:
 - Activos Fijos y Depreciación: primera ronda documentada en la sección 6G; siguen pendientes las políticas contables y fiscales, métodos, umbrales, componentes, arrendamientos, deterioros, revaluaciones y alcance inicial.
 - Contabilidad de Costos y Presupuestos: primera ronda documentada en la sección 6H; siguen pendientes la estructura de centros de costos, reglas de distribución, costeo de producción, versiones presupuestarias, controles y alcance inicial.
 - Personal, Tiempo de Trabajo, Nóminas y Mano de Obra: primera ronda documentada en la sección 6I; siguen pendientes el alcance por módulo, reglas laborales y salariales, permisos, integración normativa, cálculos y distribución de costos.
+- Impuestos y Obligaciones Fiscales: primera ronda documentada en la sección 6J; siguen pendientes la jurisdicción, catálogo de tributos, tratamientos, reglas de cálculo, créditos, retenciones, declaraciones, pagos y validación normativa.
 - Caja, Bancos y Conciliación: primera ronda documentada en la sección 6F; siguen pendientes las políticas de sesiones, depósitos en tránsito, liquidaciones, autorizaciones, formatos bancarios y recuperación offline.
 - Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
 - Revisión de licencias y dependencias de cada componente que se considere reutilizar.
@@ -1673,6 +1868,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Compras | Evaluar como módulo, sin asumir su inclusión inicial | Pendiente de análisis |
 | Costos y presupuestos | Modelo integrado de costos, dimensiones analíticas y presupuestos por definir | Propuesto como diseño; alcance pendiente |
 | Personal y Nóminas | Gestión de personal, asistencia, tiempo, nómina y costos laborales coordinados | Propuesto como diseño; alcance pendiente |
+| Impuestos y obligaciones fiscales | Modelo tributario común para operaciones, créditos, retenciones, declaraciones y pagos | Propuesto como diseño; jurisdicción y alcance pendientes |
 
 ## 14. Mantenimiento del documento
 
