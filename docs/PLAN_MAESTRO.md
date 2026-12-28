@@ -329,6 +329,139 @@ La devolución debe enlazar la salida física con la recepción original, los lo
 7. Devoluciones, sustituciones, notas de crédito y reclamaciones.
 8. Reglas de compras de servicios y gastos que no generan existencias.
 
+## 6C. Diseño integrado de Ventas y Devoluciones
+
+Esta sección documenta la segunda ronda de análisis funcional. Las reglas constituyen criterios de diseño para el sistema integrado; el tratamiento fiscal y contable definitivo dependerá de las políticas y normas aplicables.
+
+### 1. La venta como operación económica única
+
+Una venta puede originar varios efectos relacionados, pero no equivalentes:
+
+1. **Oferta o presupuesto:** propuesta comercial que no genera por sí sola ingreso, deuda ni movimiento de inventario.
+2. **Pedido o aceptación:** compromiso del cliente. Puede reservar existencias si la política lo permite, pero reservar no equivale a entregar ni a vender.
+3. **Preparación y entrega:** salida física de productos, con cantidades efectivamente entregadas, almacén, lotes y responsable.
+4. **Factura o documento de venta:** reconoce el importe comercial, descuentos, impuestos, moneda y condiciones de pago.
+5. **Cuenta por cobrar:** saldo exigible al cliente cuando la venta se realiza a crédito.
+6. **Cobro:** entrada de dinero que se aplica total o parcialmente a una o varias deudas.
+7. **Devolución, descuento posterior o nota de crédito:** corrige el efecto comercial original mediante referencias y movimientos compensatorios.
+8. **Costo de venta:** reconoce el valor contable de las existencias que salieron, de acuerdo con el método de valoración adoptado.
+
+Una venta al contado puede generar documento, ingreso, impuesto y entrada de efectivo en una operación coordinada. Una venta a crédito genera la cuenta por cobrar y el ingreso, aunque el dinero llegue después. No se debe reconocer el ingreso nuevamente cuando se cobra una factura ya contabilizada.
+
+### 2. Venta de productos y servicios
+
+- Las líneas deben identificar producto o servicio, cantidad, unidad, precio, descuento, tratamiento fiscal y cuenta/criterio contable aplicable.
+- Para productos, la entrega debe enlazarse con los movimientos de inventario y el costo de las unidades efectivamente despachadas.
+- Para servicios, no debe inventarse una salida de existencias; se aplican reglas de ingreso, costos y ejecución del servicio.
+- El documento conserva una instantánea de descripción, código, unidad, precio, descuentos, impuestos y datos del cliente utilizados al emitirlo. Cambios posteriores en el catálogo no reescriben documentos históricos.
+- Una factura puede contener varias líneas, distintos tratamientos fiscales y, cuando corresponda, entregas parciales relacionadas.
+- Deben diferenciarse pedido, facturación y entrega: puede facturarse antes o después del despacho según el proceso, pero el sistema debe reflejar con precisión lo pendiente de entregar y lo pendiente de facturar.
+- Una factura emitida no debe descontar inventario automáticamente si la mercancía aún no salió físicamente, salvo que la política del negocio defina expresamente otro evento de salida.
+- Debe controlarse la disponibilidad y evitar existencias negativas accidentales. Si se permiten excepciones, deben requerir permiso, motivo y trazabilidad.
+
+### 3. Contabilización de una venta
+
+Como modelo de referencia, en una venta de productos a crédito pueden existir estos efectos:
+
+- Débito a cuentas por cobrar por el total exigible.
+- Crédito a ingresos por el importe neto de la venta.
+- Crédito a impuestos por pagar por los tributos repercutidos, cuando corresponda.
+- Débito al costo de ventas y crédito a inventario por el costo de los productos efectivamente entregados, conforme al método de valoración.
+
+En una venta cobrada inmediatamente, el débito inicial será a caja, banco o cuenta de cobros pendientes de depositar, según el medio y el circuito de liquidación. En una venta a crédito, el cobro posterior reduce cuentas por cobrar y aumenta caja/banco; no vuelve a generar ingresos ni impuestos sobre la misma venta.
+
+Los descuentos comerciales deben reflejarse en la base y presentación que corresponda. Deben distinguirse descuentos incluidos en la factura de descuentos concedidos después de emitirla. Los impuestos deben calcularse según la configuración fiscal aplicable, conservando tasas, bases, exenciones y redondeos utilizados en el documento.
+
+### 4. Cobros, pagos divididos y aplicaciones
+
+- Una factura puede recibir múltiples cobros parciales y conservar el saldo pendiente.
+- Un cobro puede aplicarse a varias facturas del mismo cliente, con distribución explícita por documento.
+- El cobro no aplicado debe permanecer como anticipo o saldo a favor del cliente, no perderse ni asignarse arbitrariamente.
+- Deben admitirse pagos por efectivo, banco y otros medios configurados, incluidos cobros divididos cuando el proceso lo requiera.
+- La suma de aplicaciones no puede superar el importe disponible del cobro ni el saldo aplicable de cada documento, salvo que el excedente se registre expresamente como anticipo.
+- La fecha del cobro, la fecha valor bancaria, la fecha de aplicación y la fecha de registro pueden ser distintas y deben conservarse cuando el proceso lo necesite.
+- Los estados de factura (pendiente, parcial, pagada, vencida, anulada, en disputa, incobrable) deben derivarse de sus documentos, aplicaciones, fechas y ajustes, evitando mantener estados duplicados e inconsistentes.
+- Los saldos por moneda deben conservarse separados. Una conversión a moneda base debe guardar la tasa, fecha y criterio utilizados, además de permitir registrar diferencias de cambio cuando corresponda.
+
+### 5. Devoluciones parciales y totales
+
+Una devolución no debe tratarse como una nueva venta negativa sin vínculo con la venta original. Debe registrar:
+
+- Documento de origen y líneas originales afectadas.
+- Cantidad devuelta por línea, unidad, lote/serie y fecha.
+- Motivo, condición de los productos y destino físico.
+- Importe comercial que se revierte, descuentos e impuestos asociados.
+- Si se devuelve dinero, se aplica una nota de crédito, se genera saldo a favor o se sustituye el producto.
+- Usuario responsable, autorización y evidencia cuando sea necesaria.
+
+La cantidad devuelta acumulada no puede superar la cantidad vendida y aún susceptible de devolución. En devoluciones parciales, el cálculo de importes, descuentos e impuestos debe distribuirse de forma acumulativa para evitar diferencias de redondeo o reembolsar dos veces la misma parte.
+
+### 6. Reintegro físico y financiero no son lo mismo
+
+- Si el producto vuelve en condiciones aptas y se acepta para la venta, se reincorpora al inventario mediante un movimiento vinculado a la devolución.
+- Si está dañado, incompleto, vencido o pendiente de inspección, debe ir a cuarentena, reparación, merma o ubicación específica; no debe aumentar automáticamente las existencias disponibles.
+- Si el producto no vuelve físicamente (por ejemplo, compensación comercial o reclamación de precio), no se registra una entrada ficticia de inventario.
+- La nota de crédito reduce la deuda del cliente o crea saldo a favor; el reembolso de efectivo/banco es un movimiento financiero independiente.
+- Si la factura aún no fue cobrada, una devolución puede reducir la cuenta por cobrar sin que exista una salida de dinero.
+- Si ya se cobró, el reintegro debe limitarse a lo que corresponda y puede ser parcial. No se debe devolver dinero por encima del saldo reembolsable.
+- La sustitución de un producto debe enlazar la devolución y la nueva entrega, conservando ambos movimientos y evitando duplicar ingreso o salida de existencias.
+
+### 7. Costo de venta y valoración
+
+- La salida de inventario debe conservar el costo aplicado en el momento de la entrega, según el método de valoración aprobado.
+- La devolución de productos aptos debe recuperar el costo que corresponda a las unidades devueltas, preferentemente enlazando el costo original de salida cuando el método y la trazabilidad lo permitan.
+- No se debe valorar una devolución al precio de venta ni al costo actual del catálogo si difiere del costo de la salida original.
+- Diferencias por deterioro, pérdida de valor o imposibilidad de reincorporar mercancía deben reflejarse como ajustes separados y autorizados.
+- Para ventas de servicios, comisiones u otros conceptos sin inventario, el costo se reconoce según su naturaleza y reglas propias.
+- Los márgenes e informes deben basarse en ingresos netos, descuentos, devoluciones, impuestos excluidos del ingreso cuando corresponda y costo de venta; no solo en el total cobrado.
+
+### 8. Lecciones concretas de Everything
+
+**Invoicing**
+- Calcula saldos a partir de pagos registrados y permite pagos parciales, recibos numerados y reembolsos negativos.
+- Serializa los registros de pago por factura y vuelve a comprobar el límite reembolsable después de reservar el número del recibo.
+- Limita el reembolso al total efectivamente pagado, neto de reembolsos anteriores.
+- Conserva pagos eliminados temporalmente en una papelera recuperable y mantiene historial de recordatorios y documentos.
+- Sus informes distinguen facturado de cobrado, antigüedad de saldos y prorrateo de impuestos según importes pagados.
+- La integración con Accounting es principalmente una exportación de pagos; no constituye un único libro mayor ni una operación multi-módulo atómica.
+
+**Accounting**
+- Distingue factura de venta a crédito, recibo de venta cobrado directamente, cobro posterior, nota de crédito y recibo de reembolso.
+- Su modelo de partida doble separa ingresos/impuestos, cuentas por cobrar y movimientos de efectivo.
+- Admite aplicaciones de cobros a documentos y conserva importes no aplicados.
+- El código revisado calcula postings contables y de caja por separado; es una referencia útil para distinguir devengo de movimiento monetario.
+- No se debe asumir que esa lógica resuelve por sí sola la integración con el inventario ni el costo de los productos vendidos.
+
+**POS**
+- Admite pagos divididos, ventas pendientes/reanudables, devoluciones parciales por línea, saldo de cantidades reembolsables y registro de devoluciones en el período en que ocurren.
+- Su cálculo de devolución limita cantidades a las aún reembolsables y distribuye importes acumulativamente para evitar devolver dos veces la misma parte.
+- Permite decidir si la mercancía devuelta vuelve a existencias; la política debe refinarse para distinguir producto vendible, cuarentena y merma.
+- Bloquea la devolución de una venta que aún no se ha sincronizado, porque el registro de la devolución podría persistir sin el historial original.
+- Conserva la venta original y agrega referencias a la devolución, en lugar de borrarla.
+- Mantiene su propia caja, catálogo, clientes y movimientos; no comparte un núcleo transaccional con Inventory y Accounting.
+
+### 9. Criterios de integración para ContaMovil ++
+
+- Una operación de venta debe tener un identificador común y relacionar documento, entrega, movimientos de inventario, costo, impuestos, cuenta por cobrar/cobro y auditoría.
+- La emisión, entrega y cobro pueden ocurrir en fechas diferentes; cada evento produce solo los efectos que le corresponden.
+- La contabilización de ingreso, impuesto y costo debe generarse una sola vez por el hecho económico aplicable.
+- Las devoluciones deben crear relaciones explícitas con las líneas y cantidades originales y coordinar nota de crédito, reintegro físico, costo e impuestos.
+- Los cobros deben poder aplicarse parcialmente a varios documentos, y las aplicaciones deben poder revertirse mediante operaciones trazables.
+- La recuperación tras fallos no debe dejar una factura sin sus efectos necesarios ni repetir cobros, salidas de inventario o asientos.
+- La venta de mostrador y la facturación tradicional deben utilizar el mismo núcleo de operaciones, aunque sus interfaces y pasos sean distintos.
+- Los informes deben distinguir ventas emitidas, entregadas, cobradas, pendientes, devueltas y anuladas, evitando sumar dos veces la misma operación.
+
+### 10. Decisiones que siguen pendientes
+
+1. Evento exacto de reconocimiento de ingresos para cada tipo de venta y prestación de servicios.
+2. Reglas para facturación anticipada, entregas parciales, reservas y ventas pendientes de despacho.
+3. Método de valoración de inventario y cálculo del costo de venta.
+4. Tratamiento fiscal de descuentos, devoluciones, anticipos y notas de crédito.
+5. Política de reintegros: efectivo, banco, compensación, saldo a favor y sustituciones.
+6. Tolerancias, autorizaciones y controles de existencias negativas.
+7. Reglas para ventas en moneda extranjera y diferencias de cambio.
+8. Integración de POS, caja, depósitos, comisiones y liquidaciones de medios de pago.
+
 ## 7. Requisitos de importes y cálculos
 
 - **Definido:** no imponer dos decimales como escala global para todos los valores.
@@ -472,7 +605,7 @@ No se considera aprobado un calendario ni una lista cerrada de entregas por el s
 La auditoría funcional debe continuar, como mínimo, con:
 
 - Compras e Inventario: primera ronda documentada en la sección 6B; siguen pendientes las políticas contables definitivas, la valoración, las tolerancias, las excepciones y su validación normativa.
-- Ventas y devoluciones: estudiar reconocimiento de ingresos, impuestos, costo de venta, existencias, devoluciones y notas de crédito.
+- Ventas y devoluciones: primera ronda documentada en la sección 6C; siguen pendientes las políticas de reconocimiento, fiscalidad, valoración, autorizaciones y liquidaciones.
 - Cuentas por cobrar y pagar: estudiar anticipos, pagos parciales, aplicaciones entre documentos, saldos a favor y vencimientos.
 - Cierres y períodos contables: definir restricciones, correcciones, ajustes y trazabilidad de períodos cerrados.
 - Activos fijos y mantenimiento: definir un ciclo completo de activos, depreciación, reparaciones, piezas, gastos y vínculo con contabilidad.
