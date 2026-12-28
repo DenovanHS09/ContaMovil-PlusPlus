@@ -11674,6 +11674,22 @@ Este mapa expresa la responsabilidad propuesta para el diseño. No significa que
 9. Las correcciones, anulaciones y devoluciones deben conservar el documento original y generar efectos compensatorios vinculados.
 10. La sincronización entre dispositivos sigue siendo una ampliación futura; no se debe introducir como dependencia de la primera arquitectura local.
 
+#### Flujos de referencia y dominios que intervienen
+
+| Flujo | Dominio que inicia y conserva el documento | Dominios que producen efectos relacionados | Control de cierre |
+|---|---|---|---|
+| Venta de productos a crédito | Ventas y Facturación | Inventario, Cuentas por Cobrar, Contabilidad General; Caja/Bancos cuando se cobre | Factura, entrega, salida física, cuenta por cobrar y asiento enlazados; el cobro posterior no vuelve a reconocer el ingreso. |
+| Venta al contado | Ventas y Facturación | Inventario, Caja/Bancos, Contabilidad General | Documento, entrega y cobro coordinados; el saldo por cobrar solo existe si queda importe pendiente. |
+| Devolución de venta | Ventas y Facturación | Inventario, Cuentas por Cobrar, Caja/Bancos y Contabilidad General | Nota de crédito, recepción física cuando exista, reembolso o saldo a favor y reversos contables enlazados al origen. |
+| Abastecimiento y recepción | Abastecimiento/Compras, solo si se aprueba | Inventario, Cuentas por Pagar, Contabilidad General y Caja/Bancos cuando se pague | Orden, recepción aceptada, factura y obligación son hechos separados; las cantidades físicas se registran una sola vez en Inventario. |
+| Pago a proveedor | Cuentas por Pagar | Caja/Bancos y Contabilidad General | Aplicación no superior al saldo disponible; no vuelve a reconocer la compra ni la recepción. |
+| Gasto | Gastos, si se incorpora como capacidad | Caja/Bancos o Cuentas por Pagar y Contabilidad General | Comprobante, autorización, medio de pago, clasificación y asiento relacionados. |
+| Nómina | Personal y Nóminas | Cuentas por Pagar u obligaciones laborales, Caja/Bancos y Contabilidad General | Cálculo, aprobación y pago diferenciados; el pago no repite el reconocimiento del gasto. |
+| Adquisición de activo | Activos Fijos | Abastecimiento/Compras si aplica, Cuentas por Pagar, Caja/Bancos y Contabilidad General | Alta del activo con costo y fecha de puesta en servicio; factura y pago conservan sus dominios. |
+| Ajuste de inventario | Inventario | Contabilidad General y, si corresponde, autorización/Control Interno | Conteo, diferencia, motivo, autorización y asiento trazables; no alterar movimientos históricos. |
+| Conciliación bancaria | Caja y Bancos | Contabilidad General y documentos de cobros/pagos | Cada línea del extracto se empareja una vez; las diferencias requieren ajuste explícito y conciliación conservada. |
+| Cierre de período | Contabilidad General coordina el cierre | Todos los dominios con operaciones del período | Verificar documentos pendientes, subregistros, saldos, bloqueos, ajustes y reaperturas; no cerrar solo el mayor dejando auxiliares inconsistentes. |
+
 ### 16.6. Registro priorizado de asuntos abiertos
 
 | Prioridad | Asunto | Situación y condición de cierre |
