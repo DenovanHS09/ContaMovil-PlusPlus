@@ -1869,6 +1869,100 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | Costos y presupuestos | Modelo integrado de costos, dimensiones analíticas y presupuestos por definir | Propuesto como diseño; alcance pendiente |
 | Personal y Nóminas | Gestión de personal, asistencia, tiempo, nómina y costos laborales coordinados | Propuesto como diseño; alcance pendiente |
 | Impuestos y obligaciones fiscales | Modelo tributario común para operaciones, créditos, retenciones, declaraciones y pagos | Propuesto como diseño; jurisdicción y alcance pendientes |
+| Comercio exterior | Importaciones/exportaciones, monedas, tipos de cambio y costos puestos en almacén | Propuesta de estudio; necesidad y alcance pendientes |
+
+
+## 6K. Diseño integrado de Comercio Exterior, Importaciones y Exportaciones
+
+**Estado: propuesta de diseño; necesidad, alcance y prioridad pendientes de análisis.** Esta sección no aprueba por sí sola un módulo de comercio exterior para la primera versión. Sus capacidades podrán distribuirse entre Compras, Inventario, Proveedores, Caja y Bancos, Contabilidad General e Impuestos; un módulo especializado solo se justificaría si el volumen y la complejidad operativa lo requieren.
+
+### 6K.1. Alcance funcional que debe estudiarse
+
+- Operaciones de importación y exportación, con expediente único, contraparte, país de origen/destino, moneda, condiciones comerciales, responsables, fechas y estado.
+- Cotización internacional, proforma, orden o contrato, confirmación, embarque, recepción, factura comercial, documentos de transporte, seguro, despacho aduanero, liquidación de gastos y cierre.
+- Compras internacionales con entregas parciales, mercancía en tránsito, recepción parcial, diferencias, daños, faltantes, excedentes y rechazo.
+- Exportaciones vinculadas a pedidos, disponibilidad, preparación, despacho, documentos comerciales y de transporte, facturación, cobro y prueba de salida.
+- Registro documental: factura comercial, lista de empaque, conocimiento de embarque o guía aérea, certificado de origen, póliza, declaración aduanera, permisos y comprobantes de gastos. La obligatoriedad depende del país, producto y operación; no debe codificarse como universal.
+- Seguimiento de hitos, vencimientos, responsables, incidencias, costos comprometidos y costos efectivamente liquidados.
+
+### 6K.2. Monedas y tipos de cambio
+
+- Cada documento y movimiento conserva su moneda original; nunca se suman importes de monedas distintas como si fueran equivalentes.
+- La empresa define una moneda funcional/base para sus informes y registros contables, según la política que corresponda.
+- La tasa debe guardar moneda origen, moneda destino, valor, sentido de cotización, fecha efectiva, fuente, fecha de registro y, cuando proceda, tipo de tasa (comercial, bancaria, aduanera, contractual u otra).
+- Congelar en cada documento y operación la tasa utilizada, evitando que una modificación posterior altere documentos históricos.
+- Distinguir tasa de cotización, tasa de contabilización y tasa aplicada por banco o autoridad; sus diferencias deben ser visibles y conciliables.
+- Calcular y registrar diferencias cambiarias realizadas al liquidar obligaciones y, cuando la política contable lo exija, diferencias no realizadas al cierre.
+- Permitir pagos desde una moneda distinta a la de la deuda, con importe entregado, importe aplicado, tasa efectiva, comisiones y diferencia cambiaria explícitos.
+- Las tasas introducidas manualmente pueden servir como referencia; cualquier fuente automática futura deberá ser opcional, verificable y no sustituir la tasa realmente aplicada.
+
+### 6K.3. Costos de importación y costo puesto en almacén
+
+El costo de adquisición debe poder reconstruirse desde sus componentes, sin duplicarlos:
+
+- Precio de mercancía y descuentos.
+- Transporte internacional y nacional atribuible.
+- Seguro, manipulación, carga/descarga, almacenaje y gastos portuarios o aeroportuarios.
+- Aranceles y otros gravámenes no recuperables que deban formar parte del costo.
+- Impuestos recuperables, depósitos, anticipos y gastos que deban mantenerse separados.
+- Servicios de agente, despacho y otros cargos atribuibles, según política aprobada.
+
+Los gastos comunes deben distribuirse entre líneas o productos mediante bases configurables y justificables (valor, peso, volumen, cantidad u otra base pertinente). La distribución debe conservar el total original, el método, los factores y los importes asignados. Los gastos conocidos después de la recepción podrán ajustar el costo de forma trazable, sin reescribir movimientos históricos ni duplicar costos.
+
+El costo puesto en almacén alimentará la valoración de Inventario y, cuando corresponda, el costo de ventas. No debe confundirse el costo aduanero, la base fiscal y el costo contable: pueden obedecer a reglas diferentes.
+
+### 6K.4. Integración transversal propuesta
+
+| Hecho u operación | Efectos coordinados |
+|---|---|
+| Aprobación de compra internacional | Compras, proveedor, compromisos y presupuesto; sin asiento automático por una mera proforma |
+| Anticipo al proveedor | Caja/Bancos, anticipo y cuenta del proveedor; vínculo con expediente y orden |
+| Embarque y mercancía en tránsito | Expediente, cantidades en tránsito, documentos y seguimiento; sin simular existencias disponibles |
+| Recepción física | Inventario, lotes/ubicación, diferencias y recepción pendiente de factura |
+| Factura comercial | Cuentas por pagar, impuestos, costo de adquisición y conciliación con orden/recepción |
+| Liquidación de gastos de importación | Proveedores o acreedores, Caja/Bancos, impuestos y distribución del costo atribuible |
+| Pago en otra moneda | Banco/caja, cancelación total o parcial de la deuda, comisiones y diferencia cambiaria |
+| Despacho de exportación | Pedido, reserva/entrega, salida de Inventario, documentos y expediente |
+| Factura y cobro de exportación | Facturación, cuentas por cobrar, impuestos, bancos y diferencias cambiarias |
+| Ajuste o devolución | Referencia al expediente/documento original, corrección de cantidades, costos, obligaciones y efectos fiscales |
+
+La operación compartirá identificadores y referencias de origen con el núcleo común. La recepción, la factura, el pago y el despacho son hechos diferentes; ninguno debe crear por duplicado el efecto de otro módulo. Las operaciones multi-módulo deberán respetar atomicidad, idempotencia, reversos y recuperación.
+
+### 6K.5. Hallazgos de la auditoría de Everything
+
+- **Inventory:** contempla proveedores múltiples por producto, códigos y precios propios de cada proveedor, presentaciones, plazos de entrega y órdenes con recepción parcial. La orden conserva el código y precio acordados; la recepción actualiza existencias y costo. Su modelo no resuelve por sí mismo moneda extranjera, expediente aduanero, costos logísticos distribuidos ni obligaciones de Accounting.
+- **Accounting:** permite documentos de compra, facturas de proveedor, pagos, transferencias, extractos y conciliación. Su modelo monetario trabaja en centavos enteros y dos decimales, por lo que no debe trasladarse sin adaptación a la precisión decimal prevista para ContaMovil ++.
+- **Invoicing:** admite monedas configurables por documento y una moneda base para consolidar informes; los documentos en otra moneda pueden conservar una tasa. Esto es una referencia para separar moneda del documento y moneda de consolidación, pero no constituye un motor completo de diferencias cambiarias ni de comercio exterior.
+- **Contracts:** conserva moneda por contrato y agrupa los totales por moneda. La conversión comparativa utiliza tasas introducidas por el usuario y registra su fecha; si falta una tasa, evita presentar un total parcial como total consolidado. Es un patrón útil de transparencia, no una solución contable de FX.
+- No se identificó en los módulos revisados un flujo integral que conecte importación/exportación, documentos aduaneros, tránsito, liquidación de gastos, costo puesto en almacén y contabilidad mediante una operación económica común.
+- Las aplicaciones auditadas dependen de Puter y de modelos de datos independientes. Sus reglas funcionales pueden estudiarse, pero no se trasladará esa dependencia ni se conservarán sus módulos aislados.
+
+### 6K.6. Criterios de diseño para ContaMovil ++
+
+1. Moneda original y moneda funcional son dimensiones distintas; no se mezclan ni se sustituyen.
+2. Toda tasa utilizada debe ser identificable, fechada, explicable y conservada como snapshot.
+3. La tasa de referencia no reemplaza la tasa real aplicada por el banco, proveedor o autoridad.
+4. Diferencias cambiarias, comisiones y gastos se registran separadamente y se concilian.
+5. El costo puesto en almacén se calcula desde componentes trazables y reglas de distribución reproducibles.
+6. Impuestos recuperables, no recuperables, aranceles, depósitos y cargos deben clasificarse sin asumir que todos forman parte del costo.
+7. La mercancía en tránsito no se confunde con existencias físicamente disponibles.
+8. Recepción, factura, despacho, pago y cobro conservan fechas y estados independientes.
+9. Los documentos y cantidades deben conciliarse entre orden, embarque, recepción y factura.
+10. El expediente debe conservar documentos, responsables, incidencias, aprobaciones y cambios.
+11. Toda integración usa el núcleo común, referencias de origen e idempotencia; no se crearán libros paralelos.
+12. Las reglas aduaneras, fiscales, monetarias y documentales serán configurables por jurisdicción y validadas antes de ofrecer automatizaciones legales o fiscales.
+
+### 6K.7. Decisiones pendientes
+
+- Países, jurisdicciones y tipos de operación que realmente se necesitan.
+- Si el proyecto requiere importaciones/exportaciones completas o solo compras en moneda extranjera.
+- Moneda funcional, políticas de tasas, fuentes autorizadas, fecha de reconocimiento y diferencias cambiarias.
+- Métodos de distribución de flete, seguro, aranceles y otros costos.
+- Tratamiento de impuestos recuperables, depósitos, anticipos y gastos no atribuibles.
+- Control de mercancía en tránsito, seguros, pérdidas, reclamaciones y entregas parciales.
+- Documentos, permisos, validaciones y reportes requeridos por jurisdicción.
+- Relación con presupuestos, proyectos, costos y aprobaciones.
+- Alcance inicial, permisos, auditoría, almacenamiento documental y operación sin conexión.
 
 ## 14. Mantenimiento del documento
 
