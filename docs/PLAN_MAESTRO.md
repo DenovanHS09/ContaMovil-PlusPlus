@@ -232,6 +232,103 @@ Por tanto, ContaMovil ++ debe tener un único modelo compartido de operaciones y
 - Diseñar la política de inventario negativo, reservas, lotes, vencimientos y valoración.
 - Especificar la recuperación ante cierre inesperado del proceso durante una operación multi-módulo.
 
+## 6B. Diseño integrado de Compras e Inventario
+
+Esta sección recoge el primer estudio detallado de los procesos de abastecimiento. Las reglas aquí descritas son criterios de diseño propuestos; las políticas contables definitivas y su configuración quedan pendientes de validación.
+
+### 1. Separar los hechos del proceso
+
+Una compra puede atravesar varios hechos distintos, que deben conservar identidad y referencias comunes sin confundirse:
+
+1. **Solicitud o necesidad:** identifica qué hace falta y por qué. Puede originarse en mínimos, demanda, producción o solicitud manual.
+2. **Orden de compra:** compromiso con el proveedor. Conserva proveedor, artículos/servicios, cantidades, unidad, precio pactado, moneda, descuentos, impuestos previstos, condiciones y fecha esperada. Por sí sola no aumenta existencias ni crea una deuda contabilizada.
+3. **Recepción física:** deja constancia de lo que realmente llegó, cuándo, dónde, en qué condición y en qué cantidad. Puede ser parcial, completa, excedente o rechazada.
+4. **Factura del proveedor:** reconoce el documento comercial recibido, sus importes, impuestos, cargos, vencimientos y diferencias respecto de lo pedido o recibido.
+5. **Obligación por pagar:** representa el saldo exigible al proveedor, con aplicaciones parciales, anticipos, notas de crédito y vencimientos.
+6. **Pago:** mueve dinero desde caja/banco y se aplica a una o varias obligaciones.
+7. **Devolución al proveedor:** registra la salida física y su vínculo con la recepción y factura original; puede generar una nota de crédito o quedar pendiente de compensación.
+
+Cada hecho debe tener su propio identificador, estado, fecha efectiva, fecha de registro, origen y relaciones. No se debe crear una factura ficticia para poder recibir mercancía ni registrar una deuda solo porque se emitió una orden.
+
+### 2. Recepciones parciales, excedentes y faltantes
+
+- Una orden puede tener varias recepciones, cada una con líneas, cantidades efectivas, ubicación, lote/serie cuando corresponda, condición y responsable.
+- La cantidad pendiente se deriva de lo ordenado menos lo recibido y lo cancelado, con reglas explícitas para devoluciones y correcciones.
+- El sistema debe impedir que una recepción supere lo pendiente sin autorización expresa. Un excedente autorizado debe quedar identificado y justificado, no ocultarse dentro de una recepción normal.
+- Una entrega incompleta conserva el pedido abierto. El usuario puede mantener el saldo pendiente, modificar la fecha prevista o cerrar/cancelar justificadamente lo que no llegará.
+- Mercancía dañada, vencida, en cuarentena o rechazada no debe incorporarse automáticamente a las existencias disponibles. Debe poder quedar en una ubicación/estado de inspección hasta su aceptación, devolución o baja.
+- Las recepciones sin orden deben ser posibles solo como flujo controlado, con motivo, proveedor y autorización, para no bloquear operaciones legítimas ni perder trazabilidad.
+- Una recepción corregida no se borra: se registra reversión o movimiento compensatorio vinculado al hecho original.
+
+### 3. Reconocimiento contable y factura pendiente
+
+Se propone distinguir la recepción física de la factura del proveedor mediante una cuenta transitoria configurable, por ejemplo **mercancías recibidas pendientes de facturar**:
+
+- Al aceptar una recepción de inventario, se reconoce la existencia y su valor provisional, con contrapartida en la cuenta transitoria correspondiente, si la política contable adoptada así lo establece.
+- Cuando llega la factura, se compara con la recepción y se reclasifica la obligación transitoria hacia cuentas por pagar, registrando impuestos, cargos y diferencias que correspondan.
+- Si la factura llega antes que la mercancía, el documento puede registrarse como factura pendiente de recepción o compra en tránsito, sin aumentar existencias disponibles antes de la recepción física.
+- Si pedido, recepción y factura no coinciden, el sistema conserva los tres valores y presenta la diferencia para revisión; no modifica silenciosamente el precio pactado ni la cantidad recibida.
+- El pago cancela o reduce la obligación mediante su aplicación; no vuelve a reconocer el costo o la existencia.
+- La cuenta transitoria debe poder conciliarse por proveedor, orden, recepción y factura, mostrando partidas abiertas y antigüedad.
+
+Este esquema es una propuesta funcional, no una imposición de tratamiento contable universal. Las cuentas, el momento de reconocimiento y las excepciones deben configurarse conforme a las normas y políticas aplicables a la entidad.
+
+### 4. Comparación de tres documentos
+
+Para las compras que lo requieran, debe existir comparación entre:
+
+- **Orden:** qué se autorizó comprar y a qué precio.
+- **Recepción:** qué llegó realmente y fue aceptado.
+- **Factura:** qué está cobrando el proveedor.
+
+La comparación debe revisar cantidades, precios, descuentos, impuestos, cargos adicionales, moneda y unidad de medida. Debe admitir tolerancias configurables y exigir revisión cuando se excedan. No se debe bloquear toda compra por diferencias menores inevitables, pero tampoco permitir que una diferencia relevante se convierta en obligación o costo definitivo sin control.
+
+### 5. Costo de adquisición y valoración
+
+El costo del inventario no debe reducirse necesariamente al precio unitario de la orden. El diseño debe permitir identificar y distribuir, cuando corresponda, transporte, seguro, manipulación, aranceles y otros costos directamente atribuibles, así como separar impuestos recuperables de los que formen parte del costo.
+
+- Guardar precio pactado, precio facturado, costo provisional de recepción y costo final asignado como valores diferenciados.
+- Distribuir cargos adicionales mediante métodos configurables y documentados (por valor, cantidad, peso, volumen u otro criterio aplicable).
+- Mantener el detalle de costo por recepción y lote, aunque el producto también muestre un costo resumido.
+- Estudiar y decidir el método de valoración de existencias (por ejemplo, promedio ponderado o FIFO) antes de implementarlo. No asumir que el promedio móvil de Everything es suficiente para todos los escenarios.
+- Las diferencias posteriores de factura, transporte o valoración deben generar ajustes trazables, sin reescribir el historial de movimientos.
+- Conservar precisión decimal adecuada para cantidades, precios, tasas y distribuciones; no heredar el redondeo monetario fijo de dos decimales de Everything.
+
+### 6. Devoluciones y notas de crédito
+
+La devolución debe enlazar la salida física con la recepción original, los lotes afectados y, cuando exista, la factura del proveedor. Debe distinguirse entre devolución física, reclamación, sustitución y nota de crédito. Si la mercancía ya fue consumida o vendida, el sistema no debe permitir una salida ficticia de existencias: se registra la reclamación económica o el ajuste que corresponda. La nota de crédito reduce la obligación o genera saldo a favor, sin duplicar el efecto de inventario.
+
+### 7. Lecciones concretas de Everything
+
+- Inventory conserva órdenes con líneas históricas, proveedor, código y precio congelados al emitir el pedido.
+- Admite recepción parcial por línea, recepción completa, cierre de faltantes y costos distintos para entregas específicas.
+- La recepción actualiza existencias, costo promedio y actividad dentro de un mismo registro de operación recuperable; el journal permite reconstruir proyecciones si falla una escritura posterior.
+- El modelo de lotes y ubicaciones aporta ideas útiles para rastrear dónde quedó la mercancía.
+- El flujo revisado no integra por sí mismo factura de proveedor, cuentas por pagar, impuestos ni pago con Accounting.
+- Su costo se redondea a dos decimales y la cantidad medida a tres; ContaMovil ++ deberá usar precisión definida por magnitud y política.
+- La recepción permite cantidades superiores a las pendientes sin una autorización diferenciada; se propone corregir este límite.
+- Sus recepciones de órdenes no solicitan datos de vencimiento para cada lote, por lo que generan lotes sin fecha conocida cuando el producto controla caducidad. ContaMovil ++ deberá capturar los datos disponibles en el momento de recibir.
+
+### 8. Criterios de integración para ContaMovil ++
+
+- Una recepción aceptada debe coordinar existencias, lotes, costo provisional, cuenta transitoria y auditoría en una operación recuperable.
+- La factura debe enlazarse con una o varias recepciones y órdenes, y una recepción puede cubrirse con varias facturas cuando el proceso lo requiera.
+- Las aplicaciones entre factura, nota de crédito, anticipo y pago deben ser parciales y trazables.
+- Los efectos contables deben generarse una sola vez mediante identificadores de operación e idempotencia persistente.
+- La anulación o corrección debe producir efectos compensatorios relacionados, no eliminar el hecho histórico.
+- Las consultas deben permitir conocer pedido, recibido, aceptado, rechazado, facturado, pendiente de facturar, pagado y devuelto, sin mantener cifras duplicadas que puedan divergir.
+
+### 9. Decisiones que siguen pendientes
+
+1. Método de valoración de inventario y tratamiento de diferencias de costo.
+2. Cuentas y reglas para mercancía recibida pendiente de factura y compras en tránsito.
+3. Tratamiento de impuestos recuperables/no recuperables y cargos de adquisición.
+4. Tolerancias y autorizaciones para excedentes, faltantes y diferencias de precio.
+5. Recepciones sin orden y facturas sin recepción.
+6. Tratamiento de mercancía en inspección, dañada, vencida o en cuarentena.
+7. Devoluciones, sustituciones, notas de crédito y reclamaciones.
+8. Reglas de compras de servicios y gastos que no generan existencias.
+
 ## 7. Requisitos de importes y cálculos
 
 - **Definido:** no imponer dos decimales como escala global para todos los valores.
@@ -374,7 +471,10 @@ No se considera aprobado un calendario ni una lista cerrada de entregas por el s
 
 La auditoría funcional debe continuar, como mínimo, con:
 
-- Compras y proveedores: completar el diseño integrado de órdenes, recepción, facturas, obligaciones, pagos, devoluciones y conciliación de diferencias.
+- Compras e Inventario: primera ronda documentada en la sección 6B; siguen pendientes las políticas contables definitivas, la valoración, las tolerancias, las excepciones y su validación normativa.
+- Ventas y devoluciones: estudiar reconocimiento de ingresos, impuestos, costo de venta, existencias, devoluciones y notas de crédito.
+- Cuentas por cobrar y pagar: estudiar anticipos, pagos parciales, aplicaciones entre documentos, saldos a favor y vencimientos.
+- Cierres y períodos contables: definir restricciones, correcciones, ajustes y trazabilidad de períodos cerrados.
 - Activos fijos y mantenimiento: definir un ciclo completo de activos, depreciación, reparaciones, piezas, gastos y vínculo con contabilidad.
 - Conciliación y control interno: profundizar en arqueos, conciliación bancaria, cierres, anulaciones, permisos, auditoría y recuperación.
 - Revisión de relaciones entre módulos para detectar registros duplicados o efectos incompletos.
