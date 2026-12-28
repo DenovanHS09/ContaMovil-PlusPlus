@@ -114,6 +114,7 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 | Contabilidad General | Plan de cuentas, comprobantes, libro mayor, balances e informes contables | Definido como núcleo |
 | Datos maestros compartidos | Identidades comunes de clientes, proveedores, productos y demás entidades | Propuesto |
 | Operaciones, validaciones y auditoría | Coordinación, trazabilidad, integridad y prevención de duplicados | Definido como necesidad; diseño pendiente |
+| Informes y análisis integrado | Indicadores, estados financieros, análisis operativo, consultas transversales, comparaciones y trazabilidad hasta los registros de origen | Propuesta de estudio; criterios funcionales documentados en la sección 6S |
 
 ### 5.2 Módulos operativos a estudiar
 
