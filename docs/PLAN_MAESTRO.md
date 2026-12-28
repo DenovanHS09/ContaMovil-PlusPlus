@@ -146,6 +146,8 @@ Esta clasificación es orientativa y no equivale a aprobar todos los módulos pa
 
 La inclusión de Compras, POS u otros módulos en el mapa no significa que estén aprobados para la primera versión.
 
+| Empresas, sucursales y unidades de negocio | Entidades legales, grupo, establecimientos, unidades operativas, centros de costo/beneficio, asignaciones y consolidación | Propuesta de estudio; criterios documentados en la sección 6X |
+
 ## 6. Flujos transversales que el diseño debe cubrir
 
 Los siguientes flujos son escenarios de referencia para comprobar que el sistema se concibe de forma integrada:
@@ -1866,6 +1868,7 @@ Después de esas rondas, se elaborará una matriz que relacione módulo, entidad
 | CRM y seguimiento comercial | Identidad compartida, oportunidades trazables, actividades, seguimiento y previsiones separadas de los resultados contables | Propuesta de estudio; alcance inicial pendiente |
 | Servicios, atención al cliente y posventa | Expediente único de atención, órdenes y visitas trazables, cobertura contractual y efectos operativos/financieros en módulos propietarios | Propuesta de estudio; alcance inicial y separación funcional pendientes |
 | Gestión comercial, canales y distribución | Pedido único multicanal, condiciones comerciales versionadas, disponibilidad compartida y entregas trazables | Propuesta de estudio; canales, reglas de precios y alcance inicial pendientes |
+| Estructura empresarial y organizativa | Entidad legal como propietaria contable; sucursales y unidades de negocio como dimensiones coordinadas; operaciones intercompañía y consolidación explícitas | Propuesta de estudio; alcance multiempresa pendiente |
 | Diseño | Material You / Material 3 | Definido |
 | Iconografía | Tabler Icons | Definido |
 | Arquitectura funcional | Sistema modular integrado | Definido |
@@ -5049,6 +5052,152 @@ Cada canal utilizará el mismo núcleo de pedidos y operaciones. POS, ventas asi
 - Cómo se determinará el momento de facturación y reconocimiento contable.
 - Qué indicadores serán prioritarios: ventas, margen, conversión, cumplimiento, rotación, devoluciones y rentabilidad por canal.
 - Qué funciones pertenecen a una primera etapa y cuáles son ampliaciones futuras.
+
+
+## 6X. Diseño integrado de Empresas, Sucursales, Establecimientos y Unidades de Negocio
+
+**Estado: propuesta de diseño; estructura organizativa, alcance multiempresa y prioridad pendientes de decisión.** La aplicación deberá poder comenzar con una sola empresa y crecer hacia varias sucursales o entidades legales sin duplicar los datos ni confundir dimensiones operativas con entidades contables.
+
+### 6X.1. Conceptos que deben mantenerse separados
+
+- **Grupo empresarial:** conjunto de entidades relacionadas bajo control o dirección común. No constituye automáticamente una sola entidad contable.
+- **Entidad legal o empresa:** persona jurídica o unidad económica que mantiene obligaciones legales, fiscales y contables propias.
+- **Sucursal o establecimiento:** lugar o unidad organizativa donde opera una entidad. No es una empresa distinta por el solo hecho de tener dirección, personal o caja propios.
+- **Unidad de negocio:** dimensión gerencial que agrupa actividades, productos, servicios o mercados para analizar resultados; puede atravesar sucursales y no es por sí misma una entidad legal.
+- **Departamento o unidad operativa:** estructura funcional de responsabilidad y ejecución.
+- **Centro de costo y centro de beneficio:** dimensiones analíticas para atribuir costos e ingresos y medir resultados; no sustituyen cuentas contables.
+- **Almacén y ubicación:** espacios físicos o lógicos donde se controla inventario. Pueden depender de una sucursal, servir a varias o estar centralizados.
+- **Punto de venta y caja:** lugar o terminal de atención y unidad de custodia de efectivo; no son equivalentes a sucursal, almacén ni cuenta bancaria.
+- **Propiedad y unidad inmobiliaria:** activos o unidades administradas; no deben clasificarse automáticamente como establecimientos de la empresa.
+
+### 6X.2. Escenarios organizativos
+
+- Empresa única con una sede y varias sucursales.
+- Empresa con establecimientos comerciales, administrativos, productivos y almacenes centrales.
+- Grupo con varias entidades legales, cada una con su contabilidad, impuestos, numeración, períodos y cierres.
+- Una sucursal con varias cajas y almacenes; un almacén central que abastece a varias sucursales.
+- Unidades de negocio transversales a varias ubicaciones.
+- Personal, activos, proyectos, gastos y presupuestos asignados a una o varias dimensiones según vigencia y responsabilidad.
+- Operaciones internas entre sucursales de una misma entidad y operaciones entre entidades legales diferentes.
+
+### 6X.3. Identidad legal, fiscal y contable
+
+Cada entidad legal deberá conservar sus datos registrales, fiscales, domicilio, moneda funcional, ejercicio, políticas contables, cuentas, impuestos, series documentales y períodos de cierre aplicables. Los datos comunes de terceros, productos y servicios podrán compartirse con referencias explícitas, sin fusionar las obligaciones legales de cada entidad.
+
+Una sucursal no debe crear por defecto otro plan de cuentas, libro mayor o catálogo duplicado. Podrá tener series documentales, cajas, almacenes, responsables y dimensiones propias, siempre bajo la entidad legal a la que pertenece y conforme a las reglas aplicables.
+
+### 6X.4. Estructura organizativa y vigencia
+
+- Mantener jerarquías configurables de grupo, entidad legal, sucursal, establecimiento, departamento y unidad operativa, sin imponer que todas existan.
+- Registrar fechas de vigencia, cierres, cambios de responsable, traslados y reorganizaciones.
+- Conservar la dimensión y asignación utilizadas por cada operación histórica; una reorganización posterior no debe reescribir informes ya emitidos.
+- Permitir que una operación se atribuya a una entidad y, cuando corresponda, a sucursal, unidad de negocio, centro de costo, centro de beneficio, proyecto y almacén.
+- Evitar asignaciones ambiguas: cada documento contable debe tener entidad propietaria y reglas claras para las demás dimensiones.
+
+### 6X.5. Inventario, almacenes y transferencias
+
+- El inventario debe tener una única fuente de verdad por entidad, producto, lote/serie, estado y ubicación.
+- Un almacén central puede abastecer varias sucursales; una sucursal puede operar con más de un almacén.
+- Una transferencia entre almacenes de la misma entidad es un movimiento interno, con origen, destino, tránsito, recepción y diferencias; no es una venta ni genera ingresos.
+- Transferencias entre entidades legales requieren un flujo intercompañía explícito cuando exista cambio de propiedad, con documentos, valoración, impuestos y saldos recíprocos según corresponda.
+- Separar ubicación física, propiedad del inventario, custodia, disponibilidad, reserva y entidad propietaria.
+
+### 6X.6. Operaciones intercompañía y consolidación
+
+- Diferenciar traslado interno dentro de una entidad, prestación entre sucursales y compraventa o servicio entre entidades legales.
+- Las operaciones intercompañía deberán enlazar documentos de ambas entidades, identificar contraparte relacionada, moneda, precios y fechas, y evitar que una misma operación se contabilice dos veces.
+- Mantener saldos recíprocos conciliables y reglas de eliminación al consolidar.
+- La consolidación de grupo será una capa de informes, no la mezcla de libros legales: conservar libros individuales y convertirlos a moneda de presentación con tasas, fechas y métodos documentados.
+- No asumir que toda organización necesita consolidación ni que la legislación permite el mismo tratamiento en todos los países.
+
+### 6X.7. Caja, bancos, ventas y gastos
+
+- Cada caja física o terminal debe pertenecer a una entidad y tener su ubicación, custodio, moneda, sesión y reglas de cierre.
+- Las cuentas bancarias pertenecen a la entidad titular; una sucursal puede operar una cuenta compartida solo con permisos y atribución explícitos.
+- Las ventas, facturas, cobros, gastos y pagos deben conservar la entidad legal emisora o responsable y las dimensiones operativas de origen.
+- Las series de facturas y documentos deben ser independientes cuando la normativa, entidad o política lo requiera; no deben generarse duplicados por sucursal si existe una serie central autorizada.
+- Los fondos recibidos por cuenta de otra entidad deben registrarse como tales y liquidarse mediante una operación identificada, no como ingreso propio.
+
+### 6X.8. Personal, activos, proyectos y presupuestos
+
+- El trabajador tendrá una relación laboral con una entidad empleadora, aunque preste servicios en distintas sucursales o proyectos.
+- Las asignaciones de tiempo y costo laboral podrán distribuirse con reglas y vigencias, sin duplicar nóminas ni pagos.
+- Los activos tendrán entidad propietaria, ubicación física, custodio y centro responsable; estos datos pueden diferir.
+- Presupuestos, metas y resultados podrán definirse por entidad, sucursal, unidad de negocio, centro de costo/beneficio y proyecto.
+- Las distribuciones deberán conservar su base, porcentaje, período, versión y aprobación para poder reproducirse.
+
+### 6X.9. Permisos y operación local
+
+- Definir alcance de acceso por entidad, sucursal, almacén, caja, cuenta, departamento y función.
+- Distinguir permisos de consulta, captura, aprobación, contabilización, cierre, reapertura y administración.
+- Restringir la visibilidad de información financiera, personal y comercial según necesidad.
+- El funcionamiento local y sin nube obligatoria debe mantenerse; la sincronización futura no puede ser condición para operar en una instalación de una sola entidad.
+- Respaldos, restauraciones y migraciones deben preservar la pertenencia legal y las relaciones organizativas.
+
+### 6X.10. Informes y análisis
+
+Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucursal, establecimiento, unidad de negocio, departamento, centro de costo, centro de beneficio, almacén, proyecto y período. Deben distinguir resultados legales de análisis gerenciales y evitar sumar monedas diferentes sin conversión documentada. Los totales consolidados deben poder rastrearse hasta los registros de cada entidad.
+
+### 6X.11. Hallazgos de la auditoría de Everything
+
+**Property Management**
+- Su modelo organiza propiedades, unidades, propietarios con porcentajes, administradores, arrendatarios, contratos, cuentas bancarias, reservas, mantenimiento y libros financieros por propiedad.
+- La aplicación tiene empresa/configuración y equipos de trabajo, pero la propiedad inmobiliaria es el eje del modelo; no representa un catálogo general de entidades legales, sucursales y unidades de negocio.
+- Su store mantiene colecciones propias y particiona transacciones por mes. La sincronización local-first utiliza caché y backend Puter; no garantiza por sí misma una arquitectura local autónoma para ContaMovil ++.
+
+**Accounting**
+- La configuración de empresa contiene nombre legal, identificación fiscal, dirección, moneda, ejercicio y fecha de cierre. El libro mayor se construye desde transacciones y apuntes.
+- No se encontró en el README un modelo general de sucursales, unidades de negocio ni consolidación multiempresa. Su configuración corresponde a una compañía por archivo de datos.
+- Los informes se calculan sobre su propio ledger; no consolidan otras aplicaciones.
+
+**Inventory**
+- Mantiene existencias por ubicación, cantidades, mínimos y códigos de estantería por ubicación. Los movimientos y transferencias son parte del dominio de inventario.
+- Las ubicaciones son depósitos/buckets con códigos simples; no hay jerarquía organizativa o de almacén completa ni un modelo de propiedad multiempresa demostrado.
+
+**POS**
+- Tiene nombre y dirección de tienda, productos, ventas, clientes, impuestos, cajones, cierres y movimientos de stock propios.
+- La tienda y la caja están ligadas a su aplicación, sin identidad compartida con Inventory o Accounting. No constituye un modelo empresarial multi-sucursal integrado.
+
+**Fleet, Contracts, Projects, Field Service y Expense**
+- Fleet permite asignaciones, contactos, ubicaciones, vehículos, proveedores y costos por activo; no define estructura legal multiempresa.
+- Contracts mantiene contrapartes, monedas, obligaciones y documentos; no representa jerarquía corporativa.
+- Projects y Field Service agrupan tareas, recursos, trabajos, visitas, materiales y gastos por proyecto/servicio, no un libro de dimensiones organizativas común.
+- Expense clasifica gastos y reportes en su propio almacenamiento y moneda base; no ofrece atribución consolidada con las otras aplicaciones.
+
+**Conclusión:** los módulos de Everything ofrecen conceptos parciales útiles, pero no un modelo común de empresa, sucursal, unidad de negocio y consolidación. ContaMovil ++ deberá definirlo como capacidad transversal y no copiar los almacenes aislados ni la dependencia de Puter.
+
+### 6X.12. Criterios de diseño para ContaMovil ++
+
+1. Toda operación financiera y contable debe pertenecer a una entidad legal identificable.
+2. Una sucursal no equivale a una entidad legal ni necesita libros separados por defecto.
+3. Mantener datos maestros compartidos con relaciones y permisos por entidad.
+4. Separar sucursal, unidad de negocio, departamento, centro de costo, centro de beneficio, almacén, caja y punto de venta.
+5. Conservar vigencia e historial de todas las asignaciones organizativas.
+6. No duplicar inventario, clientes, productos, cuentas o asientos para simular sucursales.
+7. Las transferencias internas no deben convertirse en ventas ficticias.
+8. Las operaciones intercompañía deben generar documentos y saldos recíprocos explícitos.
+9. La consolidación no reemplaza los libros legales individuales.
+10. Mantener snapshots de entidad y dimensiones aplicables en documentos y operaciones históricas.
+11. Aplicar permisos y aprobaciones por alcance organizativo.
+12. Hacer que informes y cierres puedan filtrarse y reconciliarse por entidad y dimensión.
+13. Probar empresa única, múltiples sucursales, almacén compartido, cajas por sucursal, transferencias internas, operaciones intercompañía, cambios de estructura y consolidación.
+14. La configuración multiempresa avanzada no debe penalizar el uso sencillo de una sola empresa.
+
+### 6X.13. Decisiones pendientes
+
+- Si la primera versión admitirá una sola entidad legal o varias.
+- Qué niveles organizativos serán configurables desde el inicio.
+- Si las sucursales tendrán numeración propia y bajo qué reglas.
+- Cómo se asignarán almacenes, cajas, cuentas bancarias y puntos de venta.
+- Qué dimensiones serán obligatorias en cada operación y cuáles opcionales.
+- Si habrá centros de costo y beneficio en la primera etapa.
+- Cómo se gestionarán operaciones entre sucursales y entre entidades legales.
+- Si se necesita consolidación financiera y qué normas/tasas aplicarán.
+- Cómo se compartirán terceros, productos, servicios y catálogos entre entidades.
+- Qué permisos y aprobaciones se limitarán por entidad y establecimiento.
+- Qué reglas de moneda, impuestos, cierres y series documentales serán configurables.
+- Qué capacidades se reservarán para una futura edición multiempresa.
+
 
 ## 14. Mantenimiento del documento
 
