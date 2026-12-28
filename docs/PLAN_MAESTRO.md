@@ -6623,7 +6623,7 @@ La Gaceta Oficial No. 72 Ordinaria de 2 de septiembre de 2026 incluye, además d
 - **Resolución 170/2026 del Ministerio de Finanzas y Precios (GOC-2026-480-O72):** aprueba el procedimiento financiero y tributario para el sistema empresarial estatal. Su ámbito comprende empresas estatales, filiales, sociedades mercantiles, MIPYMES estatales y grupos empresariales.
 - **Resolución 1/2026 del Instituto Nacional de Activos Empresariales Estatales (GOC-2026-481-O72):** regula movimientos organizativos y objeto social en el sistema empresarial estatal.
 - **Resolución 2/2026 del mismo Instituto (GOC-2026-482-O72):** regula el sistema de relaciones financieras del sistema empresarial estatal con el Estado.
-- **Resolución 3/2026 (GOC-2026-483-O72):** debe analizarse íntegramente para determinar su alcance y relación con la configuración organizativa y financiera del sistema.
+- **Resolución 3/2026 (GOC-2026-483-O72):** regula la organización, integración y funcionamiento de las Juntas de Gobierno como órganos auxiliares ejecutivos del INAEE y del representante del propietario territorial.
 
 La Resolución 170/2026 establece, entre otros asuntos, provisiones obligatorias y voluntarias, provisión para cuentas incobrables, reserva para pérdidas y contingencias, aportes por rendimiento de la inversión estatal, dividendos, financiamiento de inversiones, política de depreciación y amortización y declaración jurada de ingresos no tributarios. Estas reglas requieren traducirse en capacidades y controles configurables, no en cálculos dispersos dentro de módulos.
 
@@ -6647,6 +6647,20 @@ La disposición transitoria tercera del Decreto-Ley 120/2026 establece un plazo 
 6. Diseñar informes por UEB y consolidados a nivel de empresa, con reglas de conciliación y eliminación de operaciones recíprocas cuando sean legalmente aplicables.
 7. Versionar las reglas financieras y tributarias por fecha de vigencia, entidad y régimen.
 8. Mantener como pendiente el modelo exacto de contabilidad descentralizada y emisión de estados financieros por UEB hasta validar las normas complementarias.
+
+9. Incorporar, cuando corresponda, el seguimiento de movimientos organizativos que impliquen traspasos de unidades, activos, derechos y obligaciones, con fecha efectiva, documentos de aprobación y saldos de apertura/cierre.
+10. Estudiar el soporte de reservas, aportes, financiamiento común, distribución de utilidades y anticipos a trabajadores como procesos financieros sujetos a aprobación y normativa específica; no deben confundirse con gastos ordinarios ni automatizarse sin parámetros y autorizaciones.
+11. Mantener el gobierno corporativo y las Juntas de Gobierno como conceptos de organización y aprobación, diferenciados de los roles operativos y permisos cotidianos de la empresa.
+
+
+
+#### Lectura funcional de las normas complementarias
+
+- La **Resolución 1/2026** exige tratar los movimientos organizativos como eventos formales: creación, fusión, traspaso, traslado de actividades, transformación, escisión, extinción y cambios de objeto social. Los traspasos pueden incluir recursos, derechos y obligaciones; por tanto, el sistema debe conservar balances, documentos de aprobación, inventarios de activos y fecha de vigencia del movimiento.
+- La **Resolución 2/2026** desarrolla las relaciones financieras con el Estado, la distribución de utilidades después de impuestos, reservas voluntarias y fondos de financiamiento común, entre otros aspectos. Su Anexo I enumera destinos posibles de reservas y sus anexos incluyen modelos e información de distribución de utilidades. Son procesos de período, aprobación y rendición de cuentas, no simples campos de configuración.
+- La **Resolución 3/2026** regula las Juntas de Gobierno: su composición, designación, funciones, acuerdos, actas y rendición de cuentas. Para ContaMovil ++, esto es referencia para capacidades futuras de gobierno, expediente de acuerdos y flujos de aprobación; no implica que el producto deba implementar un módulo de Junta de Gobierno en la primera versión.
+
+La Resolución 170/2026 y la Resolución 2/2026 establecen que sus disposiciones entran en vigor el 1 de enero de 2027. La Resolución 3/2026 entra en vigor a los siete días de su publicación. Las fechas de vigencia deben mantenerse separadas por norma.
 
 #### Fuentes normativas para la siguiente revisión
 
