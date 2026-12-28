@@ -8262,3 +8262,389 @@ Esta clasificación es una propuesta de planificación. No significa que se pued
 - Gaceta Oficial de la República de Cuba, Resolución 120/2021, que aprueba la NCC 11 «Estados Financieros Consolidados»: https://www.cibercuba.com/s/gacetaoficial/resolucion-120-de-2021-de-ministerio-de-finanzas-y-precios
 - Gaceta Oficial de la República de Cuba, Resolución 381/2019, plazos de emisión de estados financieros: https://www.cibercuba.com/s/gacetaoficial/resolucion-381-de-2019-de-ministerio-de-finanzas-y-precios
 - Gaceta Oficial de la República de Cuba, Decreto-Ley 120/2026 «Del Sistema Empresarial Estatal Cubano»: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
+
+#### 15.21. Matriz funcional de análisis económico-financiero, indicadores de gestión y apoyo a decisiones
+
+##### 15.21.1. Objetivo y alcance
+
+Esta sección define las capacidades para convertir los registros contables, estados financieros, presupuestos, datos operativos y metas de la entidad en información útil para evaluar su situación, explicar resultados y apoyar decisiones.
+
+El análisis económico-financiero no debe confundirse con la contabilidad ni con la emisión de estados financieros. Los estados presentan información bajo reglas contables; el análisis interpreta esa información, la compara con referencias y formula alertas o escenarios. Los indicadores no sustituyen los registros ni modifican automáticamente los saldos contables.
+
+El sistema distinguirá tres capas:
+
+1. **Indicadores contables y financieros:** calculados desde los estados, saldos y movimientos, como liquidez, endeudamiento, rentabilidad, rotación y capital de trabajo.
+2. **Indicadores de gestión y planificación:** relacionan resultados con metas, presupuesto, producción, ventas, empleo, recursos y actividad. En el perfil cubano pueden incluir indicadores definidos por el MEP, el organismo rector, la OSDE o la propia entidad.
+3. **Análisis y apoyo a decisiones:** comparación de períodos, explicación de desviaciones, tendencias, escenarios, sensibilidad, alertas y seguimiento de medidas correctivas.
+
+La selección de indicadores dependerá del perfil jurídico, actividad, sector, tamaño, nivel organizativo, moneda y objetivos de la entidad. No se impondrá un cuadro idéntico a una empresa agrícola, una comercializadora, una entidad de servicios, una cooperativa y una MIPYME.
+
+##### 15.21.2. Referencias normativas y metodológicas
+
+- La Resolución 68/2025 del Ministerio de Economía y Planificación, publicada en la Gaceta Oficial No. 14 Ordinaria de 2 de febrero de 2026, aprobó las indicaciones metodológicas para elaborar el Plan de la Economía 2026. Incluye indicadores del Plan del Sistema Empresarial como ventas netas, utilidad o pérdida antes de impuestos, aporte por rendimiento de la inversión estatal o dividendos, valor agregado bruto, productividad del trabajo y fondo de salarios. También establece análisis sobre gasto total por peso de ingreso total y gasto de salario por peso de ingreso total.
+- La misma metodología de planificación 2026 exige analizar estructura y precios de las ventas netas, relación entre ventas y costos, comportamiento de gastos fijos y gastos asociados a OSDE, y variaciones de utilidad antes de impuesto por peso de ventas netas. Los indicadores deben interpretarse según las filas y reglas del modelo aplicable, no mediante fórmulas inventadas por la aplicación.
+- El Decreto-Ley 120/2026 incorpora entre los principios del sistema empresarial estatal eficiencia, racionalidad, rentabilidad, competitividad, transparencia e información veraz y sistemática. Su clasificación empresarial considera rendimiento económico-financiero, capacidad de generar utilidades, endeudamiento y potencial de crecimiento.
+- La Resolución 1/2026 del INAEE, en su artículo 4, solicita para el análisis de movimientos organizativos estados de situación y rendimiento financiero, junto con indicadores de liquidez consistentes en capital de trabajo, índice de solvencia e índice de liquidez.
+- La Resolución Conjunta 1/2022 MEP-MINCEX, sobre estudios de preinversión, contempla análisis de razones financieras de liquidez, apalancamiento, inventarios y rentabilidad, análisis sectorial, punto de equilibrio, sensibilidad y escenarios. También presenta VAN, TIR y períodos de recuperación para evaluar proyectos de inversión.
+- La metodología de la Resolución Conjunta 1/2022 advierte que las razones financieras tienen limitaciones y que la selección y cantidad dependen de los usuarios de la información. Por ello, ContaMovil ++ no debe codificar umbrales universales ni presentar un ratio aislado como diagnóstico concluyente.
+
+Estas normas y metodologías tienen ámbitos distintos: planificación empresarial, movimientos organizativos, estudios de inversión y análisis interno. El catálogo del sistema debe conservar esa distinción y la vigencia temporal de cada regla.
+
+##### 15.21.3. Catálogo y configuración de indicadores
+
+Cada indicador debe ser una definición configurable y versionada, con los siguientes atributos:
+
+- Código y nombre.
+- Descripción y finalidad.
+- Tipo: contable, financiero, operativo, productivo, laboral, comercial, presupuestario, energético, ambiental o de inversión.
+- Perfil de entidad, actividad y nivel organizativo al que aplica.
+- Fórmula y componentes, con referencias a cuentas, estados, auxiliares o datos operativos.
+- Unidad de medida: pesos, moneda extranjera, porcentaje, veces, días, unidades físicas, toneladas, hectáreas, horas u otra.
+- Período de cálculo y forma de acumulación.
+- Fuente de datos y responsable.
+- Meta, límite, rango o referencia, si existe fundamento para establecerlo.
+- Dirección deseable: mayor, menor, rango, estabilidad o dependencia contextual.
+- Regla de redondeo y precisión.
+- Fecha de vigencia, versión y fuente normativa o metodológica.
+- Nivel de obligatoriedad: exigido por norma, requerido por organismo, definido por la entidad, recomendado o experimental.
+- Explicación de limitaciones y condiciones de comparabilidad.
+
+La entidad podrá crear indicadores propios sin alterar las fórmulas normativas. Los cambios de fórmula deben generar una nueva versión, conservando la definición anterior y permitiendo reproducir los informes históricos.
+
+##### 15.21.4. Liquidez, capital de trabajo y solvencia de corto plazo
+
+Indicadores básicos:
+
+- **Capital de trabajo:** activo circulante menos pasivo circulante. Debe permitir examinar componentes y calidad de los activos y obligaciones que forman el resultado.
+- **Índice de solvencia o razón circulante:** activo circulante dividido entre pasivo circulante, cuando el modelo y el perfil lo definan así.
+- **Índice de liquidez inmediata o prueba ácida:** (activo circulante menos inventarios) dividido entre pasivo circulante, con los ajustes que correspondan al modelo aplicado.
+- **Disponibilidad inmediata:** efectivo y equivalentes disponibles respecto a obligaciones de corto plazo, si la entidad decide utilizarlo y define con precisión su numerador y denominador.
+- **Ciclo de conversión de efectivo:** análisis de días de inventario, días de cobro y días de pago, solo cuando los datos sean comparables y el indicador resulte útil para la actividad.
+
+El sistema debe mostrar importes de origen y composición, no solamente el cociente. Debe distinguir inventarios obsoletos o de lento movimiento, cuentas por cobrar vencidas, anticipos, efectivo restringido y obligaciones con vencimiento inmediato.
+
+Un índice elevado no garantiza buena gestión si existen inventarios inmovilizados o cuentas incobrables; uno bajo no determina automáticamente insolvencia si hay flujos previsibles, facilidades de financiamiento u otras condiciones verificables. Los umbrales serán referencias configurables, no reglas universales de bloqueo.
+
+##### 15.21.5. Endeudamiento, apalancamiento y capacidad de pago
+
+Indicadores candidatos:
+
+- Deuda total sobre activos totales.
+- Pasivo total sobre patrimonio, cuando el patrimonio sea positivo y la interpretación resulte válida.
+- Deuda financiera sobre activos o patrimonio.
+- Obligaciones corrientes sobre pasivo total.
+- Cobertura de intereses, con definición explícita de resultado y gastos financieros utilizados.
+- Flujo operativo disponible frente al servicio de deuda.
+- Antigüedad y vencimiento de obligaciones por proveedor, acreedor y tipo de financiamiento.
+
+El sistema debe diferenciar deuda financiera, obligaciones comerciales, obligaciones fiscales, laborales, provisiones, anticipos y otros pasivos. No todas las obligaciones tienen igual costo, exigibilidad ni efecto sobre la capacidad de pago.
+
+Si el denominador es cero, negativo o no comparable, el sistema debe mostrar «no calculable» o una advertencia explicativa; nunca producir un porcentaje engañoso. Los ratios no sustituirán el análisis de contratos, garantías, vencimientos, moneda y condiciones de crédito.
+
+##### 15.21.6. Rentabilidad, márgenes y eficiencia económica
+
+Indicadores candidatos:
+
+- Margen de utilidad antes de impuestos sobre ventas netas.
+- Margen de resultado operativo, si la estructura de cuentas permite definirlo consistentemente.
+- Rentabilidad sobre activos (ROA), especificando si utiliza activos iniciales, finales o promedio.
+- Rentabilidad sobre patrimonio (ROE), con advertencia si el patrimonio es negativo o cambia significativamente.
+- Utilidad antes de impuestos por peso de ventas netas.
+- Gasto total por peso de ingreso total.
+- Gasto salarial por peso de ingreso total.
+- Costos por unidad producida, vendida o de servicio.
+- Margen por producto, familia, cliente, canal, establecimiento, UEB o actividad, cuando la asignación de costos sea fiable.
+- Desviación entre margen planificado y real.
+
+Los indicadores oficiales del Plan 2026 deben reproducir exactamente la definición de las filas y proformas aplicables. Por ejemplo, el gasto total por peso de ingreso total se calcula según la relación entre el total de gastos y el total de ingresos del Estado de Rendimiento Financiero, con las filas definidas en la metodología del Plan. No debe reemplazarse por gasto/ventas netas si el indicador requerido utiliza ingreso total.
+
+El sistema debe separar crecimiento de ventas, variación de precios, mezcla de productos, variación de cantidades, costo unitario y gastos fijos para evitar atribuir a eficiencia una mejora que solo provenga de precios o cambios de estructura.
+
+##### 15.21.7. Actividad, rotación y gestión del capital circulante
+
+Indicadores candidatos:
+
+- Rotación de inventarios y días de inventario.
+- Rotación de cuentas por cobrar y días promedio de cobro.
+- Rotación de cuentas por pagar y días promedio de pago.
+- Antigüedad de saldos por rangos de vencimiento.
+- Porcentaje de inventario ocioso y de lento movimiento.
+- Porcentaje de cuentas por cobrar vencidas y de dudoso cobro.
+- Porcentaje de anticipos pendientes de aplicar o justificar.
+- Ciclo de conversión de efectivo.
+- Utilización de capacidad instalada y nivel de cumplimiento de producción o servicios.
+
+Las fórmulas deben definir el saldo promedio y el flujo utilizado. Por ejemplo, la rotación de inventario comercial debe relacionar costo de ventas con inventario promedio, no comparar automáticamente ventas brutas con saldo final. Para producción agrícola y pecuaria se requieren indicadores físicos y ciclos productivos específicos; una rotación comercial convencional no describe adecuadamente cultivos en campo, animales en desarrollo ni producción en proceso.
+
+El análisis debe mostrar unidades, almacenes, lotes, edades, vencimientos y causas, permitiendo investigar el detalle que genera el indicador.
+
+##### 15.21.8. Ventas, producción, productividad y valor agregado
+
+Para el perfil empresarial cubano se prevé un catálogo que incluya, según actividad y planificación:
+
+- Ventas netas totales, por mercado, producto, servicio, canal y moneda.
+- Utilidad o pérdida antes de impuestos.
+- Valor agregado bruto.
+- Productividad del trabajo.
+- Fondo de salarios, salario medio y número de trabajadores.
+- Aporte por rendimiento de la inversión estatal o pago de dividendos, según el perfil.
+- Cumplimiento de niveles de actividad y producción física.
+- Rendimiento por hectárea, cultivo, campaña, unidad animal o tonelada, cuando corresponda.
+- Cumplimiento de entregas, contratos, exportaciones y sustitución de importaciones.
+- Consumo de energía, combustibles y otros portadores por unidad de producción.
+- Aprovechamiento de capacidad instalada, mermas, pérdidas y reprocesos.
+
+Los indicadores de productividad deben definir con exactitud el numerador (producción, ventas, valor agregado u otra magnitud) y el denominador (trabajadores, horas trabajadas u otra base). No deben intercambiarse bajo una misma etiqueta.
+
+Para agricultura y pecuaria, el análisis debe integrar campañas, parcelas, cultivos, lotes animales, labores, insumos, rendimiento físico, pérdidas, costos y tiempos biológicos. Debe distinguir productividad física, productividad laboral y rentabilidad monetaria.
+
+##### 15.21.9. Plan, presupuesto, ejecución y análisis de desviaciones
+
+El sistema debe comparar, como mínimo:
+
+- Plan aprobado.
+- Presupuesto aprobado.
+- Reestimación o pronóstico actualizado.
+- Ejecución real.
+- Período anterior.
+- Período comparable del año anterior.
+- Acumulado del ejercicio y proyección al cierre.
+
+Cada comparación debe identificar período, moneda, unidad, alcance organizativo, versión del plan y criterio de acumulación. Las desviaciones deben mostrarse en valor absoluto y porcentaje, con indicación de si son favorables o desfavorables según la naturaleza del indicador.
+
+Se requiere explicar variaciones por causas, entre ellas:
+
+- Volumen de actividad.
+- Precio y tarifa.
+- Mezcla de productos y servicios.
+- Consumo físico y rendimiento.
+- Precio de materiales y suministros.
+- Productividad y horas trabajadas.
+- Salarios y gastos asociados.
+- Energía, combustible y logística.
+- Tipo de cambio y operaciones en moneda extranjera.
+- Disponibilidad de recursos, interrupciones y capacidad.
+- Gastos no recurrentes, pérdidas, faltantes y contingencias.
+
+No se debe marcar automáticamente una desviación como favorable solo por ser positiva. Un aumento de gastos puede ser necesario o estar asociado a mayor producción; una reducción de inventarios puede significar eficiencia o desabastecimiento. La interpretación debe considerar metas, contexto y explicación del responsable.
+
+##### 15.21.10. Análisis horizontal, vertical y tendencias
+
+El sistema debe permitir:
+
+- Análisis horizontal: variación entre períodos de una misma partida o indicador.
+- Análisis vertical: participación de cada partida respecto al total de referencia.
+- Tendencias mensuales, trimestrales y anuales.
+- Comparación acumulada y de períodos equivalentes.
+- Análisis por empresa, UEB, establecimiento, actividad, producto y centro de costo.
+- Comparación plan-real y real-real.
+- Evolución de saldos y flujos, con separación de cambios por volumen, precio, moneda y clasificación.
+
+Los informes deben indicar cuándo la comparación no es homogénea por cambios de estructura, reorganizaciones, moneda, políticas contables, criterios de valoración, períodos incompletos o cambios de proforma. Las cifras históricas no deben reescribirse silenciosamente para aparentar comparabilidad; las reclasificaciones y homologaciones deben conservarse como ajustes explicativos.
+
+##### 15.21.11. Análisis de costos, márgenes y contribución
+
+Integrado con la sección 15.19, el sistema debe analizar:
+
+- Costo unitario planificado, estimado y real.
+- Desviaciones de materiales, mano de obra, energía y gastos indirectos.
+- Margen de contribución cuando exista una separación fiable entre costos variables y fijos.
+- Punto de equilibrio en unidades y valor.
+- Margen de seguridad.
+- Capacidad ociosa y costo de capacidad no utilizada, cuando proceda.
+- Rentabilidad por producto, servicio, línea, cliente, contrato y canal.
+- Efecto de cambios de precio, volumen, mezcla y costos.
+
+La clasificación fijo/variable debe ser configurable y documentada. No se debe suponer que todo costo indirecto es fijo ni que todo costo directo es variable. Los análisis de contribución y punto de equilibrio son herramientas de gestión y no sustituyen las reglas de valoración contable de inventarios y producción.
+
+##### 15.21.12. Análisis de inversiones y evaluación de proyectos
+
+Debe existir una capacidad de evaluación de proyectos separada del análisis ordinario de resultados, aunque utilice información del núcleo contable y de costos.
+
+Para los estudios de inversión, la Resolución Conjunta 1/2022 contempla análisis de ingresos, costos, flujos de caja, estado de situación, razones financieras, riesgos, sensibilidad y escenarios. Entre los indicadores de eficiencia de inversión se encuentran:
+
+- Valor Actual Neto (VAN).
+- Tasa Interna de Retorno (TIR).
+- Período de Recuperación (PR).
+- Período de Recuperación Actualizado (PRA).
+- Rentabilidad del VAN (RVAN), según definición de la metodología aplicable.
+
+Requisitos funcionales:
+
+- Flujo de caja por período y moneda.
+- Inversión inicial, reposiciones, capital de trabajo y valor residual cuando proceda.
+- Fuentes y condiciones de financiamiento.
+- Proyección de ingresos, costos, gastos, impuestos y necesidades de recursos.
+- Tasa de descuento, supuestos y método documentados.
+- Escenarios base, favorable y adverso.
+- Sensibilidad de precios, volúmenes, costos, plazos, tasas y tipo de cambio.
+- Comparación de resultados previstos con los reales durante la explotación.
+- Estudio de postinversión y explicación de desviaciones.
+
+Los indicadores de proyectos no deben confundirse con la rentabilidad histórica de la entidad. VAN y TIR dependen de flujos, horizonte y tasa de descuento; no pueden calcularse correctamente a partir de un simple estado de resultados.
+
+##### 15.21.13. Riesgos, alertas y explicación de resultados
+
+El sistema debe detectar situaciones que merezcan revisión, sin emitir diagnósticos automáticos concluyentes. Alertas candidatas:
+
+- Capital de trabajo negativo o deterioro sostenido.
+- Obligaciones vencidas o concentración de vencimientos.
+- Disminución de liquidez o cobertura de intereses.
+- Crecimiento de cuentas por cobrar vencidas.
+- Acumulación de inventarios ociosos y de lento movimiento.
+- Pérdidas recurrentes o deterioro del margen.
+- Gastos creciendo más rápido que ingresos o actividad.
+- Diferencias persistentes entre plan y ejecución.
+- Concentración de ventas, proveedores o clientes.
+- Dependencia de financiamiento o de una moneda.
+- Exposición a cambios de precios, tasas y disponibilidad de recursos.
+- Desviaciones significativas de productividad, rendimiento y consumo energético.
+
+Cada alerta debe incluir el dato que la originó, período, regla, umbral, fuente, responsable y acción de seguimiento. Debe poder reconocerse como revisada, justificada, corregida o pendiente, conservando el historial.
+
+Las alertas no deben bloquear operaciones ordinarias salvo que exista una regla legal, contable o de control aprobada que lo exija. Un indicador de riesgo es una señal para investigar, no una sentencia sobre la entidad.
+
+##### 15.21.14. Análisis por empresa, UEB y centros de responsabilidad
+
+El sistema debe permitir evaluar resultados en distintos niveles:
+
+- Entidad legal.
+- Grupo empresarial u OSDE, cuando corresponda.
+- Empresa.
+- UEB y otras unidades organizativas.
+- Establecimiento, sucursal o punto de operación.
+- Centro de costo y área de responsabilidad.
+- Producto, servicio, proyecto, campaña o contrato.
+
+Se distinguirán:
+
+1. **Resultados contables propios:** cifras que corresponden a la entidad o unidad según el sistema de registro y las facultades autorizadas.
+2. **Resultados internos asignados:** costos, ingresos y gastos distribuidos para gestión, sin presentarlos como registros legales independientes.
+3. **Resultados consolidados:** cifras agregadas o consolidadas conforme a las reglas de la sección 15.20.
+
+Los gastos comunes, servicios compartidos y operaciones entre unidades deben asignarse mediante bases documentadas y consistentes. Los informes deben identificar los criterios de distribución y permitir reconstruir el resultado antes y después de las asignaciones.
+
+##### 15.21.15. Paneles, informes y navegación al detalle
+
+Los paneles deben ser compactos, rápidos y configurables, evitando saturar la interfaz o mantener gráficos costosos permanentemente activos. El usuario podrá seleccionar período, moneda, unidad, actividad, indicador y base de comparación.
+
+Vistas previstas:
+
+- Resumen financiero general.
+- Liquidez y obligaciones.
+- Rentabilidad y márgenes.
+- Ventas, producción y productividad.
+- Inventarios y capital circulante.
+- Plan, presupuesto y ejecución.
+- Costos por actividad y producto.
+- Indicadores por UEB y centros de responsabilidad.
+- Proyectos de inversión.
+- Alertas y medidas correctivas.
+
+Toda tarjeta, cifra o gráfico debe permitir abrir su definición, fórmula, período, fuente y detalle de origen cuando exista permiso. Los gráficos deben ser complementarios; siempre habrá una vista tabular y exportable para inspeccionar los valores.
+
+Los informes deben poder imprimirse o exportarse con fecha de cálculo, parámetros, versión de indicadores, unidad, moneda y fuente de información.
+
+##### 15.21.16. Seguridad, auditoría y responsabilidades
+
+Se requieren permisos para crear indicadores, modificar fórmulas, establecer metas, aprobar planes, revisar resultados, cerrar análisis y publicar informes.
+
+Los cambios en fórmulas, umbrales, clasificaciones y bases de comparación deben quedar registrados. Los informes históricos deben poder reproducirse con la versión de reglas vigente en su fecha, sin que la modificación posterior de un indicador cambie silenciosamente los informes emitidos.
+
+La aplicación debe distinguir al menos los roles de preparador, responsable del área, analista, revisor y aprobador, configurables según el tamaño de la entidad. La explicación cualitativa de desviaciones debe identificar autor, fecha y documentos de respaldo.
+
+##### 15.21.17. Integración con módulos
+
+- Contabilidad General: saldos, resultados, patrimonio, estados y ajustes.
+- Tesorería: flujos, liquidez, disponibilidad y conciliaciones.
+- Clientes y Cobros: antigüedad de deuda, rotación, concentración y recuperación.
+- Proveedores y obligaciones: vencimientos, pagos y exposición.
+- Inventarios: rotación, inmovilización, pérdidas y necesidades de reposición.
+- Costos y Producción: costos unitarios, rendimiento, productividad y márgenes.
+- Activos: utilización, depreciación, mantenimiento e inversiones.
+- Nóminas: productividad laboral, salarios y gastos por trabajador.
+- Presupuesto y Planificación: metas, presupuesto, pronósticos y desviaciones.
+- Patrimonio y financiamiento: endeudamiento, aportes, reservas y dividendos.
+- Auditoría: alertas, evidencias, acciones correctivas y seguimiento.
+
+El análisis debe consumir datos ya registrados en los módulos y no crear copias independientes de operaciones o saldos. Toda agregación debe respetar el identificador de operación y las reglas de integración del núcleo común.
+
+##### 15.21.18. Escenarios mínimos de aceptación funcional
+
+1. Calcular capital de trabajo e identificar los saldos que forman el resultado.
+2. Calcular índice de solvencia y prueba ácida, mostrando numerador, denominador y partidas incluidas.
+3. Detectar que una prueba ácida no es calculable por denominador cero y mostrar una explicación.
+4. Comparar liquidez entre dos períodos y explicar los cambios por caja, cuentas por cobrar, inventarios y obligaciones.
+5. Calcular endeudamiento total y distinguir obligaciones comerciales, financieras, fiscales y laborales.
+6. Calcular cobertura de intereses y advertir cuando el resultado o los gastos financieros hacen inválida la interpretación.
+7. Calcular margen de utilidad antes de impuestos sobre ventas netas.
+8. Reproducir gasto total por peso de ingreso total conforme a las filas y definición del Plan 2026.
+9. Calcular gasto salarial por peso de ingreso total con las magnitudes del período seleccionado.
+10. Comparar ventas netas, utilidad antes de impuestos, valor agregado bruto y productividad frente al plan y período anterior.
+11. Analizar rotación de inventarios con costo de ventas e inventario promedio, identificando mercancías de lento movimiento.
+12. Analizar antigüedad de cuentas por cobrar y vencimientos de proveedores.
+13. Comparar costos unitarios planificados y reales por producto y centro de costo.
+14. Calcular punto de equilibrio y margen de seguridad a partir de una clasificación documentada de costos fijos y variables.
+15. Analizar rentabilidad por UEB y distinguir costos asignados de resultados contables propios.
+16. Comparar resultados antes y después de una reorganización, mostrando las limitaciones de comparabilidad.
+17. Generar análisis horizontal y vertical de estados financieros.
+18. Evaluar un proyecto de inversión con flujo de caja, VAN, TIR y período de recuperación, documentando los supuestos.
+19. Ejecutar sensibilidad ante cambios de precios, volumen, costos, tasas y tipo de cambio.
+20. Detectar deterioro sostenido de liquidez y crear una alerta con responsable y acción de seguimiento.
+21. Comparar productividad agrícola por campaña y parcela, separando rendimiento físico y resultado monetario.
+22. Crear un indicador propio y conservar las versiones anteriores de su fórmula.
+23. Modificar un umbral y comprobar que los informes históricos mantienen la regla original.
+24. Abrir un indicador desde un panel hasta el asiento, documento y operación de origen, respetando permisos.
+25. Exportar un informe con fórmulas, períodos, fuentes, parámetros y moneda.
+26. Ejecutar consultas y cálculos de varios períodos en Android ARM32 sin bloquear la interfaz ni agotar la memoria.
+
+##### 15.21.19. Clasificación preliminar por etapas
+
+**Capacidades fundamentales de la primera versión:**
+
+- Catálogo configurable de indicadores básicos.
+- Capital de trabajo, solvencia, liquidez, endeudamiento y rentabilidad.
+- Comparación plan-real y período actual-anterior.
+- Ventas, costos, gastos, utilidad, productividad e inventarios.
+- Análisis horizontal y vertical básico.
+- Informes por entidad, UEB y centros de responsabilidad, con distinción entre resultados contables y asignaciones internas.
+- Alertas configurables y explicación de desviaciones.
+- Navegación desde el indicador hasta las fuentes contables y operativas.
+
+**Ampliaciones posteriores:**
+
+- Paneles y análisis sectoriales avanzados.
+- Proyecciones, escenarios y sensibilidad.
+- Evaluación de inversiones con VAN, TIR y recuperación.
+- Análisis avanzado de capital circulante, ciclos operativos y riesgos.
+- Indicadores especializados agrícolas, pecuarios, industriales, comerciales y de servicios.
+- Comparativas agregadas y consolidadas conforme al alcance normativo.
+- Seguimiento de planes correctivos y evaluación de su efectividad.
+
+Esta clasificación no permite omitir reportes o indicadores obligatorios que correspondan al segmento atendido. Las exigencias normativas de cada perfil prevalecen sobre la priorización comercial del producto.
+
+##### 15.21.20. Pendientes de validación normativa y funcional
+
+- Obtener y revisar el texto oficial íntegro de la Resolución 68/2025 MEP y sus anexos, confirmar alcance, vigencia y posibles instrucciones complementarias para 2027.
+- Confirmar qué indicadores del Plan del Sistema Empresarial continúan vigentes para 2027 y sus definiciones, unidades, filas y reglas de cálculo.
+- Verificar las disposiciones de la Resolución 1/2026 INAEE y el Decreto-Ley 120/2026 que regulan evaluación, clasificación y movimientos empresariales, así como sus normas complementarias.
+- Obtener modelos actuales de reportes financieros y estadísticos exigidos por MEP, ONEI, MFP, INAEE y organismos rectores, determinando cuáles son aplicables a cada tipo de entidad.
+- Precisar definiciones oficiales de capital de trabajo, índice de solvencia e índice de liquidez para los procedimientos donde sean requeridos.
+- Confirmar metodologías sectoriales para agricultura, pecuaria, agroindustria, comercio, transporte, construcción y servicios.
+- Verificar los métodos de cálculo de valor agregado bruto, productividad del trabajo y gasto por peso de ingreso, evitando mezclar definiciones estadísticas y contables.
+- Revisar las normas de planificación empresarial, presupuesto, formación de precios, salarios, energía, exportaciones e inversiones que afecten los indicadores.
+- Establecer criterios de comparación cuando existan inflación, cambios de precios, tipos de cambio, monedas, reorganizaciones y cambios de políticas contables.
+- Determinar referencias sectoriales confiables y autorizadas; no incorporar promedios sin fuente, fecha, actividad y universo comparado.
+- Obtener ejemplos reales no confidenciales de análisis económicos, informes de desviaciones, planes de medidas y evaluación de inversiones.
+- Validar la utilidad de cada indicador con contadores, economistas y responsables de gestión de los segmentos objetivo.
+- Determinar qué indicadores deben integrar la primera versión para empresa estatal/UEB y cuáles se habilitarán para MIPYMES, cooperativas y otros perfiles.
+- Evaluar rendimiento de consultas históricas, agrupaciones y cálculos en dispositivos Android ARM32 con bases de datos extensas.
+
+**Estado:** matriz funcional inicial elaborada para indicadores financieros, gestión empresarial, planificación, productividad, análisis de desviaciones, evaluación de inversiones y apoyo a decisiones. Se incorporan referencias de la planificación económica cubana de 2026 y de las normas sobre movimientos organizativos e inversiones. Es material de estudio y diseño; no constituye dictamen financiero, auditoría, certificación del producto ni confirmación de vigencia normativa integral.
+
+##### Fuente normativa y metodológica consultada
+
+- Gaceta Oficial de la República de Cuba, No. 14 Ordinaria, 2 de febrero de 2026, Resolución 68/2025 del Ministerio de Economía y Planificación, Indicaciones metodológicas para la elaboración del Plan de la Economía 2026: https://www.directoriocubano.com/servicios/gaceta-oficial/2026/ordinaria/14/
+- Gaceta Oficial de la República de Cuba, No. 72 Ordinaria, 2 de septiembre de 2026, Decreto-Ley 120/2026 «Del Sistema Empresarial Estatal Cubano»: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
+- Gaceta Oficial de la República de Cuba, No. 72 Ordinaria, 2 de septiembre de 2026, Resolución 1/2026 del Instituto Nacional de Activos Empresariales Estatales: https://www.cibercuba.com/s/gacetaoficial/resolucion-1-de-2026-de-instituto-nacional-de-activos-empresariales-estatales
+- Gaceta Oficial de la República de Cuba, No. 95 Ordinaria, 5 de septiembre de 2022, Resolución Conjunta 1/2022 MEP-MINCEX, bases metodológicas para estudios de preinversión y presentación de programas de inversión: https://www.cibercuba.com/s/gacetaoficial/resolucion-conjunta-1-de-2022-de-ministerio-de-economia-y-planificacion-ministerio-del-comercio
