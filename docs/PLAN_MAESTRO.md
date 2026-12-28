@@ -7927,9 +7927,9 @@ Cada operación económica debe tener identificador único, documentos de origen
 - Gaceta Oficial de la República de Cuba, Resolución 498/2016, que aprueba la Norma Específica de Contabilidad No. 5 sobre proformas de los Estados Financieros: https://www.cibercuba.com/s/gacetaoficial/resolucion-498-de-2016-de-ministerio-de-finanzas-y-precios
 
 
-#### 15.20. Matriz funcional de estados financieros, presentación, notas, consolidación y cierre
+### 15.20. Matriz funcional de estados financieros, presentación, notas, consolidación y cierre
 
-##### 15.20.1. Objetivo y alcance
+### 15.20.1. Objetivo y alcance
 
 Esta matriz define cómo ContaMovil ++ transforma los registros contables y auxiliares en información financiera verificable, comparable y presentable. Los estados no deben construirse como documentos aislados ni mediante captura manual de totales: cada importe debe proceder de saldos, movimientos, ajustes y reglas identificables del sistema contable.
 
@@ -7942,7 +7942,7 @@ El diseño debe distinguir cuatro productos relacionados, pero no equivalentes:
 
 La aplicación inicial se orienta a la actividad económica cubana. La arquitectura debe permitir perfiles jurisdiccionales posteriores sin convertir las proformas cubanas en estructuras universales e inmutables.
 
-##### 15.20.2. Marco normativo de referencia y cautelas de vigencia
+### 15.20.2. Marco normativo de referencia y cautelas de vigencia
 
 - La Resolución 235/2005 del Ministerio de Finanzas y Precios puso en vigor las NCIF y la Norma Cubana de Contabilidad No. 1 (NCC 1), relativa a la presentación de estados financieros. La Resolución ha recibido modificaciones posteriores; por tanto, el sistema debe identificar la versión normativa aplicable a cada período y no tratar el texto inicial como una norma congelada.
 - La Resolución 498/2016 aprobó la Norma Específica de Contabilidad No. 5 (NEC 5), modificación No. 4, con proformas para la actividad empresarial, unidades presupuestadas de tratamiento especial y sector cooperativo agropecuario y no agropecuario. Establece que los estados financieros son registros oficiales y que deben acompañarse de las notas o memorias correspondientes.
@@ -7953,7 +7953,7 @@ La aplicación inicial se orienta a la actividad económica cubana. La arquitect
 
 **Cautela:** las fuentes consultadas permiten identificar estas normas y sus contenidos, pero no constituyen por sí solas una certificación de vigencia integral a la fecha de implementación. Antes de habilitar una salida como «modelo oficial vigente» deberá verificarse la cadena completa de modificaciones, derogaciones, disposiciones transitorias y normas complementarias aplicables al período y al tipo de entidad.
 
-##### 15.20.3. Catálogo de estados, proformas e informes
+### 15.20.3. Catálogo de estados, proformas e informes
 
 El catálogo debe mantener separadas la denominación contable, el código oficial de proforma, su versión, el perfil de aplicación, periodicidad, unidad de medida, fecha de vigencia, estructura, reglas de cálculo y notas asociadas.
 
@@ -7971,7 +7971,7 @@ No todas las proformas corresponden a todos los perfiles. El sistema debe filtra
 
 La NCC 1 contempla un conjunto completo de estados que incluye Estado de Situación, Estado de Resultado o Rendimiento, información sobre cambios en la situación financiera, Estado de Flujos de Efectivo, cambios en el patrimonio y notas. La relación exacta entre esos componentes generales y las proformas específicas exigibles a cada perfil debe validarse con el Manual de NCIF y las disposiciones vigentes. No se debe inferir que la ausencia de una proforma específica en el listado de la NEC 5 elimina la obligación de revelar la información que corresponda según la NCC 1.
 
-##### 15.20.4. Estado de Situación y balance de comprobación
+### 15.20.4. Estado de Situación y balance de comprobación
 
 El Estado de Situación debe generarse desde los saldos contables a la fecha de corte, con clasificación y agrupación según la proforma aplicable. Debe contemplar, entre otros:
 
@@ -7994,7 +7994,7 @@ Controles esenciales:
 
 El balance de comprobación es una herramienta de control y no sustituye al Estado de Situación ni certifica por sí solo que todas las operaciones estén correctamente clasificadas.
 
-##### 15.20.5. Estado de Rendimiento Financiero y estados complementarios
+### 15.20.5. Estado de Rendimiento Financiero y estados complementarios
 
 El Estado de Rendimiento Financiero se construye a partir de las cuentas de ingresos, costos y gastos, considerando las reclasificaciones y ajustes aprobados. Debe conservar la relación con la matriz de costos, gastos, ventas, ingresos y resultado de la sección 15.19.
 
@@ -8009,7 +8009,7 @@ Los informes complementarios deben incluir, cuando correspondan al perfil y a la
 
 Las cifras deben derivarse de cuentas y dimensiones analíticas. No se deben sumar categorías incompatibles ni duplicar importes por utilizar simultáneamente el mayor y los auxiliares como fuentes independientes.
 
-##### 15.20.6. Estado de Flujos de Efectivo
+### 15.20.6. Estado de Flujos de Efectivo
 
 El módulo debe producir información sobre flujos de efectivo clasificados en actividades de operación, inversión y financiación, de acuerdo con la NCC aplicable.
 
@@ -8027,7 +8027,7 @@ Requisitos funcionales:
 
 El método directo debe apoyarse en movimientos efectivamente cobrados y pagados. El indirecto debe partir del resultado y ajustar partidas no monetarias, devengos y operaciones cuyos flujos se clasifican como inversión o financiación. El sistema no debe fabricar un flujo de caja a partir del resultado neto.
 
-##### 15.20.7. Estado de Cambios en el Patrimonio y movimientos de inversión estatal
+### 15.20.7. Estado de Cambios en el Patrimonio y movimientos de inversión estatal
 
 Debe existir un registro de movimientos por componente patrimonial, distinguiendo los perfiles que utilizan patrimonio neto, capital contable o inversión estatal. El estado debe explicar el saldo inicial, movimientos del período y saldo final, incluyendo cuando proceda:
 
@@ -8041,7 +8041,7 @@ Debe existir un registro de movimientos por componente patrimonial, distinguiend
 
 Para entidades estatales, el tratamiento de la inversión estatal, reservas, utilidades retenidas y relaciones con el propietario debe seguir el perfil normativo vigente, incluyendo las disposiciones que entren en vigor en 2027. No se debe imponer el modelo de capital social de una sociedad mercantil a una empresa estatal ni el modelo estatal a una cooperativa o MIPYME.
 
-##### 15.20.8. Notas y memorias a los estados financieros
+### 15.20.8. Notas y memorias a los estados financieros
 
 Las notas forman parte del conjunto de información financiera y no deben ser un campo de texto opcional sin estructura. El sistema debe ofrecer notas numeradas y versionadas, con referencias cruzadas desde las partidas de los estados, y permitir combinar datos calculados con explicaciones redactadas y aprobadas por la entidad.
 
@@ -8059,7 +8059,7 @@ Como mínimo, el diseño debe contemplar:
 
 Las notas deben poder generarse parcialmente desde los auxiliares, pero el responsable contable debe revisar, completar y aprobar las explicaciones. Una nota no puede modificar silenciosamente una cifra del mayor.
 
-##### 15.20.9. Consolidación y presentación por empresa, UEB y grupo
+### 15.20.9. Consolidación y presentación por empresa, UEB y grupo
 
 La estructura organizativa debe distinguir persona jurídica, OSDE, empresa, UEB, establecimiento, almacén, caja, banco y centro de costo. La UEB es una unidad organizativa y no debe recibir automáticamente personalidad jurídica por el hecho de tener contabilidad descentralizada.
 
@@ -8087,7 +8087,7 @@ La consolidación debe contemplar:
 
 Las eliminaciones deben mantenerse en un diario de consolidación separado, con identificación de período, entidades afectadas, motivo, regla, asiento y responsable. Nunca deben borrar los registros originales de las unidades.
 
-##### 15.20.10. Cierre mensual, intermedio y anual
+### 15.20.10. Cierre mensual, intermedio y anual
 
 El cierre debe ser un proceso guiado, con tareas dependientes y controles previos. Debe admitir calendarios y períodos configurables por perfil, pero impedir que se cambie retroactivamente una fecha de cierre sin autorización y trazabilidad.
 
@@ -8110,7 +8110,7 @@ El cierre anual añade los procedimientos específicos de determinación del res
 
 Estados del período propuestos: abierto, en revisión, pendiente de aprobación, cerrado y reabierto mediante autorización. Los nombres definitivos y transiciones deben definirse con el flujo de aprobación de la entidad.
 
-##### 15.20.11. Reapertura, correcciones y versiones emitidas
+### 15.20.11. Reapertura, correcciones y versiones emitidas
 
 No se permitirá editar directamente un período cerrado ni reemplazar un estado financiero emitido sin dejar rastro. Las correcciones posteriores deben realizarse mediante asientos de ajuste, reversiones o procedimientos de reapertura autorizados, de acuerdo con el marco contable aplicable.
 
@@ -8127,7 +8127,7 @@ Cada emisión debe conservar:
 
 Una nueva emisión debe identificarse como nueva versión y explicar qué cambió, por qué, quién lo autorizó y qué documentos anteriores sustituye, si corresponde. La copia anterior no se elimina.
 
-##### 15.20.12. Generación, exportación y archivo documental
+### 15.20.12. Generación, exportación y archivo documental
 
 Los documentos deben generarse desde una misma estructura de datos y reglas de cálculo para evitar que PDF, vista previa y exportación presenten cifras diferentes.
 
@@ -8143,7 +8143,7 @@ Capacidades previstas:
 
 La exportación no debe reemplazar el libro contable ni utilizarse como mecanismo interno de integración entre módulos.
 
-##### 15.20.13. Seguridad, auditoría y control de acceso
+### 15.20.13. Seguridad, auditoría y control de acceso
 
 Se requieren permisos diferenciados para preparar, revisar, aprobar, emitir, cerrar, reabrir y consultar estados financieros. Una misma persona no debe acumular funciones incompatibles cuando el perfil de control interno de la entidad exija segregación.
 
@@ -8151,7 +8151,7 @@ El registro de auditoría debe recoger intentos fallidos, cambios de parámetros
 
 El sistema debe permitir configurar niveles de autorización por entidad y unidad organizativa, sin debilitar controles esenciales ni permitir que un usuario se apruebe a sí mismo una operación cuando exista segregación obligatoria.
 
-##### 15.20.14. Integración con el resto del sistema
+### 15.20.14. Integración con el resto del sistema
 
 Los estados financieros son una salida del núcleo contable y reciben información de todos los módulos integrados:
 
@@ -8168,7 +8168,7 @@ Los estados financieros son una salida del núcleo contable y reciben informaci�
 
 Los informes deben poder desglosarse desde el total hasta el módulo de origen, sin contabilizar dos veces el mismo hecho económico.
 
-##### 15.20.15. Reglas automáticas y controles de aceptación
+### 15.20.15. Reglas automáticas y controles de aceptación
 
 - No emitir un estado si el mayor está descuadrado o existen errores críticos de integridad.
 - No presentar como conciliado un auxiliar que difiere de su cuenta de control.
@@ -8185,7 +8185,7 @@ Los informes deben poder desglosarse desde el total hasta el módulo de origen, 
 - Mantener los cálculos con precisión decimal y aplicar redondeos únicamente en los niveles exigidos por la proforma.
 - Conservar trazabilidad de cada cifra hasta su cuenta, asiento, documento y operación de origen.
 
-##### 15.20.16. Escenarios mínimos de aceptación funcional
+### 15.20.16. Escenarios mínimos de aceptación funcional
 
 1. Generar un balance de comprobación y localizar el asiento que origina una diferencia.
 2. Generar el Estado de Situación con sus subtotales y referencias a notas.
@@ -8212,7 +8212,7 @@ Los informes deben poder desglosarse desde el total hasta el módulo de origen, 
 23. Ejecutar las validaciones de emisión en un dispositivo Android ARM32 sin bloquear la interfaz ni agotar la memoria.
 24. Comprobar que los importes del PDF, vista previa y exportación coinciden exactamente.
 
-##### 15.20.17. Decisiones de diseño y clasificación por etapas
+### 15.20.17. Decisiones de diseño y clasificación por etapas
 
 **Capacidades fundamentales de la primera versión contable:**
 
@@ -8234,7 +8234,7 @@ Los informes deben poder desglosarse desde el total hasta el módulo de origen, 
 
 Esta clasificación es una propuesta de planificación. No significa que se pueda omitir una obligación normativa aplicable al segmento que se decida atender en una versión concreta. La puerta de lanzamiento debe exigir que estén cubiertos todos los estados, notas y modelos legalmente requeridos para ese perfil.
 
-##### 15.20.18. Pendientes de validación normativa y funcional
+### 15.20.18. Pendientes de validación normativa y funcional
 
 - Obtener y contrastar el texto oficial consolidado y vigente de la NCC 1 y las modificaciones de la Resolución 235/2005, incluidas las resoluciones posteriores identificadas en sus relaciones normativas.
 - Confirmar la vigencia actual de la NEC 5 aprobada por Resolución 498/2016 y todas sus modificaciones, incluyendo el alcance actual de la Resolución 224/2021.
@@ -8263,9 +8263,9 @@ Esta clasificación es una propuesta de planificación. No significa que se pued
 - Gaceta Oficial de la República de Cuba, Resolución 381/2019, plazos de emisión de estados financieros: https://www.cibercuba.com/s/gacetaoficial/resolucion-381-de-2019-de-ministerio-de-finanzas-y-precios
 - Gaceta Oficial de la República de Cuba, Decreto-Ley 120/2026 «Del Sistema Empresarial Estatal Cubano»: https://www.cibercuba.com/s/gacetaoficial/decreto-ley-120-de-2026-de-consejo-de-estado
 
-#### 15.21. Matriz funcional de análisis económico-financiero, indicadores de gestión y apoyo a decisiones
+### 15.21. Matriz funcional de análisis económico-financiero, indicadores de gestión y apoyo a decisiones
 
-##### 15.21.1. Objetivo y alcance
+### 15.21.1. Objetivo y alcance
 
 Esta sección define las capacidades para convertir los registros contables, estados financieros, presupuestos, datos operativos y metas de la entidad en información útil para evaluar su situación, explicar resultados y apoyar decisiones.
 
@@ -8279,7 +8279,7 @@ El sistema distinguirá tres capas:
 
 La selección de indicadores dependerá del perfil jurídico, actividad, sector, tamaño, nivel organizativo, moneda y objetivos de la entidad. No se impondrá un cuadro idéntico a una empresa agrícola, una comercializadora, una entidad de servicios, una cooperativa y una MIPYME.
 
-##### 15.21.2. Referencias normativas y metodológicas
+### 15.21.2. Referencias normativas y metodológicas
 
 - La Resolución 68/2025 del Ministerio de Economía y Planificación, publicada en la Gaceta Oficial No. 14 Ordinaria de 2 de febrero de 2026, aprobó las indicaciones metodológicas para elaborar el Plan de la Economía 2026. Incluye indicadores del Plan del Sistema Empresarial como ventas netas, utilidad o pérdida antes de impuestos, aporte por rendimiento de la inversión estatal o dividendos, valor agregado bruto, productividad del trabajo y fondo de salarios. También establece análisis sobre gasto total por peso de ingreso total y gasto de salario por peso de ingreso total.
 - La misma metodología de planificación 2026 exige analizar estructura y precios de las ventas netas, relación entre ventas y costos, comportamiento de gastos fijos y gastos asociados a OSDE, y variaciones de utilidad antes de impuesto por peso de ventas netas. Los indicadores deben interpretarse según las filas y reglas del modelo aplicable, no mediante fórmulas inventadas por la aplicación.
@@ -8290,7 +8290,7 @@ La selección de indicadores dependerá del perfil jurídico, actividad, sector,
 
 Estas normas y metodologías tienen ámbitos distintos: planificación empresarial, movimientos organizativos, estudios de inversión y análisis interno. El catálogo del sistema debe conservar esa distinción y la vigencia temporal de cada regla.
 
-##### 15.21.3. Catálogo y configuración de indicadores
+### 15.21.3. Catálogo y configuración de indicadores
 
 Cada indicador debe ser una definición configurable y versionada, con los siguientes atributos:
 
@@ -8311,7 +8311,7 @@ Cada indicador debe ser una definición configurable y versionada, con los sigui
 
 La entidad podrá crear indicadores propios sin alterar las fórmulas normativas. Los cambios de fórmula deben generar una nueva versión, conservando la definición anterior y permitiendo reproducir los informes históricos.
 
-##### 15.21.4. Liquidez, capital de trabajo y solvencia de corto plazo
+### 15.21.4. Liquidez, capital de trabajo y solvencia de corto plazo
 
 Indicadores básicos:
 
@@ -8325,7 +8325,7 @@ El sistema debe mostrar importes de origen y composición, no solamente el cocie
 
 Un índice elevado no garantiza buena gestión si existen inventarios inmovilizados o cuentas incobrables; uno bajo no determina automáticamente insolvencia si hay flujos previsibles, facilidades de financiamiento u otras condiciones verificables. Los umbrales serán referencias configurables, no reglas universales de bloqueo.
 
-##### 15.21.5. Endeudamiento, apalancamiento y capacidad de pago
+### 15.21.5. Endeudamiento, apalancamiento y capacidad de pago
 
 Indicadores candidatos:
 
@@ -8341,7 +8341,7 @@ El sistema debe diferenciar deuda financiera, obligaciones comerciales, obligaci
 
 Si el denominador es cero, negativo o no comparable, el sistema debe mostrar «no calculable» o una advertencia explicativa; nunca producir un porcentaje engañoso. Los ratios no sustituirán el análisis de contratos, garantías, vencimientos, moneda y condiciones de crédito.
 
-##### 15.21.6. Rentabilidad, márgenes y eficiencia económica
+### 15.21.6. Rentabilidad, márgenes y eficiencia económica
 
 Indicadores candidatos:
 
@@ -8360,7 +8360,7 @@ Los indicadores oficiales del Plan 2026 deben reproducir exactamente la definici
 
 El sistema debe separar crecimiento de ventas, variación de precios, mezcla de productos, variación de cantidades, costo unitario y gastos fijos para evitar atribuir a eficiencia una mejora que solo provenga de precios o cambios de estructura.
 
-##### 15.21.7. Actividad, rotación y gestión del capital circulante
+### 15.21.7. Actividad, rotación y gestión del capital circulante
 
 Indicadores candidatos:
 
@@ -8378,7 +8378,7 @@ Las fórmulas deben definir el saldo promedio y el flujo utilizado. Por ejemplo,
 
 El análisis debe mostrar unidades, almacenes, lotes, edades, vencimientos y causas, permitiendo investigar el detalle que genera el indicador.
 
-##### 15.21.8. Ventas, producción, productividad y valor agregado
+### 15.21.8. Ventas, producción, productividad y valor agregado
 
 Para el perfil empresarial cubano se prevé un catálogo que incluya, según actividad y planificación:
 
@@ -8398,7 +8398,7 @@ Los indicadores de productividad deben definir con exactitud el numerador (produ
 
 Para agricultura y pecuaria, el análisis debe integrar campañas, parcelas, cultivos, lotes animales, labores, insumos, rendimiento físico, pérdidas, costos y tiempos biológicos. Debe distinguir productividad física, productividad laboral y rentabilidad monetaria.
 
-##### 15.21.9. Plan, presupuesto, ejecución y análisis de desviaciones
+### 15.21.9. Plan, presupuesto, ejecución y análisis de desviaciones
 
 El sistema debe comparar, como mínimo:
 
@@ -8428,7 +8428,7 @@ Se requiere explicar variaciones por causas, entre ellas:
 
 No se debe marcar automáticamente una desviación como favorable solo por ser positiva. Un aumento de gastos puede ser necesario o estar asociado a mayor producción; una reducción de inventarios puede significar eficiencia o desabastecimiento. La interpretación debe considerar metas, contexto y explicación del responsable.
 
-##### 15.21.10. Análisis horizontal, vertical y tendencias
+### 15.21.10. Análisis horizontal, vertical y tendencias
 
 El sistema debe permitir:
 
@@ -8442,7 +8442,7 @@ El sistema debe permitir:
 
 Los informes deben indicar cuándo la comparación no es homogénea por cambios de estructura, reorganizaciones, moneda, políticas contables, criterios de valoración, períodos incompletos o cambios de proforma. Las cifras históricas no deben reescribirse silenciosamente para aparentar comparabilidad; las reclasificaciones y homologaciones deben conservarse como ajustes explicativos.
 
-##### 15.21.11. Análisis de costos, márgenes y contribución
+### 15.21.11. Análisis de costos, márgenes y contribución
 
 Integrado con la sección 15.19, el sistema debe analizar:
 
@@ -8457,7 +8457,7 @@ Integrado con la sección 15.19, el sistema debe analizar:
 
 La clasificación fijo/variable debe ser configurable y documentada. No se debe suponer que todo costo indirecto es fijo ni que todo costo directo es variable. Los análisis de contribución y punto de equilibrio son herramientas de gestión y no sustituyen las reglas de valoración contable de inventarios y producción.
 
-##### 15.21.12. Análisis de inversiones y evaluación de proyectos
+### 15.21.12. Análisis de inversiones y evaluación de proyectos
 
 Debe existir una capacidad de evaluación de proyectos separada del análisis ordinario de resultados, aunque utilice información del núcleo contable y de costos.
 
@@ -8483,7 +8483,7 @@ Requisitos funcionales:
 
 Los indicadores de proyectos no deben confundirse con la rentabilidad histórica de la entidad. VAN y TIR dependen de flujos, horizonte y tasa de descuento; no pueden calcularse correctamente a partir de un simple estado de resultados.
 
-##### 15.21.13. Riesgos, alertas y explicación de resultados
+### 15.21.13. Riesgos, alertas y explicación de resultados
 
 El sistema debe detectar situaciones que merezcan revisión, sin emitir diagnósticos automáticos concluyentes. Alertas candidatas:
 
@@ -8504,7 +8504,7 @@ Cada alerta debe incluir el dato que la originó, período, regla, umbral, fuent
 
 Las alertas no deben bloquear operaciones ordinarias salvo que exista una regla legal, contable o de control aprobada que lo exija. Un indicador de riesgo es una señal para investigar, no una sentencia sobre la entidad.
 
-##### 15.21.14. Análisis por empresa, UEB y centros de responsabilidad
+### 15.21.14. Análisis por empresa, UEB y centros de responsabilidad
 
 El sistema debe permitir evaluar resultados en distintos niveles:
 
@@ -8524,7 +8524,7 @@ Se distinguirán:
 
 Los gastos comunes, servicios compartidos y operaciones entre unidades deben asignarse mediante bases documentadas y consistentes. Los informes deben identificar los criterios de distribución y permitir reconstruir el resultado antes y después de las asignaciones.
 
-##### 15.21.15. Paneles, informes y navegación al detalle
+### 15.21.15. Paneles, informes y navegación al detalle
 
 Los paneles deben ser compactos, rápidos y configurables, evitando saturar la interfaz o mantener gráficos costosos permanentemente activos. El usuario podrá seleccionar período, moneda, unidad, actividad, indicador y base de comparación.
 
@@ -8545,7 +8545,7 @@ Toda tarjeta, cifra o gráfico debe permitir abrir su definición, fórmula, per
 
 Los informes deben poder imprimirse o exportarse con fecha de cálculo, parámetros, versión de indicadores, unidad, moneda y fuente de información.
 
-##### 15.21.16. Seguridad, auditoría y responsabilidades
+### 15.21.16. Seguridad, auditoría y responsabilidades
 
 Se requieren permisos para crear indicadores, modificar fórmulas, establecer metas, aprobar planes, revisar resultados, cerrar análisis y publicar informes.
 
@@ -8553,7 +8553,7 @@ Los cambios en fórmulas, umbrales, clasificaciones y bases de comparación debe
 
 La aplicación debe distinguir al menos los roles de preparador, responsable del área, analista, revisor y aprobador, configurables según el tamaño de la entidad. La explicación cualitativa de desviaciones debe identificar autor, fecha y documentos de respaldo.
 
-##### 15.21.17. Integración con módulos
+### 15.21.17. Integración con módulos
 
 - Contabilidad General: saldos, resultados, patrimonio, estados y ajustes.
 - Tesorería: flujos, liquidez, disponibilidad y conciliaciones.
@@ -8569,7 +8569,7 @@ La aplicación debe distinguir al menos los roles de preparador, responsable del
 
 El análisis debe consumir datos ya registrados en los módulos y no crear copias independientes de operaciones o saldos. Toda agregación debe respetar el identificador de operación y las reglas de integración del núcleo común.
 
-##### 15.21.18. Escenarios mínimos de aceptación funcional
+### 15.21.18. Escenarios mínimos de aceptación funcional
 
 1. Calcular capital de trabajo e identificar los saldos que forman el resultado.
 2. Calcular índice de solvencia y prueba ácida, mostrando numerador, denominador y partidas incluidas.
@@ -8598,7 +8598,7 @@ El análisis debe consumir datos ya registrados en los módulos y no crear copia
 25. Exportar un informe con fórmulas, períodos, fuentes, parámetros y moneda.
 26. Ejecutar consultas y cálculos de varios períodos en Android ARM32 sin bloquear la interfaz ni agotar la memoria.
 
-##### 15.21.19. Clasificación preliminar por etapas
+### 15.21.19. Clasificación preliminar por etapas
 
 **Capacidades fundamentales de la primera versión:**
 
@@ -8623,7 +8623,7 @@ El análisis debe consumir datos ya registrados en los módulos y no crear copia
 
 Esta clasificación no permite omitir reportes o indicadores obligatorios que correspondan al segmento atendido. Las exigencias normativas de cada perfil prevalecen sobre la priorización comercial del producto.
 
-##### 15.21.20. Pendientes de validación normativa y funcional
+### 15.21.20. Pendientes de validación normativa y funcional
 
 - Obtener y revisar el texto oficial íntegro de la Resolución 68/2025 MEP y sus anexos, confirmar alcance, vigencia y posibles instrucciones complementarias para 2027.
 - Confirmar qué indicadores del Plan del Sistema Empresarial continúan vigentes para 2027 y sus definiciones, unidades, filas y reglas de cálculo.
