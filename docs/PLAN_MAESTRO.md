@@ -5921,7 +5921,7 @@ Cada operación coordinada deberá poder identificar:
 - Las reglas se probarán con ejemplos y casos límite antes de su uso.
 
 ### 7O.6. Decisiones pendientes
-- Definir jurisdicción inicial y marcos contables/fiscales aplicables.
+- Delimitar los perfiles de entidad y los marcos contables/fiscales aplicables en Cuba, jurisdicción inicial definida.
 - Elegir métodos de inventario y depreciación.
 - Definir reglas de ingresos, impuestos, moneda y cierres.
 - Establecer límites, tolerancias y niveles de autorización.
