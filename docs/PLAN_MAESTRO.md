@@ -3509,7 +3509,7 @@ Cada módulo será responsable de sus datos de negocio y solicitará al núcleo 
 
 ## 6R. Diseño integrado de Seguridad, Usuarios, Roles, Permisos y Auditoría
 
-**Estado: propuesta de diseño; políticas, alcance multiusuario y controles definitivos pendientes de análisis.** La seguridad no se limita al cifrado de la base de datos. Debe proteger identidad, acceso, operaciones, archivos, sesiones, respaldos y trazabilidad de todo el sistema. Esta sección define criterios para el núcleo común; no aprueba por sí sola un sistema multiempresa, sincronización en nube ni una administración compleja para la primera versión.
+**Estado: diseño conceptual en revisión; las políticas y controles definitivos requieren especificación.** La seguridad no se limita al cifrado de la base de datos. Debe proteger identidad, acceso, operaciones, archivos, sesiones, respaldos y trazabilidad de todo el sistema. El requisito de red y multiusuario de la Resolución 166/2017 debe considerarse desde la arquitectura si se confirma la ruta de certificación. Esto no aprueba un sistema multiempresa, sincronización en nube ni complejidad innecesaria de administración.
 
 ### 6R.1. Objetivos y modelo de amenazas
 
@@ -3592,6 +3592,8 @@ Se validarán formatos, tamaños, identificadores, relaciones y tipos antes de e
 ### 6R.13. Trabajo offline y seguridad multiusuario
 
 Cada operación local deberá validar permisos antes de guardarse y conservar actor, alcance efectivo, identificador idempotente y estado. Se distinguirán borradores, operaciones pendientes y confirmadas. Se estudiará cómo revalidar permisos tras cambios administrativos, cómo tratar revocaciones mientras el dispositivo está desconectado y cómo evitar que una copia antigua restaure privilegios retirados.
+
+El modo individual en un dispositivo y el modo multiusuario en red son modalidades distintas. Para la ruta de certificación prevista por la Resolución 166/2017, se debe diseñar y validar una modalidad de trabajo en red y multiusuario. La red local sin Internet es una alternativa a estudiar, no una equivalencia regulatoria ya demostrada. La arquitectura deberá definir autoridad de datos, sesiones, concurrencia, permisos, disponibilidad del nodo coordinador y recuperación ante pérdida de conexión.
 
 Una revocación remota no puede hacerse efectiva instantáneamente en un dispositivo sin conexión. La política deberá definir límites de uso offline, vencimiento de autorizaciones y acciones prohibidas hasta reconectar.
 
@@ -6365,7 +6367,7 @@ El objetivo sería entregar una solución Android local que permita administrar 
 | Caja y Bancos | Cuentas financieras, cobros, pagos, transferencias, movimientos y saldos | Arqueo avanzado, extractos automáticos y conciliación bancaria avanzada pueden esperar |
 | Gastos | Registro y clasificación de gastos, vínculo con medio de pago y cuenta contable | Flujos complejos de reembolso y aprobación para etapas posteriores |
 | Auditoría operativa | Historial de operaciones, referencias de origen, anulaciones, correcciones e identificación de duplicados | Registro central desde el inicio; controles avanzados de gobierno para etapas posteriores |
-| Informes esenciales | Diario, mayor, balance de comprobación, saldos por cobrar/pagar, ventas, compras básicas y existencias | Informes reproducibles desde los registros oficiales; no mantener totales paralelos |
+| Informes esenciales | Diario, mayor, balance de comprobación, saldos por cobrar/pagar, ventas, abastecimiento/recepciones aprobadas y existencias | Informes reproducibles desde los registros oficiales; no mantener totales paralelos ni presuponer un módulo independiente de Compras |
 | Seguridad y continuidad | Cifrado, control de acceso, credenciales individuales, trazas, alertas, respaldo/restauración verificados y migraciones | Diseñar desde el inicio capacidad multiusuario y trabajo en red local sin Internet, con permisos por módulo y roles; son requisitos del Anexo 1 de la Resolución 166/2017 para el sistema contable-financiero sujeto a certificación. El alcance y la topología concretos deben validarse antes de fijar la arquitectura de despliegue |
 | Experiencia Android | Material You, navegación global, búsqueda, formularios, listados, filtros y estados claros | Interfaz compacta y optimizada para dispositivos modestos; sin diseñar todavía una plataforma Windows paralela |
 
@@ -6600,7 +6602,7 @@ Estas referencias permiten orientar la investigación, pero antes de convertirla
 - Los permisos y responsabilidades podrán asignarse por entidad, unidad y función, sin convertir cada UEB en una base de datos aislada por defecto.
 - El nomenclador podrá compartirse, especializarse o asignarse según reglas explícitas; las cuentas y sus códigos no se impondrán de forma universal.
 - La consolidación deberá respetar las reglas contables aplicables y distinguir movimientos internos de operaciones con terceros.
-- La arquitectura no debe exigir conectividad permanente ni asumir sincronización multiusuario antes de que se estudien sus riesgos y necesidades.
+- La arquitectura no debe exigir Internet permanente ni nube. Sin embargo, el trabajo multiusuario en red exigido para la ruta de certificación debe resolverse en esta fase; no debe confundirse con sincronización entre bases desconectadas ni aplazarse hasta después de cerrar persistencia.
 
 **Estado:** caso de referencia seleccionado para la siguiente fase de investigación. Modelo organizativo, reglas normativas, alcance multi-UEB y prioridad definitiva de lanzamiento continúan pendientes de validación.
 
@@ -11812,7 +11814,7 @@ La Resolución 351/2021 aplica a MIPYMES y no debe confundirse con el perfil emp
 
 ### 17.4. Procedimiento financiero y tributario estatal desde 2027
 
-La Resolución 170/2026 MFP (GOC-2026-480-O72), publicada en la Gaceta Oficial No. 72 Ordinaria, entra en vigor el 1 de enero de 2027 y establece el procedimiento financiero y tributario para empresas estatales, filiales, sociedades mercantiles, MIPYMES estatales y grupos empresariales. Deroga la Resolución 332/2025 indicada en sus disposiciones finales y mantiene un tratamiento transitorio específico para el cierre fiscal de 2026.
+La Resolución 170/2026 MFP (GOC-2026-480-O72), publicada en la Gaceta Oficial No. 72 Ordinaria, entra en vigor el 1 de enero de 2027 y establece el procedimiento financiero y tributario para empresas estatales, filiales, sociedades mercantiles, MIPYMES estatales y grupos empresariales. Su texto presenta una discrepancia que debe conservarse como alerta: el POR CUANTO identifica una Resolución 332 de 25 de noviembre de 2025, mientras que la disposición final primera y la transitoria se refieren a una Resolución 332 de 8 de septiembre de 2025. No se debe asumir cuál referencia es correcta sin aclaración oficial. La disposición transitoria ordena que el cierre fiscal de 2026 se realice conforme al procedimiento de 8 de septiembre de 2025.
 
 Entre los procesos que el sistema deberá poder modelar, cuando correspondan al tipo de entidad y a las disposiciones aplicables, se encuentran:
 - Provisión obligatoria para subsidios de seguridad social a corto plazo.
@@ -11837,8 +11839,8 @@ El modelo de moneda debe distinguir moneda funcional, moneda para el registro co
 |---|---|---|
 | Decreto-Ley 120/2026 | Personalidad jurídica de la empresa, UEB internas, facultades delegadas, control y contabilidad | Texto de Gaceta localizado; revisar disposiciones complementarias y transición |
 | Resolución 1/2026 INAEES | Movimientos organizativos y objeto social del sistema empresarial estatal | Publicada en la misma Gaceta; revisar los procedimientos que afecten el modelo organizativo |
-| Resolución 2/2026 INAEES | Relaciones financieras del sistema empresarial estatal con el Estado | Publicada en la misma Gaceta; alcance operativo requiere estudio |
-| Resolución 3/2026 INAEES | Régimen de organización, integración y funcionamiento de juntas de gobierno | Publicada en la misma Gaceta; revisar efectos documentales y de aprobación |
+| Resolución 2/2026 INAEES | Relaciones financieras del sistema empresarial estatal con el Estado, reservas voluntarias, fondos comunes, distribución de utilidades y financiamiento de grupos | Texto localizado; reglas por tipo de entidad, aprobaciones, cuentas y flujos requieren validación contable |
+| Resolución 3/2026 INAEES | Régimen de organización, integración y funcionamiento de juntas de gobierno | Texto localizado; actas, acuerdos, aprobaciones, archivo y facultades deben reflejarse en gobierno y gestión documental cuando aplique |
 | Resolución 170/2026 MFP | Procedimiento financiero y tributario estatal desde 01/01/2027 | Texto localizado; reglas por sujeto y cuentas requieren validación contable |
 | Resolución 120/2021 MFP | Consolidación de estados financieros | Texto localizado; aplicación según estructura y contabilidad descentralizada |
 | Resolución 121/2021 MFP | NEC 16, proformas de estados financieros consolidados | Texto localizado; revisar vigencia y modificaciones |
@@ -11849,6 +11851,15 @@ El modelo de moneda debe distinguir moneda funcional, moneda para el registro co
 | Ley 149/2022 y Resolución 58/2022 MINCOM | Protección y seguridad de datos personales en soporte electrónico | Textos localizados; criterio jurídico sobre modalidades concretas de tratamiento pendiente |
 | Decreto-Ley 3/2020 y Decreto 7/2020 | Gestión documental, archivos, metadatos, retención y preservación | Textos localizados; tablas y aplicación por entidad pendientes |
 | Resolución 23/2022 MININT y Ley 169/2024 | Firma digital y documentos administrativos electrónicos | Referencias localizadas; alcance por documento y sujeto pendiente |
+
+Fuentes de texto y contraste normativo:
+- Gaceta Oficial No. 72 Ordinaria de 2026, Decreto-Ley 120/2026 y Resoluciones 1/2026, 2/2026, 3/2026 INAEES y 170/2026 MFP: https://api-gaceta.eltoque.com/files/goc-2026-o72.pdf
+- Resolución 166/2017 MINCOM, GOC-2017-541-EX40, texto íntegro: https://www.cibercuba.com/s/gacetaoficial/pdf/goc-2017-ex40.pdf
+- Resolución 120/2021 MFP, GOC-2021-468-O51: https://www.cibercuba.com/s/gacetaoficial/resolucion-120-de-2021-de-ministerio-de-finanzas-y-precios
+- Resolución 121/2021 MFP, GOC-2021-469-O51: https://www.cibercuba.com/s/gacetaoficial/resolucion-121-de-2021-de-ministerio-de-finanzas-y-precios
+- Resolución 373/2025 MFP, GOC-2026-102-O6: https://www.directoriocubano.com/servicios/gaceta-oficial/2026/ordinaria/6/
+- Resolución 494/2016 MFP y anexos: https://api-gaceta.eltoque.com/files/goc-2016-ex39.pdf
+- Procedimiento de certificación, como fuente auxiliar de orientación: https://cubatramite.com/solicitud-de-certificaciones-para-los-sistemas-contables-financieros-soportados-sobre-las-tecnologias-de-la-informacion/
 
 ### 17.7. Consecuencias que deben reflejarse en las especificaciones
 
@@ -11871,4 +11882,86 @@ El modelo de moneda debe distinguir moneda funcional, moneda para el registro co
 - Validación de las operaciones en moneda extranjera según segmento y autorización.
 - Confirmación de la vigencia consolidada de todas las normas contables y de las disposiciones posteriores que puedan modificarlas.
 - Aprobación expresa del usuario del alcance funcional de primera versión.
+
+
+
+## 18. Registro de decisiones, recomendaciones y condiciones de cierre de fase
+
+Esta sección evita confundir las decisiones expresas del titular del proyecto con recomendaciones del estudio, requisitos normativos y asuntos que requieren autorización o validación externa. Una propuesta no se convierte en alcance aprobado por aparecer en el Plan Maestro.
+
+### 18.1. Decisiones expresamente confirmadas para el proyecto
+
+| Tema | Decisión confirmada | Consecuencia para el diseño |
+|---|---|---|
+| Jurisdicción inicial | Cuba primero; expansión a otros países en etapas posteriores | El núcleo será común y las reglas jurisdiccionales estarán separadas, versionadas y validadas por país. |
+| Plataforma | Android primero; Windows después de consolidar Android | No construir una plataforma Windows paralela en esta etapa. |
+| Operación | Local/offline, sin nube obligatoria ni dependencia permanente de Internet | Los procesos ordinarios y datos locales deben seguir disponibles sin Internet. |
+| Arquitectura funcional | Sistema modular integrado, con núcleo común y contratos entre dominios | Evitar módulos aislados, duplicidad de datos y saldos contradictorios. |
+| Contabilidad | Contabilidad General como núcleo contable principal | Los módulos operativos originan efectos; el mayor y los saldos contables oficiales pertenecen a Contabilidad General. |
+| Interfaz | Material You / Material 3 y Tabler Icons | Mantener consistencia visual, ligereza, accesibilidad y rendimiento Android. |
+| Precisión | No imponer dos decimales globales | Escala y redondeo explícitos según concepto, moneda y operación. |
+| Nomencladores | Importación y exportación CSV de planes de cuentas configurables por entidad | Validación, vista previa, conflictos, historial y protección de cuentas con movimientos. |
+| Compras | No está aprobada la incorporación de un módulo independiente de Compras a la primera versión | El flujo mínimo de abastecimiento/recepción debe evaluarse por necesidad operativa, sin dar por aprobado el módulo completo. |
+| Perfil de referencia | Empresa estatal cubana con UEB como primer caso de estudio | La UEB se modela como unidad interna sin personalidad jurídica; no se presume que todas emitan estados financieros propios. |
+
+### 18.2. Recomendación de base para discutir el primer lanzamiento
+
+A falta de aprobación definitiva, se recomienda utilizar la siguiente base de discusión, no como alcance autorizado:
+
+1. Una entidad legal principal por instalación/base de datos inicial, con posibilidad de registrar varias UEB y dimensiones operativas dentro de esa empresa.
+2. No incluir multiempresa legal ni consolidación entre empresas como requisito inicial; preparar el modelo para una ampliación posterior. La consolidación dentro de una empresa con UEB se habilitará cuando corresponda a su estructura y autorización contable.
+3. Núcleo inicial: configuración de entidad y UEB, datos maestros, nomenclador contable, Contabilidad General, períodos, ventas/facturación, CxC, caja/bancos, inventario esencial, CxP y el flujo mínimo de recepción de abastecimiento que resulte necesario.
+4. Mantener gastos, activos, impuestos avanzados, POS, nóminas, producción, logística avanzada, mantenimiento especializado y otros verticales fuera del compromiso inicial, salvo que el diagnóstico del piloto demuestre que alguno es indispensable.
+5. Diseñar desde ahora una modalidad multiusuario en red, sin Internet, si la ruta de certificación de la Resolución 166/2017 resulta aplicable al producto y a su modo de distribución. La topología y el servidor de autoridad no están aprobados.
+6. Mantener un modo individual local como modalidad de uso, sin confundirlo con el cumplimiento del requisito de red y multiusuario.
+7. No implementar servicios cloud, almacenamiento remoto ni sincronización por Internet como condición de funcionamiento.
+
+La propuesta de una entidad legal por instalación es una simplificación recomendada para limitar complejidad inicial, no una conclusión normativa ni una decisión ya aprobada.
+
+### 18.3. Decisiones que requieren aprobación expresa del titular
+
+- Público del primer piloto y del primer lanzamiento: empresa estatal/UEB exclusivamente, o incluir desde el inicio otro perfil cubano como MIPYMES/cooperativas.
+- Alcance real de la primera versión y prioridad entre los flujos propuestos.
+- Una entidad legal por instalación como regla inicial o necesidad de varias entidades legales desde la primera entrega.
+- Modalidad multiusuario en red local: nodo coordinador, dispositivos cliente, autoridad de datos, respaldo y recuperación.
+- Si la distribución inicial será una versión de desarrollo/piloto no certificada o si se planificará la primera versión para someterla a certificación antes de su explotación por personas jurídicas.
+
+### 18.4. Validaciones externas que no puede sustituir el diseño
+
+1. Especialista contable del perfil de entidad para validar nomenclador, políticas, estados financieros, cierres, valoración y reglas de contabilización.
+2. Asesoría jurídica/autoridad competente para confirmar certificación, ámbito de la Resolución 166/2017, modalidad de red aceptable y trámites actuales.
+3. Especialista fiscal para validar sujetos, segmentos, tasas, declaraciones, provisiones y reglas de la Resolución 170/2026.
+4. Responsable de gestión documental de la entidad para tablas de retención, expedientes, documentos y plazos de conservación.
+5. Entidad usuaria piloto para validar flujos reales, autorizaciones, estructura UEB, numeración, datos maestros, conectividad y rendimiento.
+
+### 18.5. Qué está listo y qué no está listo para especificación técnica
+
+| Área | Estado de preparación | Siguiente condición |
+|---|---|---|
+| Núcleo común, propiedad de datos e integración | Diseño conceptual suficientemente estructurado | Especificar contratos, estados, transacciones, idempotencia y recuperación por flujo |
+| Contabilidad General | Dominio identificado; reglas cubanas no cerradas | Validación contable, catálogo normativo, asientos de referencia y pruebas esperadas |
+| Empresa y UEB | Modelo jurídico-organizativo actualizado | Definir piloto, facultades, contabilidad descentralizada y autorización de reportes |
+| Seguridad y auditoría | Requisitos mínimos identificados | Resolver red multiusuario, credenciales, roles, alertas y controles de certificación |
+| Ventas, cobros, pagos e inventario | Flujos y dependencias identificados | Especificar documentos, numeraciones, políticas, efectos y reversos |
+| Abastecimiento y recepción | Propiedad y límites identificados | Decidir flujo mínimo sin asumir módulo Compras completo |
+| Fiscalidad y moneda | Fuentes normativas prioritarias localizadas | Validar sujetos, segmentos, vigencias, cálculos y cuentas |
+| Backups y continuidad | Requisitos de consistencia y recuperación definidos | Especificar formato, claves, WAL, pruebas y RPO/RTO |
+| UX y navegación | Dirección visual definida | Prototipos y validación de flujos con usuarios |
+| Rendimiento ARM32 | Dispositivo de referencia identificado | Medición física con datos representativos y umbrales acordados |
+| Licencias y distribución | Proceso de revisión identificado | Inventario completo, licencia del producto y ruta de certificación/distribución |
+
+### 18.6. Criterio de cierre de la fase de diseño funcional
+
+La fase de diseño funcional podrá declararse cerrada cuando se cumplan conjuntamente estas condiciones:
+
+1. Las decisiones confirmadas estén reflejadas sin contradicciones en todo el documento.
+2. El alcance de primera versión esté aprobado y separado de ampliaciones y capacidades futuras.
+3. El modelo de entidad/UEB y el modelo de despliegue multiusuario estén resueltos.
+4. Los flujos de extremo a extremo prioritarios tengan propietario, documentos, efectos, estados, reglas, autorizaciones, reversos y escenarios de fallo.
+5. Las reglas contables y fiscales del perfil inicial estén validadas por especialistas y vinculadas a fuentes vigentes.
+6. Los requisitos de certificación y distribución tengan una ruta verificable, o el producto se clasifique explícitamente como prototipo/piloto no destinado a explotación certificada.
+7. Las licencias y procedencia de dependencias y recursos estén revisadas.
+8. Las especificaciones técnicas puedan redactarse sin inventar reglas de negocio ni reinterpretar decisiones pendientes.
+
+El cierre de esta fase no significa que el producto esté implementado, certificado, probado en una entidad real ni autorizado para explotación regulada. Significa que existe un diseño funcional aprobado, trazable y suficientemente completo para especificar e implementar la siguiente etapa sin decisiones ocultas.
 
