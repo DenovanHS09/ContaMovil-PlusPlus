@@ -157,6 +157,81 @@ Los siguientes flujos son escenarios de referencia para comprobar que el sistema
 
 Estos flujos deberán convertirse más adelante en especificaciones funcionales y pruebas de aceptación.
 
+## 6A. Matriz preliminar de integración
+
+Esta matriz expresa el comportamiento que ContaMovil ++ deberá diseñar. No describe una integración ya implementada en Everything ni funcionalidades ya construidas en ContaMovil ++. Los efectos contables concretos dependerán de las reglas, el método contable y la configuración de cada operación.
+
+### 6A.1 Entidades compartidas
+
+| Entidad común | La utilizan principalmente | Datos o relaciones que deben mantenerse coherentes |
+|---|---|---|
+| Tercero (cliente/proveedor) | Facturación, Compras, Gastos, Caja, Contabilidad | Identidad única, datos generales, roles, documentos y saldos por cobrar/pagar |
+| Producto o servicio | Inventarios, Facturación, Compras, POS, Contabilidad | Código, descripción, unidad, impuestos, cuentas asociadas, estado y trazabilidad |
+| Almacén/ubicación | Inventarios, Compras, POS, Mantenimiento | Existencias por ubicación, movimientos y responsables |
+| Documento comercial | Facturación, Compras, Cobros/Pagos, Contabilidad | Número, fecha, tercero, líneas, moneda, vencimiento, estado y documentos relacionados |
+| Cuenta contable | Contabilidad y módulos operativos | Clasificación, saldo derivado del mayor y referencias de contabilización |
+| Caja/cuenta bancaria | Caja y Bancos, Cobros/Pagos, POS, Gastos, Contabilidad | Cuenta, moneda, movimientos, conciliaciones y cierres |
+| Operación económica | Todos los módulos que generen efectos | ID único, origen, fecha, estado, referencias, efectos aplicados y reversos |
+| Activo | Activos Fijos, Mantenimiento, Inventarios, Gastos, Contabilidad | Identidad, ubicación, responsable, costo, vida útil, depreciación e historial |
+
+Un tercero puede desempeñar simultáneamente el papel de cliente y proveedor. No se deben crear dos personas maestras por tener roles comerciales distintos. Los saldos por cobrar y por pagar se calcularán por sus documentos y movimientos, no se editarán como cifras independientes.
+
+### 6A.2 Matriz de operaciones y efectos
+
+| Operación de origen | Efectos operativos | Efectos financieros/contables | Referencias y controles |
+|---|---|---|---|
+| Oferta aceptada / factura | Crear documento definitivo y mantener vínculo con la oferta | Reconocer ingreso, impuesto y cuenta por cobrar o cobro inmediato según corresponda | Oferta origen, factura destino, conversión única |
+| Venta de productos | Reducir existencias; registrar salida y costo | Ingreso, impuesto, costo de venta, caja/banco o cuenta por cobrar | Factura, líneas, almacén, movimiento de stock y asiento vinculados |
+| Cobro de cliente | Aplicar importe a una o varias deudas; actualizar saldo pendiente | Aumentar caja/banco y reducir cuentas por cobrar | Recibo, documentos aplicados, medio de pago y operación de origen |
+| Devolución de venta | Reingresar mercancía cuando corresponda; registrar condición y ubicación | Reembolso o crédito al cliente; reversión/ajuste de ingreso, impuesto y costo | Documento original, líneas devueltas, devolución y movimiento compensatorio |
+| Orden de compra | Reservar cantidades solicitadas y registrar proveedor/precios acordados | Por sí sola puede no generar asiento ni deuda | Orden, proveedor, instantánea de precios y cantidades |
+| Recepción de compra | Aumentar existencias por cantidades realmente recibidas; actualizar costo | Reconocer inventario y obligación o cuenta transitoria según política | Orden, recepción, lote, ubicación, costo real y cantidades pendientes |
+| Factura de proveedor | Vincular factura con recepción/orden; reconocer diferencias | Registrar inventario/gasto, impuestos y cuenta por pagar | Factura, recepción, proveedor y líneas; impedir doble reconocimiento |
+| Pago a proveedor | Aplicar pago a una o varias facturas | Reducir caja/banco y cuentas por pagar | Recibo de pago, facturas aplicadas, importe y saldo restante |
+| Gasto pagado | Registrar gasto y adjuntos; asignar categoría/centro de costo | Reconocer gasto/impuesto y salida de caja/banco o deuda | Comprobante, tercero, medio de pago y cuenta |
+| Transferencia entre cuentas | Registrar salida y entrada relacionadas | Reclasificar fondos sin duplicar ingresos ni gastos | Una operación con dos movimientos vinculados |
+| Ajuste de inventario | Registrar conteo, diferencia y motivo | Ajustar inventario y cuenta de diferencia según política | Conteo, existencia esperada, cantidad real, autorización y asiento |
+| Apertura/cierre de caja | Registrar fondo, movimientos, ventas y conteo final | Conciliar efectivo esperado con efectivo contado; registrar diferencias autorizadas | Sesión diaria, arqueo, responsable, instantánea de cierre |
+| Conciliación bancaria | Vincular líneas del extracto con movimientos registrados | Identificar diferencias y registrar ajustes explícitos cuando proceda | Extracto, línea, movimiento, estado conciliado y cierre |
+| Mantenimiento de activo | Registrar orden, piezas, mano de obra, tiempo fuera de servicio | Capitalizar o reconocer gasto según naturaleza y política | Activo, orden, proveedor, piezas, factura y costo |
+| Depreciación | Actualizar valor contable y calendario del activo | Reconocer gasto de depreciación y depreciación acumulada | Activo, período, método, cálculo y asiento |
+| Anulación/corrección | Revertir efectos operativos aplicables sin borrar historia | Asientos o movimientos compensatorios | Operación original, motivo, autorización y operación correctiva |
+
+### 6A.3 Reglas transversales obligatorias
+
+1. **Identidad única:** un cliente/proveedor/producto/cuenta no se duplica porque lo utilicen varios módulos.
+2. **Origen trazable:** cada documento o movimiento derivado conserva la referencia a la operación que lo originó.
+3. **Una sola contabilización:** un mismo hecho económico no puede generar dos asientos por ser procesado desde dos módulos.
+4. **Aplicaciones parciales:** pagos, cobros, recepciones y devoluciones admiten cantidades o importes parciales sin perder el saldo pendiente.
+5. **Idempotencia persistente:** reintentar una operación no debe crear otro documento, movimiento o asiento.
+6. **Coordinación transaccional:** los efectos que deban confirmarse juntos se guardan coordinadamente o se recuperan sin dejar estados intermedios visibles como definitivos.
+7. **Historial protegido:** los documentos confirmados se corrigen mediante anulaciones, devoluciones o ajustes trazables, no mediante borrado silencioso.
+8. **Estados derivados:** saldos, vencimientos y estados como parcial/pagado deben calcularse desde documentos y aplicaciones, evitando cifras duplicadas que puedan divergir.
+9. **Reglas contables configurables:** el reconocimiento de inventario, gastos, impuestos, costos y activos debe seguir políticas contables explícitas.
+10. **Conciliación independiente de contabilización:** conciliar un movimiento bancario no debe volver a contabilizarlo; solo confirma su correspondencia con el extracto.
+
+### 6A.4 Límites detectados en Everything que no debemos reproducir
+
+- Invoicing conserva sus propias facturas y pagos; Accounting tiene sus propios documentos y contabilización. La exportación contable no equivale a una operación integrada.
+- Inventory registra órdenes y recepciones, pero la recepción no genera por sí misma la factura de proveedor ni la cuenta por pagar en Accounting.
+- Accounting usa contactos y artículos propios; Inventory, Invoicing y POS mantienen sus propias listas de terceros y productos.
+- POS mantiene productos, ventas, caja y movimientos de inventario propios; sus mecanismos de recuperación no constituyen una transacción compartida con Inventory y Accounting.
+- Expense conserva sus propios gastos, categorías y extractos, con conciliación separada de la contabilidad.
+- La conversión de una oferta a factura en Invoicing utiliza dos escrituras y mecanismos de reparación/reintento; no equivale a una transacción atómica entre todos los módulos.
+- La recepción de órdenes de Inventory serializa cambios de stock y conserva su registro, pero no coordina por sí sola obligaciones y asientos de otros módulos.
+
+Por tanto, ContaMovil ++ debe tener un único modelo compartido de operaciones y entidades, aunque la interfaz y las reglas especializadas permanezcan organizadas por módulos.
+
+### 6A.5 Decisiones aún pendientes
+
+- Determinar el momento exacto del reconocimiento contable de compras y recepciones, según el método y las políticas configuradas.
+- Definir si se permitirá recibir mercancía sin factura, facturar antes de recibir o conciliar diferencias entre pedido, recepción y factura.
+- Definir reglas para costos adicionales de adquisición, descuentos, devoluciones al proveedor y variaciones de precio.
+- Determinar qué operaciones requieren autorización, doble aprobación o bloqueo por período cerrado.
+- Definir el alcance inicial de caja, bancos, POS, activos y mantenimiento.
+- Diseñar la política de inventario negativo, reservas, lotes, vencimientos y valoración.
+- Especificar la recuperación ante cierre inesperado del proceso durante una operación multi-módulo.
+
 ## 7. Requisitos de importes y cálculos
 
 - **Definido:** no imponer dos decimales como escala global para todos los valores.
