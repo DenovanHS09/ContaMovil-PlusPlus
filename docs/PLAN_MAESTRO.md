@@ -11805,6 +11805,10 @@ La posibilidad de alojar el nodo autoritativo en un dispositivo Android, mantene
 
 El Decreto-Ley 120/2026 establece que la empresa posee personalidad jurídica y que las UEB son unidades organizativas internas sin personalidad jurídica propia, con funciones y facultades delegadas por la empresa y límites definidos por esta.
 
+La Resolución 1/2026 INAEES (GOC-2026-481-O72) desarrolla el procedimiento de movimientos organizativos y objeto social para el sistema empresarial estatal. Regula, entre otros, creación, fusión, traspaso, escisión, transformación y extinción de grupos, empresas y filiales, así como constitución y movimientos de sociedades mercantiles, traslado de actividades y traspasos de entidades y unidades organizativas sin personalidad jurídica. Los expedientes y registros del sistema deberán conservar la identidad de origen, acto aprobatorio, fecha efectiva, subordinación anterior y nueva, objeto social, activos, derechos, obligaciones y saldos transferidos. Un cambio de estructura no debe resolverse renombrando o sobrescribiendo la entidad histórica.
+
+La Resolución 122/2021 MFP contiene normas financieras y contables para movimientos organizativos. Su vigencia y compatibilidad con el Decreto-Ley 120/2026 y la Resolución 1/2026 deben confirmarse; la aprobación organizativa y el tratamiento contable de los activos, pasivos, patrimonio, saldos de apertura y continuidad documental son planos relacionados, pero no idénticos.
+
 Este criterio debe combinarse con las normas contables y financieras de descentralización:
 
 - La Resolución 117/2021 MFP reguló relaciones tributarias, financieras y contables entre empresas y UEB, y permitió que las UEB expresamente autorizadas por la empresa u OSDE aportaran tributos, distribuyeran utilidades y emitieran estados financieros. Fue dictada bajo el marco del Decreto-Ley 34/2021, posteriormente derogado por el Decreto-Ley 120/2026; por ello no se debe aplicar automáticamente su régimen anterior sin revisar las disposiciones transitorias y complementarias actuales.
