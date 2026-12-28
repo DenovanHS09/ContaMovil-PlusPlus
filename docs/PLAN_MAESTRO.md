@@ -2,9 +2,9 @@
 
 > Documento de planificación vivo. Recoge la visión, los acuerdos y las líneas de investigación del proyecto. No sustituye las especificaciones técnicas ni convierte automáticamente cada propuesta en una funcionalidad aprobada.
 
-**Estado:** planificación en elaboración  
+**Estado:** investigación funcional y arquitectura en consolidación  
 **Plataforma inicial:** Android  
-**Documento:** versión 0.1
+**Documento:** versión 0.2
 
 ## 1. Propósito y visión
 
@@ -484,7 +484,6 @@ La cantidad devuelta acumulada no puede superar la cantidad vendida y aún susce
 7. Reglas para ventas en moneda extranjera y diferencias de cambio.
 8. Integración de POS, caja, depósitos, comisiones y liquidaciones de medios de pago.
 
-
 ## 6D. Diseño integrado de Cuentas por Cobrar y Cuentas por Pagar
 
 Esta ronda estudia el control de las obligaciones de clientes y proveedores. El objetivo es que los saldos se expliquen mediante documentos, pagos, créditos y aplicaciones identificables, no mediante cifras editables o registros duplicados.
@@ -645,7 +644,6 @@ También se estudiarán recordatorios de vencimiento, promesas de pago, disputas
 6. Definir procedimientos de castigo, condonación, disputas y acuerdos de pago.
 7. Aprobar los intervalos de antigüedad, estados y formato de los estados de cuenta.
 8. Especificar reversión, recuperación y pruebas de concurrencia para cobros, pagos y aplicaciones múltiples.
-
 
 ## 6E. Diseño integrado de Cierres y Períodos Contables
 
@@ -836,7 +834,6 @@ La copia de seguridad no sustituye al historial de auditoría ni el cierre susti
 8. Especificar garantías de atomicidad, recuperación y restauración de datos.
 9. Determinar los informes y documentos que integrarán el expediente de cierre.
 
-
 ## 6F. Diseño integrado de Caja, Bancos y Conciliación
 
 ### 6F.1 Una sola realidad financiera
@@ -1016,7 +1013,6 @@ Los cierres de períodos deberán considerar también sesiones de caja, depósit
 - Políticas de operación offline, sincronización local y recuperación ante fallos.
 - Permisos, doble autorización y conservación de evidencias según el contexto de uso.
 
-
 ## 6G. Diseño integrado de Activos Fijos y Depreciación
 
 ### 6G.1 El activo como entidad y como saldo contable
@@ -1193,130 +1189,6 @@ Los informes podrán consultarse a una fecha histórica y reproducir los valores
 - Migración de activos ya existentes y saldos iniciales de costo y depreciación acumulada.
 - Integración del módulo con presupuestos, proyectos, centros de costo y mantenimiento.
 
-## 7. Requisitos de importes y cálculos
-
-- **Definido:** no imponer dos decimales como escala global para todos los valores.
-- **Definido:** utilizar aritmética decimal exacta para importes y cantidades; la base inicial contempla `BigDecimal` mediante `DecimalAmount`.
-- **Definido:** admitir hasta cinco decimales donde la naturaleza del dato lo requiera, por ejemplo precios o cantidades.
-- **Pendiente de análisis:** establecer escalas, precisión y reglas de redondeo por tipo de dato y operación: cantidades, precios, importes, tasas, impuestos, costos y totales.
-- **Pendiente de análisis:** documentar el tratamiento de monedas, conversiones y diferencias por redondeo.
-
-No se debe copiar sin adaptación el modelo de Everything que almacena todo el dinero en centavos enteros y presupone dos decimales.
-
-## 8. Persistencia, seguridad y continuidad
-
-- **Definido:** base de datos local cifrada como fuente de verdad.
-- **Definido en la base inicial:** Room y SQLCipher forman parte de la solución técnica de partida.
-- **Pendiente de análisis:** completar el diseño de migraciones, integridad referencial, auditoría, recuperación y copias de seguridad.
-- **Pendiente de análisis:** definir el formato de backup, validación, restauración segura y compatibilidad entre versiones.
-- **Definido:** no depender de Puter.js ni de almacenamiento remoto para que funcionen las operaciones principales.
-
-## 9. Diseño y navegación
-
-Criterios ya establecidos:
-
-- Material You / Material 3.
-- Tabler Icons.
-- Interfaces ligeras y compactas.
-- Adaptación a tamaños de pantalla y recursos limitados.
-- Contabilidad General como núcleo principal.
-- Catálogo de módulos escalable, en lugar de limitar el acceso a unos pocos módulos fijos en una barra inferior.
-
-Propuesta inicial para estudiar, todavía no aprobada como diseño definitivo:
-
-- Inicio como resumen y centro de operaciones.
-- Acceso principal a **Módulos**.
-- Catálogo por categorías, con búsqueda y favoritos.
-- Accesos rápidos configurables a operaciones frecuentes.
-- Indicadores de pendientes, vencimientos y alertas relevantes.
-
-No implementar la navegación definitiva hasta cerrar el mapa funcional y los flujos entre módulos.
-
-## 10. Aprendizajes de la auditoría de Everything
-
-El repositorio de referencia es `DenovanHS09/everything`, un fork de `HeyPuter/everything`. Los hallazgos deben contrastarse siempre con el fork exacto y con la versión de los archivos.
-
-### Accounting
-
-- Referencia útil para partida doble, libro mayor, contabilización por tipo de operación, conciliación e informes derivados de apuntes.
-- Estudiar el vínculo entre transacciones, cuentas y documentos de origen.
-- No copiar su limitación monetaria de centavos enteros como regla global.
-
-### Inventory
-
-- Referencia útil para movimientos, ubicaciones, lotes, vencimientos, conteos físicos, transferencias, kits y costos.
-- Las existencias deben poder reconstruirse y explicarse a partir de operaciones, sin perder el historial.
-- Revisar y sustituir cualquier dependencia de persistencia remota por un diseño local.
-
-### Invoicing
-
-- Referencia útil para presupuestos, facturas, pagos parciales, planes de pago, vencimientos, devoluciones, notas de crédito y cuentas por cobrar.
-- Sus mecanismos de exportación/importación entre aplicaciones no representan la integración transversal deseada para ContaMovil ++.
-
-### Compras y proveedores
-
-La revisión de `src/accounting` y `src/inventory` muestra dos conjuntos de funciones relacionados, pero no integrados entre sí:
-
-- Inventory mantiene proveedores, varios proveedores por producto, códigos y precios por proveedor, plazos de entrega, mínimos de pedido y comparación de precios.
-- Sus órdenes de compra conservan una instantánea de los datos del producto y del precio acordado. Admiten recepción por líneas, recepciones parciales, actualización del costo promedio, cierre de faltantes y cancelación con historial.
-- La recepción de una orden de Inventory actualiza las existencias y el costo del producto, pero no crea por sí misma una factura de proveedor, una cuenta por pagar ni un movimiento de caja/banco en Accounting.
-- Accounting contempla facturas de proveedores, vencimientos, pagos parciales, aplicación de pagos y créditos de proveedor. Sus órdenes de compra son documentos no contabilizables; al guardar una factura vinculada mediante `poId`, el formulario puede cerrar la orden, pero no se encontró una recepción de inventario coordinada con ella.
-- Los datos de proveedor tampoco forman un maestro compartido: Inventory mantiene su propia colección de proveedores y Accounting usa contactos del tipo proveedor.
-
-**Conclusión:** son referencias útiles para diseñar el ciclo completo, pero la separación es precisamente lo que ContaMovil ++ debe corregir. En nuestro sistema, orden, recepción, factura, obligación, pago, existencias, costo y asiento contable deberán compartir referencias y coordinar sus efectos cuando corresponda.
-
-### Fleet: compras de piezas y mantenimiento
-
-- Fleet mantiene proveedores, piezas, órdenes de compra de piezas, ubicaciones, cantidades recibidas y costos.
-- La recepción parcial añade las piezas al inventario y actualiza su costo unitario.
-- Las órdenes de trabajo pueden convertirse en registros del historial de servicio, resolver incidencias y recordatorios, y descontar las piezas utilizadas.
-- El módulo ofrece trazabilidad entre proveedor, orden, vehículo, servicio y piezas, pero es una gestión especializada de flota, no un registro general de activos fijos.
-- Las operaciones se realizan mediante varias escrituras de registros; no se debe asumir atomicidad entre orden, existencias, servicio y mantenimiento.
-
-### Expense y POS
-
-- Expense aporta ideas para estados de revisión, clasificación y relación de gastos con cuentas y reembolsos.
-- POS aporta escenarios de caja, pagos divididos, operaciones pendientes, devoluciones y actualización de existencias.
-- Debe evaluarse su alcance real antes de decidir si serán módulos iniciales o posteriores.
-
-### Records, CRM y otras áreas
-
-- Records puede aportar ideas sobre relaciones entre registros y campos configurables, pero no debe sustituir entidades de dominio contable bien definidas.
-- CRM puede inspirar el historial y seguimiento de clientes.
-- Property Management aporta patrones para un libro mayor central y trazabilidad por dimensiones.
-- Field Service aporta flujos de solicitud, oferta, trabajo, factura y cobro, así como referencias cruzadas entre documentos.
-
-### Activos y mantenimiento
-
-- Fleet ofrece un modelo especializado de vehículos, piezas, ubicaciones, proveedores, lecturas de kilometraje, inspecciones, incidencias, programas de servicio, recordatorios, órdenes de trabajo e historial de costos.
-- Los programas pueden generar recordatorios por tiempo o por lectura del medidor, aplicando el vencimiento que ocurra primero.
-- Completar una orden de trabajo crea o actualiza una entrada de servicio, resuelve incidencias y recordatorios relacionados y descuenta las piezas utilizadas.
-- Property Management aporta órdenes de mantenimiento vinculadas a propiedades/unidades, proveedores, responsables, presupuestos de piezas y mano de obra, documentos y facturas.
-- En Property Management, una orden de trabajo puede originar una factura de proveedor vinculada a la orden, con gastos asociados a la propiedad o unidad. Los pagos posteriores se aplican a las facturas y conservan esas dimensiones.
-- Accounting permite clasificar ciertas líneas de compra en cuentas de tipo activo fijo, pero en los módulos revisados no se identificó un registro general completo de activos fijos con ciclo de alta, depreciación, revalorización y baja. Esta capacidad requiere estudio específico; no debe darse por cubierta por una cuenta contable ni por el módulo Fleet.
-- Las operaciones de Fleet que actualizan varias colecciones se realizan mediante escrituras sucesivas. No constituyen garantía de atomicidad multi-registro y deben mejorarse si se adaptan al núcleo integrado de ContaMovil ++.
-
-### Conciliación y control interno
-
-- Accounting permite importar extractos bancarios CSV y OFX, detectar duplicados y revisar cada línea antes de incorporarla, vincularla a una operación existente o excluirla.
-- Las reglas pueden clasificar movimientos por cuenta, dirección, descripción e importe. Las sugerencias de coincidencia consideran cuenta, importe, fecha y documentos pendientes.
-- La conciliación bancaria guarda qué operaciones fueron conciliadas y el importe que tenían en ese momento. Si una operación se modifica después, la diferencia puede aparecer como discrepancia en lugar de alterar silenciosamente el cierre histórico.
-- La conciliación puede guardarse como borrador, finalizarse y deshacerse en la conciliación más reciente. Si existe una diferencia, el usuario puede seguir investigando o registrar un ajuste contable explícito.
-- En los flujos revisados, algunas acciones crean primero una transacción o modifican un gasto y después guardan el vínculo con la línea del extracto o el registro de conciliación. Si el segundo guardado falla, puede quedar un efecto parcial. ContaMovil ++ debe coordinar estos cambios en una única operación persistente.
-- POS aporta apertura y cierre diario de caja, fondo inicial, entradas y salidas, ventas en efectivo, pagos divididos, propinas, devoluciones, aperturas de cajón sin venta y conteo final. El cierre conserva una instantánea del resumen esperado y de la diferencia entre efectivo contado y esperado.
-- Los errores de caja se corrigen con movimientos compensatorios, no modificando silenciosamente el historial.
-- Expense tiene una conciliación independiente que sugiere emparejamientos entre gastos y líneas de extracto según moneda, importe, fecha y comerciante. Cada línea y gasto solo se empareja una vez.
-- La conciliación de Expense no es la misma que la conciliación bancaria de Accounting y no comparte su libro mayor; ContaMovil ++ debe evitar esa separación.
-- POS y Expense mantienen sus propios datos y flujos de persistencia; no se deben copiar sus dependencias de nube ni convertir sus mecanismos separados en la integración interna del nuevo sistema.
-
-### Límites de reutilización
-
-- Everything contiene aplicaciones separadas y no constituye por sí mismo un sistema empresarial con un único modelo de datos compartido.
-- No copiar su separación de datos ni sus dependencias de nube como arquitectura de ContaMovil ++.
-- No trasladar su interfaz web ni su stack como sustituto de una aplicación Android nativa.
-- Antes de reutilizar código, comprobar licencia, avisos de copyright, dependencias y diferencias entre el fork y el proyecto original.
-- La licencia MIT identificada en la raíz del repositorio no debe interpretarse como autorización automática para ignorar licencias particulares de componentes o dependencias.
-
 ## 6H. Diseño integrado de Contabilidad de Costos y Presupuestos
 
 ### Objetivo y alcance
@@ -1464,7 +1336,6 @@ Los tres planos deben compartir identificadores y trazabilidad, pero conservar s
 - Tratamiento fiscal y contable según el marco aplicable.
 - Informes mínimos y criterios de conciliación.
 - Qué capacidades pertenecen a la primera versión y cuáles se reservan para ampliaciones.
-
 
 ## 6I. Diseño integrado de Personal, Tiempo de Trabajo, Nóminas y Mano de Obra
 
@@ -1643,8 +1514,6 @@ La inclusión de cada ámbito en una versión deberá decidirse por separado. No
 - Permisos, segregación de funciones y protección de datos salariales.
 - Integración normativa y contable con la jurisdicción que finalmente se defina.
 - Capacidades que pertenecen a la primera versión y cuáles se reservan para ampliaciones.
-
-
 
 ## 6J. Diseño integrado de Impuestos y Obligaciones Fiscales
 
@@ -1837,115 +1706,6 @@ Una tasa modificada debe generar una nueva versión o vigencia, nunca alterar do
 - Exportaciones o integraciones oficiales que realmente estén disponibles.
 - Funciones iniciales frente a futuras ampliaciones; no se asumirá una plataforma de presentación electrónica sin estudiar disponibilidad y requisitos.
 
-
-## 11. Etapas de trabajo propuestas
-
-La secuencia se organiza por dependencias y se detalla en la sección 7Q. No representa un calendario ni aprueba automáticamente todos los módulos.
-
-1. **Fundación Android:** consolidar la base técnica, compatibilidad, CI y seguridad inicial.
-2. **Cierre del análisis funcional:** completar mapa, datos maestros, procesos, reglas, jurisdicción y prioridades.
-3. **Núcleo común:** identidad, entidades, operaciones, contratos de dominio, auditoría, permisos, idempotencia y recuperación.
-4. **Contabilidad General:** plan de cuentas, asientos, mayor, períodos, cierres e informes.
-5. **Operaciones esenciales:** ventas, compras, inventario, CxC/CxP, caja y bancos, coordinados de extremo a extremo.
-6. **Ampliaciones empresariales:** gastos, activos, costos, impuestos, personal y otras áreas priorizadas.
-7. **Capacidades especializadas:** producción, logística, calidad, mantenimiento, CRM, servicios, proyectos, agricultura y otras verticales aprobadas.
-8. **Consolidación:** rendimiento, seguridad, migraciones, backups, pruebas integrales, documentación y publicación.
-9. **Expansión de plataforma:** evaluar Windows cuando Android esté suficientemente avanzado y consolidado.
-
-Cada etapa requiere criterios de aceptación, pruebas y autorización antes de pasar a una entrega. La lista definitiva de funciones iniciales y futuras permanece pendiente de priorización.
-
-## 12. Estado de la investigación y asuntos pendientes
-
-La auditoría funcional amplia de Everything y el diseño conceptual de áreas sin referencia directa han avanzado. Las áreas estudiadas se documentan en las secciones 6B–6Y y 7A–7R. Esto no significa que todas las funciones estén aprobadas para desarrollo ni que las reglas contables, fiscales o legales estén validadas.
-
-### 12.1. Estudios funcionales documentados
-- Compras e Inventario, Ventas y Devoluciones, CxC/CxP, Cierres, Caja/Bancos, Activos, Costos, Personal/Nóminas e Impuestos.
-- Comercio exterior, Producción, Logística, Mantenimiento, Proyectos/Contratos, Calidad, Documentos, Seguridad, Informes, Migración, CRM, Servicios y Canales Comerciales.
-- Empresas/Sucursales, Datos Maestros, Selección de Personal, Gobierno Corporativo, Gestión Legal sectorial, Comunicación/Agenda, Creación Documental/Firma, Automatización, Registros Configurables, Riesgos/Seguros, Suministros/Energía, Agricultura y Planificación de Demanda.
-- Auditoría de cobertura del árbol de aplicaciones de Everything, clasificación de herramientas no empresariales y advertencias de licencias.
-
-### 12.2. Validaciones y decisiones todavía necesarias
-1. Definir jurisdicción inicial y validar con especialistas las políticas contables, fiscales, laborales y documentales.
-2. Elegir métodos de valoración de inventario, costeo, depreciación y reconocimiento de ingresos.
-3. Definir escalas, precisión y redondeo por tipo de dato y operación.
-4. Determinar si la primera versión soportará una entidad legal o varias y qué dimensiones organizativas serán obligatorias.
-5. Aprobar el catálogo inicial de datos maestros, roles, unidades, conversiones y reglas de deduplicación.
-6. Establecer permisos, segregación de funciones, aprobaciones, auditoría, retención y recuperación.
-7. Definir períodos, cierres, ajustes, reaperturas y tratamiento de operaciones posteriores al cierre.
-8. Decidir el alcance inicial de compras, POS, gastos, activos, impuestos, nóminas y módulos ampliados.
-9. Priorizar capacidades de producción, logística, calidad, mantenimiento, CRM, servicios, agricultura y demás verticales según público objetivo.
-10. Definir la estructura de navegación, pantallas, formularios, filtros, paneles y pruebas de usabilidad.
-11. Cerrar los contratos de dominio, coordinación multi-módulo, idempotencia, atomicidad local y recuperación.
-12. Definir formato de backup, migraciones, compatibilidad entre versiones y procedimientos de restauración.
-13. Revisar licencias y procedencia de cada dependencia o fragmento de código antes de reutilizarlo.
-14. Establecer criterios cuantitativos de rendimiento y matriz de dispositivos Android.
-15. Elaborar especificaciones y criterios de aceptación para cada flujo prioritario.
-
-### 12.3. Entregables necesarios antes de la implementación funcional amplia
-- Mapa de módulos aprobado, con funciones iniciales, posteriores y futuras.
-- Matriz de propiedad de datos y responsabilidades por dominio.
-- Matriz de operaciones y efectos entre módulos.
-- Catálogo de reglas contables, fiscales, operativas y de autorización.
-- Especificación del núcleo común y contratos de dominio.
-- Arquitectura de persistencia, seguridad, auditoría, backup y recuperación.
-- Arquitectura de navegación y sistema de diseño aplicado.
-- Plan de implementación priorizado y plan de pruebas.
-- Lista de licencias y dependencias autorizadas.
-
-### 12.4. Estado real del trabajo
-- La PR de fundación Android establece una base inicial; no significa que los módulos funcionales estén implementados ni probados en un dispositivo real.
-- La documentación funcional es una propuesta de diseño y estudio, no una especificación aprobada de cada módulo.
-- No se ha autorizado fusionar las PRs documentales ni la PR de fundación.
-- Los temas marcados como pendientes deben resolverse antes de convertirlos en compromisos de una versión.
-
-## 13. Registro de decisiones
-
-| Tema | Decisión o criterio vigente | Estado |
-|---|---|---|
-| Plataforma inicial | Android primero; Windows más adelante | Definido |
-| Funcionamiento | Local, sin dependencia obligatoria de nube | Definido |
-| Seguridad e identidad | Base de datos y archivos cifrados, usuarios, sesiones, roles, permisos, aprobaciones, auditoría y recuperación | Cifrado de base de datos definido; resto propuesto y pendiente de especificación |
-| Informes y análisis empresarial | Catálogo común, estados financieros, paneles, indicadores operativos, comparativos, previsiones, filtros y exportaciones trazables | Núcleo contable definido; consolidación transversal propuesta y pendiente de especificación |
-| Integración, intercambio y migración | Formatos versionados, importación revisada, portabilidad, respaldos verificables y operación local independiente | Propuesta de estudio; alcance y formatos iniciales pendientes |
-| CRM y seguimiento comercial | Identidad compartida, oportunidades trazables, actividades, seguimiento y previsiones separadas de los resultados contables | Propuesta de estudio; alcance inicial pendiente |
-| Servicios, atención al cliente y posventa | Expediente único de atención, órdenes y visitas trazables, cobertura contractual y efectos operativos/financieros en módulos propietarios | Propuesta de estudio; alcance inicial y separación funcional pendientes |
-| Gestión comercial, canales y distribución | Pedido único multicanal, condiciones comerciales versionadas, disponibilidad compartida y entregas trazables | Propuesta de estudio; canales, reglas de precios y alcance inicial pendientes |
-| Estructura empresarial y organizativa | Entidad legal como propietaria contable; sucursales y unidades de negocio como dimensiones coordinadas; operaciones intercompañía y consolidación explícitas | Propuesta de estudio; alcance multiempresa pendiente |
-| Datos maestros y catálogos | Identidad compartida, roles múltiples, unidades normalizadas, historial de atributos y fusiones auditables | Propuesta de estudio; gobierno de datos pendiente |
-| Selección de personal | Proceso trazable desde vacante hasta oferta e incorporación, separado de nómina y expediente laboral | Propuesta de estudio; alcance pendiente |
-| Gobierno corporativo | Registro societario y de participaciones separado del patrimonio contable y de la consolidación | Capacidad futura; necesidad y jurisdicción pendientes |
-| Comunicación y colaboración | Agenda y tareas vinculadas a registros propietarios; mensajería y reuniones como capacidades opcionales | Propuesta; alcance pendiente |
-| Creación documental y firma | Plantillas y formularios versionados; firma con evidencia y validez dependiente de jurisdicción | Propuesta; requisitos jurídicos pendientes |
-| Verticales sectoriales | Extensiones agrícolas u otras solo con procesos y público definidos | Investigación futura; sin aprobación de alcance |
-| Automatización | Reglas y recurrencias con idempotencia, aprobaciones y registro de ejecución | Propuesta; catálogo y límites pendientes |
-| Registros configurables | Tablas auxiliares relacionadas, sin sustituir documentos ni saldos oficiales | Capacidad futura; límites y permisos pendientes |
-| Riesgos y seguros | Pólizas, coberturas, siniestros y reclamaciones enlazados con activos y finanzas | Capacidad futura; necesidad pendiente |
-| Suministros y energía | Consumos medidos, facturas, distribución de costos e indicadores | Propuesta; alcance pendiente |
-| Agricultura y agroindustria | Campañas, parcelas, cultivos, labores, cosecha, trazabilidad y costos | Vertical sectorial; público y alcance pendientes |
-| Planificación y reposición | Necesidades netas, políticas de stock y propuestas de abastecimiento | Propuesta; métodos y prioridades pendientes |
-| Reutilización de Everything | Aprovechar patrones funcionales y revisar licencias por componente; no trasladar Puter como dependencia | Criterio de auditoría |
-| Diseño | Material You / Material 3 | Definido |
-| Iconografía | Tabler Icons | Definido |
-| Arquitectura funcional | Sistema modular integrado | Definido |
-| Contabilidad General | Núcleo contable principal | Definido |
-| Navegación | Catálogo de módulos por diseñar; no fijar módulos en una barra inferior limitada | Definido como criterio |
-| Datos maestros comunes | Identidad compartida entre módulos | Propuesto como diseño |
-| Coordinación multi-módulo | Operaciones coherentes, trazables y protegidas contra duplicados | Definido como requisito |
-| Precisión decimal | No imponer dos decimales globales; precisión según el dato | Definido |
-| Compras | Evaluar como módulo, sin asumir su inclusión inicial | Pendiente de análisis |
-| Costos y presupuestos | Modelo integrado de costos, dimensiones analíticas y presupuestos por definir | Propuesto como diseño; alcance pendiente |
-| Personal y Nóminas | Gestión de personal, asistencia, tiempo, nómina y costos laborales coordinados | Propuesto como diseño; alcance pendiente |
-| Impuestos y obligaciones fiscales | Modelo tributario común para operaciones, créditos, retenciones, declaraciones y pagos | Propuesto como diseño; jurisdicción y alcance pendientes |
-| Comercio exterior | Importaciones/exportaciones, monedas, tipos de cambio y costos puestos en almacén | Propuesta de estudio; necesidad y alcance pendientes |
-| Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
-| Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
-| Mantenimiento de activos y equipos | Solicitudes, inspecciones, planes preventivos, averías, órdenes de trabajo, repuestos, costos y ciclo de vida | Propuesta de estudio; alcance y prioridad pendientes |
-| Gestión de calidad y control de procesos | Inspecciones, criterios de aceptación, no conformidades, acciones correctivas, trazabilidad y mejora continua | Propuesta de estudio; alcance y prioridad pendientes |
-| Gestión documental y archivo empresarial | Expedientes, documentos, versiones, evidencias, búsqueda, conservación y trazabilidad transversal | Propuesta de estudio; alcance y prioridad pendientes |
-| Gestión de Proyectos y Contratos | Proyectos, fases, tareas, hitos, entregables, presupuestos, recursos, contratos, obligaciones, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
-| Gestión de proyectos y contratos | Proyectos, fases, hitos, contratos, recursos, presupuestos, compromisos, avances, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
-
-
 ## 6K. Diseño integrado de Comercio Exterior, Importaciones y Exportaciones
 
 **Estado: propuesta de diseño; necesidad, alcance y prioridad pendientes de análisis.** Esta sección no aprueba por sí sola un módulo de comercio exterior para la primera versión. Sus capacidades podrán distribuirse entre Compras, Inventario, Proveedores, Caja y Bancos, Contabilidad General e Impuestos; un módulo especializado solo se justificaría si el volumen y la complejidad operativa lo requieren.
@@ -2037,7 +1797,6 @@ La operación compartirá identificadores y referencias de origen con el núcleo
 - Documentos, permisos, validaciones y reportes requeridos por jurisdicción.
 - Relación con presupuestos, proyectos, costos y aprobaciones.
 - Alcance inicial, permisos, auditoría, almacenamiento documental y operación sin conexión.
-
 
 ## 6L. Diseño integrado de Producción, Transformación y Trazabilidad
 
@@ -2142,7 +1901,6 @@ Los eventos deberán conservar la orden de producción y el origen de cada movim
 - Requisitos de lote, serie, vencimiento, calidad y retirada.
 - Aprobaciones, segregación de funciones, permisos y auditoría.
 - Alcance inicial y módulos que deben soportar estas capacidades de forma transversal.
-
 
 ## 6M. Diseño integrado de Logística y Gestión Avanzada de Almacenes
 
@@ -2296,7 +2054,6 @@ Los eventos deberán conservar la orden de producción y el origen de cada movim
 - Indicadores logísticos y nivel de informes necesarios.
 - Integraciones externas y formatos de etiquetas/documentos.
 - Prioridad y alcance inicial frente a las demás áreas del Plan Maestro.
-
 
 ## 6N. Diseño integrado de Mantenimiento de Activos, Equipos e Instalaciones
 
@@ -2515,8 +2272,6 @@ Los eventos deberán conservar la orden de producción y el origen de cada movim
 - Alcance inicial para vehículos, maquinaria, instalaciones, herramientas y equipos informáticos.
 - Integración con proyectos, producción, calidad y logística.
 - Qué funciones avanzadas —sensores, mantenimiento predictivo y optimización— quedan fuera de la primera etapa.
-
-
 
 ## 6O. Diseño integrado de Gestión de Proyectos y Contratos
 
@@ -2823,8 +2578,6 @@ El cierre operativo del proyecto no sustituye el cierre contable del período ni
 - Requisitos de operación concurrente, recuperación, auditoría y cierre.
 - Qué capacidades quedan fuera de la primera etapa para preservar simplicidad y rendimiento.
 
-
-
 ## 6O-A. Profundización del Diseño de Gestión de Proyectos y Contratos
 
 ### 6O-A.1. Alcance y propósito
@@ -3060,8 +2813,6 @@ Cada efecto debe conservar su identificador de origen y una referencia al proyec
 - Indicadores de avance, desempeño, rentabilidad y control de cartera.
 - Requisitos de trabajo offline, concurrencia, restauración y auditoría.
 - Qué funciones avanzadas —valor ganado, planificación de cartera, simulación de escenarios y análisis predictivo— quedan fuera del alcance inicial.
-
-
 
 ## 6P. Diseño integrado de Gestión de Calidad y Control de Procesos
 
@@ -3435,8 +3186,6 @@ Una no conformidad podrá bloquear una operación o iniciar una acción en otro 
 - Precisión numérica y reglas de redondeo por tipo de medición.
 - Qué capacidades estadísticas y automatizaciones se reservan para el futuro.
 
-
-
 ## 6Q. Diseño integrado de Gestión Documental y Archivo Empresarial
 
 **Estado: propuesta de diseño; alcance y prioridad pendientes de análisis.** Esta sección no aprueba por sí sola un gestor documental completo para la primera versión. La gestión de archivos debe comenzar como una capacidad transversal del núcleo y crecer según las necesidades reales de los módulos.
@@ -3758,7 +3507,6 @@ Cada módulo será responsable de sus datos de negocio y solicitará al núcleo 
 - Capacidad de almacenamiento y controles de rendimiento para el dispositivo de referencia.
 - Qué capacidades serán esenciales, posteriores o futuras y qué requisitos legales deberán validarse antes de implementarlas.
 
-
 ## 6R. Diseño integrado de Seguridad, Usuarios, Roles, Permisos y Auditoría
 
 **Estado: propuesta de diseño; políticas, alcance multiusuario y controles definitivos pendientes de análisis.** La seguridad no se limita al cifrado de la base de datos. Debe proteger identidad, acceso, operaciones, archivos, sesiones, respaldos y trazabilidad de todo el sistema. Esta sección define criterios para el núcleo común; no aprueba por sí sola un sistema multiempresa, sincronización en nube ni una administración compleja para la primera versión.
@@ -3934,7 +3682,6 @@ Una revocación remota no puede hacerse efectiva instantáneamente en un disposi
 - Requisitos de privacidad laboral y fiscal según jurisdicción.
 - Pruebas de seguridad, revisión de dependencias y análisis de amenazas.
 - Alcance administrativo y de auditoría de la primera versión.
-
 
 ## 6S. Diseño integrado de Informes, Estadísticas y Análisis Empresarial
 
@@ -4170,8 +3917,6 @@ Los snapshots históricos tendrán políticas explícitas de retención y no sus
 - Indicadores regulatorios o fiscales según jurisdicción.
 - Validaciones de conciliación entre auxiliares, inventario, caja, bancos y mayor.
 - Prioridad y secuencia de incorporación de informes de módulos futuros.
-
-
 
 ## 6T. Diseño integrado de Integración Externa, Intercambio de Datos y Migración
 
@@ -4423,8 +4168,6 @@ Los respaldos y archivos exportados con información protegida deberán cifrarse
 - Retención de archivos, historial de transferencias y protección de datos personales.
 - Requisitos legales y formatos oficiales según jurisdicción.
 - Orden de implementación y pruebas de aceptación de cada capacidad.
-
-
 
 ## 6U. Diseño integrado de Gestión de Relaciones con Clientes (CRM) y Seguimiento Comercial
 
@@ -4679,8 +4422,6 @@ Los datos de contacto, preferencias, consentimientos y restricciones de comunica
 - Escala esperada de registros y rendimiento de búsquedas e informes.
 - Prioridad, etapas de desarrollo y criterios de aceptación.
 
-
-
 ## 6V. Diseño integrado de Gestión de Servicios, Atención al Cliente y Posventa
 
 ### 6V.1. Propósito y límites funcionales
@@ -4890,7 +4631,6 @@ Cada operación conservará identificador, origen y relaciones. La creación de 
 - Qué funciones deberán operar completamente offline y cómo se recuperarán conflictos.
 - Qué informes, métricas de SLA y análisis de rentabilidad serán prioritarios.
 - Qué capacidades pertenecen a la primera versión y cuáles deben reservarse para etapas posteriores.
-
 
 ## 6W. Diseño integrado de Gestión Comercial, Canales de Venta y Distribución
 
@@ -5108,7 +4848,6 @@ Cada canal utilizará el mismo núcleo de pedidos y operaciones. POS, ventas asi
 - Qué indicadores serán prioritarios: ventas, margen, conversión, cumplimiento, rotación, devoluciones y rentabilidad por canal.
 - Qué funciones pertenecen a una primera etapa y cuáles son ampliaciones futuras.
 
-
 ## 6X. Diseño integrado de Empresas, Sucursales, Establecimientos y Unidades de Negocio
 
 **Estado: propuesta de diseño; estructura organizativa, alcance multiempresa y prioridad pendientes de decisión.** La aplicación deberá poder comenzar con una sola empresa y crecer hacia varias sucursales o entidades legales sin duplicar los datos ni confundir dimensiones operativas con entidades contables.
@@ -5253,8 +4992,6 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 - Qué reglas de moneda, impuestos, cierres y series documentales serán configurables.
 - Qué capacidades se reservarán para una futura edición multiempresa.
 
-
-
 ## 6Y. Diseño integrado de Datos Maestros, Catálogos y Referencias Compartidas
 
 **Estado: propuesta de diseño transversal; catálogo inicial, obligatoriedad y gobierno de datos pendientes.** Los módulos deben consultar y referenciar entidades comunes. Un módulo puede mantener atributos especializados, pero no crear una copia independiente de la identidad compartida.
@@ -5370,8 +5107,6 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 - Qué atributos personales se almacenarán y durante cuánto tiempo.
 - Qué extensiones podrán definir los módulos sin duplicar la identidad.
 - Qué herramientas de importación y limpieza se incluirán inicialmente.
-
-
 
 ## 7A. Diseño integrado de Selección, Contratación e Incorporación de Personal
 
@@ -5490,8 +5225,6 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 - Priorizar contratos, obligaciones, reclamaciones, evidencias y aprobaciones empresariales ya cubiertos por otros dominios.
 - Evaluar un paquete legal sectorial solo si se define público objetivo y marco regulatorio.
 - Si se incorpora, aislar fondos de terceros, expedientes confidenciales y permisos especializados.
-
-
 
 ## 7D. Diseño integrado de Comunicación Interna, Agenda y Colaboración
 
@@ -5670,8 +5403,6 @@ Los informes deberán permitir filtrar y comparar por entidad legal, grupo, sucu
 6. Separar datos sensibles de cada sector y aplicar controles de acceso específicos.
 7. Documentar los módulos descartados y la razón, para evitar reabrir continuamente el mismo análisis.
 
-
-
 ## 7G. Diseño de Automatización Empresarial, Reglas y Flujos Configurables
 
 **Estado: capacidad transversal propuesta; alcance, editor y permisos pendientes.** Las automatizaciones deben reducir tareas repetitivas sin ocultar decisiones ni producir efectos contables u operativos no autorizados.
@@ -5801,8 +5532,6 @@ Audio Studio, Music Studio, Photo Studio, Video Studio, Vector Studio, Presentat
 - La licencia MIT del repositorio raíz no autoriza ignorar licencias de subproyectos o dependencias. Spreadsheet declara AGPL-3.0-only y Documents mantiene restricciones específicas sobre código y dependencias AGPL.
 - Toda reutilización futura exige revisar licencia, cabeceras, procedencia, versión, dependencias y compatibilidad Android/ARM32.
 - El resultado de esta auditoría es una referencia funcional; no implica que el código de Everything haya sido incorporado a ContaMovil ++.
-
-
 
 ## 7J. Diseño integrado de Riesgos, Seguros, Siniestros y Garantías
 
@@ -6071,8 +5800,6 @@ Audio Studio, Music Studio, Photo Studio, Video Studio, Vector Studio, Presentat
 - Decidir cuándo proponer transferencia interna frente a compra.
 - Evaluar MRP y planificación de capacidad como ampliaciones posteriores.
 - Probar demanda variable, pedidos simultáneos, plazos vencidos, recepciones parciales y desconexión.
-
-
 
 ## 7N. Consolidación del Modelo de Dominio y Contratos entre Módulos
 
@@ -6364,6 +6091,236 @@ Cada operación coordinada deberá poder identificar:
 - Determinar matriz de dispositivos Android y versiones.
 - Definir criterios de bloqueo de publicación y tratamiento de incidencias.
 
+## 7. Requisitos de importes y cálculos
+
+- **Definido:** no imponer dos decimales como escala global para todos los valores.
+- **Definido:** utilizar aritmética decimal exacta para importes y cantidades; la base inicial contempla `BigDecimal` mediante `DecimalAmount`.
+- **Definido:** admitir hasta cinco decimales donde la naturaleza del dato lo requiera, por ejemplo precios o cantidades.
+- **Pendiente de análisis:** establecer escalas, precisión y reglas de redondeo por tipo de dato y operación: cantidades, precios, importes, tasas, impuestos, costos y totales.
+- **Pendiente de análisis:** documentar el tratamiento de monedas, conversiones y diferencias por redondeo.
+
+No se debe copiar sin adaptación el modelo de Everything que almacena todo el dinero en centavos enteros y presupone dos decimales.
+
+## 8. Persistencia, seguridad y continuidad
+
+- **Definido:** base de datos local cifrada como fuente de verdad.
+- **Definido en la base inicial:** Room y SQLCipher forman parte de la solución técnica de partida.
+- **Pendiente de análisis:** completar el diseño de migraciones, integridad referencial, auditoría, recuperación y copias de seguridad.
+- **Pendiente de análisis:** definir el formato de backup, validación, restauración segura y compatibilidad entre versiones.
+- **Definido:** no depender de Puter.js ni de almacenamiento remoto para que funcionen las operaciones principales.
+
+## 9. Diseño y navegación
+
+Criterios ya establecidos:
+
+- Material You / Material 3.
+- Tabler Icons.
+- Interfaces ligeras y compactas.
+- Adaptación a tamaños de pantalla y recursos limitados.
+- Contabilidad General como núcleo principal.
+- Catálogo de módulos escalable, en lugar de limitar el acceso a unos pocos módulos fijos en una barra inferior.
+
+Propuesta inicial para estudiar, todavía no aprobada como diseño definitivo:
+
+- Inicio como resumen y centro de operaciones.
+- Acceso principal a **Módulos**.
+- Catálogo por categorías, con búsqueda y favoritos.
+- Accesos rápidos configurables a operaciones frecuentes.
+- Indicadores de pendientes, vencimientos y alertas relevantes.
+
+No implementar la navegación definitiva hasta cerrar el mapa funcional y los flujos entre módulos.
+
+## 10. Aprendizajes de la auditoría de Everything
+
+El repositorio de referencia es `DenovanHS09/everything`, un fork de `HeyPuter/everything`. Los hallazgos deben contrastarse siempre con el fork exacto y con la versión de los archivos.
+
+### Accounting
+
+- Referencia útil para partida doble, libro mayor, contabilización por tipo de operación, conciliación e informes derivados de apuntes.
+- Estudiar el vínculo entre transacciones, cuentas y documentos de origen.
+- No copiar su limitación monetaria de centavos enteros como regla global.
+
+### Inventory
+
+- Referencia útil para movimientos, ubicaciones, lotes, vencimientos, conteos físicos, transferencias, kits y costos.
+- Las existencias deben poder reconstruirse y explicarse a partir de operaciones, sin perder el historial.
+- Revisar y sustituir cualquier dependencia de persistencia remota por un diseño local.
+
+### Invoicing
+
+- Referencia útil para presupuestos, facturas, pagos parciales, planes de pago, vencimientos, devoluciones, notas de crédito y cuentas por cobrar.
+- Sus mecanismos de exportación/importación entre aplicaciones no representan la integración transversal deseada para ContaMovil ++.
+
+### Compras y proveedores
+
+La revisión de `src/accounting` y `src/inventory` muestra dos conjuntos de funciones relacionados, pero no integrados entre sí:
+
+- Inventory mantiene proveedores, varios proveedores por producto, códigos y precios por proveedor, plazos de entrega, mínimos de pedido y comparación de precios.
+- Sus órdenes de compra conservan una instantánea de los datos del producto y del precio acordado. Admiten recepción por líneas, recepciones parciales, actualización del costo promedio, cierre de faltantes y cancelación con historial.
+- La recepción de una orden de Inventory actualiza las existencias y el costo del producto, pero no crea por sí misma una factura de proveedor, una cuenta por pagar ni un movimiento de caja/banco en Accounting.
+- Accounting contempla facturas de proveedores, vencimientos, pagos parciales, aplicación de pagos y créditos de proveedor. Sus órdenes de compra son documentos no contabilizables; al guardar una factura vinculada mediante `poId`, el formulario puede cerrar la orden, pero no se encontró una recepción de inventario coordinada con ella.
+- Los datos de proveedor tampoco forman un maestro compartido: Inventory mantiene su propia colección de proveedores y Accounting usa contactos del tipo proveedor.
+
+**Conclusión:** son referencias útiles para diseñar el ciclo completo, pero la separación es precisamente lo que ContaMovil ++ debe corregir. En nuestro sistema, orden, recepción, factura, obligación, pago, existencias, costo y asiento contable deberán compartir referencias y coordinar sus efectos cuando corresponda.
+
+### Fleet: compras de piezas y mantenimiento
+
+- Fleet mantiene proveedores, piezas, órdenes de compra de piezas, ubicaciones, cantidades recibidas y costos.
+- La recepción parcial añade las piezas al inventario y actualiza su costo unitario.
+- Las órdenes de trabajo pueden convertirse en registros del historial de servicio, resolver incidencias y recordatorios, y descontar las piezas utilizadas.
+- El módulo ofrece trazabilidad entre proveedor, orden, vehículo, servicio y piezas, pero es una gestión especializada de flota, no un registro general de activos fijos.
+- Las operaciones se realizan mediante varias escrituras de registros; no se debe asumir atomicidad entre orden, existencias, servicio y mantenimiento.
+
+### Expense y POS
+
+- Expense aporta ideas para estados de revisión, clasificación y relación de gastos con cuentas y reembolsos.
+- POS aporta escenarios de caja, pagos divididos, operaciones pendientes, devoluciones y actualización de existencias.
+- Debe evaluarse su alcance real antes de decidir si serán módulos iniciales o posteriores.
+
+### Records, CRM y otras áreas
+
+- Records puede aportar ideas sobre relaciones entre registros y campos configurables, pero no debe sustituir entidades de dominio contable bien definidas.
+- CRM puede inspirar el historial y seguimiento de clientes.
+- Property Management aporta patrones para un libro mayor central y trazabilidad por dimensiones.
+- Field Service aporta flujos de solicitud, oferta, trabajo, factura y cobro, así como referencias cruzadas entre documentos.
+
+### Activos y mantenimiento
+
+- Fleet ofrece un modelo especializado de vehículos, piezas, ubicaciones, proveedores, lecturas de kilometraje, inspecciones, incidencias, programas de servicio, recordatorios, órdenes de trabajo e historial de costos.
+- Los programas pueden generar recordatorios por tiempo o por lectura del medidor, aplicando el vencimiento que ocurra primero.
+- Completar una orden de trabajo crea o actualiza una entrada de servicio, resuelve incidencias y recordatorios relacionados y descuenta las piezas utilizadas.
+- Property Management aporta órdenes de mantenimiento vinculadas a propiedades/unidades, proveedores, responsables, presupuestos de piezas y mano de obra, documentos y facturas.
+- En Property Management, una orden de trabajo puede originar una factura de proveedor vinculada a la orden, con gastos asociados a la propiedad o unidad. Los pagos posteriores se aplican a las facturas y conservan esas dimensiones.
+- Accounting permite clasificar ciertas líneas de compra en cuentas de tipo activo fijo, pero en los módulos revisados no se identificó un registro general completo de activos fijos con ciclo de alta, depreciación, revalorización y baja. Esta capacidad requiere estudio específico; no debe darse por cubierta por una cuenta contable ni por el módulo Fleet.
+- Las operaciones de Fleet que actualizan varias colecciones se realizan mediante escrituras sucesivas. No constituyen garantía de atomicidad multi-registro y deben mejorarse si se adaptan al núcleo integrado de ContaMovil ++.
+
+### Conciliación y control interno
+
+- Accounting permite importar extractos bancarios CSV y OFX, detectar duplicados y revisar cada línea antes de incorporarla, vincularla a una operación existente o excluirla.
+- Las reglas pueden clasificar movimientos por cuenta, dirección, descripción e importe. Las sugerencias de coincidencia consideran cuenta, importe, fecha y documentos pendientes.
+- La conciliación bancaria guarda qué operaciones fueron conciliadas y el importe que tenían en ese momento. Si una operación se modifica después, la diferencia puede aparecer como discrepancia en lugar de alterar silenciosamente el cierre histórico.
+- La conciliación puede guardarse como borrador, finalizarse y deshacerse en la conciliación más reciente. Si existe una diferencia, el usuario puede seguir investigando o registrar un ajuste contable explícito.
+- En los flujos revisados, algunas acciones crean primero una transacción o modifican un gasto y después guardan el vínculo con la línea del extracto o el registro de conciliación. Si el segundo guardado falla, puede quedar un efecto parcial. ContaMovil ++ debe coordinar estos cambios en una única operación persistente.
+- POS aporta apertura y cierre diario de caja, fondo inicial, entradas y salidas, ventas en efectivo, pagos divididos, propinas, devoluciones, aperturas de cajón sin venta y conteo final. El cierre conserva una instantánea del resumen esperado y de la diferencia entre efectivo contado y esperado.
+- Los errores de caja se corrigen con movimientos compensatorios, no modificando silenciosamente el historial.
+- Expense tiene una conciliación independiente que sugiere emparejamientos entre gastos y líneas de extracto según moneda, importe, fecha y comerciante. Cada línea y gasto solo se empareja una vez.
+- La conciliación de Expense no es la misma que la conciliación bancaria de Accounting y no comparte su libro mayor; ContaMovil ++ debe evitar esa separación.
+- POS y Expense mantienen sus propios datos y flujos de persistencia; no se deben copiar sus dependencias de nube ni convertir sus mecanismos separados en la integración interna del nuevo sistema.
+
+### Límites de reutilización
+
+- Everything contiene aplicaciones separadas y no constituye por sí mismo un sistema empresarial con un único modelo de datos compartido.
+- No copiar su separación de datos ni sus dependencias de nube como arquitectura de ContaMovil ++.
+- No trasladar su interfaz web ni su stack como sustituto de una aplicación Android nativa.
+- Antes de reutilizar código, comprobar licencia, avisos de copyright, dependencias y diferencias entre el fork y el proyecto original.
+- La licencia MIT identificada en la raíz del repositorio no debe interpretarse como autorización automática para ignorar licencias particulares de componentes o dependencias.
+
+## 11. Etapas de trabajo propuestas
+
+La secuencia se organiza por dependencias y se detalla en la sección 7Q. No representa un calendario ni aprueba automáticamente todos los módulos.
+
+1. **Fundación Android:** consolidar la base técnica, compatibilidad, CI y seguridad inicial.
+2. **Cierre del análisis funcional:** completar mapa, datos maestros, procesos, reglas, jurisdicción y prioridades.
+3. **Núcleo común:** identidad, entidades, operaciones, contratos de dominio, auditoría, permisos, idempotencia y recuperación.
+4. **Contabilidad General:** plan de cuentas, asientos, mayor, períodos, cierres e informes.
+5. **Operaciones esenciales:** ventas, compras, inventario, CxC/CxP, caja y bancos, coordinados de extremo a extremo.
+6. **Ampliaciones empresariales:** gastos, activos, costos, impuestos, personal y otras áreas priorizadas.
+7. **Capacidades especializadas:** producción, logística, calidad, mantenimiento, CRM, servicios, proyectos, agricultura y otras verticales aprobadas.
+8. **Consolidación:** rendimiento, seguridad, migraciones, backups, pruebas integrales, documentación y publicación.
+9. **Expansión de plataforma:** evaluar Windows cuando Android esté suficientemente avanzado y consolidado.
+
+Cada etapa requiere criterios de aceptación, pruebas y autorización antes de pasar a una entrega. La lista definitiva de funciones iniciales y futuras permanece pendiente de priorización.
+
+## 12. Estado de la investigación y asuntos pendientes
+
+La auditoría funcional amplia de Everything y el diseño conceptual de áreas sin referencia directa han avanzado. Las áreas estudiadas se documentan en las secciones 6B–6Y y 7A–7R. Esto no significa que todas las funciones estén aprobadas para desarrollo ni que las reglas contables, fiscales o legales estén validadas.
+
+### 12.1. Estudios funcionales documentados
+- Compras e Inventario, Ventas y Devoluciones, CxC/CxP, Cierres, Caja/Bancos, Activos, Costos, Personal/Nóminas e Impuestos.
+- Comercio exterior, Producción, Logística, Mantenimiento, Proyectos/Contratos, Calidad, Documentos, Seguridad, Informes, Migración, CRM, Servicios y Canales Comerciales.
+- Empresas/Sucursales, Datos Maestros, Selección de Personal, Gobierno Corporativo, Gestión Legal sectorial, Comunicación/Agenda, Creación Documental/Firma, Automatización, Registros Configurables, Riesgos/Seguros, Suministros/Energía, Agricultura y Planificación de Demanda.
+- Auditoría de cobertura del árbol de aplicaciones de Everything, clasificación de herramientas no empresariales y advertencias de licencias.
+
+### 12.2. Validaciones y decisiones todavía necesarias
+1. Definir jurisdicción inicial y validar con especialistas las políticas contables, fiscales, laborales y documentales.
+2. Elegir métodos de valoración de inventario, costeo, depreciación y reconocimiento de ingresos.
+3. Definir escalas, precisión y redondeo por tipo de dato y operación.
+4. Determinar si la primera versión soportará una entidad legal o varias y qué dimensiones organizativas serán obligatorias.
+5. Aprobar el catálogo inicial de datos maestros, roles, unidades, conversiones y reglas de deduplicación.
+6. Establecer permisos, segregación de funciones, aprobaciones, auditoría, retención y recuperación.
+7. Definir períodos, cierres, ajustes, reaperturas y tratamiento de operaciones posteriores al cierre.
+8. Decidir el alcance inicial de compras, POS, gastos, activos, impuestos, nóminas y módulos ampliados.
+9. Priorizar capacidades de producción, logística, calidad, mantenimiento, CRM, servicios, agricultura y demás verticales según público objetivo.
+10. Definir la estructura de navegación, pantallas, formularios, filtros, paneles y pruebas de usabilidad.
+11. Cerrar los contratos de dominio, coordinación multi-módulo, idempotencia, atomicidad local y recuperación.
+12. Definir formato de backup, migraciones, compatibilidad entre versiones y procedimientos de restauración.
+13. Revisar licencias y procedencia de cada dependencia o fragmento de código antes de reutilizarlo.
+14. Establecer criterios cuantitativos de rendimiento y matriz de dispositivos Android.
+15. Elaborar especificaciones y criterios de aceptación para cada flujo prioritario.
+
+### 12.3. Entregables necesarios antes de la implementación funcional amplia
+- Mapa de módulos aprobado, con funciones iniciales, posteriores y futuras.
+- Matriz de propiedad de datos y responsabilidades por dominio.
+- Matriz de operaciones y efectos entre módulos.
+- Catálogo de reglas contables, fiscales, operativas y de autorización.
+- Especificación del núcleo común y contratos de dominio.
+- Arquitectura de persistencia, seguridad, auditoría, backup y recuperación.
+- Arquitectura de navegación y sistema de diseño aplicado.
+- Plan de implementación priorizado y plan de pruebas.
+- Lista de licencias y dependencias autorizadas.
+
+### 12.4. Estado real del trabajo
+- La PR de fundación Android establece una base inicial; no significa que los módulos funcionales estén implementados ni probados en un dispositivo real.
+- La documentación funcional es una propuesta de diseño y estudio, no una especificación aprobada de cada módulo.
+- No se ha autorizado fusionar las PRs documentales ni la PR de fundación.
+- Los temas marcados como pendientes deben resolverse antes de convertirlos en compromisos de una versión.
+
+## 13. Registro de decisiones
+
+| Tema | Decisión o criterio vigente | Estado |
+|---|---|---|
+| Plataforma inicial | Android primero; Windows más adelante | Definido |
+| Funcionamiento | Local, sin dependencia obligatoria de nube | Definido |
+| Seguridad e identidad | Base de datos y archivos cifrados, usuarios, sesiones, roles, permisos, aprobaciones, auditoría y recuperación | Cifrado de base de datos definido; resto propuesto y pendiente de especificación |
+| Informes y análisis empresarial | Catálogo común, estados financieros, paneles, indicadores operativos, comparativos, previsiones, filtros y exportaciones trazables | Núcleo contable definido; consolidación transversal propuesta y pendiente de especificación |
+| Integración, intercambio y migración | Formatos versionados, importación revisada, portabilidad, respaldos verificables y operación local independiente | Propuesta de estudio; alcance y formatos iniciales pendientes |
+| CRM y seguimiento comercial | Identidad compartida, oportunidades trazables, actividades, seguimiento y previsiones separadas de los resultados contables | Propuesta de estudio; alcance inicial pendiente |
+| Servicios, atención al cliente y posventa | Expediente único de atención, órdenes y visitas trazables, cobertura contractual y efectos operativos/financieros en módulos propietarios | Propuesta de estudio; alcance inicial y separación funcional pendientes |
+| Gestión comercial, canales y distribución | Pedido único multicanal, condiciones comerciales versionadas, disponibilidad compartida y entregas trazables | Propuesta de estudio; canales, reglas de precios y alcance inicial pendientes |
+| Estructura empresarial y organizativa | Entidad legal como propietaria contable; sucursales y unidades de negocio como dimensiones coordinadas; operaciones intercompañía y consolidación explícitas | Propuesta de estudio; alcance multiempresa pendiente |
+| Datos maestros y catálogos | Identidad compartida, roles múltiples, unidades normalizadas, historial de atributos y fusiones auditables | Propuesta de estudio; gobierno de datos pendiente |
+| Selección de personal | Proceso trazable desde vacante hasta oferta e incorporación, separado de nómina y expediente laboral | Propuesta de estudio; alcance pendiente |
+| Gobierno corporativo | Registro societario y de participaciones separado del patrimonio contable y de la consolidación | Capacidad futura; necesidad y jurisdicción pendientes |
+| Comunicación y colaboración | Agenda y tareas vinculadas a registros propietarios; mensajería y reuniones como capacidades opcionales | Propuesta; alcance pendiente |
+| Creación documental y firma | Plantillas y formularios versionados; firma con evidencia y validez dependiente de jurisdicción | Propuesta; requisitos jurídicos pendientes |
+| Verticales sectoriales | Extensiones agrícolas u otras solo con procesos y público definidos | Investigación futura; sin aprobación de alcance |
+| Automatización | Reglas y recurrencias con idempotencia, aprobaciones y registro de ejecución | Propuesta; catálogo y límites pendientes |
+| Registros configurables | Tablas auxiliares relacionadas, sin sustituir documentos ni saldos oficiales | Capacidad futura; límites y permisos pendientes |
+| Riesgos y seguros | Pólizas, coberturas, siniestros y reclamaciones enlazados con activos y finanzas | Capacidad futura; necesidad pendiente |
+| Suministros y energía | Consumos medidos, facturas, distribución de costos e indicadores | Propuesta; alcance pendiente |
+| Agricultura y agroindustria | Campañas, parcelas, cultivos, labores, cosecha, trazabilidad y costos | Vertical sectorial; público y alcance pendientes |
+| Planificación y reposición | Necesidades netas, políticas de stock y propuestas de abastecimiento | Propuesta; métodos y prioridades pendientes |
+| Reutilización de Everything | Aprovechar patrones funcionales y revisar licencias por componente; no trasladar Puter como dependencia | Criterio de auditoría |
+| Diseño | Material You / Material 3 | Definido |
+| Iconografía | Tabler Icons | Definido |
+| Arquitectura funcional | Sistema modular integrado | Definido |
+| Contabilidad General | Núcleo contable principal | Definido |
+| Navegación | Catálogo de módulos por diseñar; no fijar módulos en una barra inferior limitada | Definido como criterio |
+| Datos maestros comunes | Identidad compartida entre módulos | Propuesto como diseño |
+| Coordinación multi-módulo | Operaciones coherentes, trazables y protegidas contra duplicados | Definido como requisito |
+| Precisión decimal | No imponer dos decimales globales; precisión según el dato | Definido |
+| Compras | Evaluar como módulo, sin asumir su inclusión inicial | Pendiente de análisis |
+| Costos y presupuestos | Modelo integrado de costos, dimensiones analíticas y presupuestos por definir | Propuesto como diseño; alcance pendiente |
+| Personal y Nóminas | Gestión de personal, asistencia, tiempo, nómina y costos laborales coordinados | Propuesto como diseño; alcance pendiente |
+| Impuestos y obligaciones fiscales | Modelo tributario común para operaciones, créditos, retenciones, declaraciones y pagos | Propuesto como diseño; jurisdicción y alcance pendientes |
+| Comercio exterior | Importaciones/exportaciones, monedas, tipos de cambio y costos puestos en almacén | Propuesta de estudio; necesidad y alcance pendientes |
+| Producción y trazabilidad | Fórmulas, órdenes, consumos, lotes, calidad, costos y producto terminado | Propuesta de estudio; actividad y alcance pendientes |
+| Logística y gestión de almacenes | Recepción, ubicaciones, reservas, movimientos, preparación, despacho, transporte y devoluciones | Propuesta de estudio; complejidad y alcance pendientes |
+| Mantenimiento de activos y equipos | Solicitudes, inspecciones, planes preventivos, averías, órdenes de trabajo, repuestos, costos y ciclo de vida | Propuesta de estudio; alcance y prioridad pendientes |
+| Gestión de calidad y control de procesos | Inspecciones, criterios de aceptación, no conformidades, acciones correctivas, trazabilidad y mejora continua | Propuesta de estudio; alcance y prioridad pendientes |
+| Gestión documental y archivo empresarial | Expedientes, documentos, versiones, evidencias, búsqueda, conservación y trazabilidad transversal | Propuesta de estudio; alcance y prioridad pendientes |
+| Gestión de Proyectos y Contratos | Proyectos, fases, tareas, hitos, entregables, presupuestos, recursos, contratos, obligaciones, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
+| Gestión de proyectos y contratos | Proyectos, fases, hitos, contratos, recursos, presupuestos, compromisos, avances, certificaciones y rentabilidad | Propuesta de estudio; alcance y prioridad pendientes |
 
 ## 14. Mantenimiento del documento
 
