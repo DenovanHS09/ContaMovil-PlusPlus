@@ -842,7 +842,7 @@ El contrato de dominio deberá superar pruebas independientes del motor:
 La selección de transacciones, bloqueos, índices y proyecciones se definirá en la especificación técnica para el motor seleccionado. Las pruebas semánticas serán comunes a la modalidad individual y multiusuario.
 
 
-## 30. Actualización de referencias normativas y límites de aplicación
+## 36. Actualización de referencias normativas y límites de aplicación
 
 La revisión de las publicaciones de 2021 y 2023 permite separar normas que tienen objetos distintos y corregir un riesgo de interpretación del catálogo:
 
