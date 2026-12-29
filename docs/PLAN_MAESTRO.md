@@ -12157,7 +12157,7 @@ Se revisaron los documentos Markdown existentes en `docs/`, sus referencias rela
 
 ### 27.2. Resultado verificable
 
-- Se localizaron 18 documentos Markdown en el directorio `docs/` al momento de esta actualización.
+- Se localizaron 19 documentos Markdown en el directorio `docs/` al momento de esta actualización.
 - No se detectaron enlaces relativos a archivos inexistentes.
 - No se detectaron números de sección principal duplicados en los documentos revisados.
 - El Plan Maestro mantiene sus secciones de arquitectura LAN, continuidad, persistencia, modelo organizativo, nomenclador y Contabilidad General en una secuencia identificable.
@@ -12232,5 +12232,6 @@ Estos puntos son observaciones del código; no equivalen a una auditoría cripto
 5. Diseñar y probar el formato de respaldo portable y la restauración en otro dispositivo.
 6. Medir el funcionamiento real en un dispositivo ARM32 y en el Redmi A2 Plus de referencia.
 7. Incorporar autenticación y controles solo después de cerrar sus contratos y la arquitectura de instalación.
+8. Seguir la [Especificación de pruebas de la fundación Android y persistencia cifrada](ESPECIFICACION_PRUEBAS_FUNDACION_ANDROID.md), que detalla los estados de consistencia, interrupciones, migraciones y pruebas físicas pendientes.
 
 La PR #1 permanece abierta y sin fusionar. El resultado CI favorable no autoriza por sí solo la fusión ni sustituye las pruebas pendientes. No se ha modificado el equipo físico del usuario.
