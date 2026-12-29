@@ -110,6 +110,11 @@ public final class PocServer implements AutoCloseable {
                 return;
             }
             request = parsed.getAsJsonObject();
+            if (request.size() != 1 || !request.has("payload")) {
+                sendError(exchange, 400, "invalid_request",
+                        "Only the payload field is supported.");
+                return;
+            }
         } catch (RuntimeException exception) {
             sendError(exchange, 400, "invalid_request", "A valid JSON body is required.");
             return;
