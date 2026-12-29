@@ -846,7 +846,7 @@ La selección de transacciones, bloqueos, índices y proyecciones se definirá e
 
 La revisión de las publicaciones de 2021 y 2023 permite separar normas que tienen objetos distintos y corregir un riesgo de interpretación del catálogo:
 
-### 30.1 Resolución 166/2021 y Resolución 39/2023
+### 36.1 Resolución 166/2021 y Resolución 39/2023
 
 La Resolución 166/2021 modificó el Anexo 2 de la Resolución 494/2016 en el rango 865–866, relativo a Otros Gastos, y también modificó el Clasificador por Objeto del Gasto aprobado por la Resolución 497/2016. Posteriormente, la Resolución 39/2023 derogó expresamente las resoluciones 497/2016 y 166/2021 al aprobar el nuevo Clasificador por Objeto del Gasto del Presupuesto del Estado.
 
@@ -854,19 +854,19 @@ Consecuencia: no se presentará la Resolución 166/2021 como una norma vigente a
 
 La Resolución 39/2023 es además relevante para perfiles de contabilidad gubernamental/presupuestada: aprueba el clasificador por objeto del gasto, integra su uso en los manuales correspondientes y orienta el análisis por actividad económica o centros de costo según sus condiciones. No se confundirá este clasificador presupuestario con el nomenclador de cuentas de la actividad empresarial.
 
-### 30.2 Resolución 224/2021: información financiera específica
+### 36.2 Resolución 224/2021: información financiera específica
 
 La Resolución 224/2021 modifica la NEC 5 aprobada por la Resolución 498/2016 e incorpora la proforma EFE 5927-00, Estado de Pagos a Personas Naturales y Otras Formas de Gestión no Estatal, con periodicidad mensual y acumulado hasta el mes/año de cierre.
 
 Consecuencia: el sistema de informes deberá permitir perfiles de proformas y anexos adicionales por sujeto y vigencia. Esta proforma no se convertirá en una regla universal para todas las entidades ni en un asiento contable independiente: se alimentará de registros conciliados y de los análisis/cuentas que la norma especifica para su ámbito.
 
-### 30.3 Resolución 213/2021: organización y disciplina contable
+### 36.3 Resolución 213/2021: organización y disciplina contable
 
 La Resolución 213/2021 del MFP, publicada junto con el Acuerdo 9041/2021, establece indicaciones para el seguimiento de medidas de fortalecimiento de la contabilidad. Entre sus elementos se encuentran la jerarquización del área contable, su papel en interpretar, registrar, clasificar, medir y resumir hechos económicos, la revisión de estados financieros y variaciones de cuentas, la capacitación del personal y el análisis periódico de la situación económico-financiera y del control interno.
 
 Consecuencia: además de los controles de asiento, el producto deberá facilitar flujos de revisión, alertas de incidencias, conciliaciones, preparación de informes, evidencia de revisión y seguimiento de observaciones. La aplicación no sustituye las responsabilidades de dirección, la capacitación ni las decisiones de la entidad.
 
-### 30.4 Separación de objetos normativos
+### 36.4 Separación de objetos normativos
 
 El registro de referencias debe clasificar al menos:
 
@@ -880,6 +880,6 @@ El registro de referencias debe clasificar al menos:
 
 La presencia de una norma en el mismo Manual de Normas Cubanas de Información Financiera no significa que regule el mismo objeto ni que sus catálogos puedan mezclarse. El motor de reglas deberá aplicar cada documento únicamente al sujeto, hecho, fecha y finalidad que le corresponden.
 
-### 30.5 Registro de verificación
+### 36.5 Registro de verificación
 
 Cada referencia normativa tendrá un estado: localizada, texto íntegro revisado, ámbito identificado, cadena de modificaciones pendiente, vigencia confirmada por especialista o no aplicable. El sistema y la documentación del proyecto no usarán la etiqueta «vigente» basándose únicamente en que una copia se encuentre publicada en un repositorio. Se conservará el enlace a la Gaceta, identificador GOC, fecha, páginas, anexos y fecha de última revisión.
