@@ -12210,6 +12210,7 @@ Este resultado demuestra que el conjunto de verificaciones automatizadas de esa 
 - La creación utiliza archivo temporal, sincronización de escritura y promoción al nombre definitivo.
 - La recuperación de una creación interrumpida comprueba que el archivo de base sea inexistente o conserve la cabecera SQLite sin cifrar antes de descartar material temporal o una clave maestra huérfana.
 - La sesión mantiene el arreglo de clave mientras Room/SQLCipher lo necesita y lo pone a cero al cerrar la base.
+- **Hallazgo pendiente de endurecimiento:** si existe un archivo SQLite válido sin cifrar y no hay clave/alias, la recuperación puede devolver null y la fábrica continuar hacia la creación de una clave nueva antes de intentar abrirlo con SQLCipher. No se ha observado pérdida de datos, pero falta un rechazo explícito y probado antes de generar la clave; DB-09/S-02/S-09 lo convierten en condición de cierre. No se modifica PR #1 hasta completar la revisión arquitectónica.
 - La aritmética decimal inicial utiliza `BigDecimal` y dispone de pruebas unitarias de precisión y redondeo explícito.
 
 Estos puntos son observaciones del código; no equivalen a una auditoría criptográfica ni a una validación externa.
