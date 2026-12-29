@@ -27,6 +27,10 @@ Permitir que cada organización utilice su propio plan de cuentas, importándolo
 | parent_code | Según jerarquía | Cuenta superior; vacío para raíz |
 | level | Sí | Nivel jerárquico declarado |
 | account_type | Sí | Clasificación: activo, pasivo, patrimonio, ingreso, gasto u otra clase autorizada |
+| account_class | Según perfil | Clasificación normativa/funcional del nomenclador |
+| currency_policy | No | Política de moneda permitida según perfil |
+| required_dimensions | No | Dimensiones analíticas obligatorias según catálogo versionado |
+| external_reference | No | Identificador externo estable para correspondencia con otro sistema |
 | normal_balance | Sí | Deudor o acreedor según perfil |
 | posting_allowed | Sí | Indica si admite imputación |
 | status | Sí | Activa o inactiva |
@@ -54,7 +58,7 @@ La exportación completa podrá incluir un manifiesto JSON separado con versión
 4. Validar filas, jerarquía, códigos, vigencias y relaciones.
 5. Comparar con el catálogo activo y versiones históricas.
 6. Mostrar altas, actualizaciones, cambios estructurales, desactivaciones, advertencias y conflictos.
-7. Permitir excluir filas no válidas o cancelar.
+7. Por defecto, cualquier conflicto bloqueante impide aplicar el paquete completo. La exclusión voluntaria de filas solo se permitirá si la vista previa demuestra que no rompe jerarquías, perfiles ni dependencias.
 8. Solicitar confirmación con resumen de impacto y autorización.
 9. Aplicar el paquete como nueva versión en una transacción controlada.
 10. Registrar auditoría, huella del archivo, resultado y responsable.
@@ -103,7 +107,7 @@ Si se interrumpe antes de confirmar, no debe quedar un catálogo parcialmente ap
 - **Conflictos bloqueantes:** duplicados, ciclos, cambios incompatibles, cuentas con movimientos sujetas a cambio estructural o perfiles contradictorios.
 - **Advertencias:** campos opcionales ausentes o metadatos no reconocidos.
 
-Los cambios estructurales requieren aprobación especial. Los conflictos bloqueantes no se aplican hasta corregirse. Se podrán excluir filas conflictivas solo si la integridad de las relaciones padre/hijo se mantiene.
+Los cambios estructurales requieren aprobación especial. Los conflictos bloqueantes no se aplican hasta corregirse. La importación será atómica por defecto; solo se admitirá excluir filas si el usuario lo solicita expresamente y el subconjunto resultante conserva íntegra la jerarquía y todas las dependencias.
 
 ## 8. Exportación
 
@@ -142,6 +146,8 @@ El formato tendrá versiones. Una versión nueva deberá leer paquetes anteriore
 16. El proceso respeta el límite de memoria acordado para ARM32.
 17. Dos administradores concurrentes no sobrescriben cambios sin detectar la versión base.
 18. La importación no altera saldos, asientos ni comprobantes existentes.
+19. La exclusión de filas no válidas nunca deja cuentas huérfanas ni reglas apuntando a cuentas ausentes.
+20. El catálogo conserva atributos de moneda y dimensiones obligatorias cuando el perfil los requiera.
 
 ## 12. Decisiones pendientes
 
