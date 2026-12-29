@@ -2848,11 +2848,11 @@ La inspección física, instalación de software y modificación de configuraci�
 
 ## 60. Protocolo comparativo de prototipos LAN y persistencia
 
-### 58.1 Objetivo
+### 60.1 Objetivo
 
 Validar las decisiones de arquitectura con prototipos pequeños y datos sintéticos antes de incorporar servidor, protocolo o motor de persistencia a la aplicación. El prototipo comprobará riesgos técnicos; no implementará todavía módulos funcionales ni decidirá reglas contables.
 
-### 58.2 Alternativas a comparar
+### 60.2 Alternativas a comparar
 
 | Alternativa | Función en la prueba | Pregunta que debe responder |
 |---|---|---|
@@ -2864,7 +2864,7 @@ Validar las decisiones de arquitectura con prototipos pequeños y datos sintéti
 
 No es necesario construir todas las combinaciones completas al inicio. Se comenzará con el contrato HTTP/JSON y el comportamiento de persistencia mínimo común; se ampliará solo donde una prueba anterior demuestre una diferencia relevante.
 
-### 58.3 Contrato mínimo de prototipo
+### 60.3 Contrato mínimo de prototipo
 
 El servicio de prueba expondrá operaciones no contables con identificadores sintéticos:
 
@@ -2879,7 +2879,7 @@ El servicio de prueba expondrá operaciones no contables con identificadores sin
 
 Las solicitudes y respuestas tendrán identificadores de correlación, versión de contrato, código de resultado y marcas temporales. El cliente no accederá directamente a la base de datos ni conocerá credenciales del motor.
 
-### 58.4 Batería de pruebas
+### 60.4 Batería de pruebas
 
 1. Conexión inicial y descubrimiento o configuración manual de dirección.
 2. Conexión desde uno y varios clientes en la LAN.
@@ -2896,7 +2896,7 @@ Las solicitudes y respuestas tendrán identificadores de correlación, versión 
 
 Los resultados se registrarán con configuración exacta de hardware, sistema operativo, versión del servicio, motor, datos de prueba y condiciones de red. Una prueba aislada exitosa no se considerará prueba de disponibilidad continua.
 
-### 58.5 Métricas y decisión
+### 60.5 Métricas y decisión
 
 Se medirán, como mínimo:
 - Latencia mediana y percentiles altos de operaciones de lectura/escritura.
@@ -2911,7 +2911,7 @@ Se medirán, como mínimo:
 
 No se fijan umbrales numéricos sin perfil del piloto. Primero se establecerán cargas representativas y el número esperado de usuarios concurrentes; después se aprobarán umbrales medibles. Una alternativa que no cumpla seguridad o integridad se descarta aunque sea más rápida.
 
-### 58.6 Entregables
+### 60.6 Entregables
 
 - Prototipo descartable y aislado del producto.
 - Matriz de resultados reproducibles.
@@ -2933,7 +2933,7 @@ Datos informados para preparar la prueba:
 - Puerto Ethernet.
 - Adaptador TP-LINK USB compacto, modelo todavía desconocido.
 
-### 59.1 Uso permitido dentro del plan
+### 61.1 Uso permitido dentro del plan
 
 El equipo podrá servir para pruebas aisladas de:
 - Inicio y parada de un servicio ligero.
@@ -2951,7 +2951,7 @@ No se utilizará para:
 - Servidor de producción, almacenamiento empresarial permanente o copias únicas.
 - Determinar por sí solo el mínimo de Windows o el motor definitivo.
 
-### 59.2 Comprobaciones previas
+### 61.2 Comprobaciones previas
 
 Antes de ejecutar pruebas se deberá verificar:
 1. Estado físico del disco y existencia de copia de los archivos personales.
@@ -2965,7 +2965,7 @@ Antes de ejecutar pruebas se deberá verificar:
 
 No se instalará software, sustituirá el sistema, formateará el disco, alterará particiones ni modificará firmware sin autorización expresa y un procedimiento de respaldo. Las primeras comprobaciones serán de lectura y observación.
 
-### 59.3 Límites de seguridad
+### 61.3 Límites de seguridad
 
 Windows 7 está fuera de soporte de seguridad. La Toshiba permanecerá desconectada de Internet y aislada en una LAN de laboratorio. Se usarán datos sintéticos y reglas de firewall restrictivas. HTTP sin cifrado solo podrá emplearse en pruebas iniciales de transporte sin credenciales ni datos sensibles; antes de probar autenticación real o información protegida se requerirá TLS y un entorno mantenido.
 
