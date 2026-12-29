@@ -2401,3 +2401,242 @@ El modo individual local y el cliente desconectado de una instalación multiusua
 - Excepciones de dominio que puedan requerir reglas offline especiales.
 
 El principio predeterminado será conservador: preparar sin conexión, confirmar en el servidor.
+
+
+
+## 51. Decisión de persistencia por modalidad
+
+La persistencia se evaluará según el modo de uso y la ubicación del proceso que ejecuta las consultas. No se impondrá un único motor por uniformidad si ello perjudica la operación local en Android o la integridad multiusuario.
+
+### 51.1 Modalidades que debe cubrir el producto
+
+| Modalidad | Ubicación de los datos | Propuesta a evaluar | Autoridad |
+|---|---|---|---|
+| Android individual | Almacenamiento privado del teléfono | Room sobre SQLite con SQLCipher | El propio dispositivo |
+| Windows individual futuro | Almacenamiento privado del equipo | Adaptador local equivalente, pendiente de plataforma | El propio equipo |
+| Red local multiusuario | Equipo servidor central | PostgreSQL detrás del servicio de aplicación | Nodo servidor |
+| Laboratorio mínimo | Mismo equipo que ejecuta el servicio | SQLite local detrás del servicio, solo como alternativa experimental | Proceso servidor |
+
+El cliente Android no abrirá conexiones SQL directas a PostgreSQL ni recibirá credenciales del motor. Todas las operaciones compartidas pasarán por la API de aplicación. Esto permite mantener autorización, validación, auditoría, idempotencia y reglas de negocio en un único punto.
+
+### 51.2 SQLite en un servidor de aplicación
+
+SQLite puede ser una opción válida cuando la base y el proceso que la consulta residen en el mismo equipo. Un servicio de aplicación puede recibir comandos de clientes, ejecutar las consultas localmente y controlar la concurrencia.
+
+Esta alternativa no significa compartir el archivo SQLite por SMB, NAS o carpeta de red. El motor y el archivo permanecerán en el nodo servidor. En modo WAL, todos los procesos que utilizan la base deben estar en el mismo host; WAL no funciona sobre filesystem de red y mantiene un solo escritor a la vez.
+
+La opción SQLite servidor solo avanzará si pruebas representativas demuestran que la cola de escrituras, el volumen, la recuperación, el mantenimiento y la disponibilidad cumplen los objetivos del piloto. No se seleccionará únicamente por consumir menos recursos en la Toshiba.
+
+### 51.3 PostgreSQL como base central
+
+PostgreSQL es la alternativa de referencia para el nodo multiusuario porque proporciona un motor cliente-servidor, coordinación central de transacciones y herramientas de respaldo de clúster y recuperación a un punto en el tiempo.
+
+Su adopción implica administrar instalación, versiones, roles técnicos, conexiones, certificados, actualizaciones, almacenamiento, monitoreo y restauración. Estos costos deben formar parte de la evaluación, no ocultarse detrás de la facilidad de desarrollo.
+
+La API de ContaMovil ++ será la única puerta de acceso desde clientes. PostgreSQL no se expondrá directamente a la LAN de usuarios finales salvo que una necesidad técnica excepcional y una evaluación de seguridad lo justifiquen.
+
+### 51.4 Recomendación provisional
+
+La arquitectura de referencia recomendada para seguir diseñando es:
+
+- Android individual: conservar Room/SQLite/SQLCipher como almacenamiento local cifrado.
+- Red local: servicio de aplicación en el nodo servidor y PostgreSQL como candidato principal para persistencia central.
+- SQLite en servidor: mantenerlo como alternativa de bajo tamaño y concurrencia limitada, accesible únicamente por el servicio local del mismo host.
+- Windows individual: no fijar todavía motor ni empaquetado; deberá cumplir los mismos contratos de dominio.
+- Clientes: nunca compartir archivos de base de datos ni conectarse directamente al motor central.
+
+Esta recomendación no selecciona definitivamente PostgreSQL ni obliga a dos motores en la versión final. La decisión requiere perfil del piloto, prototipo y mediciones. Se mantiene abierta la comparación de costo de mantener dos adaptadores frente a reutilizar un único motor cuando sea viable.
+
+## 52. Contratos de persistencia y dominio independientes del motor
+
+La coexistencia potencial de Room/SQLite y PostgreSQL exige impedir que las diferencias físicas de cada motor se filtren a las reglas contables.
+
+### 52.1 Arquitectura por capas
+
+Se utilizarán, como mínimo, estas responsabilidades conceptuales:
+
+1. Dominio: entidades, invariantes y reglas independientes de interfaces y motores.
+2. Aplicación: casos de uso, autorización de acciones, coordinación de operaciones y transacciones.
+3. Contratos de persistencia: interfaces que expresan las necesidades de cada caso de uso.
+4. Adaptadores: implementación Room/SQLite local y, si se aprueba, PostgreSQL del servidor.
+5. Transporte: API de comandos y consultas para clientes remotos.
+
+Las entidades de Room, filas SQL, tipos específicos de PostgreSQL y objetos HTTP no serán modelos de dominio compartidos. La API no expondrá nombres de tablas ni permitirá enviar SQL.
+
+### 52.2 Pruebas de contrato
+
+Los adaptadores deberán superar pruebas comunes para los comportamientos que compartan:
+
+- Identificadores y referencias.
+- Precisión decimal y reglas de redondeo.
+- Fechas, horas y zonas.
+- Relaciones y restricciones de unicidad.
+- Estados y transiciones.
+- Transacciones, reversiones e idempotencia.
+- Versionado optimista y conflictos.
+- Migraciones y conservación de datos.
+- Consultas, filtros, ordenación y paginación.
+
+Las diferencias inevitables se encapsularán en los adaptadores y se documentarán. No se aceptarán resultados contables diferentes según el motor.
+
+### 52.3 Representación de datos exactos
+
+Los importes y tasas se procesarán con representación decimal exacta en el dominio. No se utilizará coma flotante binaria para valores contables.
+
+PostgreSQL dispone de NUMERIC/DECIMAL de precisión exacta. SQLite utiliza afinidades y reglas de almacenamiento diferentes; por ello, su adaptador deberá persistir una representación exacta y canónica, por ejemplo coeficiente entero más escala o texto decimal validado. La representación definitiva se decidirá por tipo de magnitud y límites del dominio.
+
+La conversión entre formatos no se hará mediante Double/Float ni dependerá de la configuración regional del dispositivo. Se probarán importes con cinco decimales, tasas, cantidades fraccionarias, límites y redondeos definidos por las reglas contables.
+
+### 52.4 Migraciones y versiones
+
+Room conservará exportación de esquemas versionados y pruebas de migración. El servidor tendrá migraciones propias, secuenciales, reproducibles y verificadas antes de actualizar instalaciones.
+
+Cada cliente y servidor negociará versiones compatibles de contrato y esquema. Una actualización no podrá degradar datos ni eliminar silenciosamente campos que una versión anterior necesite. Se definirá una política explícita de versiones soportadas, actualización y reversión.
+
+## 53. Cifrado y seguridad de la persistencia según modalidad
+
+No se asumirá que SQLCipher Android cifra automáticamente PostgreSQL ni que TLS cifra los datos almacenados en disco.
+
+### 53.1 Android individual
+
+Se mantiene la propuesta actual de SQLCipher y una clave de base de datos protegida por Android Keystore. La exportación y restauración deberán utilizar un mecanismo explícito de recuperación portable, independiente de la clave local del Keystore.
+
+Las copias no incluirán sesiones de red, tokens ni credenciales de dispositivo. Al restaurar en otro teléfono se generará una nueva clave operativa y se verificará el paquete antes de reemplazar datos locales.
+
+### 53.2 PostgreSQL en servidor
+
+La protección deberá cubrir capas distintas:
+
+- TLS para tráfico entre servicio y PostgreSQL cuando la conexión no sea local al mismo equipo.
+- Autenticación técnica del servicio con cuenta de base de datos de privilegios mínimos.
+- Autenticación de usuarios de ContaMovil ++ gestionada por la aplicación, sin entregar credenciales SQL a los clientes.
+- Cifrado de volumen o disco para proteger el almacenamiento apagado o sustraído.
+- Cifrado independiente de copias de seguridad antes de transferirlas o guardarlas fuera del servidor.
+- Protección de claves y certificados, permisos del sistema operativo y acceso administrativo restringido.
+
+La documentación oficial de PostgreSQL distingue cifrado de contraseñas, cifrado de conexiones, cifrado de almacenamiento a nivel de sistema de archivos/bloque y cifrado de columnas. TLS no sustituye cifrado en reposo; el cifrado de disco tampoco protege frente a un sistema ya desbloqueado y comprometido.
+
+### 53.3 Autenticación técnica y credenciales
+
+La cuenta de PostgreSQL utilizada por el servicio no será una cuenta de superusuario. Se limitará a los esquemas, tablas y operaciones que la aplicación requiera. Las tareas de migración se ejecutarán con una identidad separada y controlada.
+
+Se evaluará SCRAM-SHA-256 para la autenticación técnica de PostgreSQL cuando aplique. No se expondrán credenciales de PostgreSQL en APK, archivos de configuración de clientes, repositorio, logs o paquetes de respaldo.
+
+### 53.4 Separación de amenazas
+
+El diseño deberá distinguir:
+- Robo físico de disco o equipo apagado.
+- Acceso no autorizado a la red.
+- Usuario autenticado sin permisos de dominio.
+- Administrador del sistema operativo con acceso al servidor.
+- Compromiso del proceso de aplicación.
+- Robo o manipulación de copias.
+
+No se prometerá que el cifrado de volumen protege contra administradores con acceso al sistema ya desbloqueado. Si el modelo de amenazas exige protección frente al administrador del servidor, deberá evaluarse cifrado de extremo a extremo o cifrado selectivo en cliente, con sus consecuencias para búsquedas, reportes, respaldos y recuperación.
+
+## 54. Migración y equivalencia entre almacenamiento individual y central
+
+La conversión entre modalidades será un proceso de migración con controles contables, no una sincronización libre de bases independientes.
+
+### 54.1 Principios
+
+- Una instalación individual tiene una autoridad local; una instalación multiusuario tiene una autoridad central.
+- No se fusionarán dos bases independientes mediante una copia ciega de tablas.
+- Los identificadores de origen se conservarán o mapearán de forma trazable.
+- Los documentos, movimientos, relaciones y eventos históricos no se eliminarán silenciosamente.
+- La importación será repetible sin duplicar datos.
+- Las diferencias y datos no convertibles generarán incidencias explícitas.
+- El origen permanecerá protegido hasta validar y aceptar la migración.
+
+### 54.2 Fases de migración
+
+1. Inventariar versión de aplicación, esquema, entidad, períodos, usuarios y módulos.
+2. Generar respaldo recuperable y comprobar su integridad.
+3. Ejecutar diagnóstico de relaciones, duplicados, documentos incompletos y saldos.
+4. Crear paquete versionado, con manifiesto, huellas y origen identificable.
+5. Validar compatibilidad del destino y reglas de conversión.
+6. Importar mediante lotes controlados y transacciones seguras.
+7. Registrar correspondencia entre identificadores de origen y destino.
+8. Comparar cantidades, saldos, documentos, movimientos y totales de control.
+9. Generar informe de diferencias y resolverlas con autorización.
+10. Obtener aceptación del responsable y habilitar la nueva autoridad.
+11. Mantener el origen en solo lectura hasta cumplir la política de archivo y cierre.
+
+### 54.3 Reconciliación de datos
+
+La validación no se limitará al número de filas. Incluirá, según el dominio:
+
+- Saldos iniciales y finales por cuenta, período y moneda.
+- Debe y Haber por asiento y período.
+- Integridad de referencias y documentos de origen.
+- Existencias por almacén y producto.
+- Cuentas por cobrar y pagar.
+- Numeraciones, anulaciones y reversos.
+- Identidad del usuario de origen y trazabilidad disponible.
+- Totales de control criptográficos del paquete y registros migrados.
+
+La equivalencia deberá comprobarse con reglas contables y de negocio, no únicamente con igualdad de bytes entre bases distintas.
+
+### 54.4 Dos instalaciones locales que deben consolidarse
+
+Este escenario requiere una migración especial. Antes de combinar se resolverán entidades, períodos, usuarios, nomencladores, numeraciones, documentos repetidos, operaciones simultáneas y saldos. No se aplicará «última escritura gana» ni se mezclará automáticamente la secuencia de documentos.
+
+## 55. Puerta de decisión para aprobar la persistencia
+
+La selección de motor y adaptadores deberá esperar a una prueba que responda preguntas medibles.
+
+### 55.1 Pruebas obligatorias
+
+1. Mismos casos de uso y resultados contables en adaptadores candidatos.
+2. Transacciones coordinadas entre dominios.
+3. Dos o más usuarios con escrituras simultáneas y conflictos.
+4. Reintentos idempotentes tras pérdida de respuesta.
+5. Cierre inesperado del proceso durante una escritura.
+6. Reinicio del equipo y recuperación de la base.
+7. Copia de seguridad durante actividad y restauración aislada.
+8. Migración de esquema con datos representativos.
+9. Cálculos decimales, cinco posiciones y redondeos.
+10. Consumo de RAM, CPU, almacenamiento y latencia en hardware previsto.
+11. Operación con conectividad limitada y sin Internet.
+12. Protección de credenciales, tráfico, almacenamiento y copias.
+
+### 55.2 Métricas que deben registrarse
+
+- Tiempo de inicio y recuperación.
+- Latencia de consultas y escrituras representativas.
+- Solicitudes por segundo y usuarios simultáneos sostenidos.
+- Espera por bloqueos y conflictos.
+- Uso máximo y sostenido de RAM.
+- CPU en reposo y bajo carga.
+- Tamaño de base, WAL y respaldo.
+- Duración de respaldo y restauración.
+- Tiempo de migración y validación.
+- Porcentaje de pruebas aprobadas y errores reproducibles.
+
+No se fijarán umbrales de usuarios, latencia, RAM o tamaño antes de obtener el perfil del piloto y medir una carga realista.
+
+### 55.3 Recomendación para la siguiente fase
+
+Preparar dos prototipos pequeños que ejecuten el mismo contrato de operaciones:
+
+- Servicio de aplicación con SQLite local en el mismo host, controlando escrituras.
+- Servicio de aplicación con PostgreSQL como motor cliente-servidor.
+
+Ambos usarán datos sintéticos y pruebas de contrato compartidas. La PoC no se conectará a la base real de ContaMovil ++ ni alterará la PR #1. Se preparará primero en un entorno moderno; la Toshiba será una fase posterior y solo para medir su idoneidad como laboratorio, no como plataforma de producción.
+
+### 55.4 Criterio de cierre
+
+La persistencia podrá aprobarse cuando el perfil del piloto esté definido, los prototipos hayan superado pruebas de integridad, seguridad, respaldo y recuperación, las métricas estén documentadas y el costo de mantenimiento de los adaptadores sea aceptable. Hasta entonces, PostgreSQL seguirá siendo la recomendación principal para la red multiusuario y SQLite/SQLCipher la base local Android, sin declarar cerrada la decisión de producto.
+
+### 55.5 Fuentes técnicas oficiales consultadas
+
+- SQLite, Write-Ahead Logging: https://www.sqlite.org/wal.html
+- SQLite, Appropriate Uses: https://www.sqlite.org/whentouse.html
+- SQLite, uso sobre redes y alternativas: https://www.sqlite.org/useovernet.html
+- PostgreSQL, opciones de cifrado: https://www.postgresql.org/docs/current/encryption-options.html
+- PostgreSQL, conexiones TLS: https://www.postgresql.org/docs/current/ssl-tcp.html
+- PostgreSQL, autenticación de contraseñas: https://www.postgresql.org/docs/current/auth-password.html
+- PostgreSQL, respaldo base y recuperación: https://www.postgresql.org/docs/current/app-pgbasebackup.html
+- Android Developers, exportación y prueba de migraciones Room: https://developer.android.com/training/data-storage/room/migrating-db-versions
+
+Fuentes consultadas el 28 de diciembre de 2026. La versión exacta de PostgreSQL y las plataformas soportadas deberán fijarse al seleccionar el entorno de despliegue.
