@@ -12029,3 +12029,22 @@ El diseño de continuidad y recuperación se desarrolla en las secciones 40–45
 - Ensayar restauraciones completas y medir RPO/RTO observados antes de aprobar el piloto.
 
 Estas secciones constituyen diseño y criterios de validación, no una política operativa definitiva. Siguen pendientes la selección del motor y topología, los valores RPO/RTO acordados con la entidad piloto, la frecuencia y retención de copias, los medios disponibles, la custodia de claves y las pruebas reales de restauración. No se declara implementado ni probado ningún mecanismo de respaldo o recuperación en el producto.
+
+
+
+## 22. Recuperación de datos cifrados y cambio de dispositivo
+
+El estudio de las secciones 46–48 del [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md) identifica una condición esencial de la modalidad Android: la clave local de SQLCipher está protegida por Android Keystore y no debe suponerse que podrá trasladarse a otro teléfono.
+
+Por tanto, el respaldo empresarial y la protección operativa del dispositivo se tratarán por separado:
+
+- La base activa seguirá cifrada con una clave operativa protegida por el Keystore local.
+- La copia exportable utilizará un secreto de recuperación independiente y un formato cifrado compatible con SQLCipher.
+- La restauración en otro teléfono creará una nueva clave operativa protegida por el Keystore de destino.
+- Los tokens y sesiones no se copiarán como credenciales activas; el usuario deberá autenticarse y emparejar el dispositivo cuando corresponda.
+- La copia automática del sistema Android no sustituirá el mecanismo explícito de respaldo de los datos empresariales cifrados.
+- La exportación y restauración deberán preservar la base activa ante errores y superar pruebas en ARM32 y en otro dispositivo.
+
+Se ha corregido además el criterio técnico de respaldo: no se asumirá que la Online Backup API genérica de SQLite funciona directamente sobre SQLCipher; se validará el mecanismo propio de exportación de SQLCipher y su integración exacta con Room.
+
+Estas conclusiones no implican que la función de respaldo esté implementada. PR #1 permanece intacta; los cambios necesarios se especificarán y probarán antes de modificar la fundación Android.
