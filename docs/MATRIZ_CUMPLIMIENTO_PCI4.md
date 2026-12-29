@@ -36,7 +36,7 @@ Los controles de Nóminas y Activos Fijos se documentan para mantener trazabilid
 
 **Punto de arquitectura:** los párrafos 9 y 10 refuerzan el modelo de servicio autoritativo. Ningún cliente Android/Windows ni usuario contable recibirá credenciales directas de SQLite/PostgreSQL. El acceso a registros se realizará mediante la aplicación y sus permisos; el administrador técnico no adquiere por ello autoridad contable.
 
-**SIGELITE:** la obligación de exportación aparece expresamente en el párrafo 9. El Decreto-Ley 98/2024 y la Resolución ONEI 24/2026 regulan el marco estadístico y el SIEN 2026–2027, pero no se ha confirmado públicamente que SIGELITE siga siendo el canal técnico vigente ni el esquema aplicable a cada sujeto. La obligación normativa se conserva como requisito; el formato y la modalidad de entrega requieren confirmación de la ONEI o de la entidad piloto. No se inventarán endpoints ni formatos.
+**SIGELITE y SIEN:** la obligación de exportación aparece expresamente en el párrafo 9 del PCI No. 4. La Resolución ONEI 24/2026 aprueba el SIEN 2026–2027 y dispone que los centros informantes conserven durante cinco años los formularios reportados. Para la actividad empresarial incluye, entre otros, 5920-04 Estado de Situación, 5921-04 Estado de Rendimiento Financiero, 5924-04 Estado de Gastos por Elementos, 5925-04 Estado de Inversiones, 5926-04 Estado de Valor Agregado Bruto, 5927-00 proforma para pagos a personas naturales y otras formas de gestión (mensuales), y 5941-01 Indicadores seleccionados de la contabilidad (anual). Otros formularios corresponden a perfiles específicos, como seguros/reaseguros o contratos de asociación económica internacional. Estos formularios y su periodicidad se seleccionan según el sujeto y las instrucciones metodológicas. La obligación de conservar los formularios SIEN por cinco años sí está expresamente establecida; lo que permanece por confirmar es si SIGELITE sigue siendo el canal técnico y cuál es el esquema de intercambio vigente. No se inventarán endpoints ni formatos.
 
 ## 3. Efectivo en Caja y Bancos (párrafos 12–40)
 
@@ -149,6 +149,7 @@ Especificaciones relacionadas: [Diseño del núcleo de Contabilidad General](DIS
 - Asiento y versión de regla que se aplicó.
 - Conciliaciones, diferencias, expedientes y resolución.
 - Exportaciones, archivos, versión de esquema y resultado de validación.
+- Formularios SIEN efectivamente reportados, instrucciones aplicadas, fecha de entrega y conservación durante cinco años cuando corresponda al centro informante.
 - Cierres, balances, proformas, revisión y firma/autorización.
 - Respaldos, integridad, restauraciones y resultados de prueba.
 
