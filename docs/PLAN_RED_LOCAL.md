@@ -3059,7 +3059,7 @@ La revisión de la documentación oficial de Ktor y Netty actualiza la evaluaci�
 - Ktor permite empaquetar un servidor como fat JAR o aplicación JVM ejecutable.
 - Netty 4.2 declara Java 8 como versión mínima. Esto hace plausible probar una combinación de servidor basada en Netty con Java 8, pero no demuestra que toda la cadena de dependencias de Ktor 3.6.3 funcione en Windows 7 x86.
 - La documentación de Ktor indica que el motor cliente Java utiliza la API HTTP incorporada en Java 11. Por tanto, no debe seleccionarse ese motor para un cliente Java 8. Los motores Android, OkHttp y CIO tienen matrices de compatibilidad distintas y deberán elegirse por plataforma.
-- Eclipse Temurin marca Windows x86 como plataforma no soportada para descargas actuales de Java 8 y advierte que no recibe actualizaciones de seguridad. No se considerará un runtime seguro de producción.
+- Eclipse Temurin marca Windows x86 como plataforma no soportada para descargas actuales de Java 8. Azul Zulu sí publica builds gratuitos de OpenJDK 8 para Windows x86 de 32 bits, pero su matriz de plataformas de diciembre de 2026 enumera Windows Server 2016/2019/2022/2025 y Windows 11, no Windows 7. Por tanto, la disponibilidad de un binario x86 no equivale a soporte del sistema operativo Windows 7; cualquier ejecución en la Toshiba será experimental y no una plataforma mantenida de producción. Un Java 8 sin actualizaciones de seguridad tampoco se considerará runtime seguro de producción.
 
 ### 64.2 Consecuencias para el prototipo
 
@@ -3082,3 +3082,5 @@ Fuentes técnicas consultadas:
 - Ktor, Client Engines: https://ktor.io/docs/client-engines.html
 - Netty 4.2 Migration Guide: https://netty.io/wiki/netty-4.2-migration-guide.html
 - Eclipse Temurin Windows x86/Java 8: https://adoptium.net/temurin/releases/?arch=x86&os=windows&version=8
+- Azul Zulu, descargas Java 8 x86 y disponibilidad gratuita: https://www.azul.com/downloads/
+- Azul Zulu, plataformas soportadas diciembre 2026: https://docs.azul.com/core/supported-platforms.html
