@@ -12105,6 +12105,12 @@ Se mantiene pendiente decidir si el primer piloto alojará una o varias organiza
 Las pruebas propuestas incluyen facultades vencidas, aislamiento entre unidades, transferencias internas, reorganizaciones, traspaso de activos y saldos, consolidación y conservación de referencias históricas. La validez jurídica y el tratamiento contable deberán ser confirmados por especialistas y por la entidad piloto.
 
 
+
+
+### Especificación del nomenclador de cuentas
+
+La importación y exportación del plan de cuentas se desarrolla en [Especificación funcional del nomenclador de cuentas contables](ESPECIFICACION_NOMENCLADOR_CUENTAS.md). El formato CSV conserva códigos como texto, jerarquías y vigencias; la importación incluye vista previa, validación, detección de conflictos, protección de cuentas con movimientos, aplicación atómica, auditoría y exportación reproducible. No incorpora un catálogo oficial universal ni modifica saldos o asientos históricos. La plantilla normativa concreta permanece sujeta a validación de la entidad piloto.
+
 ## 26. Diseño del núcleo de Contabilidad General
 
 El diseño funcional detallado del núcleo contable se desarrolla en el documento complementario [Diseño del núcleo de Contabilidad General](DISENO_CONTABILIDAD_GENERAL.md). Este documento concreta la propiedad del mayor, el modelo de comprobantes y asientos, el plan de cuentas configurable, la contabilización por reglas versionadas, los períodos, reversos, conciliación de submayores, auditoría y criterios de aceptación.
