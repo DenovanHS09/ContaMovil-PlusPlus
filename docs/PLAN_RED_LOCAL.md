@@ -1523,3 +1523,176 @@ Los resultados se documentarán con evidencia reproducible, limitaciones y accio
 ### 36.6 Criterio de aprobación
 
 El diseño de seguridad podrá pasar a implementación cuando exista un flujo completo de identidad, emparejamiento, autenticación, autorización, revocación, auditoría y recuperación; cuando los riesgos residuales estén identificados; y cuando las pruebas esenciales tengan criterios de aceptación verificables.
+
+
+## 37. Contratos de identidad y administración
+
+Esta sección traduce el modelo de confianza y administración de las secciones anteriores en operaciones de servicio que podrán implementarse y probarse. Las rutas son propuestas de diseño para la futura API; no amplían las rutas de la PoC básica ni constituyen todavía un contrato congelado.
+
+### 37.1 Principios del contrato
+
+- Toda operación administrativa se ejecutará en el servidor y requerirá autorización explícita.
+- Los identificadores serán UUID opacos; no se utilizarán números secuenciales como credenciales.
+- Las rutas de administración no devolverán secretos, hashes de contraseñas, tokens ni claves privadas.
+- Las operaciones que cambien estado tendrán identificador de solicitud, resultado auditable e idempotencia cuando proceda.
+- Los clientes mostrarán únicamente los datos que el usuario esté autorizado a consultar.
+- La revocación será efectiva en el servidor, aunque el dispositivo conserve información local.
+
+### 37.2 Rutas candidatas
+
+| Método y ruta | Propósito | Protección |
+|---|---|---|
+| POST /api/v1/auth/login | Autenticar un usuario y dispositivo ya registrados | TLS; límites de intentos |
+| POST /api/v1/auth/refresh | Renovar una sesión válida | TLS; sesión vigente |
+| POST /api/v1/auth/logout | Cerrar la sesión actual | Sesión autenticada |
+| GET /api/v1/auth/me | Consultar identidad, sesión y permisos efectivos | Sesión autenticada |
+| POST /api/v1/enrollment/requests | Solicitar emparejamiento de dispositivo | TLS; autorización temporal |
+| POST /api/v1/enrollment/complete | Completar emparejamiento autorizado | TLS; código de un solo uso |
+| GET /api/v1/admin/devices | Consultar dispositivos registrados | Permiso administrativo |
+| POST /api/v1/admin/devices/{id}/revoke | Revocar un dispositivo | Permiso administrativo reforzado |
+| GET /api/v1/admin/users | Consultar usuarios | Permiso de administración de usuarios |
+| POST /api/v1/admin/users | Crear usuario | Permiso de administración de usuarios |
+| PATCH /api/v1/admin/users/{id} | Cambiar estado o datos permitidos del usuario | Permiso administrativo |
+| GET /api/v1/admin/roles | Consultar roles y permisos | Permiso administrativo |
+| PUT /api/v1/admin/users/{id}/assignments | Modificar asignaciones de roles y alcances | Permiso específico y auditoría |
+| GET /api/v1/admin/sessions | Consultar sesiones activas | Permiso administrativo |
+| POST /api/v1/admin/sessions/{id}/revoke | Revocar una sesión | Permiso administrativo |
+
+Las rutas de administración podrán reorganizarse durante el diseño de API. No se permitirá que un cliente modifique directamente tablas o archivos de persistencia.
+
+### 37.3 Flujo de autenticación
+
+1. El cliente establece HTTPS y valida la identidad del servidor.
+2. El cliente presenta la identidad del dispositivo emparejado y las credenciales del usuario.
+3. El servidor valida el estado del usuario, dispositivo y política de acceso.
+4. El servidor genera un token aleatorio de sesión y registra su asociación con usuario, dispositivo, permisos y vencimientos.
+5. El cliente protege el token en el almacén seguro de su plataforma.
+6. Cada solicitud posterior presenta el token mediante la cabecera de autorización.
+7. El servidor verifica estado, vencimiento, revocación y permisos en cada operación.
+8. Al cerrar sesión, expirar o revocar, el servidor invalida el token.
+
+No se enviarán contraseñas en URL ni se conservarán en el cliente después de completar la autenticación. El método de autenticación podrá evolucionar, pero no reducirá las exigencias de TLS ni de autorización del servidor.
+
+### 37.4 Respuestas de autenticación y administración
+
+Las respuestas incluirán el envoltorio común del contrato de la sección 32. Los datos de sesión podrán incluir identificador de sesión, vencimiento y permisos efectivos resumidos. Nunca incluirán el token de otra sesión ni datos secretos de autenticación.
+
+Los listados de usuarios y dispositivos devolverán solo campos administrativos necesarios, con paginación y filtros. Los datos sensibles y los secretos se excluirán de forma predeterminada.
+
+### 37.5 Cambios de privilegios
+
+Cuando cambien roles, permisos, alcances o estado de un usuario:
+
+- El servidor invalidará o actualizará las sesiones afectadas conforme a la política de seguridad.
+- Un cambio de privilegio no dependerá de que el cliente cierre y vuelva a abrir la aplicación.
+- La operación quedará auditada con actor, objetivo, valores anteriores y nuevos cuando sea seguro registrarlos, instante y resultado.
+- Las asignaciones críticas podrán requerir aprobación adicional o separación de funciones.
+- El cliente actualizará su vista de permisos y no seguirá mostrando acciones que ya no estén autorizadas.
+
+### 37.6 Idempotencia y control de cambios administrativos
+
+Las altas, revocaciones y cambios de asignación deberán resistir reintentos de red. Se aplicarán claves de idempotencia y control de versión del recurso cuando sea necesario para impedir que dos administradores sobrescriban cambios sin advertencia.
+
+La misma clave con contenido distinto se rechazará. Las operaciones no se marcarán como realizadas mientras su resultado sea desconocido.
+
+## 38. Estados y reglas del ciclo de vida
+
+Se utilizarán estados explícitos para impedir transiciones ambiguas y facilitar auditoría y pruebas.
+
+### 38.1 Dispositivos
+
+| Estado actual | Acción | Estado resultante | Condición |
+|---|---|---|---|
+| No registrado | Solicitar emparejamiento | Pendiente | Inicio permitido |
+| Pendiente | Completar emparejamiento | Activo | Código válido y autorización |
+| Pendiente | Vencer o cancelar | Retirado | No se emitió credencial |
+| Activo | Suspender | Suspendido | Administrador autorizado |
+| Suspendido | Reactivar | Activo | Revisión autorizada |
+| Activo o suspendido | Revocar | Revocado | Administrador autorizado |
+| Revocado | Intentar reactivar | Sin transición directa | Requiere nuevo emparejamiento |
+
+Un dispositivo revocado no recuperará credenciales antiguas. La reactivación de un dispositivo suspendido podrá conservar su identidad si no existe sospecha de compromiso; la revocación será irreversible para esa credencial.
+
+### 38.2 Usuarios
+
+| Estado actual | Acción | Estado resultante |
+|---|---|---|
+| Pendiente | Activar | Activo |
+| Activo | Suspender | Suspendido |
+| Suspendido | Reactivar | Activo |
+| Activo o suspendido | Desactivar | Desactivado |
+| Desactivado | Reactivar | Solo mediante procedimiento autorizado |
+
+Un usuario suspendido o desactivado no podrá iniciar sesión ni ejecutar nuevas operaciones. Las sesiones existentes se invalidarán según la política definida. Su historial y referencias documentales se conservarán.
+
+### 38.3 Sesiones
+
+| Estado | Causa | Resultado |
+|---|---|---|
+| Activa | Autenticación correcta | Puede realizar acciones autorizadas |
+| Renovada | Renovación válida | Nuevo token o vigencia actualizada |
+| Expirada | Inactividad o vencimiento absoluto | Requiere autenticación |
+| Revocada | Cierre, administrador o cambio crítico | Rechazo inmediato |
+| Bloqueada | Riesgo o política de seguridad | Requiere recuperación autorizada |
+
+El servidor será responsable de las transiciones. La hora del cliente no podrá prolongar una sesión ni revertir su expiración.
+
+### 38.4 Reglas de transición
+
+- Las transiciones no previstas serán rechazadas.
+- Las acciones administrativas deberán ser autorizadas por el servidor.
+- Cada transición registrará actor, estado anterior, estado nuevo, instante y motivo codificado.
+- Las operaciones de transición serán atómicas.
+- Los estados revocados y desactivados no se borrarán físicamente si forman parte de la trazabilidad.
+- Las transiciones críticas deberán poder consultarse para auditoría y diagnóstico.
+
+## 39. Modelo mínimo de datos de seguridad y auditoría
+
+El modelo lógico se mantendrá independiente del motor de persistencia. Los nombres son ilustrativos y deberán ajustarse al diseño de dominio y a la base seleccionada.
+
+### 39.1 Entidades conceptuales
+
+| Entidad | Información esencial | Observaciones |
+|---|---|---|
+| Installation | Identificador de instalación, estado y metadatos no secretos | Distingue entornos y restauraciones |
+| User | Identificador, nombre de acceso, estado y verificador de credencial | Nunca almacena contraseña en claro |
+| Device | Identificador, instalación, plataforma, nombre, estado y fecha de alta | IP no es identidad |
+| DeviceCredential | Referencia de clave o credencial, emisión, vencimiento y revocación | Material secreto protegido |
+| Enrollment | Solicitud, expiración, intentos, estado y administrador autorizante | Código temporal no se conserva en claro |
+| Session | Usuario, dispositivo, emisión, expiración, estado y correlación | Token no se almacena en claro si puede guardarse un verificador |
+| Role | Identificador, nombre y descripción | Conjunto reutilizable de permisos |
+| Permission | Recurso, acción y condición | Granularidad por acción |
+| RoleAssignment | Usuario, rol, alcance, vigencia y actor asignante | Permite alcance organizativo |
+| AuditEvent | Actor, acción, objetivo, instante, origen, resultado y correlación | Acceso restringido y conservación definida |
+
+### 39.2 Reglas de integridad
+
+- Los identificadores de usuario, dispositivo, sesión y evento serán únicos.
+- Las referencias a usuarios y dispositivos históricos no se eliminarán al desactivar cuentas.
+- La revocación de una credencial no borrará el registro de su existencia ni la auditoría.
+- Las sesiones deberán referenciar un usuario y dispositivo válidos para la instalación.
+- Las asignaciones de roles tendrán alcance y vigencia explícitos cuando corresponda.
+- Los cambios de permisos no podrán dejar asignaciones huérfanas o ambiguas.
+- Los eventos de auditoría no se modificarán desde las funciones ordinarias de la aplicación.
+- Los datos de credenciales y claves tendrán controles de acceso y protección específicos.
+
+### 39.3 Auditoría y conservación
+
+Se distinguirán los eventos técnicos de conexión, los eventos de seguridad y los eventos de negocio. Podrán compartir un identificador de correlación, pero no se mezclarán de modo que los registros técnicos sustituyan la auditoría contable.
+
+La política de conservación, exportación, protección contra alteración y acceso a auditoría deberá ajustarse a los requisitos normativos aplicables y al volumen real de la instalación. No se fijará un plazo arbitrario antes de verificar esos requisitos.
+
+### 39.4 Pruebas de aceptación del modelo
+
+1. Un usuario desactivado no puede iniciar sesión.
+2. Un dispositivo revocado no puede autenticarse aunque conserve un token local.
+3. Una sesión expirada o revocada es rechazada por el servidor.
+4. Un cambio de permisos impide nuevas acciones no autorizadas.
+5. Dos administradores que modifican la misma asignación no se sobrescriben silenciosamente.
+6. Los registros históricos conservan el actor original después de desactivar al usuario.
+7. Un código de emparejamiento solo puede utilizarse una vez y dentro de su vigencia.
+8. La restauración mantiene la identidad de instalación y no habilita dos autoridades activas.
+9. Ninguna respuesta o registro expone contraseñas, tokens o claves privadas.
+10. Las operaciones administrativas reintentadas no producen duplicados.
+
+El diseño de estas entidades y transiciones se validará junto con el modelo general de datos y el sistema de auditoría de ContaMovil ++ antes de implementarlo.
