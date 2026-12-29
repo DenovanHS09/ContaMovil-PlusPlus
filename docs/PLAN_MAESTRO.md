@@ -12011,3 +12011,21 @@ El cierre de esta fase no significa que el producto esté implementado, certific
 ## 20. Plan específico de arquitectura de red local
 
 El estudio técnico de la modalidad multiusuario se desarrolla en el documento complementario [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md), que ya contiene 39 secciones de investigación y diseño. Además de topologías, comunicación, persistencia, concurrencia y respaldos, desarrolla conexión y reconexión, emparejamiento, certificados, autenticación, usuarios, dispositivos, sesiones, roles, permisos, auditoría, modelo de amenazas y contratos administrativos. La documentación define requisitos, recomendaciones y pruebas, pero no equivale a una arquitectura de producción validada. Permanecen pendientes la selección tecnológica definitiva, el perfil del primer piloto, las pruebas físicas y de seguridad, y la aprobación expresa de las decisiones que afecten alcance, costos o despliegue.
+
+
+
+## 21. Continuidad operativa y recuperación ante desastres
+
+El diseño de continuidad y recuperación se desarrolla en las secciones 40–45 del [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md). El estudio amplía los principios ya aprobados de respaldo y protección de datos y establece:
+
+- Diferenciar RPO, RTO, respaldo, réplica, restauración y continuidad del servicio.
+- No informar una operación compartida como confirmada antes de que el motor haya persistido la transacción y su resultado idempotente.
+- Evaluar respaldos lógicos, copias físicas y recuperación a un punto temporal según el motor y las necesidades reales del piloto.
+- Crear paquetes de respaldo con manifiesto, versiones, integridad y autenticidad verificables.
+- Cifrar las copias exportadas y custodiar las claves por separado, sin depender de servicios en la nube ni de cuentas personales.
+- Mantener coherencia entre la base de datos y documentos/archivos asociados.
+- Restaurar primero en un entorno controlado, verificar datos y saldos, y después habilitar una única autoridad de instalación.
+- Invalidar sesiones tras recuperación de desastre y revisar revocaciones y credenciales para no reactivar accesos retirados.
+- Ensayar restauraciones completas y medir RPO/RTO observados antes de aprobar el piloto.
+
+Estas secciones constituyen diseño y criterios de validación, no una política operativa definitiva. Siguen pendientes la selección del motor y topología, los valores RPO/RTO acordados con la entidad piloto, la frecuencia y retención de copias, los medios disponibles, la custodia de claves y las pruebas reales de restauración. No se declara implementado ni probado ningún mecanismo de respaldo o recuperación en el producto.
