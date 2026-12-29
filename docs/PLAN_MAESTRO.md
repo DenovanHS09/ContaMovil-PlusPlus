@@ -12089,7 +12089,7 @@ La documentación distingue la concurrencia de SQLite en un mismo equipo del acc
 
 La migración entre modalidades se tratará como proceso controlado, con respaldo, diagnóstico, mapeo de identificadores, reconciliación de saldos y documentos, informe de diferencias y aceptación autorizada. No se combinarán automáticamente bases independientes.
 
-PostgreSQL es la recomendación principal para seguir prototipando la modalidad multiusuario, pero la selección no está cerrada. Se requieren pruebas comparativas con SQLite detrás del servicio, mediciones de rendimiento y recursos, pruebas de concurrencia, recuperación, seguridad y perfil del piloto. No se ha añadido una dependencia de PostgreSQL a PR #1 ni se ha modificado la fundación Android.
+PostgreSQL es la recomendación principal para seguir prototipando la modalidad multiusuario, pero la selección no está cerrada. Se requieren pruebas comparativas con SQLite detrás del servicio, mediciones de rendimiento y recursos, pruebas de concurrencia, recuperación, seguridad y perfil del piloto. No se ha añadido una dependencia de PostgreSQL a PR #1 ni se ha modificado la fundación Android. La Resolución 166/2017, Anexo No. 4, incluye el cambio de gestor de base de datos entre los supuestos de cambio de versión mayor; por ello, la selección de motores y el alcance de los adaptadores deberán resolverse antes de la primera certificación, y cualquier cambio posterior se consultará con la autoridad competente para determinar si exige nueva certificación.
 
 
 ## 25. Modelo organizativo y trazabilidad de cambios
