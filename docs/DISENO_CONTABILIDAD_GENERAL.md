@@ -391,7 +391,7 @@ Las fuentes de esta matriz son copias o transcripciones de publicaciones de Gace
 
 La revisión de los textos publicados permite precisar requisitos de configuración, sin convertirlos todavía en reglas contables completas.
 
-### 19.1 Resolución 494/2016 y modificación 407/2019
+### 20.1 Resolución 494/2016 y modificación 407/2019
 
 - La Resolución 494/2016 aprueba tanto el nomenclador como el uso y contenido de las cuentas, e integra el clasificador en la Sección IV del Manual de Normas Cubanas de Información Financiera.
 - Su apartado sexto autoriza a los sistemas contables financieros soportados en tecnologías de la información a adecuar la codificación de subcuentas respecto al uso del cero a la izquierda. El sistema deberá conservar el código oficial y permitir una representación normalizada o presentación configurable sin perder equivalencia ni crear duplicados.
@@ -401,19 +401,19 @@ La revisión de los textos publicados permite precisar requisitos de configuraci
 
 Consecuencia de diseño: las cuentas tendrán un identificador interno estable distinto del código visible. Las versiones del nomenclador relacionarán código, nombre, naturaleza, uso, vigencia y norma de procedencia. La migración de códigos preservará identidad histórica y correspondencia entre versiones.
 
-### 19.2 Resolución 14/2007 y modelos contables
+### 20.2 Resolución 14/2007 y modelos contables
 
 La Resolución 14/2007 enumera los modelos SC-5-01 Mayor, SC-5-02 Submayor, SC-5-03 Análisis de Gastos, SC-5-04 Registro de Operaciones y SC-5-05 Comprobante de Operaciones, y establece datos obligatorios para su diseño. Entre los campos visibles en el texto consultado aparecen identificación y código de entidad, cuenta/subcuenta, fechas, referencias de documentos, débitos, créditos, elementos de gasto y responsables según modelo.
 
 La norma menciona sistemas manuales, mecanizados o computarizados. El diseño digital deberá poder representar y emitir la información obligatoria que resulte vigente, sin asumir que la interfaz deba copiar el formulario físico. La vigencia actual de esta resolución y su relación con normas posteriores de control interno deberán comprobarse antes de declararla requisito definitivo.
 
-### 19.3 Resolución 235/2005 y modificaciones
+### 20.3 Resolución 235/2005 y modificaciones
 
 La Resolución 235/2005 constituye una norma base de las Normas Cubanas de Información Financiera, pero la ficha normativa consultada registra numerosas modificaciones posteriores, incluyendo la Resolución 337/2020 y otras. No se debe implementar la resolución original aislada como si fuera el texto consolidado vigente.
 
 La arquitectura normativa mantendrá un registro de disposiciones con organismo, número/año, publicación, ámbito subjetivo, normas modificadas/derogadas, fecha de vigencia, documentos fuente y estado de revisión. La plantilla de reglas contables solo podrá marcarse como vigente después de revisar el conjunto de modificaciones aplicables.
 
-### 19.4 Registro de evidencia normativa
+### 20.4 Registro de evidencia normativa
 
 Cada plantilla de nomenclador, regla, proforma o informe normativo enlazará con una ficha de evidencia que incluya:
 
@@ -458,7 +458,7 @@ La revisión documental más reciente confirma que no debe tratarse ninguna de l
 | Resolución 498/2016 MFP | Aprueba proformas de estados financieros empresariales y su metodología; fue modificada por la Resolución 407/2019 y otras disposiciones que deben verificarse. | Mantener por separado el perfil de presentación financiera y el plan de cuentas; confirmar versión aplicable al piloto. |
 | Resolución 14/2007 MFP | Establece datos obligatorios para modelos SC-5-01 Mayor, SC-5-02 Submayor, SC-5-03 Análisis de Gastos, SC-5-04 Registro de Operaciones y SC-5-05 Comprobante de Operaciones. La fuente consultada describe su alcance como obligatorio para entidades en el territorio nacional. | Usar como lista de comprobación de campos y trazabilidad; verificar vigencia, modificaciones y adecuación a la entidad antes de generar modelos oficiales. |
 
-### 19.1 Consecuencias para el diseño del catálogo
+### 22.1 Consecuencias para el diseño del catálogo
 
 La carga inicial del plan de cuentas no será una copia manual de una resolución ni un conjunto fijo compilado dentro de la aplicación. Se preparará como paquete normativo versionado que contendrá:
 
@@ -473,13 +473,13 @@ La carga inicial del plan de cuentas no será una copia manual de una resolució
 
 Una actualización normativa generará una nueva versión del paquete. No alterará cuentas, asientos ni reportes históricos ya emitidos; definirá su fecha de aplicación y el procedimiento de transición.
 
-### 19.2 Consecuencias para comprobantes y registros
+### 22.2 Consecuencias para comprobantes y registros
 
 Los datos obligatorios identificados en los modelos SC-5 se convertirán en requisitos trazables del modelo digital, sin presuponer que la interfaz tenga que reproducir visualmente formularios de papel. Se mantendrán, como mínimo, la identificación de entidad y cuenta, fechas, clave/número de comprobante, explicación, importes Debe/Haber, referencias, autorizaciones y folios o identificadores equivalentes cuando resulten exigibles.
 
 El sistema deberá permitir emitir o exportar la información en los formatos que la entidad y la autoridad requieran. La validez de un comprobante digital, la firma y la conservación documental se tratarán en el diseño de gestión documental y en la revisión jurídica; no se inferirán solo de que la información esté almacenada en una base de datos.
 
-### 19.3 Fuentes y límites de la verificación
+### 22.3 Fuentes y límites de la verificación
 
 La revisión se apoyó en las publicaciones y textos de las Gacetas Oficiales consultadas y en fichas de normas que enlazan a las ediciones correspondientes. La identificación de modificaciones no equivale a una certificación de vigencia consolidada. Antes de convertir estas referencias en reglas de producto se obtendrán los textos oficiales completos, anexos legibles y las disposiciones posteriores que afecten al sujeto concreto.
 
@@ -496,7 +496,7 @@ Referencias localizadas:
 
 Este modelo define entidades y relaciones conceptuales, sin imponer todavía tablas, ORM ni motor de base de datos. Los identificadores serán estables y no dependerán de códigos visibles ni de la numeración impresa.
 
-### 20.1 Entidades y relaciones
+### 23.1 Entidades y relaciones
 
 - AccountingEntity representa la persona jurídica que posee los libros.
 - AccountingUnit identifica una unidad contable reconocida en el alcance y facultades documentadas de la organización.
@@ -515,7 +515,7 @@ Este modelo define entidades y relaciones conceptuales, sin imponer todavía tab
 - AuditEvent conserva acciones y cambios de estado/configuración.
 - NormativeReference registra la fuente, vigencia, alcance y relaciones de modificación/derogación.
 
-### 20.2 Relaciones cardinales principales
+### 23.2 Relaciones cardinales principales
 
 1. Una organización contable tiene muchos períodos y uno o varios planes de cuentas versionados.
 2. Un comprobante pertenece a una sola organización y período, y puede contener uno o varios asientos relacionados.
@@ -528,7 +528,7 @@ Este modelo define entidades y relaciones conceptuales, sin imponer todavía tab
 9. Las dimensiones se aplican por reglas de cuenta y tipo de operación; no se convierten automáticamente en subcuentas.
 10. Los eventos de auditoría se vinculan al objeto afectado y al actor, sin depender de que el objeto siga editable.
 
-### 20.3 Restricciones de integridad
+### 23.3 Restricciones de integridad
 
 - La suma exacta de Debe y Haber de cada asiento debe ser igual antes de contabilizar.
 - No se aceptan líneas con importe nulo, negativo o cero salvo que una norma/proceso específico defina explícitamente el tratamiento; la representación de lado y signo debe ser inequívoca.
@@ -541,7 +541,7 @@ Este modelo define entidades y relaciones conceptuales, sin imponer todavía tab
 - Los apuntes no se borran en cascada al eliminar o archivar documentos operativos; la relación de origen se conserva como referencia histórica.
 - Las reglas aplicadas y tasas utilizadas quedan congeladas en el asiento para permitir reproducir el resultado.
 
-### 20.4 Exactitud numérica
+### 23.4 Exactitud numérica
 
 Importes y tasas se almacenarán en tipos decimales exactos con precisión y escala definidas por política y moneda. No se fija todavía una escala universal: el perfil normativo deberá definirla y documentarla. Los cálculos intermedios conservarán precisión suficiente y el redondeo se aplicará en el punto establecido por la norma/regla, registrando método, escala y resultado. Los adaptadores SQLite y PostgreSQL deberán superar el mismo conjunto de pruebas de equivalencia.
 
@@ -618,7 +618,7 @@ Esta matriz identifica qué dominio origina el hecho, qué debe conservar y qué
 | Activos fijos (ampliación) | Alta, baja, transferencia, depreciación | Expediente, costo, vida útil, ubicación, aprobación y método | Política vigente, fecha de disponibilidad, soporte y autorización | Registro del activo y movimientos/depreciación conforme reglas aprobadas |
 | Nóminas (ampliación) | Nómina aprobada y pago | Período, trabajadores, conceptos, retenciones y aprobación | Cierre de nómina, permisos, integridad y confidencialidad | Resumen contable y obligaciones, sin exponer datos personales innecesarios en el mayor |
 
-### 23.1 Reglas de frontera
+### 27.1 Reglas de frontera
 
 - Un documento puede generar más de un efecto contable, en fechas o momentos diferentes, siempre que los vínculos sean explícitos.
 - El reconocimiento de ingreso no se presumirá idéntico a la emisión de una factura; dependerá del hecho y la norma aplicable.
@@ -628,7 +628,7 @@ Esta matriz identifica qué dominio origina el hecho, qué debe conservar y qué
 - Los movimientos auxiliares y contables se vincularán por referencias estables; la contabilización nunca reemplazará el historial operativo.
 - Los módulos no crearán asientos manuales paralelos para compensar la falta de una regla: el caso quedará pendiente, rechazado o enviado a revisión según su estado.
 
-### 23.2 Matriz de pruebas de extremo a extremo
+### 27.2 Matriz de pruebas de extremo a extremo
 
 Cada flujo prioritario deberá probar al menos: operación completa; parcial; documento duplicado; cancelación antes de contabilizar; reverso después de contabilizar; período cerrado; cambio de regla entre fechas; cambio de permisos; solicitud repetida; pérdida de respuesta; reconexión; restauración de respaldo; y conciliación entre auxiliar y mayor.
 
@@ -676,7 +676,7 @@ Esta matriz traduce las operaciones descritas en el Plan Maestro a contratos de 
 | Costos/Producción | Consumo y terminación de producción | Orden/lote, materiales, cantidades, mano de obra, costos indirectos y método | Existencias, partes de producción, distribución autorizada, evitar doble carga | Transferencia entre inventario de materiales, producción en proceso y producción terminada |
 | Contabilidad General | Asiento manual autorizado | Comprobante, explicación, soporte, cuentas, dimensiones y aprobaciones | Permiso, período, equilibrio, cuentas imputables y análisis obligatorio | Asiento contabilizado con identidad, auditoría y soporte |
 
-### 21.1 Reglas de integración que se aplican a todos los flujos
+### 29.1 Reglas de integración que se aplican a todos los flujos
 
 1. Un documento fuente no puede producir dos veces el mismo efecto contable para el mismo evento y versión.
 2. Una misma operación puede originar varios asientos legítimos, pero cada uno tendrá finalidad, regla, momento y referencia diferenciados.
@@ -691,7 +691,7 @@ Esta matriz traduce las operaciones descritas en el Plan Maestro a contratos de 
 11. Los lotes de contabilización conservarán detalle de cada documento y permitirán rastrear el asiento resumen hasta sus componentes.
 12. Toda reversión física, financiera o contable tendrá su propio evento y vínculo; no se presumirá que revertir un asiento revierte automáticamente inventario o dinero.
 
-### 21.2 Matriz de conciliación obligatoria
+### 29.2 Matriz de conciliación obligatoria
 
 | Subsistema/auxiliar | Cuenta(s) de control del mayor | Clave de conciliación | Incidencia que debe detectarse |
 |---|---|---|---|
@@ -707,6 +707,6 @@ Esta matriz traduce las operaciones descritas en el Plan Maestro a contratos de 
 
 Las cuentas exactas de control se asignarán desde el nomenclador aprobado para cada perfil. La conciliación debe permitir tanto diferencias de tiempo legítimas como errores reales, distinguiéndolos mediante estados y antigüedad.
 
-### 21.3 Puerta de especificación por flujo
+### 29.3 Puerta de especificación por flujo
 
 Antes de implementar cada integración se preparará una ficha que incluya: evento de origen, propietario, precondiciones, contrato, regla, cuentas/perfil, dimensiones, fechas, moneda, estados, autorización, asiento esperado aprobado, conciliación, reverso, errores, idempotencia y pruebas de reconexión. El flujo no se considerará listo si falta alguno de estos elementos que sea aplicable.
