@@ -3002,3 +3002,48 @@ El laboratorio se considera útil cuando:
 - Se obtiene una recomendación comparativa y un ADR pendiente de aprobación.
 
 La conclusión de laboratorio no autoriza modificar equipos reales, adoptar una plataforma de producción ni declarar certificada la solución.
+
+
+## 60. Controles de acceso y separación de funciones derivados del PCI No. 4
+
+La Resolución 268/2018 del MFP, mediante el Procedimiento de Control Interno No. 4, establece controles por subsistema y requisitos generales para sistemas contables soportados en TIC. La arquitectura LAN deberá permitir que cada entidad configure sus propios procedimientos, roles y evidencias.
+
+### 60.1 Acceso funcional frente a acceso a datos
+
+- Los usuarios de Contabilidad, Tesorería, Inventario, Facturación y otras áreas operarán exclusivamente mediante interfaces y servicios autorizados.
+- Ningún usuario funcional recibirá credenciales directas del motor de base de datos.
+- El servicio de aplicación será el único componente con credenciales de persistencia en la modalidad multiusuario.
+- El administrador técnico no tendrá automáticamente permiso para aprobar, contabilizar, modificar reglas económicas o autorizar cierres.
+- Los accesos a soporte, mantenimiento y diagnóstico serán temporales, mínimos, auditados y sin exposición innecesaria de contenido contable.
+- En modalidad individual Android no se expondrán archivos de base de datos ni claves a usuarios o aplicaciones externas.
+
+### 60.2 Credenciales y segregación
+
+- Cada persona tendrá credenciales individuales; no se permitirán cuentas compartidas de cajero, almacén, facturación o contabilidad.
+- Los permisos se definirán por módulo, acción y alcance de organización/unidad/cuenta/período.
+- Se podrán separar preparación, custodia, aprobación, contabilización, revisión y conciliación.
+- Cuando la plantilla de personal no permita separación completa, la entidad deberá configurar controles compensatorios, revisiones independientes y evidencia.
+- Los cambios de rol, sustituciones y delegaciones tendrán vigencia y auditoría.
+- Las credenciales revocadas, dispositivos suspendidos y sesiones invalidadas no se reactivarán por restaurar una copia.
+
+### 60.3 Evidencia, respaldo y exportación
+
+- Las acciones de cierre, arqueo, conciliación, diferencias, aprobaciones y exportaciones conservarán responsable, fecha, alcance y resultado.
+- El balance de comprobación y las proformas podrán generarse por período, cuentas/subcuentas y versión de política, con evidencia de revisión y firma/autorización según el procedimiento validado.
+- Las salvas periódicas tendrán registro de ejecución, integridad, destino autorizado y resultado de restauración cuando se pruebe.
+- La exportación a SIGELITE mencionada por el PCI No. 4 se tratará como requisito pendiente de verificación con ONEI: no se implementará un formato ni endpoint supuesto. Se diseñará una capa de exportación estadística desacoplada del libro contable y versionada por el esquema oficial que se confirme.
+
+### 60.4 Pruebas de aceptación de arquitectura
+
+1. Un usuario funcional no puede conectarse directamente al motor de datos.
+2. Las credenciales de persistencia no aparecen en clientes Android ni Windows.
+3. Un usuario de Caja no puede aprobar ni contabilizar sus propios movimientos si el procedimiento exige separación.
+4. Un usuario de Almacén no puede consultar o modificar directamente los submayores contables.
+5. El administrador técnico no puede modificar asientos contabilizados mediante operaciones ordinarias.
+6. Cada acción administrativa registra actor, dispositivo, fecha, alcance y motivo.
+7. Los cambios de permisos invalidan o actualizan sesiones conforme a la política.
+8. Una restauración no reactiva usuarios, dispositivos o sesiones revocados.
+9. El sistema genera balance de comprobación por cuentas/subcuentas y conserva evidencia de aprobación.
+10. La exportación estadística rechaza esquemas no reconocidos y no transmite datos a destinos no autorizados.
+
+La especificación detallada de controles por subsistema se mantiene en [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md). La arquitectura no declara certificación ni sustituye los procedimientos internos aprobados por la entidad.
