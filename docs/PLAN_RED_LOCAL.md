@@ -1791,13 +1791,16 @@ No se incluirán contraseñas, tokens de sesión ni secretos operativos en el ma
 
 ### 41.3 Instalación individual con SQLite/SQLCipher
 
-En modo local individual se deberá generar una copia coherente mediante un mecanismo de respaldo compatible con la versión y configuración de SQLCipher utilizada.
+En modo local individual se deberá generar una copia coherente mediante un mecanismo de respaldo expresamente compatible con la versión y configuración de SQLCipher utilizada.
 
 No se copiará sin más el archivo de base de datos mientras la aplicación está abierta. Si se utiliza WAL, los archivos auxiliares y el estado transaccional deben tratarse correctamente; una copia incompleta puede omitir cambios o quedar inconsistente.
 
-SQLite proporciona una Online Backup API para producir una instantánea consistente de una base activa. Su uso en la aplicación deberá validarse a través de las interfaces compatibles con la integración SQLCipher elegida; no se asumirá que una llamada nativa de SQLite puede conectarse directamente a cualquier envoltorio SQLCipher.
+No se asumirá que la Online Backup API de SQLite funciona automáticamente sobre una base cifrada SQLCipher. La documentación de SQLCipher advierte que el mecanismo genérico de backup de SQLite no es compatible con bases cifradas en las integraciones donde está deshabilitado. Se evaluará la exportación mediante las funciones propias de SQLCipher, como `sqlcipher_export()`, o el mecanismo específico recomendado para la versión elegida. El resultado deberá conservar el cifrado y probarse con Room y la biblioteca exacta de la fundación Android.
 
-Referencia oficial: https://www.sqlite.org/backup.html
+Fuentes:
+- SQLite Online Backup API: https://www.sqlite.org/backup.html
+- SQLCipher API y `sqlcipher_export()`: https://www.zetetic.net/sqlcipher/sqlcipher-api/index.html
+- Documentación de SQLCipher Android: https://github.com/sqlcipher/sqlcipher-android
 
 ### 41.4 Copia lógica y portabilidad
 
@@ -2062,3 +2065,157 @@ Cada ensayo conservará:
 ### 45.5 Puerta para avanzar a producción
 
 La estrategia de respaldo y recuperación solo podrá aprobarse cuando se hayan elegido el motor y topología, definido RPO/RTO con la entidad piloto, especificado la custodia de claves y superado restauraciones completas en un entorno representativo. Una PoC exitosa no sustituye estas pruebas ni autoriza el uso de datos reales.
+
+
+## 46. Copias y restauración de la base local cifrada en Android
+
+La base local de ContaMovil ++ está cifrada mediante SQLCipher y su clave de base de datos se protege con Android Keystore. Esta protección es adecuada para el uso normal en el dispositivo, pero obliga a diseñar expresamente la migración y recuperación de datos.
+
+### 46.1 Límite de Android Keystore
+
+Las claves generadas o importadas en Android Keystore pueden permanecer no exportables y utilizarse para operaciones criptográficas sin revelar el material de clave. Por tanto, no se debe asumir que una clave protegida por Keystore en un teléfono podrá copiarse a otro dispositivo y utilizarse allí.
+
+El sistema Android de copia automática puede trasladar archivos de la aplicación, pero no convierte una clave ligada al Keystore original en una clave utilizable en el dispositivo nuevo. Una copia de la base cifrada sin un procedimiento independiente de recuperación puede ser irrecuperable.
+
+Fuentes oficiales:
+- Android Keystore: https://developer.android.com/privacy-and-security/keystore
+- Android Auto Backup: https://developer.android.com/identity/data/autobackup
+
+### 46.2 Separación de claves recomendada para evaluar
+
+Se estudiará separar dos funciones:
+
+1. **Clave operativa de base de datos:** clave aleatoria de alta entropía utilizada por SQLCipher y protegida localmente mediante Android Keystore.
+2. **Clave de recuperación del respaldo:** secreto distinto, destinado exclusivamente a cifrar o proteger una copia exportable y recuperable en otro dispositivo.
+
+La clave operativa no se exportará en claro. Para crear una copia portátil se utilizará una operación de exportación cifrada compatible con SQLCipher, que escriba una nueva base protegida con la clave de respaldo. La aplicación no creará una copia temporal en texto claro como paso ordinario.
+
+Se compararán dos modalidades de recuperación:
+
+- Contraseña de respaldo elegida por el usuario, derivada mediante una función resistente a ataques de diccionario, con parámetros medidos en dispositivos modestos.
+- Clave de recuperación aleatoria de alta entropía, mostrada o exportada una sola vez mediante un procedimiento seguro y custodiada por la entidad.
+
+Podrá estudiarse una combinación de ambas, pero no se reutilizará la contraseña de inicio de sesión como clave de base de datos ni como secreto de respaldo.
+
+### 46.3 Flujo de exportación local
+
+1. Solicitar autorización al usuario y comprobar que no existe una operación crítica en curso.
+2. Crear una instantánea coherente mediante el mecanismo de exportación SQLCipher compatible.
+3. Generar o solicitar el secreto de respaldo conforme a la política seleccionada.
+4. Exportar a una base cifrada con clave independiente de la clave operativa del teléfono.
+5. Crear manifiesto con instalación, versión de aplicación, esquema, fecha, identificador y hashes.
+6. Cifrar y autenticar el paquete final, si la exportación SQLCipher no cubre por sí sola todos los componentes del contenedor.
+7. Verificar que el archivo puede abrirse con la clave de respaldo y que sus datos superan controles.
+8. Publicar la copia como completa solo después de validar el resultado.
+9. Registrar el resultado sin guardar la contraseña ni la clave.
+
+La exportación no incluirá tokens de sesión, contraseñas de usuarios ni credenciales de red. El usuario deberá volver a autenticarse después de una restauración o migración.
+
+### 46.4 Flujo de restauración en otro dispositivo
+
+1. Verificar el paquete, manifiesto, integridad y versión.
+2. Solicitar el secreto de recuperación.
+3. Abrir o importar la base cifrada dentro del proceso protegido de la aplicación.
+4. Validar esquema, integridad y referencias.
+5. Crear una nueva clave operativa aleatoria en el dispositivo de destino.
+6. Importar o exportar los datos hacia una nueva base SQLCipher protegida con esa clave.
+7. Proteger la nueva clave operativa con el Android Keystore del dispositivo destino.
+8. Cerrar y validar la nueva base.
+9. Reemplazar la base activa mediante un cambio controlado, conservando una ruta de reversión hasta completar la verificación.
+10. Limpiar de memoria los buffers de claves cuando ya no sean necesarios.
+11. Solicitar autenticación de usuario y volver a emparejar el dispositivo con el servidor, si la instalación utiliza red local.
+
+La clave del Keystore del dispositivo de origen no se trasladará ni se intentará reutilizar en el dispositivo de destino.
+
+### 46.5 Copia automática del sistema Android
+
+Se definirá explícitamente qué datos pueden incluirse en Auto Backup y en transferencia entre dispositivos.
+
+- No se copiarán tokens de sesión ni secretos protegidos por claves que no puedan existir en el destino.
+- La base SQLCipher no se incluirá en una copia automática ordinaria si no forma parte de un procedimiento de recuperación compatible.
+- Los archivos que contengan credenciales ligadas al Keystore se excluirán de cloud backup y device transfer cuando no puedan restaurarse de forma segura.
+- La copia/restauración propia de ContaMovil ++ será el mecanismo explícito para los datos empresariales cifrados.
+
+La configuración final deberá contemplar las reglas de exclusión de Android 12 y posteriores, así como las reglas de versiones anteriores compatibles con el producto.
+
+### 46.6 Errores y recuperación
+
+Se probarán:
+- Contraseña de respaldo incorrecta.
+- Archivo alterado o incompleto.
+- Versión de esquema no compatible.
+- Falta de espacio durante la importación.
+- Interrupción durante exportación o restauración.
+- Fallo al crear la clave en Keystore.
+- Pérdida del secreto de recuperación.
+- Restauración sobre una instalación que ya contiene datos.
+- Reintento de la misma restauración.
+- Migración a un dispositivo Android distinto.
+
+Un error no deberá destruir la base activa ni reemplazarla por una copia incompleta. La pérdida del secreto de recuperación se informará como riesgo de pérdida irreversible del respaldo.
+
+### 46.7 Decisiones pendientes
+
+- Modalidad final de secreto de recuperación.
+- Función de derivación y parámetros adecuados al dispositivo ARM32 de referencia.
+- Compatibilidad exacta de exportación SQLCipher con Room y la versión de la fundación.
+- Formato de contenedor y manifiesto.
+- Política de copia automática del sistema Android.
+- Tratamiento de archivos adjuntos y preferencias empresariales.
+- Flujo de restauración de instalación individual y migración a nodo servidor.
+
+No se modifica la implementación de PR #1 en esta etapa. Estas conclusiones deberán convertirse en requisitos y pruebas antes de desarrollar la función de respaldo.
+
+## 47. Compatibilidad de claves y credenciales durante la recuperación
+
+El respaldo de datos y la recuperación de identidad son procesos separados.
+
+### 47.1 Datos frente a credenciales
+
+- Los datos empresariales se recuperan mediante el paquete de respaldo y su secreto de recuperación.
+- Las claves operativas locales se vuelven a crear y proteger en el dispositivo o servidor destino.
+- Los tokens de sesión se invalidan y no se restauran como sesiones activas.
+- Las credenciales de usuario se conservan solo mediante el mecanismo de autenticación del servidor y las reglas aprobadas.
+- Los certificados y claves de identidad del servidor se recuperan por un procedimiento administrativo separado.
+
+### 47.2 Cambio de dispositivo cliente
+
+Al sustituir un teléfono:
+- Se restaura la información local mediante el procedimiento propio de la aplicación.
+- Se crea una nueva clave local protegida por el Keystore del nuevo teléfono.
+- El dispositivo nuevo completa un emparejamiento autorizado.
+- El dispositivo anterior puede suspenderse o revocarse desde la administración del servidor.
+- Las sesiones anteriores no se transfieren.
+
+### 47.3 Cambio de servidor
+
+Al sustituir el servidor:
+- Se restaura la base y sus archivos.
+- Se verifica la identidad de instalación.
+- Se impide que el nodo antiguo siga aceptando escrituras.
+- Se recupera la identidad criptográfica solo si la clave privada puede transferirse con seguridad y la sustitución está autorizada.
+- En caso de pérdida o sospecha de compromiso, se genera una nueva identidad y se renueva la confianza de los clientes.
+- Se revisan revocaciones y se invalidan sesiones anteriores.
+
+### 47.4 Criterio de aceptación
+
+La recuperación deberá poder completarse sin reutilizar claves ligadas al hardware antiguo, sin exponer secretos en el paquete y sin permitir que un dispositivo o servidor sustituido conserve acceso por poseer credenciales históricas.
+
+## 48. Pruebas específicas de respaldo local cifrado
+
+Antes de considerar terminada la función de respaldo local, se ejecutarán pruebas en dispositivos compatibles, incluido el perfil ARM32 de referencia.
+
+1. Crear copia cifrada desde una base activa y verificar que no contiene datos en claro.
+2. Restaurar en el mismo dispositivo con la clave de recuperación.
+3. Restaurar en un segundo dispositivo con un Keystore distinto.
+4. Verificar que el dispositivo destino crea una nueva clave operativa.
+5. Confirmar que la clave de Keystore original no es necesaria para abrir la copia.
+6. Confirmar que una clave de recuperación incorrecta no altera la base activa.
+7. Modificar un byte del paquete y comprobar que se rechaza.
+8. Interrumpir exportación y restauración y comprobar que no se publica ni activa una copia parcial.
+9. Verificar exclusión de tokens y credenciales de Auto Backup y transferencia.
+10. Medir duración, CPU, memoria, batería y espacio temporal en ARM32.
+11. Probar versiones anteriores y posteriores del esquema con migraciones controladas.
+12. Verificar que archivos asociados y datos empresariales mantienen sus relaciones.
+
+La aprobación de esta función requerirá pruebas reales de restauración en más de un dispositivo y evidencia de integridad. No bastará con que la exportación genere un archivo.
