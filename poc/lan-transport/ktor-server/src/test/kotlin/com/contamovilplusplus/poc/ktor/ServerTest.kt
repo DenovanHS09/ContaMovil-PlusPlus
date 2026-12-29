@@ -12,6 +12,8 @@ import io.ktor.server.testing.testApplication
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
 
 class ServerTest {
     @Test
@@ -48,6 +50,23 @@ class ServerTest {
         assertEquals(HttpStatusCode.OK, replay.status)
         assertContains(replay.bodyAsText(), "\"replayed\":true")
         assertEquals(HttpStatusCode.Conflict, conflict.status)
+    }
+
+    @Test
+    fun concurrentRetriesCreateOnlyOneOperation() {
+        val store = OperationStore()
+        val executor = Executors.newFixedThreadPool(8)
+        try {
+            val tasks = (1..32).map {
+                Callable { store.submit("concurrent-key", "same-payload") }
+            }
+            val results = executor.invokeAll(tasks).map { it.get() }
+
+            assertEquals(1, results.count { it.kind == SubmissionKind.CREATED })
+            assertEquals(1, results.map { it.operation.operationId }.distinct().size)
+        } finally {
+            executor.shutdownNow()
+        }
     }
 
     @Test
