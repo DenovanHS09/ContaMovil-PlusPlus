@@ -11986,7 +11986,7 @@ La aprobación corresponde a la orientación y al alcance por niveles. La topolo
 | Ventas, cobros, pagos e inventario | Flujos y dependencias identificados | Especificar documentos, numeraciones, políticas, efectos y reversos |
 | Abastecimiento y recepción | Propiedad y límites identificados | Decidir flujo mínimo sin asumir módulo Compras completo |
 | Fiscalidad y moneda | Fuentes normativas prioritarias localizadas | Validar sujetos, segmentos, vigencias, cálculos y cuentas |
-| Backups y continuidad | Requisitos de consistencia y recuperación definidos | Especificar formato, claves, WAL, pruebas y RPO/RTO |
+| Backups y continuidad | Diseño ampliado: RPO/RTO, respaldos lógicos/físicos, cifrado, manifiestos, recuperación, revocaciones y copia local SQLCipher | Seleccionar política y motor con la entidad piloto; definir valores RPO/RTO, medios y custodia de claves; ejecutar restauraciones reales |
 | UX y navegación | Dirección visual definida | Prototipos y validación de flujos con usuarios |
 | Rendimiento ARM32 | Dispositivo de referencia identificado | Medición física con datos representativos y umbrales acordados |
 | Licencias y distribución | Proceso de revisión identificado | Inventario completo, licencia del producto y ruta de certificación/distribución |
