@@ -62,7 +62,7 @@ fun Application.module(store: OperationStore = OperationStore()) {
 
             val body = try {
                 call.receiveChannel()
-                    .readRemaining(limit = MAX_BODY_BYTES.toLong() + 1L)
+                    .readRemaining(max = MAX_BODY_BYTES.toLong() + 1L)
                     .readBytes()
             } catch (_: Exception) {
                 call.respond(
