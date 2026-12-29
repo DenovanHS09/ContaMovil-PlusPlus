@@ -2844,3 +2844,161 @@ El protocolo registrará versiones, configuración, carga, métricas y limitacio
 - HTTP sin cifrado solo se tolerará para pruebas con datos sintéticos en una red aislada; cualquier credencial o dato real requiere un canal seguro y plataforma mantenida.
 
 La inspección física, instalación de software y modificación de configuración quedan fuera de esta etapa documental y requerirán autorización específica antes de ejecutarse.
+
+
+## 58. Protocolo comparativo de prototipos LAN y persistencia
+
+### 58.1 Objetivo
+
+Validar las decisiones de arquitectura con prototipos pequeños y datos sintéticos antes de incorporar servidor, protocolo o motor de persistencia a la aplicación. El prototipo comprobará riesgos técnicos; no implementará todavía módulos funcionales ni decidirá reglas contables.
+
+### 58.2 Alternativas a comparar
+
+| Alternativa | Función en la prueba | Pregunta que debe responder |
+|---|---|---|
+| Android como nodo servidor | Servicio LAN alojado en un teléfono Android | ¿Mantiene disponibilidad razonable, estabilidad térmica/energética y recuperación bajo las restricciones reales de Android? |
+| Windows como nodo servidor | Servicio local alojado en un PC | ¿Puede instalarse, iniciarse, actualizarse, protegerse y recuperarse de forma sencilla en el entorno objetivo? |
+| Equipo dedicado | Nodo separado de los clientes | ¿Qué mejora aporta en disponibilidad y administración frente al costo y complejidad adicionales? |
+| SQLite detrás de un servicio | Archivo local al proceso servidor | ¿Alcanza el nivel de concurrencia y recuperación esperado sin acceso directo de clientes al archivo? |
+| PostgreSQL detrás de un servicio | Motor cliente-servidor | ¿Qué beneficio medible aporta y qué recursos, administración, instalación y respaldo exige? |
+
+No es necesario construir todas las combinaciones completas al inicio. Se comenzará con el contrato HTTP/JSON y el comportamiento de persistencia mínimo común; se ampliará solo donde una prueba anterior demuestre una diferencia relevante.
+
+### 58.3 Contrato mínimo de prototipo
+
+El servicio de prueba expondrá operaciones no contables con identificadores sintéticos:
+
+- Salud y versión del servicio.
+- Registro y consulta de una entidad de prueba.
+- Creación idempotente de una operación.
+- Consulta de resultado por clave idempotente.
+- Listado paginado.
+- Actualización con control de versión.
+- Inicio/cierre de sesión experimental y comprobación de permisos básicos.
+- Exportación de diagnóstico sin secretos.
+
+Las solicitudes y respuestas tendrán identificadores de correlación, versión de contrato, código de resultado y marcas temporales. El cliente no accederá directamente a la base de datos ni conocerá credenciales del motor.
+
+### 58.4 Batería de pruebas
+
+1. Conexión inicial y descubrimiento o configuración manual de dirección.
+2. Conexión desde uno y varios clientes en la LAN.
+3. Autenticación, revocación y expiración de sesión.
+4. Repetición de solicitudes con la misma clave idempotente.
+5. Dos clientes modificando simultáneamente el mismo registro.
+6. Pérdida de Wi-Fi durante envío, confirmación y lectura.
+7. Reinicio inesperado del proceso servidor.
+8. Reinicio del nodo anfitrión y recuperación de la base.
+9. Copia y restauración verificadas en un entorno separado.
+10. Prueba de acceso no autorizado desde otra red o cliente.
+11. Carga sostenida con tamaños de datos representativos.
+12. Medición de RAM, CPU, almacenamiento, latencia, errores y tiempo de recuperación.
+
+Los resultados se registrarán con configuración exacta de hardware, sistema operativo, versión del servicio, motor, datos de prueba y condiciones de red. Una prueba aislada exitosa no se considerará prueba de disponibilidad continua.
+
+### 58.5 Métricas y decisión
+
+Se medirán, como mínimo:
+- Latencia mediana y percentiles altos de operaciones de lectura/escritura.
+- Operaciones completadas por segundo bajo concurrencia.
+- Consumo máximo y estable de RAM.
+- CPU en reposo y bajo carga.
+- Crecimiento del almacenamiento y tiempo de respaldo/restauración.
+- Tiempo para recuperar el servicio y reconciliar solicitudes inciertas.
+- Tasa y tipo de errores.
+- Complejidad de instalación, actualización y soporte.
+- Superficie de exposición y facilidad de mantener TLS, certificados y credenciales.
+
+No se fijan umbrales numéricos sin perfil del piloto. Primero se establecerán cargas representativas y el número esperado de usuarios concurrentes; después se aprobarán umbrales medibles. Una alternativa que no cumpla seguridad o integridad se descarta aunque sea más rápida.
+
+### 58.6 Entregables
+
+- Prototipo descartable y aislado del producto.
+- Matriz de resultados reproducibles.
+- Registro de defectos y limitaciones.
+- Comparación de costo operativo y mantenimiento.
+- Recomendación técnica con evidencia, riesgos y condiciones.
+- ADR (registro de decisión arquitectónica) para aprobación antes de adoptar tecnología en el producto.
+
+## 59. Perfil de laboratorio: Toshiba NB305
+
+El Toshiba NB305 se contempla únicamente como equipo experimental para estudiar compatibilidad y límites de un nodo servidor muy restringido. No define el hardware mínimo ni la plataforma oficial de ContaMovil ++.
+
+Datos informados para preparar la prueba:
+- Intel Atom N455.
+- Gráficos Intel GMA 3150.
+- 1 GB de RAM.
+- Disco duro de 250 GB; espacio libre estimado de unos 40 GB, aún no confirmado.
+- Windows 7 SP1 de 32 bits.
+- Puerto Ethernet.
+- Adaptador TP-LINK USB compacto, modelo todavía desconocido.
+
+### 59.1 Uso permitido dentro del plan
+
+El equipo podrá servir para pruebas aisladas de:
+- Inicio y parada de un servicio ligero.
+- Comunicación HTTP/JSON desde un cliente Android.
+- Autenticación y autorización experimental.
+- Reintentos idempotentes y solicitudes concurrentes.
+- Desconexión, reconexión y recuperación.
+- Consumo de RAM/CPU y latencia bajo carga pequeña.
+- Copia/restauración de datos sintéticos.
+
+No se utilizará para:
+- Datos reales de empresas, trabajadores, clientes o proveedores.
+- Credenciales reales ni secretos de producción.
+- Exposición directa a Internet.
+- Servidor de producción, almacenamiento empresarial permanente o copias únicas.
+- Determinar por sí solo el mínimo de Windows o el motor definitivo.
+
+### 59.2 Comprobaciones previas
+
+Antes de ejecutar pruebas se deberá verificar:
+1. Estado físico del disco y existencia de copia de los archivos personales.
+2. Espacio libre real, sistema de archivos y arquitectura x86.
+3. Edición exacta de Windows 7 SP1 y actualizaciones instaladas.
+4. Modelo y revisión del adaptador TP-LINK.
+5. Disponibilidad de controlador compatible con Windows 7 de 32 bits y banda Wi-Fi requerida.
+6. Funcionamiento del puerto Ethernet y del adaptador de corriente.
+7. Temperatura, ventilación y estabilidad del equipo.
+8. Disponibilidad de un punto de acceso/router aislado y de un cliente Android de prueba.
+
+No se instalará software, sustituirá el sistema, formateará el disco, alterará particiones ni modificará firmware sin autorización expresa y un procedimiento de respaldo. Las primeras comprobaciones serán de lectura y observación.
+
+### 59.3 Límites de seguridad
+
+Windows 7 está fuera de soporte de seguridad. La Toshiba permanecerá desconectada de Internet y aislada en una LAN de laboratorio. Se usarán datos sintéticos y reglas de firewall restrictivas. HTTP sin cifrado solo podrá emplearse en pruebas iniciales de transporte sin credenciales ni datos sensibles; antes de probar autenticación real o información protegida se requerirá TLS y un entorno mantenido.
+
+## 60. Secuencia de ensayo y criterios de salida del laboratorio
+
+### Fase A: inventario sin cambios
+
+Registrar hardware, edición del sistema, espacio libre, salud del disco, adaptador de red y disponibilidad de respaldo. Si hay indicios de fallo físico o no existe respaldo de los datos personales, se detiene el ensayo sobre ese equipo.
+
+### Fase B: conectividad aislada
+
+Conectar mediante Ethernet o adaptador USB validado a una red local sin salida a Internet. Verificar dirección IP, máscara, puerta de enlace, comunicación entre anfitrión y cliente y reglas de firewall. Si el adaptador no tiene controlador seguro/compatible, no se forzará la instalación de controladores de procedencia dudosa.
+
+### Fase C: servicio mínimo
+
+Ejecutar un prototipo ligero, sin privilegios administrativos innecesarios, con datos de prueba. Medir consumo en reposo y durante operaciones. Registrar logs sin contraseñas, tokens ni datos personales.
+
+### Fase D: integridad y fallos
+
+Ejecutar reintentos, concurrencia, desconexiones y reinicios. Comparar registros confirmados, pendientes y rechazados. Repetir respaldo/restauración en un destino de prueba y verificar integridad antes de permitir nuevas conexiones.
+
+### Fase E: evaluación
+
+Comparar resultados con otras alternativas de anfitrión y persistencia. Si la Toshiba no soporta la carga, se documenta como límite de laboratorio; no se debilitan controles ni se reduce el diseño del producto para forzar compatibilidad con este equipo.
+
+### Criterios de salida
+
+El laboratorio se considera útil cuando:
+- La comunicación cliente-servidor se reproduce de forma estable en la LAN aislada.
+- La repetición de solicitudes no duplica operaciones.
+- Las desconexiones no producen confirmaciones falsas.
+- La recuperación no pierde ni duplica datos de prueba.
+- Los recursos y limitaciones quedan medidos y documentados.
+- Se obtiene una recomendación comparativa y un ADR pendiente de aprobación.
+
+La conclusión de laboratorio no autoriza modificar equipos reales, adoptar una plataforma de producción ni declarar certificada la solución.
