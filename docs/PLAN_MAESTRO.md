@@ -12184,3 +12184,53 @@ La revisión de enlaces comprueba la existencia de los archivos destino, pero no
 ### 27.5. Siguiente trabajo sin intervención del usuario
 
 Se puede continuar con la revisión técnica de los contratos, la matriz de riesgos, los criterios de prototipo y la preparación de pruebas con datos sintéticos. La intervención del usuario será necesaria únicamente cuando haya que verificar el estado físico de la Toshiba, identificar el adaptador TP-LINK, autorizar cambios en equipos reales o validar procedimientos y ejemplos contables de la entidad piloto. Ninguna de esas acciones se presumirá realizada.
+
+
+## 28. Revisión técnica de la fundación Android (PR #1)
+
+**Estado de la revisión:** inspección estática del contenido de la rama `foundation/android-initial` y comprobación de la ejecución CI asociada al commit `3ee61cd6493c0d855db0ef733d98b4a432840927`. No se ha realizado prueba física en el Redmi A2 Plus ni en otro dispositivo.
+
+### 28.1. Resultado de integración continua
+
+La ejecución **Android CI** número 50, asociada al commit indicado, terminó correctamente. El trabajo completó:
+
+- Validación del Gradle Wrapper.
+- Configuración de JDK 17 y Android SDK.
+- Compilación de la aplicación.
+- Ejecución de pruebas unitarias de la aplicación y del módulo de dominio.
+- Comprobación de que el APK contiene `lib/armeabi-v7a/libsqlcipher.so`.
+
+Este resultado demuestra que el conjunto de verificaciones automatizadas de esa ejecución pasó. No demuestra apertura real de la base cifrada en un teléfono, funcionamiento del Keystore físico, recuperación tras pérdida de energía ni compatibilidad integral con el Redmi A2 Plus.
+
+### 28.2. Elementos verificados en el código
+
+- La base utiliza Room 3 y un controlador SQLCipher.
+- La clave aleatoria de base de datos se protege mediante AES-GCM y una clave maestra de Android Keystore.
+- El archivo de clave se ubica en el directorio privado excluido del respaldo automático.
+- La creación utiliza archivo temporal, sincronización de escritura y promoción al nombre definitivo.
+- La recuperación de una creación interrumpida comprueba que el archivo de base sea inexistente o conserve la cabecera SQLite sin cifrar antes de descartar material temporal o una clave maestra huérfana.
+- La sesión mantiene el arreglo de clave mientras Room/SQLCipher lo necesita y lo pone a cero al cerrar la base.
+- La aritmética decimal inicial utiliza `BigDecimal` y dispone de pruebas unitarias de precisión y redondeo explícito.
+
+Estos puntos son observaciones del código; no equivalen a una auditoría criptográfica ni a una validación externa.
+
+### 28.3. Límites actuales de la fundación
+
+- La base de datos contiene únicamente una tabla técnica de metadatos; todavía no existe modelo contable funcional.
+- La pantalla principal es un punto de entrada provisional.
+- No están implementados autenticación de usuarios, roles, permisos, auditoría funcional, respaldos portables, recuperación entre dispositivos ni red multiusuario.
+- La CI no ejecuta pruebas instrumentadas del ciclo completo de cifrado, apertura, cierre, corrupción, pérdida de clave y restauración.
+- No se ha probado el APK en hardware ARM32 real ni en Android API 24; la verificación actual confirma el empaquetado de la biblioteca nativa.
+- No se ha demostrado rendimiento, consumo de memoria ni estabilidad de sesión en el dispositivo de referencia.
+
+### 28.4. Trabajo técnico pendiente antes de considerar cerrada la fundación
+
+1. Añadir pruebas instrumentadas de creación, escritura, cierre y reapertura de la base cifrada.
+2. Probar escenarios de interrupción durante creación de clave, archivo temporal y apertura de Room.
+3. Probar pérdida o invalidez de la clave maestra, archivo de clave corrupto y base de datos desconocida, verificando que nunca se sobrescriban datos.
+4. Añadir pruebas de migración de esquema y conservación de datos.
+5. Diseñar y probar el formato de respaldo portable y la restauración en otro dispositivo.
+6. Medir el funcionamiento real en un dispositivo ARM32 y en el Redmi A2 Plus de referencia.
+7. Incorporar autenticación y controles solo después de cerrar sus contratos y la arquitectura de instalación.
+
+La PR #1 permanece abierta y sin fusionar. El resultado CI favorable no autoriza por sí solo la fusión ni sustituye las pruebas pendientes. No se ha modificado el equipo físico del usuario.
