@@ -179,4 +179,12 @@ El diseño de informes deberá relacionarse, como mínimo, con:
 
 La correspondencia exacta de cuentas, líneas, anexos y plazos no se fijará hasta verificar la cadena normativa vigente y el perfil del piloto. El sistema deberá permitir incorporar nuevas proformas sin alterar los apuntes históricos.
 
+### 13.1 Consolidación y cambios organizativos posteriores
+
+Las Resoluciones 120/2021 (NCC 11) y 121/2021 (NEC 16) contemplan supuestos específicos de consolidación para empresas estatales, sociedades mercantiles de capital 100 % cubano y OSDE con UEB subordinadas, incluyendo condiciones de contabilidad descentralizada y autorización de las UEB para emitir estados financieros. No constituyen una habilitación general para consolidar cualquier unidad organizativa.
+
+Su aplicación debe revisarse frente al Decreto-Ley 120/2026 y las disposiciones organizativas/financieras de 2026, en particular los movimientos organizativos y las nuevas relaciones entre entidades. Hasta completar esa revisión, el sistema mantendrá la consolidación como capacidad separada y condicionada a la personalidad jurídica, el control, las facultades, la contabilidad descentralizada y la vigencia de la autorización correspondiente.
+
+La consolidación no combinará los mayores individuales en un solo libro ni eliminará registros fuente. Operará sobre estados aprobados, políticas homogéneas, correspondencias verificadas y operaciones recíprocas identificables. Las eliminaciones de saldos y transacciones internas quedarán en una capa de consolidación con referencias a los registros originales, ajustes, aprobaciones y versión del proceso.
+
 Decisiones pendientes: perfil de entidad, proformas obligatorias, períodos y fechas de emisión, monedas, dimensiones analíticas, formatos de exportación, firmas/sellos, conservación y facultades para informes por unidad o consolidación.
