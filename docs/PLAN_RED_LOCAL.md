@@ -604,3 +604,128 @@ La evaluación incluirá:
 
 La prueba no autoriza todavía integrar un motor nuevo en la aplicación. Su resultado servirá para decidir si el costo de dos adaptadores es aceptable o si conviene reducir la cantidad de motores soportados.
 
+
+
+## 27. Comparación de topologías y tecnologías para el piloto
+
+La comparación se realizará separando dos decisiones: dónde se aloja el nodo autoritativo y qué tecnología ejecuta el servicio. No se elegirá una tecnología solo porque facilite una topología concreta.
+
+### 27.1 Topologías
+
+| Criterio | Windows como servidor | Equipo dedicado | Android como servidor |
+|---|---|---|---|
+| Disponibilidad durante la jornada | Buena si el equipo permanece encendido y administrado | Potencialmente la mejor si se dimensiona y mantiene correctamente | Variable; depende del ciclo de vida Android, batería, fabricante y usuario |
+| Costo inicial | Bajo si ya existe un ordenador adecuado | Mayor si hay que adquirir equipo | Bajo si ya existe un teléfono compatible |
+| Mantenimiento | Requiere instalación, actualizaciones, firewall y respaldo | Requiere administración del equipo y del sistema operativo | Requiere controlar batería, suspensión, permisos, reinicios y restricciones del fabricante |
+| Separación entre servidor y puesto de trabajo | Parcial; el mismo equipo puede ser cliente | Alta | Alta respecto a puestos Windows, pero el teléfono puede ser de uso diario |
+| Recuperación tras fallo del dispositivo | Depende de respaldos y equipo alternativo | Depende de redundancia o equipo de sustitución | Depende de disponibilidad del teléfono y recuperación del almacenamiento |
+| Escalabilidad | Adecuada para piloto y crecimiento moderado, sujeto a pruebas | Adecuada si el hardware se dimensiona | Limitada por recursos y continuidad del dispositivo |
+| Prioridad propuesta | Primera opción del piloto si ya hay equipo adecuado | Opción preferida cuando se exige servicio separado y continuo | Alternativa experimental o instalación pequeña no crítica |
+
+Esta tabla es una valoración cualitativa, no una medición de rendimiento. No se fijan requisitos de CPU, RAM o almacenamiento hasta definir el perfil real del piloto y ejecutar pruebas.
+
+### 27.2 Tecnologías de servicio
+
+**Kotlin/JVM con Ktor**
+- Ventaja: continuidad con Kotlin y posibilidad de compartir modelos y contratos cuidadosamente seleccionados.
+- Despliegue: puede empaquetarse como JAR autocontenido o aplicación JVM ejecutable.
+- Motores: Netty, Jetty y Tomcat se documentan para JVM; CIO ofrece otros targets, pero no debe confundirse el soporte multiplataforma del cliente Ktor con el de cada motor servidor.
+- Riesgo: compartir Kotlin no garantiza compartir automáticamente toda la lógica si esta depende de APIs Android, Room o bibliotecas exclusivas de una plataforma.
+- Evaluación: candidato preferente para una prueba de concepto, no selección definitiva.
+
+**ASP.NET Core con Kestrel**
+- Ventaja: servidor multiplataforma con soporte Windows/Linux y HTTPS.
+- Riesgo: introduce C#/.NET como segundo ecosistema y obliga a decidir cómo evitar duplicar reglas de dominio.
+- Evaluación: alternativa competitiva si el despliegue Windows, la administración o la experiencia disponible justifican ese ecosistema.
+
+**Persistencia PostgreSQL**
+- Ventaja: motor cliente-servidor apropiado para múltiples clientes remotos y control transaccional centralizado.
+- Riesgo: requiere instalación, administración, respaldo, actualizaciones y protección de datos almacenados.
+- Evaluación: candidato principal para validar el piloto multiusuario frente a SQLite alojado en un único nodo.
+
+### 27.3 Combinaciones a probar
+
+1. Windows + Ktor/JVM + PostgreSQL.
+2. Equipo dedicado Linux + Ktor/JVM + PostgreSQL.
+3. Windows + ASP.NET Core + PostgreSQL, como comparación de ecosistema.
+4. Android servidor + servicio JVM/Ktor + persistencia local, solo como prueba experimental de viabilidad y estabilidad.
+
+No se probarán todas las combinaciones como productos completos. Se construirá una prueba acotada y comparable que mida los riesgos decisivos antes de invertir en implementación.
+
+### 27.4 Criterios de decisión ponderados
+
+La selección deberá utilizar una matriz con puntuación y evidencia:
+- Integridad transaccional y recuperación: 25 %.
+- Disponibilidad y estabilidad operativa: 20 %.
+- Seguridad, identidad y protección de datos: 15 %.
+- Mantenimiento, actualización y soporte: 15 %.
+- Compatibilidad con Android actual y Windows futuro: 10 %.
+- Rendimiento con hardware modesto: 10 %.
+- Costo total de instalación y operación: 5 %.
+
+Los pesos son una propuesta para ordenar la evaluación; deberán revisarse si el perfil del piloto revela restricciones económicas, de infraestructura o disponibilidad que cambien las prioridades. Una puntuación alta no podrá compensar el incumplimiento de un requisito obligatorio de seguridad o integridad.
+
+## 28. Perfil del primer piloto y escenarios de validación
+
+El primer piloto debe representar una instalación real, pero acotada. Antes de fijar requisitos mínimos se registrarán estos datos:
+- Cantidad de usuarios nominales y simultáneos.
+- Número de dispositivos Android y puestos Windows previstos.
+- Si el servidor puede permanecer encendido durante toda la jornada.
+- Calidad de la red local, tipo de router y zonas con cobertura irregular.
+- Volumen inicial de documentos, líneas, movimientos y consultas.
+- Duración habitual de la jornada y necesidad de operación fuera de horario.
+- Disponibilidad de respaldo eléctrico y medios externos de copia.
+- Persona responsable de administración, permisos y recuperación.
+
+Mientras esos datos no estén definidos, no se fijará un número máximo de usuarios ni un hardware mínimo como requisito oficial.
+
+### 28.1 Escenarios funcionales
+
+La prueba de concepto utilizará operaciones representativas, sin implementar todavía módulos completos:
+- Dos clientes consultan simultáneamente datos compartidos.
+- Dos usuarios intentan modificar el mismo documento.
+- Dos usuarios intentan consumir las últimas existencias disponibles.
+- Un cliente envía un comando y pierde la conexión antes de recibir respuesta.
+- Un cliente repite la misma solicitud tras reconectarse.
+- Se revoca el acceso de un dispositivo conectado.
+- El servidor se reinicia durante una operación.
+- Se restaura un respaldo en un equipo sustituto.
+- Un cliente utiliza una versión de contrato anterior compatible y otra no compatible.
+
+### 28.2 Escenarios de rendimiento
+
+Se medirán:
+- Latencia de consultas habituales y comandos de escritura.
+- Tiempo de confirmación de operaciones compuestas.
+- Tiempo de respuesta con varios clientes activos.
+- Uso de RAM, CPU y almacenamiento del servidor.
+- Consumo de batería y temperatura si se prueba Android como servidor.
+- Tiempo de arranque, recuperación y restauración.
+- Comportamiento con Wi-Fi débil, pérdida temporal de paquetes y reconexión.
+
+Las pruebas deberán usar conjuntos de datos representativos y registrar condiciones de hardware y red para poder repetirlas.
+
+### 28.3 Criterios de aceptación mínimos
+
+- Ninguna operación confirmada puede quedar duplicada por reintento.
+- Ninguna operación compuesta puede quedar parcialmente aplicada.
+- Los cambios concurrentes incompatibles deben detectarse y comunicarse.
+- La pérdida de conexión no debe presentar una operación pendiente como confirmada.
+- Los permisos se verifican en el servidor, incluso si el cliente manipula la solicitud.
+- El servidor puede restaurarse desde un respaldo probado.
+- Los clientes pueden recuperar el estado después de desconexión o reinicio.
+- Los resultados funcionales deben ser equivalentes en clientes Android y Windows para los mismos contratos.
+- La instalación y actualización deben poder realizarse sin Internet obligatorio.
+
+### 28.4 Entregables antes de aprobar la arquitectura
+
+1. Perfil del piloto aprobado.
+2. Matriz comparativa con puntuaciones y evidencias.
+3. Prueba de concepto de API y persistencia.
+4. Resultados de concurrencia, idempotencia y recuperación.
+5. Informe de seguridad y gestión de certificados.
+6. Prueba de respaldo y restauración.
+7. Medición de rendimiento en hardware representativo.
+8. Recomendación final con riesgos residuales y decisiones que debe aprobar el usuario.
+
+La aprobación de la arquitectura de red se solicitará después de estos entregables. La prueba de concepto no se convertirá automáticamente en código de producción ni modificará la fundación Android sin una decisión expresa.
