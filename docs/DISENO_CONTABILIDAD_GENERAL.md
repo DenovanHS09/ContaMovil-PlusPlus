@@ -1041,6 +1041,7 @@ La matriz de investigación del núcleo contable deberá mantener, para cada ref
 | Depreciación/amortización | Normas contables y fiscales aplicables y política de entidad | Método, tasas, vida útil y diferencias contables/fiscales |
 | Registros y soportes digitales | Resolución 14/2007, Resolución 268/2018 (PCI No. 4) y marco de control/certificación TIC | Conservación, integridad, firma, trazas, exportación estadística, acceso a la base de datos y residencia |
 | Residencia de datos y documentos | Resolución 337/2020 modificatoria de la 235/2005 | Alcance territorial actual y excepciones |
+| Formularios y estadísticas oficiales | Resolución ONEI 24/2026, SIEN 2026–2027 | Formularios, periodicidad, alcance por sujeto, instrucciones metodológicas, conservación de cinco años y mecanismo de entrega vigente |
 
 El registro de cada norma tendrá estado de verificación: localizada, texto íntegro revisado, ámbito identificado, cadena de modificaciones pendiente, vigencia confirmada por especialista o no aplicable. Se conservará identificador GOC, Gaceta, fecha, páginas, anexos, disposiciones modificatorias/derogatorias, fecha de aplicación y responsable de validación.
 
@@ -1049,3 +1050,12 @@ La Resolución 166/2021 requiere especial cautela: modificó el uso y contenido 
 La Resolución 14/2007 identifica datos obligatorios para los modelos SC-5-01 a SC-5-05, incluidos Mayor, Submayor y Comprobante de Operaciones. Su texto describe el uso de estos modelos en sistemas manuales o computarizados; la representación digital debe conservar los datos obligatorios que sigan vigentes sin reproducir necesariamente los formularios físicos.
 
 Esta matriz es una guía de investigación, no una certificación de vigencia ni un dictamen jurídico. Ninguna regla contable oficial se codificará basándose solo en que una copia de la norma esté disponible en un repositorio.
+
+
+### 40.8 SIEN 2026–2027 y proformas estadísticas
+
+La Resolución 24/2026 de la ONEI aprueba el SIEN para 2026–2027. Su Anexo II incluye proformas del MFP para actividad empresarial (5920-04, 5921-04, 5922-04, 5924-04, 5925-04, 5926-04 y 5927-00), actividad presupuestada (5910-05 a 5916-05 y 5917-00) y contratos de asociación económica internacional (6001-00 a 6005-00). El Anexo I incluye, entre otros, el formulario 5941-01 de indicadores seleccionados de la contabilidad, de periodicidad anual, y el 5909-00 de distribución de utilidades.
+
+La Resolución 24/2026 dispone que los centros informantes conserven durante cinco años los formularios que contienen información reportada. El sistema deberá versionar el catálogo de formularios, su periodicidad, sujeto, instrucciones metodológicas, convenio informativo, destinatario, fecha de emisión y evidencia de entrega.
+
+La existencia de una proforma en el SIEN no significa que sea aplicable a toda entidad. La selección dependerá del sujeto, actividad, alcance y convenio informativo. La referencia a SIGELITE en el PCI No. 4 de la Resolución 268/2018 se mantiene como asunto técnico pendiente: las fuentes revisadas no confirman el mecanismo de intercambio vigente para todos los sujetos en 2026–2027. No se implementará un formato o integración por suposición; se solicitarán especificaciones actuales a ONEI y a la entidad piloto.
