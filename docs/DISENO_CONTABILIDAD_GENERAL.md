@@ -436,3 +436,51 @@ A partir de estos hallazgos, se añaden los siguientes requisitos:
 8. La evidencia normativa y la validación profesional formarán parte del control de cambios de las plantillas.
 
 Estos requisitos no autorizan a cargar automáticamente el nomenclador completo en el producto. Primero debe obtenerse y verificarse el conjunto normativo consolidado que corresponda a la entidad piloto.
+
+
+## 19. Registro normativo: estado de verificación
+
+La revisión documental más reciente confirma que no debe tratarse ninguna de las normas base como texto aislado e inmutable. La aplicación deberá trabajar con un perfil normativo fechado y con las modificaciones aplicables al sujeto económico.
+
+| Norma | Hallazgo documental | Tratamiento de diseño |
+|---|---|---|
+| Resolución 235/2005 MFP | Establece las Normas Cubanas de Información Financiera como base del registro. El registro normativo consultado la relaciona con varias modificaciones posteriores, entre ellas las Resoluciones 214/2011, 358/2013, 1100/2015 y 337/2020. | Referencia marco; no usar el texto original de 2005 como versión consolidada. Obtener manual y normas vigentes del perfil piloto. |
+| Resolución 494/2016 MFP | Aprueba el clasificador de cuentas empresarial y cooperativo, con anexos de nomenclador y uso/contenido. | Base histórica del clasificador para esos sujetos; cargar solo una plantilla validada y versionada. |
+| Resolución 371/2019 MFP | Modificó las Resoluciones 494 y 498, pero la Resolución 407/2019 la derogó por errores detectados en cuentas por cobrar con sentencia firme. | No tratar la 371 como modificación vigente independiente. |
+| Resolución 407/2019 MFP | Modifica anexos 1 y 2 de la Resolución 494 y definiciones metodológicas de la proforma EFE 5920-04 de la Resolución 498; deroga expresamente la Resolución 371/2019. | Incorporar al expediente de consolidación normativa del clasificador y de los estados financieros. |
+| Resolución 166/2021 MFP | Modifica el Anexo 2 de la Resolución 494, específicamente el rango de cuentas 865–866 «Otros Gastos». | Debe considerarse al consolidar el uso y contenido de cuentas; no basta con combinar 494 y 407. |
+| Resolución 498/2016 MFP | Aprueba proformas de estados financieros empresariales y su metodología; fue modificada por la Resolución 407/2019 y otras disposiciones que deben verificarse. | Mantener por separado el perfil de presentación financiera y el plan de cuentas; confirmar versión aplicable al piloto. |
+| Resolución 14/2007 MFP | Establece datos obligatorios para modelos SC-5-01 Mayor, SC-5-02 Submayor, SC-5-03 Análisis de Gastos, SC-5-04 Registro de Operaciones y SC-5-05 Comprobante de Operaciones. La fuente consultada describe su alcance como obligatorio para entidades en el territorio nacional. | Usar como lista de comprobación de campos y trazabilidad; verificar vigencia, modificaciones y adecuación a la entidad antes de generar modelos oficiales. |
+
+### 19.1 Consecuencias para el diseño del catálogo
+
+La carga inicial del plan de cuentas no será una copia manual de una resolución ni un conjunto fijo compilado dentro de la aplicación. Se preparará como paquete normativo versionado que contendrá:
+
+- Sujeto y perfil al que se aplica.
+- Jurisdicción y autoridad emisora.
+- Norma base, anexos y modificaciones incorporadas.
+- Fecha de publicación, fecha de entrada en vigor y período de aplicación.
+- Identificador y huella del documento fuente.
+- Cuentas, subcuentas, uso/contenido y restricciones.
+- Correspondencias con proformas e informes cuando proceda.
+- Estado de validación y responsable que aprobó el paquete.
+
+Una actualización normativa generará una nueva versión del paquete. No alterará cuentas, asientos ni reportes históricos ya emitidos; definirá su fecha de aplicación y el procedimiento de transición.
+
+### 19.2 Consecuencias para comprobantes y registros
+
+Los datos obligatorios identificados en los modelos SC-5 se convertirán en requisitos trazables del modelo digital, sin presuponer que la interfaz tenga que reproducir visualmente formularios de papel. Se mantendrán, como mínimo, la identificación de entidad y cuenta, fechas, clave/número de comprobante, explicación, importes Debe/Haber, referencias, autorizaciones y folios o identificadores equivalentes cuando resulten exigibles.
+
+El sistema deberá permitir emitir o exportar la información en los formatos que la entidad y la autoridad requieran. La validez de un comprobante digital, la firma y la conservación documental se tratarán en el diseño de gestión documental y en la revisión jurídica; no se inferirán solo de que la información esté almacenada en una base de datos.
+
+### 19.3 Fuentes y límites de la verificación
+
+La revisión se apoyó en las publicaciones y textos de las Gacetas Oficiales consultadas y en fichas de normas que enlazan a las ediciones correspondientes. La identificación de modificaciones no equivale a una certificación de vigencia consolidada. Antes de convertir estas referencias en reglas de producto se obtendrán los textos oficiales completos, anexos legibles y las disposiciones posteriores que afecten al sujeto concreto.
+
+Referencias localizadas:
+- Gaceta Oficial No. 39 Extraordinaria de 2016, Resolución 494/2016: https://www.directoriocubano.com/servicios/gaceta-oficial/2016/extraordinaria/39/
+- Resolución 407/2019, Gaceta Oficial No. 78 Ordinaria: https://www.cibercuba.com/s/gacetaoficial/resolucion-407-de-2019-de-ministerio-de-finanzas-y-precios
+- Gaceta Oficial No. 75 Ordinaria de 2021, Resolución 166/2021: https://www.directoriocubano.com/servicios/gaceta-oficial/2021/ordinaria/75/
+- Resolución 235/2005 y relaciones de modificaciones: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2005-1274-o67/
+- Resolución 14/2007, modelos SC-5: https://www.cibercuba.com/s/gacetaoficial/resolucion-14-de-2007-de-ministerio-de-finanzas-y-precios
+
