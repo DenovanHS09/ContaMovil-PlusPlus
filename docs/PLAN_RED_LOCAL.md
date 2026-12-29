@@ -316,3 +316,138 @@ La arquitectura podrá proponerse para aprobación cuando:
 - Se hayan identificado las validaciones normativas y de certificación necesarias.
 
 Hasta entonces, este documento registra una dirección de diseño y un plan de investigación; no declara seleccionada una tecnología, una topología ni una implementación.
+
+
+## 20. Modelo de transacciones e integridad concurrente
+
+La persistencia y el servicio deberán proteger las operaciones aunque varios usuarios actúen simultáneamente. La interfaz no será la autoridad final de integridad.
+
+### 20.1 Unidad de operación
+
+Cada comando de negocio tendrá una unidad transaccional definida. Cuando una acción produzca efectos que deban ser coherentes entre dominios, estos efectos se confirmarán dentro de la misma transacción local del servidor o mediante un mecanismo de coordinación explícito que garantice recuperación completa.
+
+Ejemplo: confirmar una venta podrá implicar el documento de venta, sus detalles, la salida de inventario, la cuenta por cobrar y el asiento contable correspondiente. El alcance exacto dependerá de las reglas del dominio, pero nunca se confirmará solo una parte de los efectos obligatorios.
+
+No se mantendrán transacciones abiertas mientras el usuario completa formularios, confirma diálogos o espera la red. La validación interactiva ocurre antes; la comprobación definitiva y la escritura ocurren dentro de una transacción breve en el servidor.
+
+### 20.2 Aislamiento y concurrencia
+
+Se evaluarán los niveles de aislamiento disponibles en el motor seleccionado. En PostgreSQL, `READ COMMITTED` es el nivel predeterminado; `REPEATABLE READ` ofrece una vista estable durante la transacción y `SERIALIZABLE` impide anomalías de serialización, pero puede abortar transacciones concurrentes que deban repetirse desde el inicio.
+
+No se impondrá `SERIALIZABLE` indiscriminadamente a todas las operaciones. La elección será por caso de uso y se justificará mediante pruebas de concurrencia, rendimiento y corrección.
+
+Se combinarán, según corresponda:
+- Restricciones de base de datos para invariantes que no deben violarse.
+- Actualización condicional por versión para evitar sobrescrituras.
+- Bloqueos de fila para recursos compartidos que requieran exclusión.
+- Transacciones serializables para operaciones cuyo conjunto de lecturas/escrituras lo justifique.
+- Reintento controlado de la transacción completa ante fallos transitorios reconocidos.
+
+Los bloqueos se adquirirán en un orden estable y se mantendrán el menor tiempo posible. Nunca se esperará una interacción humana con bloqueos abiertos.
+
+### 20.3 Control optimista de edición
+
+Los documentos editables tendrán un número de versión o validador equivalente. El cliente enviará la versión que leyó. El servidor solo aplicará la modificación si sigue siendo la versión vigente.
+
+Si otro usuario modificó el documento, el servidor rechazará la actualización y devolverá información suficiente para recargar y comparar. La aplicación no reemplazará automáticamente el documento ni mezclará campos sin reglas explícitas.
+
+En una API HTTP se podrá utilizar ETag/If-Match o un mecanismo equivalente del contrato. Un fallo de precondición deberá diferenciarse de un error de validación y de un bloqueo temporal.
+
+### 20.4 Idempotencia de comandos
+
+Cada comando de escritura incluirá un identificador de solicitud generado por el cliente y estable durante todos los reintentos de esa misma intención.
+
+El servidor registrará la clave dentro del ámbito adecuado (instalación/entidad/usuario o cliente, según el diseño final), junto con una huella del contenido, estado de procesamiento y resultado definitivo.
+
+Reglas:
+- Misma clave y mismo contenido ya completado: devolver el resultado original sin repetir efectos.
+- Misma clave y contenido diferente: rechazar como uso incorrecto de la clave.
+- Misma clave todavía en procesamiento: informar que la solicitud sigue pendiente o en conflicto; no iniciar otra ejecución.
+- Nueva intención del usuario: generar una clave nueva.
+- La clave y el resultado deben persistir de forma coordinada con la operación para sobrevivir reinicios.
+
+La duración de conservación de claves, resultados y registros se definirá atendiendo a auditoría, respaldo y volumen de datos. La idempotencia no sustituye las restricciones de unicidad del dominio.
+
+### 20.5 Restricciones y numeración
+
+Los números de documentos, códigos únicos y relaciones críticas se asignarán y validarán en el servidor dentro de una operación segura. No se utilizará el patrón inseguro de leer el máximo número existente y sumarle uno sin protección frente a concurrencia.
+
+Las restricciones únicas de base de datos serán la última barrera frente a duplicados. La aplicación convertirá sus fallos en respuestas de dominio comprensibles, sin ocultarlos ni repetir indiscriminadamente operaciones que puedan tener errores permanentes.
+
+Los números consumidos por una operación fallida podrán dejar huecos si el mecanismo de numeración del motor lo requiere; no se prometerá una secuencia sin huecos hasta definir y validar el requisito normativo y operativo.
+
+### 20.6 Reintentos y errores recuperables
+
+Ante fallos de serialización o interbloqueo, el servidor podrá repetir la transacción completa un número limitado de veces, con espera progresiva y registro técnico. No repetirá solo la última sentencia ni reutilizará decisiones tomadas sobre una lectura obsoleta.
+
+Los errores permanentes —permisos, período cerrado, saldo insuficiente, documento inválido, clave duplicada con contenido diferente— no se reintentarán automáticamente.
+
+Si el cliente pierde la respuesta después de que el servidor haya confirmado la operación, consultará el estado mediante el identificador original o repetirá exactamente la solicitud idempotente. Nunca creará otra operación para resolver la incertidumbre.
+
+### 20.7 Trazabilidad y correcciones
+
+Cada operación confirmada conservará un identificador único, usuario, dispositivo, fecha/hora del servidor, origen, estado, referencias y efectos producidos. Las correcciones posteriores se registrarán como nuevas operaciones vinculadas a la original, de acuerdo con las reglas del dominio; no se borrará silenciosamente el historial de operaciones confirmadas.
+
+### 20.8 Escenarios mínimos de prueba
+
+- Dos usuarios editan el mismo documento y uno intenta guardar una versión obsoleta.
+- Dos usuarios consumen simultáneamente existencias limitadas.
+- Dos usuarios solicitan el mismo número o código.
+- El cliente reintenta una venta tras perder la respuesta del servidor.
+- Se repite una clave idempotente con contenido distinto.
+- Se produce un interbloqueo entre operaciones que afectan varios registros.
+- Una transacción falla después de escribir algunos efectos, antes de confirmar.
+- El servidor se detiene durante una operación y se reinicia.
+- Una operación compuesta se confirma y el cliente se desconecta antes de recibir la respuesta.
+
+## 21. Contrato de API para comandos y consultas
+
+La API deberá separar consultas de comandos de escritura, aunque ambos utilicen el mismo servicio autenticado.
+
+### 21.1 Comandos
+
+Un comando representa una intención de negocio, no una orden directa de modificar tablas. Ejemplos: registrar venta, confirmar recepción, contabilizar comprobante, registrar cobro, anular documento mediante el flujo permitido.
+
+Cada comando incluirá:
+- Identificador de solicitud/idempotencia.
+- Versión del contrato.
+- Identidad autenticada derivada de la sesión; el cliente no podrá declarar libremente otro usuario.
+- Identificador del dispositivo o sesión registrada.
+- Identificador de la entidad/instalación y ámbito organizativo autorizado.
+- Datos del comando y referencias de origen.
+- Versión esperada de los documentos que se modifican, cuando corresponda.
+
+La respuesta incluirá el estado definitivo, identificador de operación, referencias creadas o actualizadas, nuevas versiones y avisos relevantes. El cliente no interpretará la recepción HTTP como confirmación si el resultado de negocio indica pendiente o rechazado.
+
+### 21.2 Consultas
+
+Las consultas no producirán efectos contables. Deberán aplicar permisos y ámbito organizativo en el servidor, permitir paginación y filtros controlados, y devolver metadatos suficientes para indicar cuándo se generaron los datos y si representan una vista actual o una caché.
+
+Las consultas grandes e informes se diseñarán para no bloquear innecesariamente las operaciones de escritura.
+
+### 21.3 Versionado y compatibilidad
+
+La API tendrá versionado explícito y política de compatibilidad. Los cambios incompatibles requerirán una nueva versión o una transición documentada. El servidor deberá identificar versiones de cliente compatibles y rechazar de forma clara clientes demasiado antiguos cuando no sea seguro procesar sus comandos.
+
+Los contratos serán independientes de la interfaz Android o Windows. Se evitará exponer directamente entidades internas de persistencia como formato público de API.
+
+### 21.4 Respuestas de conflicto y error
+
+Se distinguirán al menos:
+- Error de autenticación o sesión vencida.
+- Falta de autorización.
+- Validación de negocio.
+- Recurso inexistente o no visible para el usuario.
+- Conflicto por versión obsoleta.
+- Solicitud duplicada ya procesada.
+- Solicitud con clave idempotente reutilizada con otro contenido.
+- Solicitud en procesamiento.
+- Conflicto de concurrencia o bloqueo temporal.
+- Error interno y servicio no disponible.
+
+Las respuestas tendrán códigos estables, identificador de correlación y mensaje seguro para el usuario. No expondrán consultas SQL, rutas internas, secretos ni datos de otros usuarios.
+
+### 21.5 Notificaciones
+
+Las notificaciones en tiempo real podrán informar que existen cambios, pero no serán la fuente de verdad. Si un cliente pierde una notificación, podrá recuperar el estado mediante consultas autenticadas. WebSocket u otro canal persistente será complementario a los comandos transaccionales y no podrá confirmar operaciones por sí solo.
+
