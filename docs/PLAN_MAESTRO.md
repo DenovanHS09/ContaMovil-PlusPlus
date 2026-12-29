@@ -12141,3 +12141,40 @@ Las especificaciones de detalle se mantienen separadas para evitar duplicar regl
 - [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md): segregación de funciones, caja/bancos, cuentas por cobrar/pagar, inventarios, registros, cierres, respaldo y exportación estadística.
 
 Las especificaciones son diseño funcional y criterios de preparación; no autorizan por sí mismas la implementación de reglas normativas sin validar el perfil inicial. La [Especificación funcional de informes y estados financieros](ESPECIFICACION_INFORMES_CONTABLES.md) establece el catálogo de informes, parámetros, correspondencia versionada de cuentas y proformas, trazabilidad de cifras, exportación, permisos y criterios de aceptación. No habilita formatos oficiales hasta verificar la norma y el perfil aplicables. La [Guía de validación contable para la entidad piloto](GUIA_VALIDACION_CONTABLE_PILOTO.md) organiza la evidencia normativa, operativa, documental y de autorizaciones que deberá validar la entidad, con pautas para usar datos anonimizados y pruebas sintéticas.
+
+
+## 27. Tercera auditoría de coherencia documental y preparación de prototipos
+
+**Estado:** revisión documental ejecutada sobre la rama `docs/plan-maestro`; no equivale a validación contable, jurídica, de seguridad ni de hardware.
+
+### 27.1. Alcance de la revisión
+
+Se revisaron los documentos Markdown existentes en `docs/`, sus referencias relativas entre archivos, la numeración de secciones principales y la coherencia de las referencias cruzadas entre Plan Maestro, arquitectura LAN, diseño contable y especificaciones funcionales.
+
+### 27.2. Resultado verificable
+
+- Se localizaron 16 documentos Markdown en el directorio `docs/` al momento de la revisión.
+- No se detectaron enlaces relativos a archivos inexistentes.
+- No se detectaron números de sección principal duplicados en los documentos revisados.
+- El Plan Maestro mantiene sus secciones de arquitectura LAN, continuidad, persistencia, modelo organizativo, nomenclador y Contabilidad General en una secuencia identificable.
+- El Plan de red local alcanza 62 secciones, incluido el protocolo de prototipos y laboratorio.
+- El diseño del núcleo contable alcanza 40 secciones.
+- La especificación del motor de reglas contables contiene 15 secciones, con selección por ámbito, versionado, validación, simulación, aprobación, ejecución explicable y auditoría.
+- Las especificaciones de ventas, abastecimiento/recepción, inventario, Tesorería, nomenclador, apertura/asientos manuales, cierre e informes permanecen como documentos separados y enlazados para evitar concentrar reglas de todos los dominios en un único archivo.
+
+### 27.3. Correcciones de coherencia aplicadas
+
+- Se integró la especificación del nomenclador como sección 19 del Plan Maestro, eliminando su encabezado aislado al final del documento.
+- Se sincronizaron los recuentos de secciones del Plan Maestro con los documentos complementarios.
+- Se amplió el diseño LAN para separar el protocolo comparativo de prototipos, el perfil de la Toshiba NB305 y la secuencia de ensayos.
+- Se corrigió la numeración de las secciones añadidas al plan LAN para evitar duplicados.
+- Se incorporó la especificación independiente del motor de reglas contables y su referencia en el Plan Maestro.
+- Se mantuvo explícita la separación entre diseño documental, prototipos experimentales e implementación del producto.
+
+### 27.4. Límites de esta auditoría
+
+La revisión de enlaces comprueba la existencia de los archivos destino, pero no demuestra que todos los fragmentos/anclas Markdown sean válidos ni que cada cita normativa sea jurídicamente vigente. Tampoco se ejecutaron prototipos, pruebas físicas en la Toshiba, restauraciones reales ni pruebas de seguridad. Los documentos siguen sujetos a revisión especializada y a la evidencia de la entidad piloto.
+
+### 27.5. Siguiente trabajo sin intervención del usuario
+
+Se puede continuar con la revisión técnica de los contratos, la matriz de riesgos, los criterios de prototipo y la preparación de pruebas con datos sintéticos. La intervención del usuario será necesaria únicamente cuando haya que verificar el estado físico de la Toshiba, identificar el adaptador TP-LINK, autorizar cambios en equipos reales o validar procedimientos y ejemplos contables de la entidad piloto. Ninguna de esas acciones se presumirá realizada.
