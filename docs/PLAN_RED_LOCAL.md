@@ -513,3 +513,94 @@ No se impondrá desde el primer piloto una arquitectura de archivado continuo si
 - Verificar que los respaldos no contengan sesiones, tokens o secretos operativos innecesarios.
 - Medir duración y espacio de copia/restauración con volúmenes representativos.
 
+
+
+## 24. Persistencia común y diferencias entre SQLite y PostgreSQL
+
+La lógica de negocio podrá compartirse, pero no se asumirá que un único esquema SQL o un único conjunto de consultas será idéntico en SQLite y PostgreSQL.
+
+### 24.1 Separación por capas
+
+Se estudiará una arquitectura con:
+- Modelo de dominio y reglas de negocio comunes.
+- Casos de uso independientes de la base de datos y de la interfaz.
+- Contratos de repositorio definidos por el dominio de aplicación.
+- Adaptador de persistencia local para SQLite/Room.
+- Adaptador de persistencia del servidor para PostgreSQL, si esta alternativa se selecciona.
+- Contratos de API que transporten comandos y resultados, no entidades Room ni objetos internos de PostgreSQL.
+
+La capa de dominio no deberá depender de anotaciones Room, SQL específico, tipos propios de PostgreSQL ni detalles de Android. Las implementaciones de persistencia podrán diferir internamente, pero deberán superar las mismas pruebas de comportamiento del dominio.
+
+### 24.2 Esquemas y migraciones independientes
+
+Cada motor tendrá su propio esquema físico y secuencia de migraciones. No se intentará forzar una migración SQL idéntica entre SQLite y PostgreSQL cuando sus capacidades o tipos difieran.
+
+Las versiones de esquema deberán estar registradas y controladas. Las migraciones serán incrementales, reproducibles y probadas con datos de versiones anteriores. Room permite exportar esquemas y probar migraciones; esa práctica se mantendrá para la base local. El servidor tendrá su propio historial de migraciones versionadas y pruebas de actualización.
+
+### 24.3 Importes y precisión decimal
+
+Los importes, precios, cantidades y tasas no se representarán mediante coma flotante binaria para cálculos contables.
+
+PostgreSQL dispone de `NUMERIC/DECIMAL` de precisión exacta, recomendado para importes y cantidades que requieren exactitud. SQLite utiliza afinidades de almacenamiento y no ofrece un tipo decimal fijo equivalente; por tanto, la implementación local deberá utilizar una representación exacta y explícita, como texto decimal canónico o coeficiente entero más escala, según el dominio.
+
+Las reglas de redondeo, escala, precisión, comparación y conversión se definirán en el dominio y se probarán con los mismos casos para ambos adaptadores. No se delegará una regla contable crítica a comportamientos implícitos distintos de cada motor.
+
+### 24.4 Pruebas de equivalencia
+
+Las mismas pruebas de contrato se ejecutarán contra ambos adaptadores cuando existan. Incluirán:
+- Importes y cantidades con distintas escalas.
+- Límites de precisión y redondeo.
+- Ordenación, filtros y búsquedas.
+- Unicidad y relaciones.
+- Transacciones y reversos.
+- Migraciones con conservación de datos.
+- Comportamiento ante errores y concurrencia.
+
+Si una operación requiere semántica distinta entre motores, deberá quedar encapsulada y documentada; no se permitirá una divergencia silenciosa del resultado de negocio.
+
+### 24.5 Decisión pendiente
+
+Mantener SQLite local y PostgreSQL en red es técnicamente posible, pero implica dos adaptadores, dos esquemas y dos cadenas de migración. Su costo de mantenimiento se comparará con la alternativa de utilizar el mismo motor cliente-servidor también en modo individual, si esta opción resulta viable para Android y el dispositivo de referencia.
+
+No se selecciona todavía una estrategia única de motores.
+
+## 25. Migración de una instalación individual a una instalación multiusuario
+
+La conversión de una instalación individual a una instalación con servidor será una migración controlada, no una sincronización automática ni una copia directa del archivo de base de datos.
+
+El procedimiento deberá contemplar:
+
+1. Verificar versión de la aplicación y del esquema local.
+2. Crear y validar un respaldo recuperable de la instalación de origen.
+3. Identificar entidad, períodos, usuarios, nomencladores y datos que se migrarán.
+4. Comprobar integridad referencial, documentos incompletos, duplicados y saldos antes de transferir.
+5. Preparar la instalación de destino y validar que su configuración organizativa sea compatible.
+6. Generar un paquete de migración con identificador único, versión de formato, origen, fecha y manifiesto de contenido.
+7. Transferirlo por un canal autenticado y cifrado.
+8. Importar en una operación controlada, con registro de progreso y capacidad de reanudar sin duplicar registros.
+9. Mantener correspondencia entre identificadores de origen y destino y conservar referencias históricas.
+10. Comparar cantidades de registros, saldos, documentos, movimientos y totales de control.
+11. Obtener confirmación autorizada de la validación antes de habilitar la nueva instalación.
+12. Conservar el origen en modo protegido/solo lectura hasta que el responsable acepte la migración y se defina su archivo o retiro.
+
+La migración deberá ser idempotente: repetir la carga del mismo paquete no duplicará datos. Una carga con el mismo identificador y contenido diferente deberá rechazarse.
+
+No se fusionarán automáticamente dos bases locales independientes con operaciones potencialmente incompatibles. Ese escenario requiere un proceso específico de conciliación, resolución de identidades, documentos duplicados y saldos.
+
+La migración deberá preservar auditoría, fechas, usuarios de origen cuando puedan identificarse, referencias documentales y vínculos entre operaciones. Si un dato no puede conservarse exactamente, se registrará como incidencia y no se descartará silenciosamente.
+
+## 26. Validación de compatibilidad entre motores
+
+Antes de aprobar dos motores distintos se construirá una prueba de concepto acotada que implemente los mismos casos de uso sobre SQLite/Room y PostgreSQL.
+
+La evaluación incluirá:
+- Equivalencia de cálculos y reglas de negocio.
+- Compatibilidad de identificadores, fechas, horas, decimales y valores nulos.
+- Diferencias en restricciones, índices, transacciones y bloqueos.
+- Migraciones de esquema independientes.
+- Rendimiento en dispositivo Android ARM32 y equipo servidor previsto.
+- Complejidad de pruebas, mantenimiento y diagnóstico.
+- Exportación/importación entre motores y recuperación ante interrupciones.
+
+La prueba no autoriza todavía integrar un motor nuevo en la aplicación. Su resultado servirá para decidir si el costo de dos adaptadores es aceptable o si conviene reducir la cantidad de motores soportados.
+
