@@ -12139,6 +12139,7 @@ Las especificaciones de detalle se mantienen separadas para evitar duplicar regl
 - [Especificación de permisos y segregación de funciones contables](ESPECIFICACION_PERMISOS_CONTABLES.md): permisos por acción y alcance, separación de funciones, delegaciones, excepciones, auditoría y pruebas de autorización.
 - [Matriz de flujos contables de la primera versión](MATRIZ_FLUJOS_CONTABLES.md): propietarios, efectos, conciliaciones, permisos, fallos y pruebas de extremo a extremo.
 - [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md): segregación de funciones, caja/bancos, cuentas por cobrar/pagar, inventarios, registros, cierres, respaldo y exportación estadística.
+- [Matriz de trazabilidad del PCI No. 4](MATRIZ_CUMPLIMIENTO_PCI4.md): relaciona los párrafos 1–113 con capacidades, evidencias, pruebas y límites de alcance por subsistema.
 
 Las especificaciones son diseño funcional y criterios de preparación; no autorizan por sí mismas la implementación de reglas normativas sin validar el perfil inicial. La [Especificación funcional de informes y estados financieros](ESPECIFICACION_INFORMES_CONTABLES.md) establece el catálogo de informes, parámetros, correspondencia versionada de cuentas y proformas, trazabilidad de cifras, exportación, permisos y criterios de aceptación. No habilita formatos oficiales hasta verificar la norma y el perfil aplicables. La [Guía de validación contable para la entidad piloto](GUIA_VALIDACION_CONTABLE_PILOTO.md) organiza la evidencia normativa, operativa, documental y de autorizaciones que deberá validar la entidad, con pautas para usar datos anonimizados y pruebas sintéticas.
 
@@ -12153,7 +12154,7 @@ Se revisaron los documentos Markdown existentes en `docs/`, sus referencias rela
 
 ### 27.2. Resultado verificable
 
-- Se localizaron 16 documentos Markdown en el directorio `docs/` al momento de la revisión.
+- Se localizaron 17 documentos Markdown en el directorio `docs/` al momento de esta actualización.
 - No se detectaron enlaces relativos a archivos inexistentes.
 - No se detectaron números de sección principal duplicados en los documentos revisados.
 - El Plan Maestro mantiene sus secciones de arquitectura LAN, continuidad, persistencia, modelo organizativo, nomenclador y Contabilidad General en una secuencia identificable.
