@@ -12236,3 +12236,12 @@ Estos puntos son observaciones del código; no equivalen a una auditoría cripto
 8. Seguir la [Especificación de pruebas de la fundación Android y persistencia cifrada](ESPECIFICACION_PRUEBAS_FUNDACION_ANDROID.md), que detalla los estados de consistencia, interrupciones, migraciones y pruebas físicas pendientes.
 
 La PR #1 permanece abierta y sin fusionar. El resultado CI favorable no autoriza por sí solo la fusión ni sustituye las pruebas pendientes. No se ha modificado el equipo físico del usuario.
+
+
+## 29. Primera validación automatizada de los prototipos LAN
+
+La rama experimental `foundation/poc-lan-transport` superó la ejecución **Android CI #72** (commit `a01afc55acb51e10998647851654a16a23efb70b`). Se compilaron y probaron los prototipos Ktor/Netty y JDK HttpServer, se generaron sus distribuciones y ambos respondieron a pruebas HTTP de salud y operaciones sintéticas con comprobación básica de idempotencia. La misma ejecución completó compilación, pruebas unitarias y verificación de empaquetado SQLCipher ARM32 de la base Android.
+
+La prueba de ejecución Java 8 se realizó en un runner Linux de GitHub Actions. No demuestra compatibilidad con Windows 7/x86 ni con la Toshiba NB305. Tampoco valida TLS, autenticación de producción, persistencia duradera, comunicación LAN entre dispositivos, recuperación, carga sostenida o seguridad. Los prototipos permanecen experimentales, usan datos sintéticos y no han sido integrados a la aplicación.
+
+El resultado habilita continuar la comparación técnica, no seleccionar una tecnología definitiva ni aprobar la implementación multiusuario. La descripción detallada y las limitaciones se registran en [Plan de arquitectura para red local multiusuario, sección 65](PLAN_RED_LOCAL.md#65-resultado-de-ci-de-los-prototipos-de-transporte-lan). La rama experimental no se fusiona ni se abre como PR de producto por este resultado.
