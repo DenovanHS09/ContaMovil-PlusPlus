@@ -2846,7 +2846,7 @@ El protocolo registrará versiones, configuración, carga, métricas y limitacio
 La inspección física, instalación de software y modificación de configuración quedan fuera de esta etapa documental y requerirán autorización específica antes de ejecutarse.
 
 
-## 58. Protocolo comparativo de prototipos LAN y persistencia
+## 60. Protocolo comparativo de prototipos LAN y persistencia
 
 ### 58.1 Objetivo
 
@@ -2920,7 +2920,7 @@ No se fijan umbrales numéricos sin perfil del piloto. Primero se establecerán 
 - Recomendación técnica con evidencia, riesgos y condiciones.
 - ADR (registro de decisión arquitectónica) para aprobación antes de adoptar tecnología en el producto.
 
-## 59. Perfil de laboratorio: Toshiba NB305
+## 61. Perfil de laboratorio: Toshiba NB305
 
 El Toshiba NB305 se contempla únicamente como equipo experimental para estudiar compatibilidad y límites de un nodo servidor muy restringido. No define el hardware mínimo ni la plataforma oficial de ContaMovil ++.
 
@@ -2969,7 +2969,7 @@ No se instalará software, sustituirá el sistema, formateará el disco, alterar
 
 Windows 7 está fuera de soporte de seguridad. La Toshiba permanecerá desconectada de Internet y aislada en una LAN de laboratorio. Se usarán datos sintéticos y reglas de firewall restrictivas. HTTP sin cifrado solo podrá emplearse en pruebas iniciales de transporte sin credenciales ni datos sensibles; antes de probar autenticación real o información protegida se requerirá TLS y un entorno mantenido.
 
-## 60. Secuencia de ensayo y criterios de salida del laboratorio
+## 62. Secuencia de ensayo y criterios de salida del laboratorio
 
 ### Fase A: inventario sin cambios
 
