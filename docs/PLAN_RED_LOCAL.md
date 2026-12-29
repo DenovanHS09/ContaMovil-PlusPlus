@@ -966,3 +966,144 @@ Cada componente tendrá pruebas pequeñas antes de probar la comunicación real.
 Primero se preparará y probará el prototipo en un equipo moderno. Solo después de verificar empaquetado, compatibilidad del runtime x86, consumo y conectividad se copiará a la Toshiba. No se instalará software ni se cambiará la configuración del equipo hasta acordar esa prueba.
 
 Esta estructura no selecciona definitivamente Java, HTTP, el formato de almacenamiento ni la arquitectura del servidor de producción. Su finalidad es obtener evidencia práctica con el menor costo y riesgo posibles.
+
+
+## 32. Contrato de comunicación entre clientes y servidor
+
+El contrato será independiente del sistema operativo y de la tecnología interna del servidor. Android y Windows deberán enviar los mismos comandos lógicos y recibir respuestas equivalentes. El servidor será la autoridad para autenticar, autorizar, validar y confirmar las operaciones.
+
+### 32.1 Convenciones generales
+
+- Transporte inicial de laboratorio: HTTP dentro de una red aislada y únicamente con datos sintéticos. Antes de autenticar usuarios reales o transmitir información sensible, se exigirá HTTPS con validación de identidad del servidor.
+- Cuerpo de mensajes: JSON codificado en UTF-8 y tipo de contenido `application/json`.
+- Prefijo de rutas: `/api/v1/`. La versión identifica el contrato, no la versión de la aplicación.
+- Identificadores de recursos y solicitudes: UUID en formato textual.
+- Fechas y horas: ISO 8601; los instantes se expresarán con zona u offset explícito. Las fechas contables sin hora se expresarán como fecha local `YYYY-MM-DD`.
+- Importes: cadenas decimales con punto como separador, por ejemplo `"1250.50000"`; no se usarán números JSON de punto flotante para importes.
+- El servidor no confiará en el reloj, el rol, el saldo, las existencias ni los permisos declarados por el cliente.
+- Los mensajes de error no expondrán trazas, rutas locales, consultas SQL, secretos ni detalles internos.
+
+### 32.2 Estructura común de respuesta
+
+Respuesta correcta:
+
+```json
+{
+  "contractVersion": "1",
+  "requestId": "UUID",
+  "serverTime": "2026-12-28T18:30:00Z",
+  "data": {}
+}
+```
+
+Respuesta de error:
+
+```json
+{
+  "contractVersion": "1",
+  "requestId": "UUID",
+  "serverTime": "2026-12-28T18:30:00Z",
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "La solicitud no supera la validación.",
+    "details": []
+  }
+}
+```
+
+Los ejemplos son ilustrativos. El servidor generará el identificador de solicitud cuando el cliente no aporte uno válido. Los detalles de error serán seguros y no incluirán datos sensibles.
+
+### 32.3 Rutas de la prueba de concepto
+
+| Método y ruta | Finalidad |
+|---|---|
+| `GET /api/v1/health` | Comprobar que el servicio responde; no requiere sesión y no revela configuración privada. |
+| `POST /api/v1/test/session` | Crear una sesión temporal de laboratorio con credenciales sintéticas. |
+| `GET /api/v1/test/info` | Obtener información no sensible del entorno de prueba. |
+| `POST /api/v1/test/operations` | Enviar una operación sintética con clave de idempotencia. |
+| `GET /api/v1/test/operations/{id}` | Consultar el resultado registrado de una operación propia y autorizada. |
+| `DELETE /api/v1/test/session` | Revocar la sesión actual. |
+
+Estas rutas pertenecen exclusivamente a la PoC. No constituyen todavía la API funcional ni los nombres definitivos de los servicios de ContaMovil ++.
+
+### 32.4 Sesiones y autenticación
+
+- La creación de sesión devolverá un identificador de sesión, un token aleatorio temporal, su vencimiento y los permisos concedidos para la prueba.
+- El token se enviará en la cabecera `Authorization: Bearer` y nunca en URL, parámetros de consulta ni registros.
+- Las sesiones tendrán expiración, revocación y permisos mínimos; no serán cuentas empresariales ni credenciales reutilizables.
+- El servidor validará la sesión en cada ruta protegida. Ocultar botones en el cliente no sustituye la autorización del servidor.
+- La revocación invalidará el token desde el servidor.
+- La PoC no almacenará contraseñas en texto plano ni inventará un mecanismo criptográfico propio.
+- HTTP plano se limitará a la fase aislada de conectividad sin autenticación real. La prueba de sesiones con tokens requerirá HTTPS y validación del certificado del servidor.
+
+### 32.5 Envío de operaciones e idempotencia
+
+Cada comando de escritura incluirá una clave única en la cabecera `Idempotency-Key`. El cuerpo contendrá, como mínimo:
+
+```json
+{
+  "operationId": "UUID",
+  "operationType": "TEST_RECORD",
+  "payload": {
+    "description": "Dato sintético"
+  }
+}
+```
+
+Reglas:
+
+1. La clave se genera una vez por intención de operación y se conserva durante todos sus reintentos.
+2. Clave nueva y solicitud válida: el servidor procesa y registra el resultado antes de responder como confirmado.
+3. Misma clave y mismo contenido: devuelve el resultado original sin ejecutar otra vez la operación.
+4. Misma clave con contenido diferente: rechaza la solicitud como conflicto.
+5. Si el cliente pierde la respuesta, consulta el identificador de operación o reintenta con la misma clave; nunca genera otra clave solo porque hubo un tiempo de espera.
+6. La clave, la huella del contenido, el resultado y la operación deberán quedar coordinados en una misma unidad de persistencia atómica en cualquier implementación definitiva.
+7. Una clave no podrá reutilizarse para otra intención de operación. El período de conservación deberá cubrir la política de reintentos y recuperación que se defina para producción.
+
+La PoC comprobará estas reglas con datos sintéticos. Si su almacenamiento experimental no puede garantizar atomicidad ante una interrupción, esa limitación se declarará y no se presentará el resultado como garantía de producción.
+
+### 32.6 Códigos HTTP y códigos de error
+
+| HTTP | Uso |
+|---|---|
+| `200` | Consulta correcta o repetición idempotente que devuelve el resultado original. |
+| `201` | Operación nueva creada y confirmada. |
+| `400` | JSON mal formado o solicitud estructuralmente inválida. |
+| `401` | Sesión ausente, inválida o expirada. |
+| `403` | Sesión válida sin permiso para la acción. |
+| `404` | Ruta o recurso inexistente, o recurso que el usuario no puede conocer. |
+| `409` | Conflicto de idempotencia o de estado. |
+| `413` | Solicitud superior al tamaño permitido. |
+| `415` | Tipo de contenido no admitido. |
+| `422` | Datos bien formados que no superan las reglas de validación. |
+| `429` | Límite de solicitudes excedido. |
+| `500` | Error interno no previsto, con respuesta segura. |
+| `503` | Servicio temporalmente no disponible. |
+
+Códigos de aplicación iniciales: `VALIDATION_ERROR`, `AUTHENTICATION_REQUIRED`, `PERMISSION_DENIED`, `RESOURCE_NOT_FOUND`, `IDEMPOTENCY_CONFLICT`, `STATE_CONFLICT`, `PAYLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `RATE_LIMITED` y `INTERNAL_ERROR`. Los clientes tomarán decisiones por código estable, no interpretando el texto del mensaje.
+
+### 32.7 Límites y comportamiento del cliente
+
+- El servidor impondrá límites explícitos al tamaño de cuerpo, cantidad de campos, longitud de cadenas y frecuencia de solicitudes.
+- El cliente tendrá tiempos de espera configurables y distinguirá entre error de conexión, rechazo definitivo y resultado desconocido por pérdida de respuesta.
+- Un tiempo de espera no significará que la operación falló: el cliente deberá consultar o reintentar con la misma clave.
+- Los clientes no asumirán que una operación está confirmada hasta recibir confirmación del servidor o consultar su resultado.
+- Las consultas y notificaciones no reemplazarán el registro autoritativo de operaciones.
+- La compatibilidad futura se gestionará mediante versiones del contrato y reglas documentadas de evolución; no se cambiará silenciosamente el significado de campos existentes.
+
+### 32.8 Pruebas de conformidad
+
+Android y, cuando se incorpore, Windows deberán superar los mismos casos de contrato:
+
+1. Interpretar respuestas correctas y errores.
+2. Rechazar o manejar versiones no admitidas.
+3. Enviar y recibir importes decimales sin pérdida de precisión.
+4. Manejar expiración y revocación de sesión.
+5. Distinguir falta de autenticación de falta de permisos.
+6. Reintentar una operación conservando la misma clave.
+7. Reconocer la respuesta original ante duplicado idéntico.
+8. Mostrar el conflicto ante reutilización de clave con contenido diferente.
+9. Recuperarse de una respuesta perdida consultando el estado.
+10. No mostrar como confirmada una operación cuyo resultado sea desconocido.
+
+Se preparará un conjunto compartido de ejemplos JSON y pruebas de conformidad para evitar que cada plataforma implemente interpretaciones distintas del contrato.
