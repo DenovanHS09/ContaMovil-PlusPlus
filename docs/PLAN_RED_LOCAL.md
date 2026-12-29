@@ -2219,3 +2219,50 @@ Antes de considerar terminada la función de respaldo local, se ejecutarán prue
 12. Verificar que archivos asociados y datos empresariales mantienen sus relaciones.
 
 La aprobación de esta función requerirá pruebas reales de restauración en más de un dispositivo y evidencia de integridad. No bastará con que la exportación genere un archivo.
+
+
+## 49. Implicaciones verificadas en la fundación Android
+
+Se revisó el código de la PR #1, sin modificarla ni fusionarla, para contrastar el diseño de respaldo con la implementación de persistencia cifrada actualmente propuesta.
+
+### 49.1 Mecanismo actual observado
+
+La fundación Android de la PR #1 contiene estos elementos:
+
+- La base de datos se ubica mediante el directorio de bases de datos de la aplicación.
+- La clave SQLCipher se genera aleatoriamente con 256 bits.
+- Una clave AES del Android Keystore protege la clave SQLCipher mediante AES-GCM.
+- El archivo que contiene la clave protegida se guarda en el directorio `noBackupFilesDir`.
+- El alias de la clave maestra reside en Android Keystore.
+- La sesión de base de datos conserva la referencia al material de clave mientras Room utiliza SQLCipher y lo pone a cero al cerrar la sesión.
+- El manifiesto Android declara `android:allowBackup="false"`.
+
+Esto confirma que la clave operativa depende del Keystore del dispositivo y que el mecanismo actual no constituye por sí mismo un formato de respaldo portable.
+
+### 49.2 Consecuencias
+
+1. Copiar únicamente el archivo SQLCipher no permite recuperar la base en otro teléfono.
+2. Copiar el archivo de clave protegida tampoco resuelve el traslado, porque depende de la clave maestra del Keystore original.
+3. El directorio `noBackupFilesDir` excluye deliberadamente el archivo de clave del mecanismo ordinario de respaldo de la aplicación.
+4. La configuración actual de `allowBackup` deshabilita la copia automática como estrategia de respaldo de ContaMovil ++.
+5. La aplicación necesita un flujo explícito de exportación cifrada, secreto de recuperación y restauración que cree una nueva clave local en el dispositivo de destino.
+
+### 49.3 Alcance de la revisión
+
+Esta revisión confirma la necesidad arquitectónica de las secciones 46–48. No demuestra que exista una función de respaldo, exportación, importación o restauración implementada.
+
+Tampoco constituye una auditoría de seguridad ni una validación en dispositivo real. No se modificó la PR #1, no se cambió su código y no se ejecutaron pruebas físicas.
+
+### 49.4 Requisitos antes de ampliar la fundación
+
+Antes de implementar respaldo y restauración deberán definirse y probarse:
+
+- Formato de exportación compatible con la versión SQLCipher integrada.
+- Separación entre clave operativa y secreto de recuperación.
+- Protección y custodia del secreto de recuperación.
+- Restauración entre dos dispositivos con Keystore distintos.
+- Tratamiento de interrupciones y sustitución atómica de la base.
+- Exclusión de sesiones y credenciales de red.
+- Pruebas de integridad, migraciones y rendimiento ARM32.
+
+La incorporación de estos requisitos se realizará en una propuesta de implementación independiente, preservando la PR #1 hasta que el usuario autorice cambios sobre la fundación.
