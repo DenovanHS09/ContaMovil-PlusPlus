@@ -729,3 +729,71 @@ Las pruebas deberán usar conjuntos de datos representativos y registrar condici
 8. Recomendación final con riesgos residuales y decisiones que debe aprobar el usuario.
 
 La aprobación de la arquitectura de red se solicitará después de estos entregables. La prueba de concepto no se convertirá automáticamente en código de producción ni modificará la fundación Android sin una decisión expresa.
+
+
+## 29. Toshiba NB305 como laboratorio experimental
+
+Se estudiará el uso de una Toshiba NB305 disponible como equipo de laboratorio para validar la comunicación LAN y un servicio de aplicación de bajo consumo. Esta posibilidad no modifica los requisitos mínimos del servidor definitivo ni convierte Windows 7 en una plataforma de producción.
+
+### 29.1 Perfil conocido del equipo
+
+- Procesador Intel Atom N455.
+- Memoria RAM: 1 GB.
+- Disco duro: 250 GB de capacidad total; espacio libre estimado por el usuario: aproximadamente 40 GB, pendiente de comprobación.
+- Sistema operativo: Windows 7 SP1 de 32 bits.
+- Gráficos Intel GMA 3150.
+- Puerto Ethernet disponible.
+- Adaptador TP-LINK USB descrito como dispositivo compacto similar a una memoria USB; modelo y compatibilidad pendientes de identificar.
+
+La RAM es la principal limitación conocida. Antes de instalar componentes se comprobarán espacio libre real, estado del disco y disponibilidad de controladores del adaptador de red.
+
+### 29.2 Uso previsto y límites
+
+El equipo podrá utilizarse para pruebas controladas de:
+- Arranque y parada del servicio.
+- Conexión de uno o varios clientes Android en una red local.
+- Consultas y comandos HTTP con respuestas JSON.
+- Autenticación y autorización experimentales.
+- Idempotencia, reintentos, desconexión y recuperación.
+- Consumo de memoria, CPU y latencia bajo carga pequeña.
+
+No se utilizará para alojar datos empresariales reales, para operación continua ni para exponer servicios a Internet. Windows 7 está fuera de soporte de seguridad; el laboratorio deberá mantenerse aislado y sin exposición pública.
+
+### 29.3 Conectividad de laboratorio
+
+Se evaluará una red temporal mediante un punto de acceso Wi-Fi creado por un teléfono Android, si el adaptador TP-LINK resulta compatible con Windows 7 de 32 bits. También podrá utilizarse Ethernet cuando exista un router o punto de acceso adecuado.
+
+La disponibilidad de un punto de acceso no garantiza que los dispositivos puedan comunicarse entre sí: se comprobarán direccionamiento IP, aislamiento de clientes, firewall y conectividad local. La conexión a Internet no será necesaria para las pruebas LAN.
+
+### 29.4 Prototipo de servicio
+
+Como experimento separado de la tecnología definitiva, se estudiará un servicio HTTP mínimo ejecutable en Windows 7 x86. Una opción inicial es Java 8 de 32 bits y la API HTTP incluida en el JDK/JRE, evitando inicialmente frameworks pesados.
+
+La documentación de Oracle incluye Windows 7 SP1 x86 entre las plataformas históricas de Java 8, pero lo clasifica como sistema operativo ya no soportado. Jetty 9.4 también admite Java 8, pero está fuera de soporte comunitario y no se propone como dependencia nueva. Por ello, no se adoptará Jetty 9.4 ni una versión antigua de Ktor como base del producto.
+
+El prototipo deberá:
+- limitarse a datos sintéticos;
+- exponer solo endpoints de prueba;
+- no reutilizar credenciales ni secretos reales;
+- no considerarse seguro para producción;
+- permitir sustituir el motor HTTP sin cambiar los contratos funcionales que se estén validando.
+
+El uso de HTTP sin TLS, si fuera necesario para una primera prueba de conectividad, quedará restringido a una red de laboratorio aislada, sin credenciales reales ni datos sensibles. Antes de probar autenticación real o datos representativos, deberá existir una configuración TLS adecuada y una plataforma mantenida.
+
+### 29.5 Separación respecto al servidor definitivo
+
+El laboratorio Toshiba no determina el lenguaje, framework, base de datos ni sistema operativo del servidor definitivo. Las pruebas deberán centrarse en los contratos de API, reglas de integridad, comportamiento de los clientes y escenarios de red que puedan reproducirse en otras plataformas.
+
+La arquitectura definitiva seguirá evaluándose entre Windows moderno y equipo dedicado Linux, con Ktor/JVM y ASP.NET Core como candidatos previamente identificados. La compatibilidad con Windows 7 no será un requisito de producto salvo aprobación posterior y análisis específico de seguridad y mantenimiento.
+
+### 29.6 Comprobaciones antes de preparar el equipo
+
+1. Confirmar el espacio libre real de la unidad del sistema.
+2. Identificar el modelo exacto del adaptador TP-LINK USB.
+3. Comprobar si dispone de controlador para Windows 7 SP1 de 32 bits.
+4. Revisar el estado del disco duro y la estabilidad general del equipo.
+5. Confirmar la posibilidad de crear una red local con punto de acceso y comunicación entre clientes.
+6. Medir memoria libre y consumo base antes de elegir el runtime.
+7. Preparar y probar el prototipo en un entorno moderno antes de copiarlo a la Toshiba.
+
+No se instalará ni modificará el equipo hasta completar estas comprobaciones y acordar el procedimiento de prueba.
