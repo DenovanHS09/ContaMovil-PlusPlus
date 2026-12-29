@@ -3,6 +3,7 @@ package com.contamovilplusplus.poc.jdk;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import com.google.gson.JsonParser;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -65,6 +66,66 @@ class PocServerTest {
 
         assertEquals(400, response.status);
         assertTrue(response.body.contains("invalid_request"));
+    }
+
+
+    @Test
+    void rejectsBodiesLargerThan64KiB() throws Exception {
+        String body = "{\\\"payload\\\":\\\"x\\\"}" + repeat(" ", 64 * 1024);
+        Response response = request("POST", "/v1/operations", "large-body-key", body);
+
+        assertEquals(413, response.status);
+        assertTrue(response.body.contains("request_too_large"));
+    }
+
+    @Test
+    void acceptsBodyAtExactly64KiB() throws Exception {
+        String prefix = "{\\\"payload\\\":\\\"x\\\"}";
+        String body = prefix + repeat(" ", 64 * 1024 - prefix.getBytes(StandardCharsets.UTF_8).length);
+        Response response = request("POST", "/v1/operations", "boundary-body-key", body);
+
+        assertEquals(201, response.status);
+    }
+
+    @Test
+    void concurrentHttpRetriesCreateOnlyOneOperation() throws Exception {
+        ExecutorService executor = Executors.newFixedThreadPool(8);
+        try {
+            List<Callable<Response>> tasks = new ArrayList<Callable<Response>>();
+            for (int index = 0; index < 32; index++) {
+                tasks.add(() -> request("POST", "/v1/operations", "concurrent-http-key",
+                        "{\\\"payload\\\":\\\"same-payload\\\"}"));
+            }
+
+            List<Future<Response>> futures = executor.invokeAll(tasks);
+            int created = 0;
+            int replayed = 0;
+            Set<String> operationIds = new HashSet<String>();
+            for (Future<Response> future : futures) {
+                Response response = future.get();
+                if (response.status == 201) {
+                    created++;
+                } else if (response.status == 200) {
+                    replayed++;
+                }
+                operationIds.add(JsonParser.parseString(response.body).getAsJsonObject()
+                        .get("operationId").getAsString());
+            }
+
+            assertEquals(1, created);
+            assertEquals(31, replayed);
+            assertEquals(1, operationIds.size());
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
+    private String repeat(String value, int count) {
+        StringBuilder result = new StringBuilder(value.length() * count);
+        for (int index = 0; index < count; index++) {
+            result.append(value);
+        }
+        return result.toString();
     }
 
     @Test
