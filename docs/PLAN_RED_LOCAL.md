@@ -3031,7 +3031,7 @@ La Resolución 268/2018 del MFP, mediante el Procedimiento de Control Interno No
 - Las acciones de cierre, arqueo, conciliación, diferencias, aprobaciones y exportaciones conservarán responsable, fecha, alcance y resultado.
 - El balance de comprobación y las proformas podrán generarse por período, cuentas/subcuentas y versión de política, con evidencia de revisión y firma/autorización según el procedimiento validado.
 - Las salvas periódicas tendrán registro de ejecución, integridad, destino autorizado y resultado de restauración cuando se pruebe.
-- La exportación a SIGELITE mencionada por el PCI No. 4 se tratará como requisito pendiente de verificación con ONEI: no se implementará un formato ni endpoint supuesto. Se diseñará una capa de exportación estadística desacoplada del libro contable y versionada por el esquema oficial que se confirme.
+- El PCI No. 4 establece expresamente la exportación hacia SIGELITE de la ONEI como requisito para los sistemas contables TIC dentro de su ámbito. El Decreto-Ley 98/2024 y la Resolución ONEI 24/2026 regulan el marco estadístico y el SIEN 2026–2027; sin embargo, la documentación pública localizada no permite confirmar que SIGELITE siga siendo el canal técnico vigente ni identificar el formato, formularios, validaciones y mecanismo de entrega aplicables a cada sujeto. Se diseñará una capa de exportación estadística desacoplada del libro contable y versionada por el esquema oficial que la ONEI confirme. No se inventarán formatos, endpoints ni conexiones.
 
 ### 63.4 Pruebas de aceptación de arquitectura
 
