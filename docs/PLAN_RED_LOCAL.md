@@ -3084,3 +3084,22 @@ Fuentes técnicas consultadas:
 - Eclipse Temurin Windows x86/Java 8: https://adoptium.net/temurin/releases/?arch=x86&os=windows&version=8
 - Azul Zulu, descargas Java 8 x86 y disponibilidad gratuita: https://www.azul.com/downloads/
 - Azul Zulu, plataformas soportadas diciembre 2026: https://docs.azul.com/core/supported-platforms.html
+
+
+## 65. Resultado de CI de los prototipos de transporte LAN
+
+**Estado:** validación automatizada completada en GitHub Actions; no equivale a prueba física ni a selección tecnológica definitiva.
+
+La ejecución **Android CI #72**, asociada al prototipo en el commit `a01afc55acb51e10998647851654a16a23efb70b`, finalizó correctamente el 29/12/2026. El trabajo `LAN transport prototypes (JDK 8 runtime)` verificó:
+
+- Compilación de ambos prototipos y ejecución de sus pruebas automatizadas.
+- Generación de distribuciones ejecutables.
+- Arranque de Ktor/Netty y JDK HttpServer bajo Temurin JDK 8 en el runner Linux de GitHub Actions.
+- Respuesta HTTP de salud y recepción de operaciones sintéticas.
+- Idempotencia básica: la primera solicitud se registra y la repetición con la misma clave se identifica como repetida.
+
+El trabajo Android de la misma ejecución también compiló, ejecutó las pruebas unitarias y verificó la presencia de la biblioteca SQLCipher `armeabi-v7a` en el APK.
+
+**Alcance y límites:** el smoke test de Java 8 se ejecutó en Linux, no en Windows 7 ni en Windows x86. Los servidores se iniciaron en loopback (`127.0.0.1`); no se probaron clientes físicos, Wi-Fi/Ethernet, TLS, autenticación de producción, persistencia duradera, concurrencia entre procesos, recuperación tras reinicio ni carga sostenida. Los datos fueron sintéticos y los almacenes del prototipo son experimentales. La ejecución no demuestra que Ktor sea superior al servidor JDK ni que cualquiera de ellos esté listo para producción.
+
+**Conclusión:** ambos transportes superan la primera comprobación automatizada y pueden continuar a pruebas comparativas controladas. Se mantienen abiertas la tecnología definitiva, topología, persistencia, seguridad y compatibilidad Windows. La rama experimental `foundation/poc-lan-transport` no se integra ni se convierte en PR de producto por este resultado.
