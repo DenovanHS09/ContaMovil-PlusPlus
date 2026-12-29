@@ -12010,7 +12010,7 @@ El cierre de esta fase no significa que el producto esté implementado, certific
 
 ## 20. Plan específico de arquitectura de red local
 
-El estudio técnico de la modalidad multiusuario se desarrolla en el documento complementario [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md), que ya contiene 39 secciones de investigación y diseño. Además de topologías, comunicación, persistencia, concurrencia y respaldos, desarrolla conexión y reconexión, emparejamiento, certificados, autenticación, usuarios, dispositivos, sesiones, roles, permisos, auditoría, modelo de amenazas y contratos administrativos. La documentación define requisitos, recomendaciones y pruebas, pero no equivale a una arquitectura de producción validada. Permanecen pendientes la selección tecnológica definitiva, el perfil del primer piloto, las pruebas físicas y de seguridad, y la aprobación expresa de las decisiones que afecten alcance, costos o despliegue.
+El estudio técnico de la modalidad multiusuario se desarrolla en el documento complementario [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md), que ya contiene 55 secciones de investigación y diseño. Además de topologías, comunicación, persistencia, concurrencia, respaldo y recuperación, desarrolla conexión y reconexión, emparejamiento, certificados, autenticación, usuarios, dispositivos, sesiones, roles, permisos, auditoría, modelo de amenazas, contratos administrativos, operación desconectada, selección de motores, cifrado por modalidad y migración de datos. La documentación define requisitos, recomendaciones y pruebas, pero no equivale a una arquitectura de producción validada. Permanecen pendientes la selección tecnológica definitiva, el perfil del primer piloto, las pruebas físicas y de seguridad, y la aprobación expresa de las decisiones que afecten alcance, costos o despliegue.
 
 
 
@@ -12065,3 +12065,22 @@ La sección 50 del [Plan de arquitectura para red local multiusuario](PLAN_RED_L
 - El modo individual local seguirá siendo una modalidad independiente y no se confundirá con un cliente desconectado de una instalación multiusuario.
 
 El alcance de caché, tipos de borradores, vigencia, limpieza y confirmación por lotes permanece pendiente de especificación por dominio y de validación con el piloto. El criterio predeterminado será preparar sin conexión y confirmar en el servidor.
+
+
+## 24. Estrategia de persistencia y equivalencia entre modalidades
+
+Las secciones 51–55 del [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md) profundizan la decisión de almacenamiento para las modalidades individual y multiusuario.
+
+La recomendación provisional de diseño queda así:
+
+- **Android individual:** conservar Room/SQLite/SQLCipher como almacenamiento local cifrado.
+- **Red local multiusuario:** utilizar un servicio de aplicación como única puerta de acceso y evaluar PostgreSQL como motor central de referencia.
+- **SQLite en servidor:** conservarlo como alternativa experimental para instalaciones pequeñas, siempre que el motor y el archivo residan en el mismo equipo y el servicio controle las escrituras.
+- **Windows individual:** mantener abierta la selección del motor y empaquetado hasta definir la plataforma mínima.
+- **Dominio y reglas:** mantener contratos independientes de Room, SQL, PostgreSQL y de las interfaces.
+
+La documentación distingue la concurrencia de SQLite en un mismo equipo del acceso directo a archivos de base de datos por red, que no se adoptará. También establece que TLS protege el tráfico, mientras que el cifrado de disco/volumen y el cifrado independiente de respaldos atienden amenazas diferentes.
+
+La migración entre modalidades se tratará como proceso controlado, con respaldo, diagnóstico, mapeo de identificadores, reconciliación de saldos y documentos, informe de diferencias y aceptación autorizada. No se combinarán automáticamente bases independientes.
+
+PostgreSQL es la recomendación principal para seguir prototipando la modalidad multiusuario, pero la selección no está cerrada. Se requieren pruebas comparativas con SQLite detrás del servicio, mediciones de rendimiento y recursos, pruebas de concurrencia, recuperación, seguridad y perfil del piloto. No se ha añadido una dependencia de PostgreSQL a PR #1 ni se ha modificado la fundación Android.
