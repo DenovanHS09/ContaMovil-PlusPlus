@@ -1696,3 +1696,369 @@ La política de conservación, exportación, protección contra alteración y ac
 10. Las operaciones administrativas reintentadas no producen duplicados.
 
 El diseño de estas entidades y transiciones se validará junto con el modelo general de datos y el sistema de auditoría de ContaMovil ++ antes de implementarlo.
+
+
+## 40. Objetivos de recuperación y continuidad del servicio
+
+La continuidad se diseñará como una capacidad verificable, no como una promesa genérica de que existen copias de seguridad.
+
+### 40.1 Conceptos y objetivos
+
+Se definirán por instalación y por tipo de operación:
+
+- **RPO (Recovery Point Objective):** cantidad máxima de información reciente que la entidad acepta perder, expresada como intervalo de tiempo o punto recuperable.
+- **RTO (Recovery Time Objective):** tiempo máximo aceptable para recuperar el servicio y volver a operar.
+- **Punto de recuperación:** instante consistente al que corresponden la base de datos, los archivos asociados y los metadatos incluidos en la copia.
+- **Servicio degradado:** modo explícito en el que se permite consultar información local o preparar borradores, sin presentar operaciones no confirmadas como registradas en el servidor.
+
+No se fijarán valores universales de RPO/RTO sin conocer jornada, volumen, criticidad, medios de respaldo, conectividad, disponibilidad eléctrica y capacidad de soporte del piloto.
+
+### 40.2 Confirmación durable de operaciones
+
+- Una operación compartida solo se comunicará como confirmada después de que la transacción y su resultado idempotente hayan quedado persistidos conforme a la política de durabilidad del motor.
+- En PostgreSQL se mantendrá la durabilidad síncrona apropiada para operaciones contables; no se desactivarán fsync ni full_page_writes para obtener rendimiento.
+- El servidor no responderá «confirmado» antes de completar el punto de persistencia que garantiza el motor.
+- Si se pierde la conexión después del commit y antes de recibir la respuesta, el cliente mostrará resultado desconocido y consultará o reintentará con la misma clave idempotente.
+- La pérdida de respuesta no autoriza a generar una nueva operación.
+
+PostgreSQL documenta que el commit síncrono espera la persistencia de WAL antes de informar éxito; la modalidad asíncrona puede perder transacciones recientes que ya fueron informadas como completadas. También advierte que desactivar full_page_writes puede producir corrupción o pérdida silenciosa tras fallos del sistema. Por ello, no se adoptarán ajustes de durabilidad reducida como optimización ordinaria del sistema contable. (Referencias: documentación oficial de PostgreSQL sobre WAL y fiabilidad).
+
+### 40.3 Niveles de continuidad que se compararán
+
+| Nivel | Protección prevista | Uso que deberá evaluarse |
+|---|---|---|
+| Básico | Copias programadas, cifradas, verificadas y exportables a medio externo | Instalación pequeña con interrupciones tolerables |
+| Reforzado | Copias base más registro de cambios que permita recuperar puntos intermedios | Instalación con menor RPO y mayor volumen de operaciones |
+| Alta continuidad | Servidor sustituto, procedimientos de conmutación y copias independientes; posible réplica | Instalación cuya interrupción prolongada no sea aceptable |
+
+Estos niveles son perfiles de diseño, no planes comerciales ni requisitos mínimos ya aprobados. Una réplica no sustituye a un respaldo: puede reproducir también borrados, errores lógicos o alteraciones maliciosas.
+
+### 40.4 Estados del servicio
+
+El servidor y los clientes distinguirán, como mínimo:
+
+- Operativo.
+- Operativo con advertencia de respaldo.
+- Respaldo en ejecución.
+- Respaldo fallido o no verificado.
+- Recuperación en curso.
+- Recuperado, pendiente de comprobación administrativa.
+- Solo lectura por mantenimiento o contingencia.
+- No disponible.
+
+La interfaz no confundirá «servidor responde» con «datos protegidos». El estado de último respaldo válido, su antigüedad y el resultado de la última prueba de integridad deberán poder consultarse por personal autorizado.
+
+### 40.5 Criterios de continuidad
+
+- No se informará una copia como válida si su proceso quedó interrumpido.
+- No se eliminará la última copia verificada para liberar espacio sin comprobar que existen otras copias recuperables.
+- La falta de espacio, fallo de medio o error de cifrado generará alerta visible y registro.
+- Las tareas de mantenimiento no se ejecutarán silenciosamente si pueden impedir operaciones críticas.
+- La recuperación deberá preservar la trazabilidad y evitar dos servidores activos con autoridad sobre la misma instalación.
+
+## 41. Estrategia de respaldo según el motor de persistencia
+
+La estrategia se adaptará al motor elegido y no se basará en copiar archivos abiertos de forma improvisada.
+
+### 41.1 PostgreSQL en el servidor
+
+Se compararán tres mecanismos complementarios:
+
+1. **Respaldo lógico:** pg_dump permite exportar una base de datos de forma consistente mientras hay actividad concurrente y sin bloquear a los usuarios. No incluye por sí solo todos los objetos globales del clúster y no constituye, en escenarios de producción más exigentes, una estrategia completa de recuperación continua.
+2. **Respaldo físico base:** pg_basebackup copia el clúster completo mientras el servidor está en uso y puede servir como base para recuperación y archivado continuo.
+3. **Archivado WAL y recuperación a un punto en el tiempo:** permite recuperar el clúster a un instante anterior dentro de la secuencia de registros disponible, siempre que se conserve una cadena continua y válida de WAL desde la copia base.
+
+La documentación oficial de PostgreSQL diferencia expresamente los respaldos lógicos, físicos y el archivado continuo. El archivado PITR requiere una secuencia continua de WAL y ensayos de restauración; no se supondrá que un archivo pg_dump permite reproducir ese historial.
+
+Fuentes oficiales:
+- pg_dump: https://www.postgresql.org/docs/current/app-pgdump.html
+- pg_basebackup: https://www.postgresql.org/docs/current/app-pgbasebackup.html
+- Backup y recuperación PITR: https://www.postgresql.org/docs/current/continuous-archiving.html
+
+### 41.2 Objetos globales y configuración
+
+El plan de recuperación identificará por separado los elementos necesarios para reconstruir el servicio:
+
+- Base de datos y objetos de negocio.
+- Roles y permisos propios del motor.
+- Configuración necesaria del servidor.
+- Historial de migraciones y versión de esquema.
+- Archivos adjuntos y documentos almacenados fuera de la base.
+- Certificados y material criptográfico, gestionados bajo protección independiente.
+- Parámetros de instalación y referencias a la entidad.
+
+No se incluirán contraseñas, tokens de sesión ni secretos operativos en el manifiesto o en los registros del respaldo. La información sensible imprescindible para recuperación tendrá un procedimiento de custodia separado.
+
+### 41.3 Instalación individual con SQLite/SQLCipher
+
+En modo local individual se deberá generar una copia coherente mediante un mecanismo de respaldo compatible con la versión y configuración de SQLCipher utilizada.
+
+No se copiará sin más el archivo de base de datos mientras la aplicación está abierta. Si se utiliza WAL, los archivos auxiliares y el estado transaccional deben tratarse correctamente; una copia incompleta puede omitir cambios o quedar inconsistente.
+
+SQLite proporciona una Online Backup API para producir una instantánea consistente de una base activa. Su uso en la aplicación deberá validarse a través de las interfaces compatibles con la integración SQLCipher elegida; no se asumirá que una llamada nativa de SQLite puede conectarse directamente a cualquier envoltorio SQLCipher.
+
+Referencia oficial: https://www.sqlite.org/backup.html
+
+### 41.4 Copia lógica y portabilidad
+
+Las exportaciones lógicas podrán utilizarse para migración, inspección controlada o recuperación selectiva cuando corresponda. No se utilizarán como sustituto automático de copias físicas y registros WAL cuando se requiera recuperación a un punto temporal.
+
+La restauración entre motores distintos (SQLite y PostgreSQL) será una migración de datos mediante el formato de intercambio definido, validaciones de dominio y conciliación; no una restauración binaria.
+
+### 41.5 Decisiones pendientes
+
+- Motor de persistencia definitivo para cada modalidad.
+- Frecuencia y retención de copias.
+- Necesidad de WAL/PITR en el piloto.
+- Volumen de archivos adjuntos y su estrategia de copia.
+- Requisitos de portabilidad entre versiones y plataformas.
+- Capacidad de almacenamiento y medios externos disponibles.
+
+## 42. Paquete de respaldo, manifiesto y protección
+
+Cada copia exportable será un paquete identificable, verificable y autocontenido en la medida necesaria para su restauración.
+
+### 42.1 Contenido lógico
+
+El paquete deberá incluir, según modalidad:
+
+- Datos consistentes de la instalación.
+- Archivos asociados incluidos en el alcance de copia.
+- Identificador de instalación y de respaldo.
+- Versiones de aplicación, contrato y esquema.
+- Motor y versión de persistencia.
+- Fecha y zona horaria de creación.
+- Punto temporal o referencia de consistencia.
+- Inventario de componentes incluidos y excluidos.
+- Resultado de las comprobaciones efectuadas.
+- Manifiesto de hashes e integridad.
+- Indicaciones de formato y procedimiento de restauración.
+
+El manifiesto no incluirá secretos ni material privado de claves. La autenticidad del paquete deberá protegerse mediante firma o mecanismo criptográfico equivalente, además de cifrado.
+
+### 42.2 Protección criptográfica
+
+- El respaldo exportado se cifrará antes de almacenarlo en un medio externo.
+- La clave de cifrado se custodiará separada del archivo de respaldo.
+- El sistema permitirá una recuperación autorizada sin depender de la cuenta personal de un desarrollador ni de un servicio en la nube.
+- Se estudiará una clave de recuperación administrada por la entidad y un mecanismo de rotación que no invalide copias históricas.
+- Las claves privadas de identidad del servidor no se copiarán automáticamente junto con el paquete ordinario de datos.
+- La pérdida de claves de recuperación se tratará como riesgo crítico y deberá quedar explicada al administrador antes de habilitar la política de respaldo.
+
+### 42.3 Integridad y autenticidad
+
+Se comprobarán:
+- Hash de cada componente.
+- Correspondencia entre manifiesto y contenido.
+- Autenticidad del manifiesto.
+- Integridad del contenedor cifrado.
+- Versión de formato admitida.
+- Compatibilidad de esquema y motor para la restauración.
+
+Un hash detecta cambios accidentales, pero por sí solo no demuestra quién generó la copia. Se requerirá autenticidad criptográfica del manifiesto o un control equivalente.
+
+### 42.4 Publicación atómica de copias
+
+El sistema generará primero el paquete en una ubicación temporal. Solo lo marcará como completo y disponible después de terminar la escritura, cifrado, cálculo de integridad y validación del manifiesto.
+
+Si el proceso se interrumpe, el archivo parcial no aparecerá como respaldo válido. La copia anterior no se eliminará hasta que la nueva haya sido verificada y se compruebe la política de retención.
+
+### 42.5 Archivos y consistencia temporal
+
+Cuando existan documentos, imágenes, firmas, comprobantes u otros archivos fuera de la base de datos, se deberá asegurar que el conjunto de archivos corresponde al mismo punto de recuperación que la base.
+
+Se evaluarán:
+- Almacenamiento de archivos inmutables identificados por contenido.
+- Manifiesto que relacione registros y archivos.
+- Instantánea coordinada de base y repositorio documental.
+- Pausa breve y controlada de escrituras si el diseño de almacenamiento no permite una instantánea coherente.
+
+No se permitirá restaurar una base que referencia archivos que no están incluidos, ni presentar como recuperado un documento cuyo contenido falta.
+
+## 43. Procedimiento de respaldo y política de retención
+
+### 43.1 Flujo de respaldo
+
+1. Verificar que el servidor y el almacenamiento están operativos.
+2. Comprobar espacio disponible y destino autorizado.
+3. Registrar el inicio y el identificador único del trabajo.
+4. Capturar una instantánea consistente de la base según el motor.
+5. Capturar los archivos asociados en el mismo punto lógico.
+6. Incluir los metadatos y versiones requeridos.
+7. Generar el manifiesto.
+8. Cifrar el paquete y autenticar su integridad.
+9. Escribirlo en una ubicación temporal.
+10. Verificar el paquete resultante.
+11. Publicarlo como copia completa.
+12. Registrar resultado, tamaño, duración, destino y punto de recuperación.
+13. Aplicar retención sin eliminar copias necesarias para recuperación.
+14. Alertar al administrador si cualquier fase falla.
+
+### 43.2 Destinos y separación de fallos
+
+La copia no se considerará independiente si permanece exclusivamente en el mismo disco físico que la base activa.
+
+Se estudiarán medios externos extraíbles, unidades independientes o almacenamiento local secundario administrado por la entidad. El uso de nube no será obligatorio.
+
+Se recomendará mantener más de una generación y, cuando los recursos lo permitan, una copia desconectada o protegida frente a modificaciones ordinarias. La política concreta deberá equilibrar capacidad, rotación, seguridad física y facilidad de uso.
+
+### 43.3 Retención
+
+La retención deberá contemplar:
+- Copias recientes para errores operativos.
+- Copias periódicas para recuperar versiones anteriores.
+- Copias de cierre o hitos que la entidad deba conservar.
+- Copias previas a migraciones y actualizaciones importantes.
+- Conservación conforme a requisitos documentales, contables y legales aplicables.
+
+No se fijarán plazos universales hasta verificar las normas de conservación aplicables y las necesidades de la entidad piloto.
+
+### 43.4 Automatización y control administrativo
+
+- La programación será configurable por personal autorizado.
+- Las copias manuales estarán disponibles bajo autorización y quedarán auditadas.
+- Se podrá comprobar fecha, tamaño, resultado y destino de cada copia.
+- El sistema alertará sobre copias vencidas, fallidas, incompletas o nunca verificadas mediante restauración.
+- La eliminación manual o automática de copias estará protegida contra errores y permisos excesivos.
+- El administrador podrá exportar una copia sin conexión a Internet.
+
+### 43.5 Pruebas del proceso de respaldo
+
+- Interrupción por falta de espacio.
+- Pérdida del medio externo durante la escritura.
+- Apagado inesperado durante la captura.
+- Fallo del cifrado o de la firma.
+- Archivo modificado después de la copia.
+- Copia incompleta de archivos adjuntos.
+- Retención con varias generaciones y recuperación de una versión anterior.
+- Respaldo concurrente con usuarios activos.
+- Repetición del trabajo tras error sin publicar dos copias con el mismo identificador.
+
+## 44. Restauración, sustitución del servidor y recuperación de identidad
+
+La restauración será un procedimiento administrativo controlado. No se ejecutará automáticamente al detectar un error ni sobrescribirá la instalación activa sin verificación.
+
+### 44.1 Flujo general
+
+1. Declarar la incidencia y determinar si el servidor activo debe aislarse.
+2. Seleccionar el punto de recuperación autorizado.
+3. Verificar integridad, autenticidad y posibilidad de descifrado del paquete.
+4. Comprobar compatibilidad de versiones y dependencias.
+5. Restaurar en un entorno aislado o de preparación.
+6. Recuperar base de datos, archivos y metadatos.
+7. Aplicar únicamente migraciones compatibles y documentadas.
+8. Ejecutar comprobaciones técnicas y de dominio.
+9. Comparar conteos, saldos de control, períodos, documentos y relaciones.
+10. Revisar identidad de instalación, dispositivos, usuarios y revocaciones.
+11. Obtener aprobación del responsable autorizado.
+12. Habilitar el servidor restaurado como única autoridad de esa instalación.
+13. Registrar la recuperación y conservar evidencia del proceso.
+
+### 44.2 Prevención de dos servidores autoritativos
+
+La restauración o sustitución deberá evitar que el servidor original y el restaurado acepten escrituras simultáneamente para la misma instalación.
+
+Se necesitará un procedimiento de aislamiento, transferencia de autoridad y activación. El identificador de instalación no será suficiente por sí solo para impedir una duplicación física del servidor.
+
+### 44.3 Recuperación de certificados y claves
+
+Los certificados de servidor y sus claves privadas tendrán un procedimiento separado de recuperación.
+
+- Si la clave privada original se conserva de forma segura y la transferencia del servidor es autorizada, se podrá evaluar su restauración controlada.
+- Si la clave se pierde o se sospecha que fue comprometida, se generará una nueva identidad criptográfica.
+- Los clientes deberán validar la nueva identidad mediante un procedimiento autenticado de renovación o reemparejamiento.
+- No se aceptará un certificado nuevo solo porque el servidor restaurado responde en la misma IP.
+- La clave de cifrado de los respaldos se recuperará por su propio procedimiento de custodia, independiente de los certificados de conexión.
+
+### 44.4 Revocaciones y sesiones después de restaurar
+
+Una restauración puede devolver el estado de usuarios, dispositivos y sesiones a un instante anterior al último respaldo. Para evitar reactivar accesos revocados después de ese punto:
+
+- Todas las sesiones activas se invalidarán al completar una restauración de desastre.
+- Los administradores deberán autenticarse de nuevo.
+- Se revisará el estado de dispositivos y credenciales antes de habilitar conexiones.
+- Se estudiará conservar un registro de revocaciones y cambios críticos fuera del conjunto principal de respaldo, protegido contra alteración y con reconciliación verificable.
+- Si no puede comprobarse la vigencia de una credencial, se exigirá revalidación o nuevo emparejamiento.
+- El proceso de recuperación dejará constancia del punto de restauración y de las decisiones tomadas sobre credenciales.
+
+La invalidación de sesiones reduce el riesgo, pero no resuelve por sí sola la pérdida de eventos de revocación posteriores al respaldo; esa brecha debe cerrarse mediante el mecanismo de registro externo o revalidación definido.
+
+### 44.5 Validación posterior
+
+Antes de volver a operar se comprobarán:
+- Integridad física y lógica de la base.
+- Integridad referencial.
+- Consistencia de documentos y archivos asociados.
+- Correspondencia entre saldos, movimientos y documentos.
+- Numeración y unicidad.
+- Versiones de esquema y aplicación.
+- Roles, permisos y usuarios.
+- Identidad criptográfica y certificados.
+- Ausencia de sesiones antiguas válidas.
+- Estado de copias y programación de respaldo.
+- Acceso de clientes y recuperación de su estado.
+
+### 44.6 Criterios de cierre
+
+La recuperación no se considerará terminada hasta que el responsable autorizado acepte los controles, se confirme que solo existe una autoridad activa y se registre cualquier pérdida dentro del RPO aprobado, además de las incidencias pendientes.
+
+## 45. Pruebas de recuperación y criterios de aceptación
+
+Las pruebas deberán demostrar que el sistema puede recuperar información y volver a operar, no limitarse a comprobar que se generó un archivo.
+
+### 45.1 Pruebas técnicas
+
+1. Crear respaldo con usuarios activos y escrituras concurrentes.
+2. Interrumpir el respaldo en distintas fases y comprobar que no se publica como válido.
+3. Restaurar en un equipo distinto.
+4. Restaurar una copia lógica y una copia física según la estrategia elegida.
+5. Recuperar un punto temporal mediante WAL si se adopta PITR.
+6. Restaurar archivos asociados y verificar sus referencias.
+7. Intentar restaurar un paquete alterado.
+8. Intentar restaurar sin la clave autorizada.
+9. Recuperar claves mediante el procedimiento de custodia.
+10. Restaurar tras pérdida total del servidor original.
+11. Comprobar que no se activan dos servidores de la misma instalación.
+12. Comprobar que sesiones y dispositivos revocados no recuperan acceso.
+13. Medir duración y consumo de recursos de copia y restauración.
+14. Repetir la prueba con una versión anterior compatible y una incompatible.
+
+### 45.2 Pruebas funcionales y contables
+
+- Comparar saldos y totales de control antes y después de restaurar.
+- Verificar documentos, detalles, asientos y relaciones entre módulos.
+- Confirmar que no aparecen operaciones duplicadas.
+- Confirmar que no faltan operaciones que estaban dentro del punto de recuperación.
+- Verificar períodos abiertos/cerrados y numeraciones.
+- Comprobar archivos adjuntos, comprobantes y documentos generados.
+- Verificar auditoría y referencias a usuarios históricos.
+
+### 45.3 Evidencia obligatoria
+
+Cada ensayo conservará:
+- Identificador de prueba.
+- Versiones de aplicación, esquema y motor.
+- Hardware y almacenamiento.
+- Tamaño de datos y archivos.
+- Punto de respaldo.
+- Duración de cada fase.
+- Resultado de validaciones.
+- RPO observado y RTO observado.
+- Errores, limitaciones y acciones correctivas.
+
+### 45.4 Criterios de aceptación
+
+- Ningún respaldo incompleto se presenta como válido.
+- Todo respaldo aceptado supera verificación de integridad y autenticidad.
+- La restauración puede realizarse sin depender de Internet ni de una cuenta personal de desarrollador.
+- La clave de recuperación está disponible por el procedimiento autorizado y no se almacena junto al paquete sin protección.
+- Los datos, archivos y referencias recuperados son coherentes.
+- Los resultados contables superan los controles de conciliación definidos.
+- Las sesiones antiguas no permanecen activas tras recuperación de desastre.
+- La autoridad única de la instalación queda restablecida.
+- Se mide el RPO y RTO real y se compara con los objetivos aprobados.
+- Se documentan y corrigen los fallos antes de considerar apta la solución para un piloto.
+
+### 45.5 Puerta para avanzar a producción
+
+La estrategia de respaldo y recuperación solo podrá aprobarse cuando se hayan elegido el motor y topología, definido RPO/RTO con la entidad piloto, especificado la custodia de claves y superado restauraciones completas en un entorno representativo. Una PoC exitosa no sustituye estas pruebas ni autoriza el uso de datos reales.
