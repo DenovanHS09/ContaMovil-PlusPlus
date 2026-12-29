@@ -12136,6 +12136,7 @@ Las especificaciones de detalle se mantienen separadas para evitar duplicar regl
 - [Especificación de Tesorería, Caja, Bancos y conciliación](ESPECIFICACION_TESORERIA_CAJA_BANCOS.md): cuentas financieras, movimientos, arqueos, depósitos, transferencias, extractos y conciliación.
 - [Especificación del cierre contable y reapertura](ESPECIFICACION_CIERRE_CONTABLE.md): expediente de cierre, conciliaciones, bloqueos, operaciones posteriores, reapertura y cierre anual.
 - [Especificación funcional del motor de reglas contables](ESPECIFICACION_REGLAS_CONTABLES.md): selección determinista, reglas declarativas, validación, simulación, aprobación, versionado y ejecución explicable sin código arbitrario.
+- [Especificación de permisos y segregación de funciones contables](ESPECIFICACION_PERMISOS_CONTABLES.md): permisos por acción y alcance, separación de funciones, delegaciones, excepciones, auditoría y pruebas de autorización.
 - [Matriz de flujos contables de la primera versión](MATRIZ_FLUJOS_CONTABLES.md): propietarios, efectos, conciliaciones, permisos, fallos y pruebas de extremo a extremo.
 - [Especificación funcional del motor de reglas contables](ESPECIFICACION_REGLAS_CONTABLES.md): selección por ámbito y vigencia, versionado inmutable, validación, simulación, aprobación, activación, ejecución explicable y auditoría.
 
