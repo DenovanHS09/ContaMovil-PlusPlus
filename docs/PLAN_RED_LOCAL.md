@@ -3075,3 +3075,10 @@ La revisión de la documentación oficial de Ktor y Netty actualiza la evaluaci�
 La prueba Ktor/Java 8 se considera satisfactoria solo si se demuestra, en el equipo y runtime concretos, inicio/parada, HTTP/JSON, autenticación experimental, TLS, idempotencia, reconexión, consumo y recuperación. Una prueba con HTTP plano y datos sintéticos valida únicamente el transporte inicial, no la seguridad.
 
 La elección de Ktor frente a ASP.NET Core y la selección del motor de persistencia seguirán abiertas hasta comparar los prototipos con el perfil del piloto. Las versiones, dependencias y licencias deberán revisarse en el momento de la decisión.
+
+Fuentes técnicas consultadas:
+- Ktor, Server Engines: https://ktor.io/docs/server-engines.html
+- Ktor, Deployment: https://ktor.io/docs/server-deployment.html
+- Ktor, Client Engines: https://ktor.io/docs/client-engines.html
+- Netty 4.2 Migration Guide: https://netty.io/wiki/netty-4.2-migration-guide.html
+- Eclipse Temurin Windows x86/Java 8: https://adoptium.net/temurin/releases/?arch=x86&os=windows&version=8
