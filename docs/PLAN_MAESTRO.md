@@ -12103,3 +12103,22 @@ Se establece como criterio de diseño:
 Se mantiene pendiente decidir si el primer piloto alojará una o varias organizaciones jurídicas, validar la estructura y facultades reales de sus UEB, y definir reportes por empresa, unidad y nivel superior. El modelo conceptual permite estudiar esa expansión, pero no autoriza a incluir multiempresa o consolidación avanzada en la primera versión sin aprobación expresa.
 
 Las pruebas propuestas incluyen facultades vencidas, aislamiento entre unidades, transferencias internas, reorganizaciones, traspaso de activos y saldos, consolidación y conservación de referencias históricas. La validez jurídica y el tratamiento contable deberán ser confirmados por especialistas y por la entidad piloto.
+
+
+## 26. Diseño del núcleo de Contabilidad General
+
+El diseño funcional detallado del núcleo contable se desarrolla en el documento complementario [Diseño del núcleo de Contabilidad General](DISENO_CONTABILIDAD_GENERAL.md). Este documento concreta la propiedad del mayor, el modelo de comprobantes y asientos, el plan de cuentas configurable, la contabilización por reglas versionadas, los períodos, reversos, conciliación de submayores, auditoría y criterios de aceptación.
+
+Se fijan como principios de diseño que:
+
+- Contabilidad General es propietaria de los comprobantes y apuntes oficiales; los módulos operativos conservan sus documentos y solicitan sus efectos contables mediante contratos.
+- Cada asiento contabilizado debe estar equilibrado, ser inmutable y mantener trazabilidad hasta la operación de origen y la versión de regla utilizada.
+- La contabilización debe ser idempotente y transaccional, con autoridad central en la modalidad multiusuario.
+- Las correcciones se registran mediante reversos, ajustes o documentos compensatorios relacionados, no mediante borrado o edición silenciosa.
+- El plan de cuentas es configurable por organización y perfil normativo. La importación CSV debe validar y previsualizar cambios, y proteger cuentas con movimientos.
+- Los submayores pertenecen a sus dominios propietarios y deben conciliarse con las cuentas de control del mayor.
+- Las reglas contables y fiscales requieren vigencia, fuente, perfil de aplicación y validación profesional; no se codificarán como automatismos universales.
+
+La investigación normativa identifica como referencias iniciales las Resoluciones 235/2005, 494/2016 y su modificación 407/2019, además de la Resolución 14/2007 sobre modelos de registros y comprobantes. Su texto consolidado, vigencia y aplicación concreta deberán confirmarse para el perfil de la entidad piloto antes de generar plantillas o reglas definitivas.
+
+El documento define dieciocho criterios iniciales de aceptación y registra los asuntos que requieren documentación de la entidad piloto y validación de un especialista contable. El diseño no significa que el núcleo esté implementado, que las reglas estén certificadas ni que los requisitos normativos estén cerrados.
