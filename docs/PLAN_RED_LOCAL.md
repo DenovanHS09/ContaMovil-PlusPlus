@@ -2740,3 +2740,40 @@ Antes de aprobar el modelo de datos organizativos deberán probarse estos escena
 12. Una restauración de respaldo conserva la versión de estructura organizativa vigente para cada fecha y no aplica facultades actuales a períodos históricos.
 
 Las pruebas jurídicas y contables deberán ser validadas por especialistas y por la entidad piloto. El prototipo técnico podrá verificar controles y transiciones, pero no determinar por sí solo la validez legal de una autorización o acto administrativo.
+
+
+## 58. Residencia territorial, idioma y moneda de los registros
+
+La Resolución 337/2020 modificó el apartado segundo de la Resolución 235/2005. Para los libros de contabilidad, registros y documentación probatoria comprendidos en su ámbito, establece que se lleven en territorio nacional y en idioma español; fija el peso cubano como moneda de presentación de los estados financieros y de registro de las operaciones, con tratamiento de la moneda extranjera conforme a la tasa y norma contable correspondiente. Prevé un régimen particular para usuarios y concesionarios de la Zona Especial de Desarrollo Mariel. La Resolución 337/2020 también sustituyó la NEC 8 y la NCC 6 en el marco del ordenamiento monetario; la Resolución 51/2021 modificó posteriormente apartados de la NEC 8 para sujetos específicos.
+
+### 58.1 Consecuencias para la arquitectura
+
+- Para instalaciones cubanas sujetas a estas disposiciones, la ubicación del nodo autoritativo, la base de datos, los documentos probatorios y las copias de respaldo deberá satisfacer el requisito territorial aplicable.
+- No se diseñará respaldo automático de libros, registros o documentos probatorios cubanos hacia nubes, almacenamiento o réplicas fuera del territorio nacional sin validación jurídica expresa.
+- El diseño preferente seguirá siendo local: almacenamiento en el nodo autorizado y copias controladas en medios situados en el ámbito territorial permitido.
+- El acceso remoto, soporte técnico, telemetría, informes de errores y herramientas de diagnóstico no deberán transmitir datos contables o documentos probatorios fuera del entorno autorizado.
+- Los paquetes de actualización del software podrán obtenerse desde Internet cuando proceda, pero no deberán incorporar datos de la instalación ni habilitar telemetría de contenido contable.
+- La custodia, exportación y traslado físico de respaldos deberá registrar responsable, fecha, destino, cifrado, integridad y autorización.
+
+### 58.2 Idioma, moneda y perfiles
+
+- Los libros, registros, comprobantes y documentos probatorios oficiales para el perfil cubano deberán poder emitirse y conservarse en español.
+- La interfaz podrá admitir otros idiomas en el futuro, pero no cambiará automáticamente el idioma de los registros oficiales ni de las salidas normativas.
+- El perfil cubano utilizará CUP como moneda de registro y presentación en los términos de la Resolución 235/2005 modificada por la 337/2020, salvo las excepciones normativas expresas aplicables.
+- El modelo conservará moneda original, moneda de registro, moneda de presentación cuando difieran, tasa, fecha, fuente y tratamiento.
+- Las operaciones en moneda extranjera se regirán por la NCC 6, NEC 8, NEC 17 u otra norma específica que corresponda al sujeto, segmento y fecha. Ninguna de ellas se tratará como regla universal para toda operación en divisas.
+- Las excepciones, incluida la Zona Especial de Desarrollo Mariel, se configurarán como perfiles con evidencia normativa, ámbito y vigencia.
+
+### 58.3 Controles y pruebas
+
+1. Una instalación de perfil cubano puede operar y respaldarse sin servicios externos de almacenamiento.
+2. La configuración bloquea destinos de respaldo no autorizados para datos contables.
+3. La restauración verifica ubicación y procedencia del paquete antes de habilitar la instalación.
+4. Los informes oficiales del perfil cubano se generan en español.
+5. La moneda de registro y presentación se valida por perfil y vigencia.
+6. Una operación en moneda extranjera requiere tasa, fuente, fecha y regla aplicable.
+7. La excepción de Mariel no se habilita por selección libre sin evidencia del perfil.
+8. Telemetría y soporte no transmiten contenido de documentos, saldos ni datos personales/contables.
+9. Los cambios de ubicación, traslado de servidor o copia externa quedan auditados.
+
+El requisito territorial deberá validarse jurídicamente para el sujeto, la naturaleza de los datos y la modalidad de explotación. No se extrapolará automáticamente a todos los países ni a todos los usuarios de ContaMovil ++.
