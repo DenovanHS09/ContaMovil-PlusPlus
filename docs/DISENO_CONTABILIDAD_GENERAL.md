@@ -492,7 +492,7 @@ Referencias localizadas:
 
 
 
-## 20. Modelo lógico de datos contables y restricciones
+## 23. Modelo lógico de datos contables y restricciones
 
 Este modelo define entidades y relaciones conceptuales, sin imponer todavía tablas, ORM ni motor de base de datos. Los identificadores serán estables y no dependerán de códigos visibles ni de la numeración impresa.
 
@@ -545,7 +545,7 @@ Este modelo define entidades y relaciones conceptuales, sin imponer todavía tab
 
 Importes y tasas se almacenarán en tipos decimales exactos con precisión y escala definidas por política y moneda. No se fija todavía una escala universal: el perfil normativo deberá definirla y documentarla. Los cálculos intermedios conservarán precisión suficiente y el redondeo se aplicará en el punto establecido por la norma/regla, registrando método, escala y resultado. Los adaptadores SQLite y PostgreSQL deberán superar el mismo conjunto de pruebas de equivalencia.
 
-## 21. Dimensiones analíticas, terceros y auxiliares
+## 24. Dimensiones analíticas, terceros y auxiliares
 
 El núcleo separará el código de cuenta de las dimensiones que explican quién, dónde, para qué y sobre qué documento se produjo el movimiento.
 
@@ -564,7 +564,7 @@ No se exigirá a todas las cuentas todas las dimensiones. La matriz de requisito
 
 Los auxiliares serán dueños de sus saldos operativos detallados. El mayor contendrá los apuntes contables agregados o detallados conforme a la política aprobada, pero siempre con referencias que permitan conciliar. Las cuentas de control deberán tener reglas explícitas de conciliación y no admitir ajustes manuales que oculten diferencias de auxiliares.
 
-## 22. Matriz de trazabilidad y pruebas por flujo
+## 25. Matriz de trazabilidad y pruebas por flujo
 
 Antes de implementar contabilizaciones automáticas, cada flujo deberá tener una ficha revisada por dominio operativo y especialista contable:
 
@@ -589,14 +589,14 @@ La matriz inicial deberá cubrir al menos: apertura de saldos, asiento manual, v
 
 Cada prueba deberá demostrar la cadena completa desde el documento origen hasta el apunte, su impacto en el auxiliar, el mayor y el informe, y la conducta del sistema ante repetición, cancelación, reverso, período cerrado y pérdida de conexión.
 
-## 23. Revisión de preparación del núcleo
+## 26. Revisión de preparación del núcleo
 
 El diseño funcional cuenta ahora con: principios de integridad, entidades y relaciones, contratos entre dominios, ciclo de contabilización, reglas versionadas, controles de períodos, correcciones, conciliación, requisitos normativos preliminares y criterios de aceptación. La siguiente etapa documental será convertir este diseño en especificaciones por flujo y en una matriz de decisiones de arquitectura/persistencia, usando datos sintéticos.
 
 La implementación de reglas contables queda bloqueada hasta que se disponga de catálogo y procedimientos aprobados de una entidad piloto y de validación profesional. Esta condición no detiene el trabajo sobre contratos, integridad, persistencia neutral, pruebas técnicas ni mecanismos de trazabilidad.
 
 
-## 23. Matriz preliminar de integración por dominio
+## 27. Matriz preliminar de integración por dominio
 
 Esta matriz identifica qué dominio origina el hecho, qué debe conservar y qué información entrega al núcleo contable. No prescribe asientos, cuentas ni el momento normativo definitivo: estos dependen del reconocimiento aplicable, la documentación y las políticas aprobadas.
 
@@ -634,7 +634,7 @@ Cada flujo prioritario deberá probar al menos: operación completa; parcial; do
 
 Los escenarios de concurrencia incluirán dos usuarios intentando contabilizar el mismo documento, dos operaciones consumiendo el mismo saldo o existencia, cambios simultáneos de período/regla y un cierre que coincide con solicitudes pendientes. El resultado esperado lo definirá la política de negocio y la autoridad transaccional, nunca el orden de llegada del cliente.
 
-## 24. Orden recomendado para especificar los flujos
+## 28. Orden recomendado para especificar los flujos
 
 La especificación detallada se realizará en este orden, atendiendo dependencias y riesgo:
 
