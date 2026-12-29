@@ -11923,6 +11923,8 @@ Fuentes de texto y contraste normativo:
 
 
 
+
+La preparación documental de la certificación se desarrolla en [Matriz de preparación para la certificación del sistema contable-financiero](MATRIZ_CERTIFICACION_SISTEMA_CONTABLE.md), que separa certificación, evaluación de calidad, inscripción de software y controles internos, y relaciona los requisitos de la Resolución 166/2017 con evidencias y etapas del proyecto.
 ## 18. Registro de decisiones, recomendaciones y condiciones de cierre de fase
 
 Esta sección evita confundir las decisiones expresas del titular del proyecto con recomendaciones del estudio, requisitos normativos y asuntos que requieren autorización o validación externa. Una propuesta no se convierte en alcance aprobado por aparecer en el Plan Maestro.
@@ -12154,7 +12156,7 @@ Se revisaron los documentos Markdown existentes en `docs/`, sus referencias rela
 
 ### 27.2. Resultado verificable
 
-- Se localizaron 17 documentos Markdown en el directorio `docs/` al momento de esta actualización.
+- Se localizaron 18 documentos Markdown en el directorio `docs/` al momento de esta actualización.
 - No se detectaron enlaces relativos a archivos inexistentes.
 - No se detectaron números de sección principal duplicados en los documentos revisados.
 - El Plan Maestro mantiene sus secciones de arquitectura LAN, continuidad, persistencia, modelo organizativo, nomenclador y Contabilidad General en una secuencia identificable.
