@@ -18,6 +18,12 @@ application {
     mainClass.set("com.contamovilplusplus.poc.ktor.ServerMainKt")
 }
 
+tasks.withType<JavaCompile>().configureEach {
+    sourceCompatibility = "1.8"
+    targetCompatibility = "1.8"
+    options.release.set(8)
+}
+
 dependencies {
     implementation("io.ktor:ktor-server-core-jvm:3.6.3")
     implementation("io.ktor:ktor-server-netty-jvm:3.6.3")
