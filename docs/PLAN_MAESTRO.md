@@ -12252,3 +12252,15 @@ El resultado habilita continuar la comparación técnica, no seleccionar una tec
 La inspección estática posterior a la primera CI encontró diferencias que deben resolverse antes de comparar rendimiento: Ktor rechaza campos JSON desconocidos, mientras que el servidor JDK no los rechaza expresamente; el servidor JDK limita el cuerpo a 64 KiB y el controlador Ktor no muestra un límite equivalente antes de deserializar; y las pruebas paralelas actuales ejercitan el almacén en memoria, no solicitudes HTTP concurrentes. Ambos prototipos pierden sus registros al reiniciar y carecen de TLS y autenticación.
 
 Estos hallazgos no invalidan la CI superada, pero impiden considerar equivalentes los contratos o medirlos como alternativas ya comparables. La siguiente iteración priorizará validación común de entradas, límites de cuerpo y pruebas concurrentes de extremo a extremo. Se mantiene la escucha en loopback y el uso exclusivo de datos sintéticos. Véase [Plan de arquitectura para red local multiusuario, sección 66](PLAN_RED_LOCAL.md#66-revisión-estática-posterior-a-la-primera-ci-de-transporte).
+
+## 31. Segunda validación automatizada y endurecimiento del contrato LAN
+
+La rama experimental `foundation/poc-lan-transport` alcanzó el commit `4fd19581799be7a4e8dc01c5d3bbc16a98865eab` y superó **Android CI #80**. El trabajo de prototipos compiló y probó Ktor/Netty y JDK HttpServer, generó sus distribuciones y ejecutó ambos artefactos bajo Temurin JDK 8 en un runner Linux.
+
+La cobertura automatizada ahora verifica rechazo de campos JSON desconocidos, límite HTTP de 64 KiB (incluido el caso exacto y el exceso), y 32 solicitudes HTTP concurrentes con una misma clave y contenido, comprobando que solo se crea una operación. El trabajo Android también superó compilación, pruebas unitarias y verificación de la biblioteca SQLCipher `armeabi-v7a`.
+
+La CI #80 es la ejecución de referencia para este estado. Las ejecuciones anteriores #77–#79 contienen commits intermedios y fallos ya corregidos; no deben confundirse con el resultado del commit final #80.
+
+El smoke test Java 8 se ejecutó en Linux, no en Windows 7/x86 ni en la Toshiba. No se han validado LAN física, TLS, autenticación, persistencia durable, recuperación tras reinicio, rendimiento sostenido o seguridad de producción. Los prototipos siguen usando almacenes en memoria y datos sintéticos.
+
+**Resultado:** se ha reducido la diferencia entre ambos contratos experimentales y se ha ampliado la cobertura de extremo a extremo. No se selecciona tecnología definitiva, no se aprueba el despliegue LAN y no se integra el prototipo en la aplicación. La rama permanece independiente. Véase [Plan de arquitectura para red local multiusuario, sección 67](PLAN_RED_LOCAL.md#67-equivalencia-de-entradas-y-pruebas-http-ampliadas-de-los-prototipos).
