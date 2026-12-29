@@ -60,6 +60,12 @@ La aplicación podrá ofrecer plantillas normativas verificadas como punto de pa
 
 La lista final de columnas, dominios permitidos y campos obligatorios se cerrará con el perfil normativo del piloto. Los valores de nature, account_class, account_type, booleanos y currency_policy usarán códigos estables documentados, no traducciones de interfaz.
 
+### 3.4 Manifiesto de integridad y extensiones
+
+La exportación completa podrá acompañarse de un manifiesto JSON separado que identifique la versión del formato, organización y perfil, versión del catálogo, fecha de exportación, versión de aplicación, cantidad de registros, huella SHA-256 del CSV, codificación, delimitador y referencias normativas declaradas. El manifiesto permitirá comprobar integridad y procedencia; no constituye firma digital ni certificación.
+
+Se podrán admitir columnas de extensión con prefijo x_ si el perfil de importación las declara. Las extensiones desconocidas no se interpretarán como reglas contables ni se descartarán silenciosamente: se conservarán como metadatos solo cuando la organización lo permita. Los datos importados se tratarán siempre como contenido no confiable.
+
 ### 3.3 Ejemplo ilustrativo no oficial
 
 El siguiente ejemplo muestra únicamente la forma del archivo; los códigos y nombres son ficticios y no constituyen un nomenclador contable cubano:
