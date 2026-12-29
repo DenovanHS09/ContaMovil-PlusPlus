@@ -12084,3 +12084,22 @@ La documentación distingue la concurrencia de SQLite en un mismo equipo del acc
 La migración entre modalidades se tratará como proceso controlado, con respaldo, diagnóstico, mapeo de identificadores, reconciliación de saldos y documentos, informe de diferencias y aceptación autorizada. No se combinarán automáticamente bases independientes.
 
 PostgreSQL es la recomendación principal para seguir prototipando la modalidad multiusuario, pero la selección no está cerrada. Se requieren pruebas comparativas con SQLite detrás del servicio, mediciones de rendimiento y recursos, pruebas de concurrencia, recuperación, seguridad y perfil del piloto. No se ha añadido una dependencia de PostgreSQL a PR #1 ni se ha modificado la fundación Android.
+
+
+## 25. Modelo organizativo y trazabilidad de cambios
+
+Las secciones 56–57 del [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md) desarrollan el modelo organizativo necesario para representar empresas, UEB, unidades contables y estructuras superiores sin confundir sus facultades.
+
+Se establece como criterio de diseño:
+
+- Distinguir instalación, organización jurídica, grupo/OSDE, unidad organizativa, unidad contable, centro de costo, almacén, caja y período.
+- Una UEB se representa como unidad interna de la empresa; no adquiere personalidad jurídica ni facultades fiscales/financieras por existir en la aplicación.
+- Las autorizaciones para contabilidad descentralizada, emisión de estados financieros u otras facultades tendrán evidencia, alcance y vigencia.
+- Las relaciones organizativas y los movimientos se versionarán con fechas efectivas y documentos aprobatorios; una reorganización no sobrescribirá la identidad histórica.
+- Las operaciones internas entre UEB se diferenciarán de operaciones entre personas jurídicas distintas.
+- La consolidación deberá identificar operaciones recíprocas y evitar doble conteo sin borrar los registros fuente.
+- Los permisos se limitarán por acción y alcance organizativo, y serán comprobados por el servidor.
+
+Se mantiene pendiente decidir si el primer piloto alojará una o varias organizaciones jurídicas, validar la estructura y facultades reales de sus UEB, y definir reportes por empresa, unidad y nivel superior. El modelo conceptual permite estudiar esa expansión, pero no autoriza a incluir multiempresa o consolidación avanzada en la primera versión sin aprobación expresa.
+
+Las pruebas propuestas incluyen facultades vencidas, aislamiento entre unidades, transferencias internas, reorganizaciones, traspaso de activos y saldos, consolidación y conservación de referencias históricas. La validez jurídica y el tratamiento contable deberán ser confirmados por especialistas y por la entidad piloto.
