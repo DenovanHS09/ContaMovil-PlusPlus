@@ -207,3 +207,24 @@ Los resultados numéricos y cuentas esperadas se incorporarán solo cuando el es
 - Procedimiento de devolución, cuarentena, deterioro y reembolso.
 - Roles, umbrales y aprobaciones.
 - Modelos y proformas de información que deben emitirse.
+
+## 12. Controles internos derivados del PCI No. 4
+
+El flujo de ventas y cuentas por cobrar deberá permitir la aplicación del PCI No. 4 (Resolución 268/2018) y del procedimiento propio de la entidad:
+
+- Separar, cuando existan condiciones, custodia/entrega de mercancía, facturación, aprobación de la factura y registro contable.
+- La numeración automática de facturas no podrá modificarse por usuarios ordinarios; las anulaciones y huecos conservarán motivo y auditoría.
+- El submayor de clientes y documentos se actualizará oportunamente y conciliará mensualmente con las cuentas de control.
+- El expediente de cobro conservará factura, conduce/entrega, contrato o referencia, cobros y gestiones de reclamación.
+- Se facilitarán conciliaciones con clientes cuyas cuentas excedan los plazos contractuales.
+- Los cobros y anticipos mantendrán su naturaleza y no se aplicarán a documentos inexistentes.
+
+La matriz de controles completa está en [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md). La entidad definirá los controles compensatorios cuando la plantilla no permita una segregación completa.
+
+### 12.1 Pruebas adicionales
+
+1. Un usuario ordinario no puede alterar numeración de factura emitida.
+2. El rol de facturación no puede aprobar o contabilizar su propia operación si se exige separación.
+3. Un cobro conserva su recibo, documento y aplicación.
+4. Los auxiliares de clientes concilian con la cuenta de control.
+5. Las cuentas vencidas generan tarea/evidencia de conciliación o gestión de cobro.
