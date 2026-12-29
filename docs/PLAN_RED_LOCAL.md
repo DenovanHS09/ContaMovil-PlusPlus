@@ -1107,3 +1107,137 @@ Android y, cuando se incorpore, Windows deberán superar los mismos casos de con
 10. No mostrar como confirmada una operación cuyo resultado sea desconocido.
 
 Se preparará un conjunto compartido de ejemplos JSON y pruebas de conformidad para evitar que cada plataforma implemente interpretaciones distintas del contrato.
+
+
+## 33. Conexión, descubrimiento y recuperación de la red
+
+Esta sección concreta cómo se localizará el nodo servidor, cómo se establecerá la conexión inicial y cómo se recuperará después de una interrupción. Se aplica tanto a Android como a Windows y no selecciona todavía una topología comercial definitiva.
+
+### 33.1 Topología física del laboratorio
+
+La prueba inicial deberá colocar el servidor experimental Toshiba y el cliente Android dentro de la misma red IP local. No se necesita acceso a Internet: basta con que exista conectividad entre ambos dispositivos.
+
+Alternativas para construir esa red:
+
+1. **Punto de acceso Wi-Fi independiente:** un teléfono o router crea la red; la Toshiba se conecta mediante su adaptador TP-LINK USB y el cliente Android se conecta al mismo punto de acceso.
+2. **Router Wi-Fi:** la Toshiba y el cliente Android se conectan a la misma red inalámbrica. Es la alternativa más representativa de una instalación real.
+3. **Router con Ethernet:** la Toshiba se conecta por cable al router y Android por Wi-Fi. Se evaluará cuando haya cable y equipo disponibles.
+4. **Punto de acceso alojado en el propio cliente Android:** no se asumirá que el mismo teléfono pueda alojar el punto de acceso y, a la vez, actuar como cliente conectado a esa misma red. Para esa prueba se necesitará un segundo dispositivo que proporcione el punto de acceso, o un router independiente.
+
+Antes de realizar la prueba física se identificará el modelo exacto del adaptador TP-LINK y se comprobará que dispone de controlador compatible con Windows 7 SP1 de 32 bits. La compatibilidad no se presumirá por el aspecto del dispositivo.
+
+El punto de acceso debe permitir comunicación entre sus clientes. Algunas configuraciones de aislamiento de clientes impiden que dos dispositivos conectados al mismo Wi-Fi se comuniquen entre sí; si está activo, la prueba de cliente-servidor fallará aunque ambos tengan acceso a Internet. La conectividad entre pares se comprobará expresamente.
+
+### 33.2 Dirección del servidor y cambios de IP
+
+La dirección IP será un dato de conexión, no la identidad permanente del servidor.
+
+Se contemplan estos mecanismos, por orden de preferencia operativa:
+
+- **Reserva DHCP en router:** cuando la infraestructura lo permita, el administrador reservará una dirección para el servidor usando su identificador de red. Evita cambios habituales sin fijar manualmente parámetros en el equipo.
+- **Dirección manual configurada:** alternativa para redes pequeñas sin administración DHCP adecuada. Deberá comprobarse que la dirección está dentro del segmento correcto y no entra en conflicto con otro dispositivo.
+- **Dirección dinámica:** si el servidor recibe una dirección nueva, el cliente deberá poder actualizar su configuración mediante descubrimiento o una nueva introducción manual.
+
+No se codificará una IP fija dentro de la aplicación ni se supondrá que la dirección entregada por un punto de acceso móvil permanecerá igual después de reinicios o cambios de red.
+
+La pantalla de conexión permitirá registrar dirección o nombre, puerto y una identificación reconocible del servidor. Los datos se podrán editar o eliminar por un usuario autorizado.
+
+### 33.3 Conexión manual como vía de respaldo
+
+La conexión manual por dirección IP o nombre y puerto será obligatoria como mecanismo de respaldo, incluso si se incorpora descubrimiento automático.
+
+El flujo propuesto será:
+
+1. El usuario selecciona «Conectar a un servidor».
+2. Introduce o selecciona dirección/nombre y puerto.
+3. El cliente consulta el endpoint de salud.
+4. El servidor devuelve una identificación pública de instalación y la información mínima de compatibilidad del contrato.
+5. El cliente presenta el servidor encontrado para que el usuario confirme que corresponde a la instalación esperada.
+6. Antes de iniciar sesión o enviar información protegida, se valida la identidad criptográfica del servidor y se completa el emparejamiento autorizado.
+
+La respuesta de salud no incluirá nombres de usuarios, rutas locales, configuración sensible ni datos empresariales.
+
+### 33.4 Descubrimiento automático opcional
+
+Se estudiará DNS-SD/mDNS mediante las API de descubrimiento de Android (NSD) y mecanismos compatibles en Windows.
+
+El servicio anunciará únicamente datos públicos mínimos, como tipo de servicio, nombre visible, puerto y versión de protocolo. No anunciará credenciales, tokens, nombres de entidades ni información contable.
+
+El descubrimiento automático será una comodidad, no un requisito para operar. No se utilizará como prueba de autenticidad: un servicio falso podría anunciar el mismo tipo de servicio o un nombre parecido. La identidad se comprobará mediante el mecanismo de emparejamiento y la validación del certificado del servidor.
+
+No se dará por garantizada la recepción multicast en todos los puntos de acceso, redes móviles compartidas o configuraciones de router. Si mDNS está bloqueado, el usuario podrá conectarse manualmente.
+
+En Android 17/API 37 y aplicaciones que apunten a ese nivel o superior, el acceso directo a direcciones de la LAN requiere gestionar el permiso de ejecución `ACCESS_LOCAL_NETWORK`. La aplicación deberá explicar por qué lo necesita, solicitarlo en el momento apropiado y manejar su denegación o revocación sin bloquear el modo individual. Se estudiará también el selector de servicios NSD del sistema como alternativa de menor alcance cuando encaje con el flujo de conexión. No se añadirá ni solicitará este permiso para versiones objetivo anteriores a API 37 por anticipación; se aplicará la política correspondiente al nivel objetivo efectivo.
+
+### 33.5 Identidad del servidor y emparejamiento
+
+La IP, el nombre mDNS y el nombre visible no serán suficientes para confiar en un servidor.
+
+El primer emparejamiento deberá verificar una identidad criptográfica del servidor mediante un procedimiento administrado por el responsable de la instalación. Se evaluarán opciones como código de emparejamiento de un solo uso y confirmación de huella/certificado por un canal confiable.
+
+Una vez emparejado, el cliente conservará una referencia segura a la identidad esperada. Si cambia la IP pero la identidad criptográfica sigue siendo válida, podrá reconectarse sin tratarlo como un servidor nuevo. Si cambia el certificado o la identidad sin un procedimiento de renovación reconocido, el cliente mostrará una advertencia y no enviará credenciales ni datos protegidos hasta completar la verificación.
+
+El procedimiento definitivo deberá contemplar renovación de certificados, sustitución del equipo servidor, revocación de clientes perdidos y recuperación administrativa. No se implementará criptografía propia ni se aceptará automáticamente cualquier certificado presentado.
+
+### 33.6 Supervisión y recuperación de conexión
+
+El cliente distinguirá, como mínimo, estos estados:
+
+- Sin servidor configurado.
+- Buscando servidor.
+- Conectando.
+- Conectado y autenticado.
+- Conectado, pero sesión expirada o sin autorización.
+- Servidor no disponible.
+- Red local no disponible.
+- Identidad del servidor pendiente de verificación o no válida.
+- Operación con resultado desconocido.
+- Reconexión en curso.
+
+La comprobación de salud se realizará de forma moderada, con tiempos de espera acotados y sin bloquear la interfaz. Una respuesta fallida no implicará por sí sola que el servidor haya perdido datos o que una operación anterior no se haya confirmado.
+
+Al perder conexión, el cliente podrá intentar reconectar con pausas progresivas y un límite razonable, evitando solicitudes continuas que consuman batería o saturen la red. Cuando cambie la red activa o la dirección del servidor, actualizará el estado y podrá repetir el descubrimiento. El usuario podrá cancelar el intento y volver a seleccionar el servidor.
+
+Después de reconectar, el cliente consultará la identidad del servidor, compatibilidad del contrato, estado de sesión y operaciones cuyo resultado haya quedado pendiente de confirmar. No enviará automáticamente todas las acciones antiguas sin volver a validar permisos y estado.
+
+### 33.7 Reglas para operaciones durante una interrupción
+
+- Una consulta fallida podrá repetirse según su política de caché y actualización.
+- Una escritura no confirmada quedará marcada como «resultado desconocido» cuando no se sepa si el servidor la recibió o confirmó.
+- El cliente consultará el identificador de operación o repetirá exactamente la solicitud con la misma clave de idempotencia.
+- No generará una clave nueva por timeout, cambio de IP, cierre de la aplicación ni reinicio del dispositivo.
+- No mostrará una operación como confirmada hasta obtener una respuesta definitiva o consultar su estado autoritativo.
+- Una solicitud rechazada definitivamente por validación o autorización no se reintentará automáticamente sin corregir la causa.
+- Una cola local, si se aprueba para determinadas operaciones, mostrará claramente qué está pendiente, qué fue rechazado y qué resultado sigue siendo desconocido. La cola no será una segunda autoridad contable.
+
+### 33.8 Pruebas de laboratorio y aceptación
+
+La PoC deberá probar al menos estos escenarios:
+
+1. Toshiba y Android conectados al mismo punto de acceso sin Internet.
+2. Dos clientes conectados al mismo Wi-Fi y comunicación entre ellos permitida.
+3. Aislamiento de clientes activado: detectar y explicar la falta de conectividad, sin confundirla con una caída del servicio.
+4. Conexión manual correcta por IP y puerto.
+5. Descubrimiento automático disponible y descubrimiento bloqueado.
+6. Cambio de dirección IP del servidor y reconexión mediante descubrimiento o edición manual.
+7. Caída y recuperación del punto de acceso.
+8. Desconexión y reconexión del Wi-Fi del cliente.
+9. Reinicio del servidor mientras el cliente está conectado.
+10. Respuesta perdida después de enviar una operación; recuperar el resultado con la misma clave y verificar que no se duplica.
+11. Certificado o identidad del servidor cambiado inesperadamente: detener el envío de información protegida y solicitar verificación.
+12. Permiso de red local denegado o revocado en Android cuando sea aplicable.
+13. Cliente y servidor con versiones de contrato compatibles y no compatibles.
+
+La PoC registrará tiempo de detección, tiempo de reconexión, errores, consumo y resultado de las operaciones sintéticas. No se establecerán objetivos numéricos de disponibilidad hasta definir el perfil del piloto y medir la red y el hardware reales.
+
+### 33.9 Decisiones que permanecen abiertas
+
+- Si el primer piloto utilizará router independiente, punto de acceso móvil dedicado o red Ethernet/Wi-Fi existente.
+- Si la primera versión ofrecerá descubrimiento mDNS o comenzará solo con conexión manual.
+- El mecanismo definitivo de emparejamiento y confianza del certificado.
+- El intervalo y política de supervisión y reconexión.
+- Qué consultas podrán utilizar caché y qué operaciones podrán entrar en una cola sin conexión.
+- El comportamiento concreto de recuperación de sesión tras reconexión.
+- La política de permiso de red local según versiones objetivo Android y requisitos de distribución.
+
+La implementación se decidirá después de completar las pruebas de laboratorio y evaluar la experiencia de conexión, la seguridad y la compatibilidad de los equipos previstos.
