@@ -379,3 +379,60 @@ Cada regla contable deberá poder enlazarse a una o varias referencias normativa
 Una norma nueva no cambiará por sí sola los asientos históricos. Su incorporación requerirá análisis de impacto, determinación de entidades afectadas, fecha de aplicación, reglas nuevas, migraciones si proceden, pruebas de regresión y aprobación responsable.
 
 Las fuentes de esta matriz son copias o transcripciones de publicaciones de Gaceta Oficial y repositorios que reproducen dichas publicaciones. Se priorizará la Gaceta Oficial y documentación del organismo emisor para la consolidación jurídica final. Las referencias localizadas incluyen la Resolución 235/2005, la Gaceta Extraordinaria 39/2016 con la Resolución 494/2016, la Resolución 407/2019, la Resolución 14/2007, la Resolución 100/2018, la modificación monetaria de 2020, la Resolución 351/2021 y la Resolución 373/2025. Su inclusión no certifica vigencia integral ni sustituye revisión jurídica.
+
+
+## 19. Hallazgos normativos concretos para el diseño de datos
+
+La revisión de los textos publicados permite precisar requisitos de configuración, sin convertirlos todavía en reglas contables completas.
+
+### 19.1 Resolución 494/2016 y modificación 407/2019
+
+- La Resolución 494/2016 aprueba tanto el nomenclador como el uso y contenido de las cuentas, e integra el clasificador en la Sección IV del Manual de Normas Cubanas de Información Financiera.
+- Su apartado sexto autoriza a los sistemas contables financieros soportados en tecnologías de la información a adecuar la codificación de subcuentas respecto al uso del cero a la izquierda. El sistema deberá conservar el código oficial y permitir una representación normalizada o presentación configurable sin perder equivalencia ni crear duplicados.
+- El anexo define período contable como cierre mensual y ejercicio contable/económico como cierre anual. Esto refuerza la necesidad de distinguir períodos mensuales y ejercicio anual, sin asumir que todas las entidades tienen idéntica configuración excepcional.
+- El anexo indica que las exigencias de revelación contenidas en las Normas Cubanas de Contabilidad prevalecen sobre el uso y contenido descritos para cada cuenta. El motor no puede tratar el texto del nomenclador como regla absoluta desconectada de la norma específica aplicable.
+- La Resolución 407/2019 modifica el nomenclador aprobado por la 494/2016 e incorpora cuentas/subcuentas relacionadas, entre otras, con cuentas por cobrar con sentencia firme y cuentas por pagar en litigio, en proceso judicial o con sentencia firme. Una plantilla de cuentas debe tener versión, fecha de vigencia y procedencia normativa.
+
+Consecuencia de diseño: las cuentas tendrán un identificador interno estable distinto del código visible. Las versiones del nomenclador relacionarán código, nombre, naturaleza, uso, vigencia y norma de procedencia. La migración de códigos preservará identidad histórica y correspondencia entre versiones.
+
+### 19.2 Resolución 14/2007 y modelos contables
+
+La Resolución 14/2007 enumera los modelos SC-5-01 Mayor, SC-5-02 Submayor, SC-5-03 Análisis de Gastos, SC-5-04 Registro de Operaciones y SC-5-05 Comprobante de Operaciones, y establece datos obligatorios para su diseño. Entre los campos visibles en el texto consultado aparecen identificación y código de entidad, cuenta/subcuenta, fechas, referencias de documentos, débitos, créditos, elementos de gasto y responsables según modelo.
+
+La norma menciona sistemas manuales, mecanizados o computarizados. El diseño digital deberá poder representar y emitir la información obligatoria que resulte vigente, sin asumir que la interfaz deba copiar el formulario físico. La vigencia actual de esta resolución y su relación con normas posteriores de control interno deberán comprobarse antes de declararla requisito definitivo.
+
+### 19.3 Resolución 235/2005 y modificaciones
+
+La Resolución 235/2005 constituye una norma base de las Normas Cubanas de Información Financiera, pero la ficha normativa consultada registra numerosas modificaciones posteriores, incluyendo la Resolución 337/2020 y otras. No se debe implementar la resolución original aislada como si fuera el texto consolidado vigente.
+
+La arquitectura normativa mantendrá un registro de disposiciones con organismo, número/año, publicación, ámbito subjetivo, normas modificadas/derogadas, fecha de vigencia, documentos fuente y estado de revisión. La plantilla de reglas contables solo podrá marcarse como vigente después de revisar el conjunto de modificaciones aplicables.
+
+### 19.4 Registro de evidencia normativa
+
+Cada plantilla de nomenclador, regla, proforma o informe normativo enlazará con una ficha de evidencia que incluya:
+
+- Norma y disposición concreta que la respalda.
+- Publicación oficial y copia documental conservada.
+- Artículo, apartado, anexo o página aplicable.
+- Sujetos y operaciones a los que alcanza.
+- Fecha de entrada en vigor y período de aplicación.
+- Modificaciones, derogaciones y disposiciones transitorias identificadas.
+- Fecha y responsable de la última revisión.
+- Estado: pendiente, revisada, validada por especialista o sustituida.
+
+No será suficiente una ficha de buscador, resumen automatizado o reproducción no oficial para declarar una regla jurídicamente validada. La fuente primaria y el dictamen profesional deberán conservarse en el expediente de diseño.
+
+## 20. Consecuencias para el modelo de cuentas y los informes
+
+A partir de estos hallazgos, se añaden los siguientes requisitos:
+
+1. El código de cuenta no será la clave primaria ni la identidad permanente de una cuenta.
+2. Se conservarán códigos con ceros iniciales y su representación normalizada sin pérdida de equivalencia.
+3. Las plantillas del nomenclador serán versionadas y aplicables por sujeto, perfil y período.
+4. Las modificaciones normativas no cambiarán los asientos históricos ni la lectura de estados ya emitidos.
+5. El catálogo permitirá subcuentas de uso obligatorio y restricciones por sujeto u operación.
+6. Los informes y proformas se versionarán por norma, perfil y período, manteniendo el mapeo desde las cuentas utilizadas.
+7. Las reglas podrán expresar que una norma específica prevalece sobre el uso general de una cuenta.
+8. La evidencia normativa y la validación profesional formarán parte del control de cambios de las plantillas.
+
+Estos requisitos no autorizan a cargar automáticamente el nomenclador completo en el producto. Primero debe obtenerse y verificarse el conjunto normativo consolidado que corresponda a la entidad piloto.
