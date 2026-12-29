@@ -12164,6 +12164,8 @@ Se revisaron los documentos Markdown existentes en `docs/`, sus referencias rela
 - El Plan de red local alcanza 64 secciones, incluido el protocolo de prototipos, el laboratorio, los controles de acceso derivados del PCI No. 4 y la evaluación documental de Ktor/JVM/Java 8 x86.
 - El diseño del núcleo contable alcanza 40 secciones.
 - La especificación del motor de reglas contables contiene 15 secciones, con selección por ámbito, versionado, validación, simulación, aprobación, ejecución explicable y auditoría.
+- La matriz PCI No. 4 traza los párrafos 1–113 a controles, evidencias y pruebas por subsistema; la matriz de certificación separa dictámenes, evaluación de calidad, inscripción, versionado y expediente técnico.
+- La especificación de informes incorpora los formularios SIEN 2026–2027 aplicables por perfil y el plazo de conservación de cinco años de los formularios reportados, sin suponer que SIGELITE siga siendo el canal técnico actual.
 - Las especificaciones de ventas, abastecimiento/recepción, inventario, Tesorería, nomenclador, apertura/asientos manuales, cierre, informes, permisos, controles internos y validación del piloto permanecen como documentos separados y enlazados para evitar concentrar reglas de todos los dominios en un único archivo.
 
 ### 27.3. Correcciones de coherencia aplicadas
