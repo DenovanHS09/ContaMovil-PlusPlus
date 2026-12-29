@@ -1241,3 +1241,285 @@ La PoC registrará tiempo de detección, tiempo de reconexión, errores, consumo
 - La política de permiso de red local según versiones objetivo Android y requisitos de distribución.
 
 La implementación se decidirá después de completar las pruebas de laboratorio y evaluar la experiencia de conexión, la seguridad y la compatibilidad de los equipos previstos.
+
+
+## 34. Confianza, emparejamiento y certificados
+
+El descubrimiento de un servidor y la confianza en su identidad son procesos distintos. Encontrar una dirección IP, resolver un nombre mDNS o recibir una respuesta de salud no demuestra que el equipo sea el servidor legítimo de la instalación.
+
+### 34.1 Objetivos de seguridad
+
+El proceso deberá garantizar que:
+
+- El cliente se comunica con el servidor que fue autorizado para esa instalación.
+- Las credenciales, tokens y datos viajan cifrados y protegidos contra modificación durante el tránsito.
+- Un equipo desconocido no obtiene acceso por estar conectado al mismo Wi-Fi.
+- Un servidor falso no puede hacerse pasar silenciosamente por el servidor registrado.
+- La sustitución o renovación legítima del certificado puede realizarse sin dejar bloqueados permanentemente a todos los clientes.
+- Un dispositivo perdido o retirado puede revocarse sin cambiar las cuentas de los demás usuarios.
+
+### 34.2 Modelo de confianza recomendado para evaluar
+
+Se recomienda estudiar una autoridad de certificación privada por instalación, o un mecanismo equivalente de confianza administrada por el responsable de la entidad:
+
+1. Durante la configuración inicial, el servidor genera o recibe una identidad criptográfica propia.
+2. El responsable de la instalación verifica esa identidad mediante un canal local confiable, por ejemplo un código de emparejamiento de un solo uso mostrado físicamente en la consola administrativa del servidor.
+3. El cliente valida que el servidor presenta una identidad asociada a esa instalación y registra la confianza mediante un procedimiento autenticado.
+4. Las conexiones posteriores validan el certificado y su cadena de confianza antes de transmitir credenciales o información protegida.
+5. La renovación de certificado se realiza mediante un procedimiento autenticado y auditado; no se acepta silenciosamente un certificado nuevo.
+
+El código inicial deberá tener entropía suficiente, duración breve, uso único y límites de intentos. No se enviará como parámetro URL ni se registrará en texto claro. Mostrar un código dentro de una página web servida por el mismo servidor no constituye por sí solo un canal independiente de confianza.
+
+La autoridad privada por instalación es una línea de diseño recomendada para evaluación, no una selección tecnológica cerrada. Se comparará con certificados instalados manualmente y con otros mecanismos de aprovisionamiento adecuados a entornos sin Internet.
+
+### 34.3 TLS y validación de identidad
+
+- Toda sesión autenticada y todo intercambio de información empresarial utilizarán HTTPS/TLS.
+- El cliente validará la cadena, vigencia, nombre o identidad esperada y uso del certificado.
+- No se desactivará la validación para resolver errores de conexión.
+- No se aceptará cualquier certificado autofirmado por el simple hecho de pertenecer a la LAN.
+- La identidad criptográfica se mantendrá separada de la dirección IP, que puede cambiar por DHCP.
+- El protocolo y las versiones criptográficas se elegirán según bibliotecas mantenidas y pruebas de compatibilidad de las plataformas soportadas.
+
+Se evaluará el uso de certificados de servidor emitidos por una autoridad privada de instalación y, si el modelo de amenazas lo justifica, certificados de cliente. El uso de TLS mutuo no se impondrá automáticamente: añade emisión, custodia, renovación y revocación de certificados por dispositivo, por lo que deberá compararse con TLS autenticado por servidor más credenciales y registro individual de dispositivos.
+
+### 34.4 Emparejamiento inicial
+
+Flujo propuesto:
+
+1. El administrador inicia el registro de un nuevo dispositivo desde el servidor.
+2. El servidor genera una autorización de emparejamiento temporal, de un solo uso y limitada a una instalación.
+3. El usuario inicia la conexión desde el cliente mediante descubrimiento o dirección manual.
+4. El cliente valida la identidad del servidor usando el dato de confianza obtenido por el canal administrativo.
+5. El usuario introduce o escanea el código de emparejamiento.
+6. El servidor verifica vigencia, uso único, límites de intentos y autorización administrativa.
+7. El servidor registra el dispositivo con identificador interno, plataforma, nombre descriptivo, fecha, estado y usuario responsable del alta.
+8. El cliente recibe una credencial de dispositivo de alcance limitado, protegida por el almacenamiento seguro disponible en su sistema.
+9. El servidor registra el evento de alta en auditoría.
+
+El nombre del dispositivo será descriptivo, no una prueba de identidad. La dirección IP y la dirección MAC tampoco se tratarán como credenciales.
+
+### 34.5 Protección de claves en los clientes
+
+- En Android se evaluará Android Keystore para proteger las claves criptográficas del dispositivo y evitar su extracción directa; la disponibilidad de hardware seguro dependerá del equipo.
+- En Windows se utilizará un almacén de credenciales o protección criptográfica proporcionada por el sistema operativo, según las versiones mínimas finalmente aprobadas.
+- Los tokens no se guardarán en archivos de configuración, preferencias sin protección, registros ni copias de diagnóstico.
+- El cliente podrá eliminar las credenciales locales al cerrar sesión, retirar el servidor o desvincular el dispositivo.
+- La pérdida de un dispositivo se resolverá mediante revocación desde la administración del servidor, no mediante confianza en que el usuario borre el contenido local.
+
+### 34.6 Renovación, sustitución y recuperación
+
+Se documentarán procedimientos separados para:
+
+- Renovación normal del certificado antes de su vencimiento.
+- Cambio de clave criptográfica o autoridad certificadora.
+- Sustitución física del equipo servidor.
+- Restauración del servidor desde una copia de seguridad.
+- Pérdida de la clave privada del servidor.
+- Revocación de un dispositivo perdido.
+- Recuperación administrativa si todos los administradores pierden acceso.
+
+La restauración de una copia no deberá permitir que un servidor antiguo y uno restaurado operen simultáneamente como autoridades de la misma instalación. Se necesitará un identificador de instalación y un procedimiento de recuperación que preserve la autoridad única.
+
+### 34.7 Riesgos que deben evitarse
+
+- Confianza automática en el primer certificado recibido sin verificarlo por un canal independiente.
+- Aceptación permanente de certificados inválidos o caducados.
+- Códigos de emparejamiento reutilizables o sin límite de intentos.
+- Tokens permanentes compartidos por todos los dispositivos.
+- Registrar contraseñas, tokens, códigos de emparejamiento o claves privadas.
+- Considerar que una IP conocida o una red Wi-Fi privada autentica al servidor.
+- Renovar certificados sin mecanismo de transición y respaldo que pueda bloquear a los clientes legítimos.
+
+### 34.8 Decisiones pendientes
+
+- Autoridad privada por instalación frente a certificados instalados manualmente.
+- Canal de verificación inicial disponible en instalaciones sin infraestructura técnica.
+- Si se utilizarán certificados de cliente o credenciales de dispositivo protegidas.
+- Reglas de renovación, rotación, revocación y recuperación.
+- Requisitos criptográficos y compatibilidad con las versiones Android y Windows que finalmente se soporten.
+
+## 35. Administración de usuarios, dispositivos y sesiones
+
+La administración multiusuario será responsabilidad del servidor autoritativo. La interfaz cliente podrá facilitar la selección de acciones, pero no decidirá por sí misma qué usuario puede ejecutarlas.
+
+### 35.1 Separación de identidades
+
+El modelo distinguirá cuatro conceptos:
+
+| Concepto | Representa | Ejemplo |
+|---|---|---|
+| Usuario | Persona que opera el sistema | Contador o administrador |
+| Dispositivo | Equipo autorizado | Teléfono o PC registrado |
+| Sesión | Acceso autenticado temporal | Inicio de sesión activo |
+| Instalación | Entorno empresarial autoritativo | Sistema de una entidad |
+
+Un usuario podrá tener varios dispositivos autorizados si la política de la entidad lo permite. Un dispositivo podrá ser utilizado por distintos usuarios, pero cada sesión identificará a una sola persona. No se compartirán cuentas personales entre trabajadores para facilitar el acceso.
+
+### 35.2 Ciclo de vida de usuarios
+
+El servidor deberá permitir, según los permisos administrativos:
+
+- Crear y activar usuarios.
+- Suspender temporalmente o desactivar cuentas.
+- Restablecer credenciales mediante un procedimiento autorizado.
+- Asignar y retirar roles.
+- Consultar actividad y sesiones.
+- Revocar todas las sesiones de un usuario.
+- Conservar la identidad histórica de quien realizó operaciones ya registradas.
+
+La desactivación de un usuario no eliminará sus documentos, asientos, movimientos ni eventos históricos. Las operaciones conservarán la referencia al usuario que las ejecutó.
+
+### 35.3 Contraseñas y autenticación
+
+- Las contraseñas nunca se almacenarán en texto claro ni se cifrarán para poder recuperarlas.
+- Se almacenarán verificadores derivados mediante una función de hashing de contraseñas moderna, con salt único y parámetros ajustables.
+- Argon2id será la primera candidata a evaluar; scrypt o PBKDF2 podrán considerarse por compatibilidad, requisitos normativos o disponibilidad de bibliotecas.
+- Los parámetros se medirán en el hardware servidor real para evitar que el inicio de sesión resulte impracticable en equipos modestos.
+- Se limitarán intentos fallidos y se registrarán eventos de autenticación relevantes sin guardar secretos.
+- El procedimiento de restablecimiento exigirá autorización y quedará auditado.
+- No se permitirá que una sesión local del cliente sustituya la autenticación del servidor para operaciones compartidas.
+
+La selección del algoritmo, parámetros y política de contraseñas deberá confirmarse mediante evaluación de seguridad y compatibilidad antes de producción.
+
+### 35.4 Roles y permisos
+
+El modelo de autorización deberá distinguir:
+
+1. **Rol:** conjunto reutilizable de permisos.
+2. **Permiso:** acción concreta permitida o denegada.
+3. **Alcance:** entidad, unidad organizativa, período, almacén, caja u otro ámbito aplicable.
+4. **Asignación:** relación entre usuario, rol y alcance.
+5. **Excepción autorizada:** permiso excepcional, temporal y auditado cuando el modelo lo permita.
+
+Los permisos se definirán por módulo y acción, no solo mediante perfiles generales como «administrador» o «usuario». Se estudiarán acciones de consulta, creación, modificación, aprobación, contabilización, anulación, reverso, exportación, administración y cierre.
+
+La autorización se comprobará en el servidor en cada comando. El cliente recibirá solo la información necesaria para presentar las opciones permitidas, pero el servidor volverá a validar los permisos al ejecutar la operación.
+
+Se evitarán privilegios implícitos por pertenecer a un grupo o utilizar un dispositivo concreto. Las tareas administrativas sensibles podrán requerir confirmación adicional o separación de funciones.
+
+### 35.5 Sesiones
+
+Cada sesión tendrá, como mínimo:
+
+- Identificador aleatorio no significativo.
+- Usuario autenticado.
+- Dispositivo registrado.
+- Fecha de creación y último uso.
+- Vencimiento por inactividad y vencimiento absoluto.
+- Estado activo, revocado o expirado.
+- Información mínima para auditoría y control de seguridad.
+
+El servidor será la autoridad del vencimiento. Cerrar sesión invalidará el token en el servidor, no solo lo borrará de la aplicación.
+
+Se estudiarán renovación de tokens, expiración por inactividad, duración máxima, cierre remoto y comportamiento cuando el dispositivo pierde conexión. Un token expirado no se reactivará por el mero hecho de reconectar; el usuario deberá autenticarse de nuevo conforme a la política definida.
+
+Los identificadores y tokens tendrán suficiente aleatoriedad y no contendrán usuario, rol ni datos de negocio. Los registros podrán correlacionar sesiones mediante identificadores de auditoría no secretos, nunca mediante el token en claro.
+
+### 35.6 Administración de dispositivos
+
+Cada dispositivo tendrá estados controlados:
+
+- Pendiente de emparejamiento.
+- Activo.
+- Suspendido.
+- Revocado.
+- Sustituido o retirado.
+
+El administrador podrá consultar nombre, plataforma, usuario de alta, fecha de registro, última actividad y estado. La dirección IP se tratará como dato operativo variable, no como identidad estable.
+
+La revocación impedirá nuevas solicitudes autenticadas desde ese dispositivo y podrá invalidar sus sesiones activas. Si el equipo vuelve a conectarse, deberá completar nuevamente el proceso de autorización.
+
+### 35.7 Auditoría de seguridad
+
+Se registrarán, como mínimo:
+
+- Alta, suspensión, desactivación y restablecimiento de usuarios.
+- Cambios de roles, permisos y alcances.
+- Emparejamiento, suspensión y revocación de dispositivos.
+- Inicio, renovación, expiración y cierre de sesiones.
+- Intentos de autenticación fallidos y bloqueos.
+- Cambios de certificados y eventos de confianza.
+- Acciones administrativas y operaciones sensibles.
+
+Los registros no incluirán contraseñas, tokens, claves privadas ni códigos de emparejamiento. La auditoría deberá identificar actor, acción, objetivo, instante, origen, resultado y correlación con la operación correspondiente.
+
+### 35.8 Decisiones pendientes
+
+- Política de múltiples sesiones simultáneas por usuario.
+- Duración de sesión y límites de inactividad según riesgo y uso.
+- Política de contraseñas y recuperación.
+- Catálogo inicial de roles y permisos.
+- Separación de funciones y aprobaciones dobles.
+- Número y tipo de dispositivos por usuario.
+- Requisitos de auditoría, conservación y exportación.
+
+## 36. Modelo de amenazas y controles mínimos de la red local
+
+La red local se considerará un entorno compartido en el que puede existir un equipo no autorizado, un dispositivo comprometido, un usuario con permisos excesivos o una configuración incorrecta. El hecho de no tener Internet reduce algunas vías de exposición, pero no elimina amenazas internas ni ataques desde la propia LAN.
+
+### 36.1 Activos que deben protegerse
+
+- Base de datos y archivos empresariales.
+- Claves de cifrado y copias de seguridad.
+- Credenciales, tokens y certificados.
+- Identidad del servidor y de los dispositivos.
+- Operaciones contables, financieras y operativas.
+- Registros de auditoría.
+- Configuración, permisos y parámetros de la instalación.
+
+### 36.2 Amenazas y controles
+
+| Amenaza | Control mínimo a diseñar |
+|---|---|
+| Dispositivo desconocido en el Wi-Fi | Emparejamiento autorizado, credenciales individuales y revocación |
+| Servidor falso o suplantado | Validación criptográfica de identidad y TLS |
+| Interceptación o alteración de tráfico | HTTPS/TLS y rechazo de certificados no confiables |
+| Robo de teléfono o PC | Credenciales protegidas, sesiones revocables y bloqueo del dispositivo |
+| Contraseña adivinada | Hash robusto, límites de intentos, auditoría y política de credenciales |
+| Usuario con privilegios excesivos | Permisos por acción y alcance, mínimo privilegio y separación de funciones |
+| Reintento o duplicación de operaciones | Idempotencia persistente y transacciones atómicas |
+| Manipulación de fecha u hora del cliente | Tiempo y secuencia autoritativos del servidor |
+| Alteración o borrado de auditoría | Protección de registros, acceso restringido y respaldo |
+| Pérdida o corrupción del servidor | Copias verificadas, restauración probada y procedimiento de continuidad |
+| Malware o sistema operativo obsoleto | Requisitos mínimos de plataforma, actualizaciones y aislamiento |
+| Exposición accidental del servicio | Firewall, interfaces de escucha controladas y puertos mínimos |
+
+### 36.3 Límites de seguridad de la LAN
+
+- El servidor no expondrá servicios administrativos innecesarios.
+- El firewall permitirá solo los puertos y perfiles de red necesarios.
+- No se habilitará acceso desde redes públicas o interfaces no previstas.
+- El administrador podrá desactivar la conexión de clientes y detener el servicio de forma controlada.
+- Los respaldos estarán protegidos independientemente de la base activa.
+- Los registros y diagnósticos tendrán acceso restringido y evitarán datos sensibles.
+- La aplicación no dependerá de una conexión externa para autenticar usuarios o validar certificados privados de la instalación.
+
+### 36.4 Riesgos residuales
+
+La arquitectura no podrá garantizar protección absoluta si el propio servidor está comprometido, si un administrador autorizado actúa maliciosamente, si el sistema operativo carece de soporte o si las claves de recuperación se pierden. Estos riesgos deberán reducirse mediante controles administrativos, actualizaciones, separación de funciones, respaldo externo protegido y procedimientos de recuperación.
+
+La Toshiba con Windows 7 SP1 de 32 bits solo servirá para pruebas aisladas con datos sintéticos. No será una plataforma apta para alojar datos empresariales reales ni para validar seguridad de producción.
+
+### 36.5 Plan de validación de seguridad
+
+Antes del piloto se deberán ejecutar pruebas de:
+
+1. Dispositivo no emparejado intentando consultar rutas protegidas.
+2. Certificado de servidor inválido, vencido o sustituido.
+3. Token ausente, manipulado, vencido y revocado.
+4. Usuario válido sin permiso intentando una acción restringida.
+5. Dispositivo revocado que intenta reconectarse.
+6. Intentos repetidos de autenticación.
+7. Cambio de roles durante una sesión activa.
+8. Robo simulado de token y cierre remoto de sesión.
+9. Acceso al respaldo sin la clave autorizada.
+10. Recuperación después de restaurar el servidor y sus certificados.
+11. Ausencia de secretos en registros y mensajes de error.
+12. Acceso desde una interfaz de red no autorizada.
+
+Los resultados se documentarán con evidencia reproducible, limitaciones y acciones correctivas. La PoC de laboratorio no se considerará una auditoría ni una certificación de seguridad.
+
+### 36.6 Criterio de aprobación
+
+El diseño de seguridad podrá pasar a implementación cuando exista un flujo completo de identidad, emparejamiento, autenticación, autorización, revocación, auditoría y recuperación; cuando los riesgos residuales estén identificados; y cuando las pruebas esenciales tengan criterios de aceptación verificables.
