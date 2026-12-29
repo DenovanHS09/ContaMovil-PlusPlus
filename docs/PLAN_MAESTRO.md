@@ -12139,4 +12139,4 @@ Las especificaciones de detalle se mantienen separadas para evitar duplicar regl
 - [Especificación del cierre contable y reapertura](ESPECIFICACION_CIERRE_CONTABLE.md): expediente de cierre, conciliaciones, bloqueos, operaciones posteriores, reapertura y cierre anual.
 - [Matriz de flujos contables de la primera versión](MATRIZ_FLUJOS_CONTABLES.md): propietarios, efectos, conciliaciones, permisos, fallos y pruebas de extremo a extremo.
 
-Las especificaciones son diseño funcional y criterios de preparación; no autorizan por sí mismas la implementación de reglas normativas sin validar el perfil inicial.
+Las especificaciones son diseño funcional y criterios de preparación; no autorizan por sí mismas la implementación de reglas normativas sin validar el perfil inicial. La [Especificación funcional de informes y estados financieros](ESPECIFICACION_INFORMES_CONTABLES.md) establece el catálogo de informes, parámetros, correspondencia versionada de cuentas y proformas, trazabilidad de cifras, exportación, permisos y criterios de aceptación. No habilita formatos oficiales hasta verificar la norma y el perfil aplicables.
