@@ -3116,3 +3116,24 @@ La inspección de los controladores y pruebas de ambos prototipos después de la
 5. **Seguridad:** no hay autenticación ni TLS. La escucha predeterminada en loopback debe conservarse mientras continúen estas limitaciones.
 
 Estos puntos son hallazgos de inspección estática del código, no fallos observados en producción. La siguiente iteración del prototipo debe priorizar equivalencia del contrato y límites de entrada; las pruebas de rendimiento se posponen hasta que ambos servidores ejecuten el mismo conjunto de casos. No se modifican aún los contratos del producto ni la arquitectura aprobada.
+
+## 67. Equivalencia de entradas y pruebas HTTP ampliadas de los prototipos
+
+**Estado:** CI automatizada superada para el commit `4fd19581799be7a4e8dc01c5d3bbc16a98865eab` de la rama experimental `foundation/poc-lan-transport`. Esta sección complementa y actualiza los pendientes técnicos descritos en la sección 66.
+
+La ejecución **Android CI #80** finalizó correctamente. En el trabajo `LAN transport prototypes (JDK 8 runtime)` se completaron la compilación, las pruebas de ambos prototipos, la generación de distribuciones y el smoke test de ejecución bajo Temurin JDK 8 en el runner Linux de GitHub Actions.
+
+La cobertura automatizada añadida y superada incluye:
+
+- Rechazo de propiedades JSON desconocidas en ambos servidores.
+- Límite común de cuerpo HTTP de 64 KiB, con prueba de cuerpo superior al límite y de cuerpo exactamente igual al límite.
+- Pruebas de concurrencia HTTP con 32 solicitudes simultáneas que reutilizan la misma clave de idempotencia y el mismo contenido; se verifica una única operación creada y las respuestas de repetición correspondientes.
+- Compilación y pruebas unitarias de ambos prototipos.
+- Inicio y smoke test de ambos artefactos con Java 8 en el runner Linux.
+- En el trabajo Android de la misma ejecución: compilación, pruebas unitarias y comprobación del empaquetado SQLCipher para `armeabi-v7a`.
+
+La corrección Ktor usa el parámetro `max` de `readRemaining` para leer como máximo 64 KiB más un byte y poder detectar solicitudes que exceden el límite. Las pruebas JDK se corrigieron para enviar JSON válido; los fallos de las ejecuciones intermedias #77–#79 no representan el estado del commit final, cuya ejecución #80 terminó con ambos trabajos en éxito.
+
+**Límites que permanecen:** la ejecución Java 8 se realizó en Linux, no en Windows 7/x86 ni en la Toshiba NB305. Las pruebas usan loopback y datos sintéticos. No se han demostrado comunicación LAN entre dispositivos físicos, TLS, autenticación, persistencia duradera, recuperación tras reinicio, aislamiento entre procesos, rendimiento sostenido ni seguridad de producción. Los almacenes continúan siendo temporales y en memoria.
+
+**Conclusión:** los dos prototipos ahora cuentan con una primera cobertura automatizada más equivalente para validación JSON, límite de entrada, idempotencia concurrente y ejecución Java 8 en Linux. Esto permite avanzar a una revisión contractual y de seguridad más profunda, pero no selecciona Ktor ni JDK HttpServer como tecnología definitiva. La rama sigue aislada y no se integra en la aplicación.
