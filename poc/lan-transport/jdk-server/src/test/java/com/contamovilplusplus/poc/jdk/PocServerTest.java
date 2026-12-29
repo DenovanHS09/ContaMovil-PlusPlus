@@ -71,7 +71,7 @@ class PocServerTest {
 
     @Test
     void rejectsBodiesLargerThan64KiB() throws Exception {
-        String body = "{\\\"payload\\\":\\\"x\\\"}" + repeat(" ", 64 * 1024);
+        String body = "{\"payload\":\"x\"}" + repeat(" ", 64 * 1024);
         Response response = request("POST", "/v1/operations", "large-body-key", body);
 
         assertEquals(413, response.status);
@@ -80,7 +80,7 @@ class PocServerTest {
 
     @Test
     void acceptsBodyAtExactly64KiB() throws Exception {
-        String prefix = "{\\\"payload\\\":\\\"x\\\"}";
+        String prefix = "{\"payload\":\"x\"}";
         String body = prefix + repeat(" ", 64 * 1024 - prefix.getBytes(StandardCharsets.UTF_8).length);
         Response response = request("POST", "/v1/operations", "boundary-body-key", body);
 
@@ -94,7 +94,7 @@ class PocServerTest {
             List<Callable<Response>> tasks = new ArrayList<Callable<Response>>();
             for (int index = 0; index < 32; index++) {
                 tasks.add(() -> request("POST", "/v1/operations", "concurrent-http-key",
-                        "{\\\"payload\\\":\\\"same-payload\\\"}"));
+                        "{\"payload\":\"same-payload\"}"));
             }
 
             List<Future<Response>> futures = executor.invokeAll(tasks);
