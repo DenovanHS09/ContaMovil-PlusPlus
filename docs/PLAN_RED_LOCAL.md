@@ -3047,3 +3047,31 @@ La Resolución 268/2018 del MFP, mediante el Procedimiento de Control Interno No
 10. La exportación estadística rechaza esquemas no reconocidos y no transmite datos a destinos no autorizados.
 
 La especificación detallada de controles por subsistema se mantiene en [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md). La arquitectura no declara certificación ni sustituye los procedimientos internos aprobados por la entidad.
+
+
+## 64. Compatibilidad de Ktor, JVM y Java 8 x86 en el laboratorio
+
+La revisión de la documentación oficial de Ktor y Netty actualiza la evaluación del prototipo, pero no cierra la selección tecnológica.
+
+### 64.1 Hallazgos documentales
+
+- Ktor 3.6.3 documenta motores de servidor Netty, Jetty, Tomcat y CIO. Netty, Jetty y Tomcat son motores JVM; CIO está disponible en JVM y otros destinos, pero la tabla oficial no le atribuye HTTP/2.
+- Ktor permite empaquetar un servidor como fat JAR o aplicación JVM ejecutable.
+- Netty 4.2 declara Java 8 como versión mínima. Esto hace plausible probar una combinación de servidor basada en Netty con Java 8, pero no demuestra que toda la cadena de dependencias de Ktor 3.6.3 funcione en Windows 7 x86.
+- La documentación de Ktor indica que el motor cliente Java utiliza la API HTTP incorporada en Java 11. Por tanto, no debe seleccionarse ese motor para un cliente Java 8. Los motores Android, OkHttp y CIO tienen matrices de compatibilidad distintas y deberán elegirse por plataforma.
+- Eclipse Temurin marca Windows x86 como plataforma no soportada para descargas actuales de Java 8 y advierte que no recibe actualizaciones de seguridad. No se considerará un runtime seguro de producción.
+
+### 64.2 Consecuencias para el prototipo
+
+1. La Toshiba solo puede servir para verificar compatibilidad experimental, consumo y transporte; Windows 7 no será plataforma de producción recomendada.
+2. Si el equipo ya dispone de un runtime Java 8 x86, primero se identificará versión, proveedor y estado; no se instalará ni actualizará software sin autorización.
+3. La prueba deberá compilar el prototipo en un entorno moderno y ejecutar el artefacto en el runtime de laboratorio, registrando errores de bytecode, dependencias, TLS, memoria y red.
+4. Se comparará Netty y CIO únicamente si la primera prueba demuestra que ambas alternativas son técnicamente viables; se medirá el costo de memoria y las funciones de protocolo necesarias.
+5. El motor cliente Android se elegirá de forma independiente del motor de servidor Windows. No se impondrá el motor Java 11 al cliente Android ni se limitará el producto al runtime del laboratorio.
+6. La compatibilidad con Windows 7 x86 no determina la versión mínima oficial de Windows, que sigue pendiente de decisión.
+
+### 64.3 Criterios de decisión
+
+La prueba Ktor/Java 8 se considera satisfactoria solo si se demuestra, en el equipo y runtime concretos, inicio/parada, HTTP/JSON, autenticación experimental, TLS, idempotencia, reconexión, consumo y recuperación. Una prueba con HTTP plano y datos sintéticos valida únicamente el transporte inicial, no la seguridad.
+
+La elección de Ktor frente a ASP.NET Core y la selección del motor de persistencia seguirán abiertas hasta comparar los prototipos con el perfil del piloto. Las versiones, dependencias y licencias deberán revisarse en el momento de la decisión.
