@@ -29,6 +29,7 @@ Solicitar o consultar, con versión y fecha:
 - Procedimiento de comprobantes, numeración, soportes y autorizaciones.
 - Calendario contable, fechas de corte, cierre mensual/anual y reapertura.
 - Matriz de funciones, roles, firmas y niveles de aprobación.
+- Procedimiento de Control Interno propio de la entidad y su correspondencia con la Resolución 268/2018 (PCI No. 4), incluyendo controles compensatorios cuando no sea posible separar todas las funciones.
 - Normas específicas y disposiciones internas que modifiquen los procedimientos generales.
 - Actos administrativos que acrediten autorizaciones especiales o descentralización.
 
@@ -119,7 +120,7 @@ La entidad deberá indicar qué funciones existen y quién puede ejercerlas:
 - Emitir, aprobar y exportar informes.
 - Administrar usuarios, dispositivos y permisos.
 
-Se identificará dónde es obligatoria la separación de funciones y qué excepciones requieren doble autorización. Los cargos concretos no se deducirán automáticamente de nombres de roles genéricos.
+Se identificará dónde es obligatoria la separación de funciones y qué excepciones requieren doble autorización. La matriz se contrastará con el PCI No. 4, sin imponer un organigrama genérico ni suponer que el software sustituye los procedimientos internos aprobados. Los cargos concretos no se deducirán automáticamente de nombres de roles genéricos.
 
 ## 8. Seguridad y protección de la información
 
