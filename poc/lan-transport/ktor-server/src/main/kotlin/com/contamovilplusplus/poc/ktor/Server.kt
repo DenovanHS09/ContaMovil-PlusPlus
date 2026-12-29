@@ -7,13 +7,18 @@ import io.ktor.server.application.Application
 import io.ktor.server.application.call
 import io.ktor.server.application.install
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.server.request.receive
+import io.ktor.server.request.receiveChannel
 import io.ktor.server.response.respond
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
+import io.ktor.utils.io.core.readBytes
+import io.ktor.utils.io.readRemaining
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
+
+private const val MAX_BODY_BYTES = 64 * 1024
 
 @Serializable
 data class OperationRequest(val payload: String)
@@ -55,8 +60,28 @@ fun Application.module(store: OperationStore = OperationStore()) {
                 return@post
             }
 
+            val body = try {
+                call.receiveChannel()
+                    .readRemaining(limit = MAX_BODY_BYTES.toLong() + 1L)
+                    .readBytes()
+            } catch (_: Exception) {
+                call.respond(
+                    HttpStatusCode.BadRequest,
+                    ErrorResponse("invalid_request", "A valid JSON body with a payload field is required.")
+                )
+                return@post
+            }
+
+            if (body.size > MAX_BODY_BYTES) {
+                call.respond(
+                    HttpStatusCode.PayloadTooLarge,
+                    ErrorResponse("request_too_large", "Request body exceeds the 64 KiB prototype limit.")
+                )
+                return@post
+            }
+
             val request = try {
-                call.receive<OperationRequest>()
+                Json.decodeFromString<OperationRequest>(body.toString(Charsets.UTF_8))
             } catch (_: Exception) {
                 call.respond(
                     HttpStatusCode.BadRequest,
