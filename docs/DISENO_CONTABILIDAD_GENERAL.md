@@ -650,7 +650,7 @@ La especificación detallada se realizará en este orden, atendiendo dependencia
 Este orden es una recomendación de trabajo para reducir dependencias, no una aprobación para incorporar todos esos dominios en la primera entrega. Cada flujo requerirá su propia matriz de requisitos, decisiones pendientes, permisos, estados, efectos, reversos y pruebas antes de implementarse.
 
 
-## 21. Matriz de integración contable por flujo operativo
+## 29. Matriz de integración contable por flujo operativo
 
 Esta matriz traduce las operaciones descritas en el Plan Maestro a contratos de contabilización. No prescribe números de cuentas ni tratamientos definitivos; identifica qué hecho debe existir, qué debe validar el motor y qué conciliación debe poder demostrarse.
 
