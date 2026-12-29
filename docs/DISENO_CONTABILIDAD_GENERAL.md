@@ -351,15 +351,17 @@ La revisión de fuentes añade precisiones importantes a la sección normativa. 
 
 ### 19.1 Datos mínimos derivados de los modelos de control
 
-Los modelos SC-5-01 a SC-5-05 son antecedentes de datos y control, no una obligación de reproducir formularios en papel en cada pantalla. Como mínimo, el diseño deberá mapear:
+La revisión del texto íntegro disponible de la Resolución 14/2007 permite precisar que los modelos SC-5-01 a SC-5-05 especifican datos de uso obligatorio y describen objetivos distintos. El diseño digital deberá mapearlos sin asumir que todos son simples pantallas o que una interfaz sustituye automáticamente las formalidades exigidas:
 
-- Mayor (SC-5-01): entidad, cuenta control, fecha, clave/número del comprobante, explicación, débitos, créditos, diferencia/saldo y datos de habilitación/autorización que resulten exigibles.
-- Submayor (SC-5-02): cuenta control, subcuenta/elemento analizado, documento, fecha, importe y saldo, conforme al modelo aplicable.
-- Análisis de Gastos (SC-5-03): cuenta, elemento de gasto y análisis requerido por la entidad.
-- Registro de Operaciones (SC-5-04): entidad, folio, fecha, identificación del documento, cuenta/subcuenta, elemento y valor.
-- Comprobante de Operaciones (SC-5-05): entidad, cuentas/subcuentas, importes y justificación/evidencia de la operación, además de los restantes datos obligatorios del anexo.
+- **Mayor (SC-5-01):** entidad, cuenta control, fecha, clave y número del comprobante, explicación, débitos, créditos, diferencia, autorización del folio/cuenta y número consecutivo de folio.
+- **Submayor (SC-5-02):** entidad, cuenta, subcuenta, análisis, deudor/acreedor e identificador cuando proceda, fecha, documento, explicación, débitos, créditos, diferencia, autorización, fecha de habilitación y hoja consecutiva.
+- **Análisis de Gastos (SC-5-03):** entidad, centro de costo o área, fecha, comprobante, cuenta/subcuenta y códigos e importes de cada elemento/análisis.
+- **Registro de Operaciones (SC-5-04):** entidad, hoja consecutiva, autorización, fecha e identificación de cada documento, columnas Debe/Haber, cuenta/subcuenta, elemento de gasto u otro análisis e importe.
+- **Comprobante de Operaciones (SC-5-05):** entidad, cuentas/subcuentas/análisis, folios de Mayor/Submayor, importes, origen preciso de las operaciones, confeccionador, aprobador y responsables de anotación, fecha de emisión, número consecutivo y hojas asociadas.
 
-El mapeo definitivo se completará desde los anexos íntegros y las normas de control interno vigentes para el sujeto. Los campos de papel como folio, firma o cuño se representarán mediante controles digitales equivalentes únicamente cuando el procedimiento y la autoridad competente lo permitan; no se presume que una marca visual en la aplicación sustituya una firma o habilitación legal.
+Los modelos SC-5-02 y SC-5-03 tienen como objetivo el análisis y cuadre con las cuentas control; el SC-5-04 registra operaciones homogéneas; el SC-5-05 resume registros y también respalda operaciones que no se incluyen en registros específicos. Estas funciones deberán reflejarse en reportes y trazabilidad, aunque la aplicación utilice un registro digital integrado.
+
+La resolución indica que los modelos son de uso obligatorio dentro de su alcance. Antes de definir qué firma, autorización, folio o habilitación digital es admisible, se comprobará la normativa vigente de control interno, la documentación de la entidad y los requisitos de certificación. No se presume que una marca visual, un usuario conectado o un log técnico sustituyan por sí solos una firma, cuño o autorización formal.
 
 ### 19.2 Tratamiento monetario
 
@@ -488,3 +490,107 @@ Referencias localizadas:
 - Resolución 235/2005 y relaciones de modificaciones: https://www.directoriocubano.com/servicios/gaceta-oficial/norma/goc-2005-1274-o67/
 - Resolución 14/2007, modelos SC-5: https://www.cibercuba.com/s/gacetaoficial/resolucion-14-de-2007-de-ministerio-de-finanzas-y-precios
 
+
+
+## 20. Modelo lógico de datos contables y restricciones
+
+Este modelo define entidades y relaciones conceptuales, sin imponer todavía tablas, ORM ni motor de base de datos. Los identificadores serán estables y no dependerán de códigos visibles ni de la numeración impresa.
+
+### 20.1 Entidades y relaciones
+
+- AccountingEntity representa la persona jurídica que posee los libros.
+- AccountingUnit identifica una unidad contable reconocida en el alcance y facultades documentadas de la organización.
+- OrgUnit representa una unidad organizativa, como una UEB, que puede no tener personalidad jurídica ni facultad de emitir estados financieros.
+- AccountingPeriod pertenece a una AccountingEntity y tiene fechas, estado, política de cierre y responsables.
+- ChartOfAccounts pertenece a una AccountingEntity o perfil normativo permitido y contiene versiones de cuentas.
+- Account pertenece a una versión de plan de cuentas; conserva código, jerarquía, naturaleza, imputabilidad, vigencia y requisitos analíticos.
+- JournalVoucher es el comprobante cabecera, con tipo, numeración, fecha, período, concepto, origen, soporte y flujo de autorización.
+- JournalEntry es la unidad contable equilibrada asociada al comprobante.
+- JournalLine es el apunte individual, con cuenta, lado, importe exacto, moneda, dimensiones y referencias auxiliares.
+- PostingRule y PostingRuleVersion definen la regla y sus versiones inmutables.
+- PostingRequest registra la solicitud de un dominio, su clave idempotente, payload/versionado, estado y resultado.
+- SourceReference identifica el documento y operación del dominio propietario.
+- ReversalLink enlaza un asiento original con su reverso total/parcial o ajuste.
+- AccountingDimension y DimensionValue representan dimensiones analíticas configurables.
+- AuditEvent conserva acciones y cambios de estado/configuración.
+- NormativeReference registra la fuente, vigencia, alcance y relaciones de modificación/derogación.
+
+### 20.2 Relaciones cardinales principales
+
+1. Una organización contable tiene muchos períodos y uno o varios planes de cuentas versionados.
+2. Un comprobante pertenece a una sola organización y período, y puede contener uno o varios asientos relacionados.
+3. Cada asiento contabilizado pertenece a una sola organización y período y contiene al menos dos apuntes.
+4. Cada apunte pertenece a una cuenta imputable válida para la fecha y organización del asiento.
+5. Una solicitud de contabilización puede producir cero o más comprobantes según el patrón aprobado, pero una clave idempotente solo puede tener un resultado definitivo.
+6. Una solicitud mantiene una o más referencias al origen; cada asiento generado debe poder rastrearse hasta la solicitud y el documento fuente.
+7. Una regla tiene versiones independientes; el asiento conserva la versión aplicada.
+8. Un reverso o ajuste enlaza al asiento original sin reemplazarlo.
+9. Las dimensiones se aplican por reglas de cuenta y tipo de operación; no se convierten automáticamente en subcuentas.
+10. Los eventos de auditoría se vinculan al objeto afectado y al actor, sin depender de que el objeto siga editable.
+
+### 20.3 Restricciones de integridad
+
+- La suma exacta de Debe y Haber de cada asiento debe ser igual antes de contabilizar.
+- No se aceptan líneas con importe nulo, negativo o cero salvo que una norma/proceso específico defina explícitamente el tratamiento; la representación de lado y signo debe ser inequívoca.
+- Un asiento contabilizado y sus líneas son inmutables.
+- La organización propietaria, el período, la moneda de registro y la versión de regla se fijan al contabilizar.
+- No se cambia la cuenta de una línea histórica al renombrar o reorganizar el nomenclador.
+- Los códigos visibles pueden cambiar mediante una operación controlada, pero los identificadores internos y la historia de vigencias permanecen.
+- Un comprobante anulado conserva número, motivo, actor y fecha; no se reutiliza su número sin base normativa/procedimental explícita.
+- No se elimina una cuenta con movimientos; se desactiva, bloquea o relaciona con su sucesora mediante un proceso auditado.
+- Los apuntes no se borran en cascada al eliminar o archivar documentos operativos; la relación de origen se conserva como referencia histórica.
+- Las reglas aplicadas y tasas utilizadas quedan congeladas en el asiento para permitir reproducir el resultado.
+
+### 20.4 Exactitud numérica
+
+Importes y tasas se almacenarán en tipos decimales exactos con precisión y escala definidas por política y moneda. No se fija todavía una escala universal: el perfil normativo deberá definirla y documentarla. Los cálculos intermedios conservarán precisión suficiente y el redondeo se aplicará en el punto establecido por la norma/regla, registrando método, escala y resultado. Los adaptadores SQLite y PostgreSQL deberán superar el mismo conjunto de pruebas de equivalencia.
+
+## 21. Dimensiones analíticas, terceros y auxiliares
+
+El núcleo separará el código de cuenta de las dimensiones que explican quién, dónde, para qué y sobre qué documento se produjo el movimiento.
+
+Dimensiones candidatas, activables por entidad y regla:
+
+- Tercero: cliente, proveedor, trabajador, organismo u otra contraparte.
+- Documento: factura, contrato, recibo, liquidación, comprobante u otro origen.
+- Centro de costo/área: unidad de análisis del gasto o costo.
+- Unidad organizativa y unidad contable: con relación jurídica y vigencia.
+- Almacén, producto, lote y ubicación: cuando el hecho provenga de inventario.
+- Proyecto, actividad, proceso o elemento de gasto: cuando la norma y política lo requieran.
+- Moneda y segmento cambiario: cuando sea pertinente para el tratamiento de la operación.
+- Fuente de financiamiento u otra clasificación sectorial: solo en perfiles que la requieran.
+
+No se exigirá a todas las cuentas todas las dimensiones. La matriz de requisitos analíticos se definirá por cuenta, tipo de operación y perfil. Las dimensiones no reemplazan subcuentas oficiales cuando el nomenclador exige una estructura específica; tampoco se crearán cuentas nuevas para cada cliente, factura o almacén si el análisis auxiliar satisface el requisito.
+
+Los auxiliares serán dueños de sus saldos operativos detallados. El mayor contendrá los apuntes contables agregados o detallados conforme a la política aprobada, pero siempre con referencias que permitan conciliar. Las cuentas de control deberán tener reglas explícitas de conciliación y no admitir ajustes manuales que oculten diferencias de auxiliares.
+
+## 22. Matriz de trazabilidad y pruebas por flujo
+
+Antes de implementar contabilizaciones automáticas, cada flujo deberá tener una ficha revisada por dominio operativo y especialista contable:
+
+| Campo | Contenido requerido |
+|---|---|
+| Identificador del flujo | Código estable y versión |
+| Dominio propietario | Ventas, Inventario, Tesorería, CxC, CxP u otro |
+| Hecho económico | Qué ocurrió realmente y cuándo |
+| Documento fuente | Tipo, estado y datos obligatorios |
+| Condición de reconocimiento | Cuándo procede registrar y cuándo no |
+| Regla normativa/política | Fuente, alcance, vigencia y aprobador |
+| Cuentas y dimensiones | Cuentas imputables, análisis y restricciones |
+| Cálculo | Base, moneda, tasa, precisión y redondeo |
+| Resultado | Comprobante, asiento, auxiliar y referencias |
+| Reversos | Devolución, cancelación, ajuste y compensación |
+| Período | Fecha efectiva, imputación y tratamiento de cierre |
+| Autorizaciones | Preparación, revisión, aprobación y contabilización |
+| Fallos | Duplicidad, falta de datos, desconexión, conflicto y recuperación |
+| Pruebas | Casos normales, límite, negativos y resultado esperado |
+
+La matriz inicial deberá cubrir al menos: apertura de saldos, asiento manual, ventas a crédito y al contado, cobros parciales/totales, anticipos, devoluciones, recepción de bienes, consumo/salida de inventario, cuentas por pagar, pagos parciales/totales, transferencias financieras, ajustes autorizados, depreciación, reclasificación y cierre. No se definirá un asiento de ejemplo como oficial hasta recibir el catálogo y procedimientos de la entidad piloto.
+
+Cada prueba deberá demostrar la cadena completa desde el documento origen hasta el apunte, su impacto en el auxiliar, el mayor y el informe, y la conducta del sistema ante repetición, cancelación, reverso, período cerrado y pérdida de conexión.
+
+## 23. Revisión de preparación del núcleo
+
+El diseño funcional cuenta ahora con: principios de integridad, entidades y relaciones, contratos entre dominios, ciclo de contabilización, reglas versionadas, controles de períodos, correcciones, conciliación, requisitos normativos preliminares y criterios de aceptación. La siguiente etapa documental será convertir este diseño en especificaciones por flujo y en una matriz de decisiones de arquitectura/persistencia, usando datos sintéticos.
+
+La implementación de reglas contables queda bloqueada hasta que se disponga de catálogo y procedimientos aprobados de una entidad piloto y de validación profesional. Esta condición no detiene el trabajo sobre contratos, integridad, persistencia neutral, pruebas técnicas ni mecanismos de trazabilidad.
