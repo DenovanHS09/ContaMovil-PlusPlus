@@ -2640,3 +2640,103 @@ La persistencia podrá aprobarse cuando el perfil del piloto esté definido, los
 - Android Developers, exportación y prueba de migraciones Room: https://developer.android.com/training/data-storage/room/migrating-db-versions
 
 Fuentes consultadas el 28 de diciembre de 2026. La versión exacta de PostgreSQL y las plataformas soportadas deberán fijarse al seleccionar el entorno de despliegue.
+
+
+
+## 56. Modelo organizativo y límites de datos
+
+El modelo organizativo debe representar correctamente la personalidad jurídica y la estructura interna de cada organización, sin convertir una unidad operativa o contable en una persona jurídica ficticia.
+
+### 56.1 Conceptos separados
+
+| Concepto | Función en el sistema | Regla |
+|---|---|---|
+| Instalación | Entorno de ContaMovil ++ con configuración, autoridad y políticas propias | Puede contener una o más organizaciones si el alcance aprobado lo permite |
+| Organización jurídica | Persona jurídica o sujeto económico legalmente identificado | Tiene identidad legal, documentos, responsabilidades y marco normativo propios |
+| Grupo/OSDE u organización superior | Estructura de dirección, relación o consolidación cuando corresponda | No se confunde automáticamente con la entidad que registra cada operación |
+| Unidad organizativa | División interna, por ejemplo UEB | No adquiere personalidad jurídica por aparecer en el sistema |
+| Unidad contable | Ámbito al que se asigna registro o responsabilidad contable descentralizada | Su existencia y facultades deben estar autorizadas |
+| Centro de costo/responsabilidad | Dimensión de análisis, control y asignación | No constituye una entidad legal ni necesariamente una unidad contable |
+| Almacén | Ubicación y ámbito de control físico de existencias | Pertenece a una organización/unidad según configuración autorizada |
+| Caja/cuenta financiera | Recurso financiero bajo responsabilidad y control | Sus responsables y alcance se asignan mediante permisos |
+| Período contable | Intervalo de registro y cierre de una entidad o ámbito autorizado | No se comparte implícitamente entre entidades legales |
+
+### 56.2 Instalación, organización y aislamiento
+
+La instalación tendrá un identificador único y un contexto de seguridad propio. Cada organización jurídica tendrá su identidad y configuración normativa, y los registros económicos estarán asociados explícitamente a la organización propietaria.
+
+No se permitirá que un usuario consulte o modifique datos de otra organización solo porque comparte la misma instalación o pertenece a una estructura superior. El acceso cruzado requerirá una asignación explícita, alcance y finalidad autorizada.
+
+La posibilidad de alojar varias organizaciones jurídicas en una instalación se mantendrá en el diseño conceptual, pero su inclusión en el primer piloto sigue pendiente de aprobación. No se implementará aislamiento multiempresa hasta definir sus reglas, administración, licencias, respaldo, numeración y reportes.
+
+### 56.3 UEB y unidades internas
+
+Una UEB se representará como unidad organizativa interna vinculada a la empresa. Podrá tener atributos y capacidades de gestión delegadas, pero no se le asignará automáticamente una identidad de persona jurídica, un RUC propio ni autonomía fiscal o financiera.
+
+El modelo permitirá distinguir:
+- Unidad organizativa sin contabilidad descentralizada.
+- Unidad con subregistro o responsabilidad contable interna.
+- Unidad con contabilidad descentralizada autorizada.
+- Unidad autorizada a emitir estados financieros, si la norma y el acto correspondiente lo permiten.
+- Unidad con facultades financieras/tributarias específicas y vigencia determinada.
+- Unidad que se encuentra en proceso de transformación organizativa conforme al marco vigente.
+
+Cada capacidad se configurará con referencia al acto autorizante, alcance, fecha inicial, fecha final o condición de vigencia, autoridad que aprobó y evidencia documental.
+
+### 56.4 Relaciones y estructura organizativa versionada
+
+La relación entre empresa, grupo, UEB, filial y otras organizaciones se modelará mediante vínculos versionados y con fechas efectivas. Un movimiento organizativo no sobrescribirá la relación anterior.
+
+Cada evento de cambio deberá conservar, según corresponda:
+- Organización o unidad de origen y destino.
+- Tipo de movimiento: creación, fusión, traspaso, escisión, transformación, cambio de subordinación o extinción.
+- Acto administrativo o jurídico que lo aprueba.
+- Fecha de aprobación y fecha efectiva.
+- Objeto social y facultades antes y después.
+- Activos, derechos, obligaciones, saldos y documentos afectados.
+- Responsable de ejecutar y validar la transición.
+- Estado del expediente y evidencias asociadas.
+
+Los registros históricos conservarán la organización y unidad que eran propietarias al momento del hecho. Una reorganización posterior no cambiará retrospectivamente el autor, período, entidad o alcance de documentos ya confirmados.
+
+### 56.5 Operaciones internas y consolidación
+
+Las operaciones entre unidades de una misma persona jurídica se distinguirán de las operaciones entre personas jurídicas diferentes. El sistema no supondrá que una transferencia entre UEB es una venta a un tercero ni que un traspaso de activos equivale a un movimiento físico simple.
+
+Las operaciones internas conservarán contraparte, unidad de origen, unidad de destino, documento de autorización, fecha efectiva y tratamiento contable. Cuando proceda consolidar estados financieros, se conservarán las referencias recíprocas necesarias para conciliar y eliminar operaciones internas sin borrar sus registros de origen.
+
+La consolidación no se implementará como suma indiscriminada de saldos. Se requerirán reglas uniformes, períodos compatibles, políticas, conversión de moneda si aplica, identificación de operaciones recíprocas y tratamiento de diferencias.
+
+### 56.6 Configuración y permisos por alcance
+
+Los permisos podrán limitarse por organización jurídica, unidad organizativa, unidad contable, período, almacén, caja u otro ámbito definido por el dominio. El servidor verificará que el usuario tenga tanto el permiso de acción como el alcance sobre el registro.
+
+No se utilizará el rol global «administrador» como sustituto de una matriz de responsabilidades. Las facultades extraordinarias deberán quedar asignadas, justificadas, limitadas temporalmente cuando corresponda y auditadas.
+
+### 56.7 Decisiones pendientes
+
+- Si la primera instalación piloto contendrá una organización jurídica o varias.
+- Si las UEB del piloto tienen subregistros, contabilidad descentralizada o facultades especiales.
+- Qué reportes se emiten por empresa, UEB, unidad contable y nivel superior.
+- Qué operaciones internas requieren autorización, conciliación o eliminación en consolidación.
+- Qué estructuras no estatales se incorporarán en la primera versión.
+- Qué documentación y evidencia legal deberá adjuntarse para cada capacidad organizativa.
+
+## 57. Pruebas de aceptación del modelo organizativo
+
+Antes de aprobar el modelo de datos organizativos deberán probarse estos escenarios con casos representativos y resultados esperados revisados por especialistas:
+
+1. Una empresa registra una operación atribuida a una de sus UEB; el registro pertenece a la empresa y conserva la unidad organizativa responsable.
+2. Una UEB sin autorización de contabilidad descentralizada no puede emitir estados financieros propios por el mero hecho de estar configurada.
+3. Una unidad con autorización vigente puede ejecutar solo las facultades comprendidas en el acto que la habilita.
+4. Al vencer, modificarse o revocarse una autorización, las operaciones posteriores respetan el nuevo alcance y las históricas conservan la regla aplicada.
+5. Un usuario con permiso en una UEB no puede consultar automáticamente otra unidad u organización.
+6. Una transferencia interna entre UEB se distingue de una venta a un tercero y conserva la trazabilidad de origen y destino.
+7. Una reorganización conserva relaciones anteriores, fecha efectiva, acto y referencias documentales.
+8. Un traspaso de activos, derechos, obligaciones y saldos permite conciliar origen y destino sin duplicarlos.
+9. La consolidación identifica operaciones recíprocas y evita doble conteo sin borrar registros fuente.
+10. Una operación entre dos personas jurídicas distintas conserva documentos, obligaciones y efectos propios de cada parte.
+11. Un cambio de nombre o subordinación no altera la identidad histórica de documentos ni asientos.
+12. Una restauración de respaldo conserva la versión de estructura organizativa vigente para cada fecha y no aplica facultades actuales a períodos históricos.
+
+Las pruebas jurídicas y contables deberán ser validadas por especialistas y por la entidad piloto. El prototipo técnico podrá verificar controles y transiciones, pero no determinar por sí solo la validez legal de una autorización o acto administrativo.
