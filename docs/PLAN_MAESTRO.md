@@ -12161,7 +12161,7 @@ Se revisaron los documentos Markdown existentes en `docs/`, sus referencias rela
 - No se detectaron enlaces relativos a archivos inexistentes.
 - No se detectaron números de sección principal duplicados en los documentos revisados.
 - El Plan Maestro mantiene sus secciones de arquitectura LAN, continuidad, persistencia, modelo organizativo, nomenclador y Contabilidad General en una secuencia identificable.
-- El Plan de red local alcanza 63 secciones, incluido el protocolo de prototipos, el laboratorio y los controles de acceso derivados del PCI No. 4.
+- El Plan de red local alcanza 64 secciones, incluido el protocolo de prototipos, el laboratorio, los controles de acceso derivados del PCI No. 4 y la evaluación documental de Ktor/JVM/Java 8 x86.
 - El diseño del núcleo contable alcanza 40 secciones.
 - La especificación del motor de reglas contables contiene 15 secciones, con selección por ámbito, versionado, validación, simulación, aprobación, ejecución explicable y auditoría.
 - Las especificaciones de ventas, abastecimiento/recepción, inventario, Tesorería, nomenclador, apertura/asientos manuales, cierre, informes, permisos, controles internos y validación del piloto permanecen como documentos separados y enlazados para evitar concentrar reglas de todos los dominios en un único archivo.
