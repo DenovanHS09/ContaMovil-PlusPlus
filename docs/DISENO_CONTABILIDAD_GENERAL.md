@@ -387,7 +387,7 @@ Una norma nueva no cambiará por sí sola los asientos históricos. Su incorpora
 Las fuentes de esta matriz son copias o transcripciones de publicaciones de Gaceta Oficial y repositorios que reproducen dichas publicaciones. Se priorizará la Gaceta Oficial y documentación del organismo emisor para la consolidación jurídica final. Las referencias localizadas incluyen la Resolución 235/2005, la Gaceta Extraordinaria 39/2016 con la Resolución 494/2016, la Resolución 407/2019, la Resolución 14/2007, la Resolución 100/2018, la modificación monetaria de 2020, la Resolución 351/2021 y la Resolución 373/2025. Su inclusión no certifica vigencia integral ni sustituye revisión jurídica.
 
 
-## 19. Hallazgos normativos concretos para el diseño de datos
+## 20. Hallazgos normativos concretos para el diseño de datos
 
 La revisión de los textos publicados permite precisar requisitos de configuración, sin convertirlos todavía en reglas contables completas.
 
@@ -428,7 +428,7 @@ Cada plantilla de nomenclador, regla, proforma o informe normativo enlazará con
 
 No será suficiente una ficha de buscador, resumen automatizado o reproducción no oficial para declarar una regla jurídicamente validada. La fuente primaria y el dictamen profesional deberán conservarse en el expediente de diseño.
 
-## 20. Consecuencias para el modelo de cuentas y los informes
+## 21. Consecuencias para el modelo de cuentas y los informes
 
 A partir de estos hallazgos, se añaden los siguientes requisitos:
 
@@ -444,7 +444,7 @@ A partir de estos hallazgos, se añaden los siguientes requisitos:
 Estos requisitos no autorizan a cargar automáticamente el nomenclador completo en el producto. Primero debe obtenerse y verificarse el conjunto normativo consolidado que corresponda a la entidad piloto.
 
 
-## 19. Registro normativo: estado de verificación
+## 22. Registro normativo: estado de verificación
 
 La revisión documental más reciente confirma que no debe tratarse ninguna de las normas base como texto aislado e inmutable. La aplicación deberá trabajar con un perfil normativo fechado y con las modificaciones aplicables al sujeto económico.
 
@@ -594,3 +594,57 @@ Cada prueba deberá demostrar la cadena completa desde el documento origen hasta
 El diseño funcional cuenta ahora con: principios de integridad, entidades y relaciones, contratos entre dominios, ciclo de contabilización, reglas versionadas, controles de períodos, correcciones, conciliación, requisitos normativos preliminares y criterios de aceptación. La siguiente etapa documental será convertir este diseño en especificaciones por flujo y en una matriz de decisiones de arquitectura/persistencia, usando datos sintéticos.
 
 La implementación de reglas contables queda bloqueada hasta que se disponga de catálogo y procedimientos aprobados de una entidad piloto y de validación profesional. Esta condición no detiene el trabajo sobre contratos, integridad, persistencia neutral, pruebas técnicas ni mecanismos de trazabilidad.
+
+
+## 23. Matriz preliminar de integración por dominio
+
+Esta matriz identifica qué dominio origina el hecho, qué debe conservar y qué información entrega al núcleo contable. No prescribe asientos, cuentas ni el momento normativo definitivo: estos dependen del reconocimiento aplicable, la documentación y las políticas aprobadas.
+
+| Dominio propietario | Hecho/operación | Información que conserva el dominio | Validaciones antes de solicitar contabilización | Relación contable esperada |
+|---|---|---|---|---|
+| Ventas | Venta o servicio aceptado | Documento, líneas, cliente, precios, descuentos, impuestos y evidencia de entrega/aceptación | Estado válido, cliente, fecha, cantidades, política de reconocimiento | Ingreso y, si corresponde, cuenta por cobrar; vínculo al documento |
+| Ventas | Devolución, descuento posterior o nota de crédito | Documento compensatorio y referencia al original | Cantidades/importes pendientes, autorización, período y relación con venta | Efecto compensatorio o ajuste trazable; no editar la venta original |
+| Inventario | Salida por venta o consumo | Movimiento, almacén, artículo, cantidad, costo y documento fuente | Existencia, reserva, valoración, autorización y destino | Reconocimiento del costo/consumo según método y política aplicables |
+| Inventario | Transferencia interna | Salida y entrada enlazadas, ubicaciones, cantidad y valoración | Mismo propietario, almacenes habilitados, recepción confirmada | Puede ser solo movimiento auxiliar; no crear ingreso/gasto automáticamente |
+| Inventario | Ajuste de conteo, merma o pérdida | Conteo, diferencia, causa, responsable y aprobación | Recuento, evidencia, límites, autorización y valoración | Ajuste contable según causa y política, con trazabilidad |
+| Recepción/abastecimiento | Recepción aceptada | Orden/solicitud, proveedor, recepción, cantidades, calidad y documento de entrega | Recepción real, tolerancias, titularidad y precio/valoración | Reconocimiento de inventario o tránsito y posible obligación/recepción pendiente, según norma |
+| Cuentas por pagar | Factura u obligación reconocida | Factura, proveedor, vencimiento, impuestos, conciliación con recepción | Documento válido, no duplicado, coincidencia y período | Reconocimiento de obligación y sus componentes conforme política |
+| Cuentas por pagar | Nota de débito/crédito, disputa o cancelación | Documento del proveedor, motivo y relación con obligación | Estado de obligación, autorización, importes y documentos | Ajuste/reclasificación o reverso relacionado |
+| Cuentas por cobrar | Derecho de cobro reconocido | Cliente, factura, vencimiento, vencimientos parciales y estado | Documento fuente, cliente, no duplicidad y condiciones | Submayor de cliente conciliable con cuenta de control |
+| Cuentas por cobrar | Cobro, compensación o incobrabilidad | Recibo, referencia bancaria/caja, aplicación y autorización | Importe recibido, asignación, saldo pendiente y evidencia | Aplicación parcial/total; anticipos o diferencias según regla |
+| Caja y bancos | Cobro/pago confirmado | Movimiento financiero, cuenta, fecha valor, contraparte y comprobante | Confirmación, conciliación, autorización y prevención de duplicados | Movimiento financiero y aplicación a submayor; no duplicar ingreso/gasto |
+| Caja y bancos | Transferencia entre cuentas propias | Débito y crédito enlazados | Titularidad, ambas confirmaciones, moneda y comisiones | Traspaso de fondos; comisiones/diferencias se tratan separadamente |
+| Contabilidad General | Asiento manual autorizado | Justificante, concepto, cuentas, dimensiones y aprobaciones | Permiso, período, equilibrio, soporte y separación de funciones | Asiento manual identificado, revisado y auditable |
+| Activos fijos (ampliación) | Alta, baja, transferencia, depreciación | Expediente, costo, vida útil, ubicación, aprobación y método | Política vigente, fecha de disponibilidad, soporte y autorización | Registro del activo y movimientos/depreciación conforme reglas aprobadas |
+| Nóminas (ampliación) | Nómina aprobada y pago | Período, trabajadores, conceptos, retenciones y aprobación | Cierre de nómina, permisos, integridad y confidencialidad | Resumen contable y obligaciones, sin exponer datos personales innecesarios en el mayor |
+
+### 23.1 Reglas de frontera
+
+- Un documento puede generar más de un efecto contable, en fechas o momentos diferentes, siempre que los vínculos sean explícitos.
+- El reconocimiento de ingreso no se presumirá idéntico a la emisión de una factura; dependerá del hecho y la norma aplicable.
+- La recepción física no se confundirá automáticamente con el reconocimiento de una factura de proveedor ni con el pago.
+- Un cobro no equivale por sí solo a ingreso, y un pago no equivale por sí solo a gasto.
+- Una transferencia interna de inventario o de fondos no se tratará como venta, ingreso o gasto si no existe un hecho económico que lo justifique.
+- Los movimientos auxiliares y contables se vincularán por referencias estables; la contabilización nunca reemplazará el historial operativo.
+- Los módulos no crearán asientos manuales paralelos para compensar la falta de una regla: el caso quedará pendiente, rechazado o enviado a revisión según su estado.
+
+### 23.2 Matriz de pruebas de extremo a extremo
+
+Cada flujo prioritario deberá probar al menos: operación completa; parcial; documento duplicado; cancelación antes de contabilizar; reverso después de contabilizar; período cerrado; cambio de regla entre fechas; cambio de permisos; solicitud repetida; pérdida de respuesta; reconexión; restauración de respaldo; y conciliación entre auxiliar y mayor.
+
+Los escenarios de concurrencia incluirán dos usuarios intentando contabilizar el mismo documento, dos operaciones consumiendo el mismo saldo o existencia, cambios simultáneos de período/regla y un cierre que coincide con solicitudes pendientes. El resultado esperado lo definirá la política de negocio y la autoridad transaccional, nunca el orden de llegada del cliente.
+
+## 24. Orden recomendado para especificar los flujos
+
+La especificación detallada se realizará en este orden, atendiendo dependencias y riesgo:
+
+1. Plan de cuentas, períodos, comprobante manual, asiento, mayor y balance de comprobación.
+2. Cuentas por cobrar + ventas + cobros, como ciclo de derecho de cobro y liquidación.
+3. Cuentas por pagar + recepción/abastecimiento + pagos, como ciclo de obligación y liquidación.
+4. Inventario y valoración, incluyendo movimientos internos, consumo, ajustes y costo asociado a ventas.
+5. Caja y bancos, conciliación y transferencias.
+6. Cierre contable mensual, conciliaciones, ajustes y reapertura controlada.
+7. Informes y estados financieros aplicables al perfil normativo del piloto.
+8. Flujos de activos fijos, nóminas y demás ampliaciones cuando se apruebe su alcance.
+
+Este orden es una recomendación de trabajo para reducir dependencias, no una aprobación para incorporar todos esos dominios en la primera entrega. Cada flujo requerirá su propia matriz de requisitos, decisiones pendientes, permisos, estados, efectos, reversos y pruebas antes de implementarse.
