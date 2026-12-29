@@ -1,0 +1,227 @@
+# Diseño del núcleo de Contabilidad General
+
+> Documento complementario del Plan Maestro de ContaMovil ++. Define el modelo funcional que deberá guiar las especificaciones y las pruebas del núcleo contable. No constituye una implementación, un dictamen contable ni una interpretación jurídica definitiva.
+
+**Estado:** diseño funcional en estudio; pendiente de validación por especialistas contables y por la entidad piloto.  
+**Ámbito inicial de referencia:** actividad empresarial cubana.  
+**Plataforma:** independiente de Android, Windows y del motor de persistencia.
+
+## 1. Propósito y límites
+
+Contabilidad General será el registro oficial de los hechos económicos que deban reconocerse contablemente. Será responsable del plan de cuentas adoptado por cada organización, comprobantes, asientos, apuntes, períodos, mayor, balances y saldos contables.
+
+Los módulos operativos conservarán la propiedad de sus documentos y hechos: una factura pertenece a Ventas, una recepción física a Inventario, un cobro a Tesorería y una obligación al dominio de Cuentas por Cobrar o Pagar. Estos módulos solicitarán la contabilización mediante contratos definidos; no insertarán ni modificarán directamente apuntes del mayor.
+
+El núcleo deberá permitir distintas configuraciones normativas y organizativas sin codificar un único plan de cuentas ni asumir que todas las entidades aplican idénticas reglas. El alcance cubano guía la primera etapa; la separación entre dominio, reglas y jurisdicción permitirá futuras adaptaciones.
+
+Quedan fuera de este documento la definición final de todas las cuentas, tasas, tratamientos fiscales, políticas de valoración y modelos oficiales de estados financieros. Esos elementos necesitan la norma aplicable, la configuración aprobada de la entidad y validación profesional.
+
+## 2. Principios contables y de integridad
+
+1. **Registro equilibrado:** todo asiento contabilizado debe tener total Debe igual a total Haber en cada moneda funcional y conforme a las reglas de conversión aplicables.
+2. **No edición silenciosa:** un asiento contabilizado no se elimina ni se modifica directamente. Los errores se corrigen mediante reverso, ajuste o asiento sustituto autorizado.
+3. **Trazabilidad de origen:** cada asiento generado por un módulo debe identificar la operación, documento y regla que lo originaron.
+4. **Idempotencia:** una misma solicitud de contabilización no puede crear dos asientos por reintento, doble toque, reconexión o respuesta perdida.
+5. **Reglas versionadas:** la contabilización conserva la versión exacta de la regla y de la configuración utilizada.
+6. **Períodos controlados:** no se contabiliza en períodos cerrados salvo procedimiento excepcional autorizado y auditado.
+7. **Separación de funciones:** preparación, revisión, aprobación, contabilización, cierre y reapertura podrán asignarse a responsables diferentes según la política de la entidad.
+8. **Submayores reconciliables:** los auxiliares y dimensiones deben poder conciliarse con las cuentas de control del mayor.
+9. **Precisión exacta:** importes, tasas y cantidades se procesan con tipos decimales exactos; nunca con coma flotante binaria.
+10. **Reproducibilidad:** los informes y saldos se derivan de apuntes contabilizados y de reglas identificables, no de cifras editables sin respaldo.
+
+## 3. Modelo de dominio
+
+Las entidades conceptuales mínimas son:
+
+| Entidad | Responsabilidad |
+|---|---|
+| Organización contable | Persona jurídica propietaria del registro y su marco normativo |
+| Unidad/centro de responsabilidad | Dimensión organizativa o analítica; no sustituye a la entidad jurídica |
+| Plan de cuentas | Conjunto de cuentas, estructura, vigencia y perfil aplicable |
+| Cuenta | Código, nombre, naturaleza, clasificación, uso, estado y reglas de análisis |
+| Período contable | Intervalo de fechas, estado y responsables de apertura/cierre |
+| Comprobante contable | Cabecera documental que explica y respalda un registro o conjunto de apuntes |
+| Asiento | Unidad equilibrada de reconocimiento contable |
+| Apunte | Línea Debe o Haber, cuenta y dimensiones asociadas |
+| Regla de contabilización | Traduce un hecho operativo a uno o varios asientos |
+| Solicitud de contabilización | Petición idempotente procedente de un dominio |
+| Referencia de origen | Vínculo estable al documento, operación y módulo propietario |
+| Reverso/ajuste | Registro compensatorio relacionado con el asiento original |
+| Evento de auditoría | Evidencia de creación, revisión, aprobación, contabilización, reverso y cambios de configuración |
+
+Cada registro contable llevará organización jurídica propietaria y, cuando proceda, unidad organizativa, unidad contable, centro de costo, almacén, proyecto u otras dimensiones autorizadas. Una UEB no se tratará automáticamente como persona jurídica ni como entidad contable independiente.
+
+La identidad del asiento será globalmente única dentro de la instalación; su numeración visible se configurará por organización, tipo de comprobante y período, según las reglas aprobadas. El número reservado, anulado o no utilizado conservará su historial.
+
+## 4. Comprobantes y asientos
+
+El comprobante será la cabecera de control y explicación del registro. Deberá contener como mínimo, sujeto a validación normativa:
+
+- Organización y unidad responsable.
+- Tipo, clave, número y fecha del comprobante.
+- Fecha económica o efectiva y fecha de registro, cuando sean distintas.
+- Período contable al que se imputa.
+- Concepto claro y explicación del hecho económico.
+- Documento fuente y referencias a la operación de origen.
+- Estado, autor, revisor y aprobador, cuando el flujo lo requiera.
+- Evidencias o documentos justificativos.
+- Totales Debe/Haber y moneda o monedas involucradas.
+
+Un comprobante podrá contener uno o más asientos relacionados cuando la operación lo exija; cada asiento deberá equilibrarse por sí mismo. No se utilizará un comprobante genérico para ocultar hechos económicos distintos ni se confundirá el documento operativo con el comprobante contable.
+
+Cada apunte tendrá cuenta, lado Debe/Haber, importe, moneda, tasa y base de conversión cuando proceda, concepto, tercero o documento auxiliar si corresponde, y dimensiones analíticas configuradas. Los importes se almacenarán en forma exacta. El diseño permitirá información parcial y análisis de subcuentas sin convertir cada atributo en una cuenta contable.
+
+## 5. Plan de cuentas y nomencladores
+
+El plan de cuentas será configurable por organización y perfil normativo. El sistema podrá proporcionar plantillas de referencia, pero la entidad deberá poder adoptar su propio nomenclador, con subcuentas y análisis permitidos.
+
+Cada cuenta tendrá, como mínimo:
+
+- Código y denominación.
+- Cuenta superior y nivel jerárquico.
+- Naturaleza y clasificación contable.
+- Tipo de cuenta y tratamiento de saldo.
+- Indicador de cuenta agrupadora o imputable.
+- Requisitos de análisis: tercero, documento, centro de costo, moneda u otros.
+- Vigencia desde/hasta y estado.
+- Restricciones de uso y correspondencia con estados financieros cuando aplique.
+
+Solo las cuentas imputables y vigentes podrán recibir apuntes. Las cuentas con movimientos históricos no se borrarán ni se cambiará su identidad de forma destructiva; se desactivarán o sustituirán mediante relaciones explícitas. Los cambios de código o denominación conservarán su historial y la correspondencia para informes históricos.
+
+La importación/exportación CSV del nomenclador tendrá validación de estructura, codificación, duplicados, jerarquía, cuentas obligatorias, incompatibilidades y referencias existentes. Antes de aplicar cambios mostrará una vista previa de altas, modificaciones, desactivaciones y conflictos. No sobrescribirá cuentas con movimientos ni alterará saldos. La exportación incluirá versión, perfil y fecha del catálogo.
+
+Las Resoluciones 494/2016 y 407/2019 son referencias identificadas para el clasificador de cuentas de la actividad empresarial y sus modificaciones. Antes de publicar una plantilla oficial deberá verificarse la versión consolidada vigente y cualquier modificación posterior; no se codificará el nomenclador de esas resoluciones como catálogo universal e inmutable.
+
+## 6. Ciclo de vida y contabilización
+
+Flujo propuesto:
+
+1. El dominio propietario confirma que el hecho operativo está completo y autorizado.
+2. Envía una solicitud con identificador idempotente, organización, tipo de hecho, fecha efectiva, documento origen y datos necesarios.
+3. El motor identifica la regla aplicable según organización, operación, vigencia y perfil contable.
+4. Valida cuentas, período, dimensiones, moneda, permisos, documentos y condiciones.
+5. Genera borrador de comprobante/asiento y presenta advertencias o errores.
+6. Según la política, un responsable revisa y aprueba.
+7. La contabilización confirma el asiento, asigna su numeración y registra auditoría.
+8. Devuelve al dominio de origen el identificador del asiento y el resultado definitivo.
+9. Los informes y submayores se actualizan a partir del registro confirmado.
+
+Estados orientativos del comprobante: borrador, pendiente de revisión, aprobado, contabilizado, anulado antes de contabilizar y rechazado. El asiento contabilizado tendrá estado inmutable; los reversos y ajustes serán nuevos registros relacionados.
+
+No toda operación operativa produce necesariamente un asiento inmediato. Las reglas podrán contabilizar en el momento, por lotes o mediante comprobantes resumen, siempre que se conserve el detalle fuente, la fecha, el período, la regla y la posibilidad de conciliar. Los lotes deberán poder reintentarse sin duplicación.
+
+## 7. Reglas de contabilización y configuración
+
+Las reglas no se dispersarán en pantallas ni en código específico de cada módulo. Se administrarán como configuraciones versionadas con:
+
+- Tipo de operación y condición de aplicación.
+- Organización, perfil normativo y período de vigencia.
+- Cuentas y lados Debe/Haber.
+- Fórmula o base de cálculo, redondeo y moneda.
+- Dimensiones obligatorias y criterios de distribución.
+- Condiciones de aprobación y límites.
+- Referencias al documento y a la regla.
+- Responsable que aprueba y evidencia de autorización.
+
+Una regla nueva o modificada no reescribirá asientos históricos. Se aplicará a operaciones cuya fecha efectiva y política de transición correspondan a su vigencia. Si se corrige una regla errónea, se identifican los asientos afectados y se propone un proceso explícito de ajuste; nunca se recalculan silenciosamente registros contabilizados.
+
+Se distinguirán reglas legales obligatorias, políticas contables de la entidad y parámetros operativos. El sistema deberá mostrar la fuente y el responsable de cada configuración. Las reglas fiscales, de moneda extranjera, depreciación, costos y provisiones requieren perfiles normativos específicos y no deben generalizarse sin validar su alcance.
+
+## 8. Períodos, fechas y cierres
+
+El diseño aprovechará el estudio ya documentado en la sección 6E del Plan Maestro. El núcleo contable aplicará sus estados y controles a cada solicitud de contabilización.
+
+Se mantendrán separadas la fecha del documento, fecha del hecho económico, fecha de registro y fecha de contabilización cuando el proceso lo requiera. La asignación del período seguirá la política aprobada y conservará ambas fechas para auditoría.
+
+El período tendrá estados de preparación, abierto, cierre provisional, cerrado y reapertura excepcional, o la nomenclatura final que valide la entidad. El cierre verificará no solo el mayor, sino también los submayores y operaciones pendientes de los dominios conectados. La reapertura requerirá permiso especial, motivo, alcance temporal, aprobación y auditoría. Los cierres no borrarán los registros ni impedirán consultar información histórica.
+
+## 9. Reversos, correcciones y anulaciones
+
+Se diferenciarán estos casos:
+
+- **Anulación previa:** el comprobante todavía no se ha contabilizado; se cancela conservando motivo, autor y número reservado.
+- **Reverso total:** asiento nuevo que compensa exactamente el asiento original, con referencia recíproca y motivo.
+- **Reverso parcial:** asiento compensatorio limitado a líneas o importes justificados, enlazado al original.
+- **Ajuste:** nuevo asiento que corrige una diferencia sin fingir que el original nunca existió.
+- **Reclasificación:** movimiento entre cuentas o dimensiones, con soporte y relación con el hecho original.
+- **Devolución o nota de crédito:** hecho económico nuevo en su dominio de origen, que solicita los efectos contables correspondientes; no es una edición manual del asiento de venta.
+
+El sistema impedirá reversar dos veces el mismo importe, superar el saldo reversible y ejecutar reversos incompatibles con el estado del período. Una corrección posterior al cierre seguirá el procedimiento y período que autorice la política aplicable.
+
+## 10. Submayores, dimensiones y conciliación
+
+El mayor será la fuente oficial de saldos contables. Los auxiliares de clientes, proveedores, inventarios, activos, caja/bancos y otros dominios mantendrán sus registros propietarios y referencias contables.
+
+Se definirán conciliaciones periódicas entre cuentas de control y sus auxiliares. Las diferencias deberán aparecer como incidencias con importe, período, cuenta, dimensión y documentos pendientes; no se corregirán modificando el saldo del mayor a mano.
+
+Las dimensiones analíticas (centro de costo, actividad, proyecto, unidad, ubicación, tercero, entre otras) se asignarán según reglas y permisos. No todas las dimensiones serán obligatorias para todas las cuentas. La entidad podrá definir análisis específicos, respetando los requisitos normativos aplicables.
+
+## 11. Informes y saldos
+
+El núcleo deberá proporcionar, al menos, balance de comprobación, mayor por cuenta, diario de comprobantes, análisis por subcuenta/dimensión, saldos iniciales, movimientos y saldos finales, y estados financieros configurados para el perfil normativo.
+
+Cada cifra deberá permitir navegar hasta sus apuntes, comprobante, documento de origen y regla de contabilización, respetando permisos. Los informes históricos utilizarán la configuración y correspondencia vigentes para el período, sin reinterpretar el pasado con un catálogo actual.
+
+Los saldos podrán materializarse como proyecciones para rendimiento, pero deberán poder reconstruirse desde los apuntes contabilizados y reconciliarse con ellos. Una proyección nunca será fuente independiente de verdad.
+
+## 12. Seguridad, auditoría y operación multiusuario
+
+El servicio autoritativo validará los permisos y alcances en el momento de contabilizar; la validación del cliente no será suficiente. Se registrarán usuario, dispositivo, fecha/hora, operación, estado anterior/nuevo, motivo, aprobaciones y referencias.
+
+Los controles cubrirán separación de funciones, límites por organización/unidad/período, cuentas restringidas, períodos cerrados, cambios de reglas, importación de nomencladores, reversos y reaperturas. Los registros de auditoría serán protegidos contra modificación ordinaria y estarán incluidos en las políticas de respaldo.
+
+En red local, la operación de contabilización se ejecutará bajo transacciones controladas por el nodo autoritativo. Se aplicarán identificadores idempotentes, control de concurrencia y recuperación ante pérdida de conexión. Un cliente desconectado podrá conservar una solicitud pendiente, pero no presentará como contabilizado un asiento cuya confirmación del servidor no recibió. La política de cola y su resolución se rige por el documento de arquitectura LAN.
+
+## 13. Criterios de aceptación
+
+El núcleo no podrá considerarse listo para implementación funcional hasta que las pruebas de diseño y prototipo cubran como mínimo:
+
+1. Un asiento equilibrado se contabiliza; uno descuadrado se rechaza.
+2. Una cuenta agrupadora, inactiva o fuera de vigencia no acepta apuntes.
+3. Un asiento contabilizado no puede editarse ni eliminarse.
+4. Un reintento de la misma solicitud no duplica comprobantes ni asientos.
+5. Un documento origen puede localizar todos sus asientos relacionados.
+6. Un asiento manual exige explicación, soporte y permisos definidos.
+7. La numeración mantiene su ámbito y conserva anulaciones y huecos justificados.
+8. Una operación con fecha de un período cerrado se bloquea o sigue la excepción autorizada.
+9. Un reverso total compensa exactamente el asiento original y no se repite.
+10. Un reverso parcial no supera importes ni cantidades reversibles.
+11. La modificación de una regla conserva los asientos creados con la versión anterior.
+12. La importación CSV presenta conflictos y no daña cuentas con movimientos.
+13. Los submayores concilian con sus cuentas de control o muestran diferencias rastreables.
+14. Los informes permiten llegar desde el saldo hasta el apunte y documento fuente.
+15. La precisión decimal y los redondeos producen resultados reproducibles en los adaptadores de persistencia.
+16. Dos usuarios concurrentes no pueden contabilizar dos veces el mismo hecho ni asignar numeraciones incompatibles.
+17. La pérdida de conexión no hace aparecer como confirmado un asiento no confirmado por el servidor.
+18. Una restauración conserva comprobantes, asientos, reglas históricas, auditoría y vínculos de origen.
+
+Los resultados esperados, ejemplos numéricos y reglas concretas deberán ser validados por un especialista contable de la entidad piloto antes de convertir estos criterios en pruebas de aceptación definitivas.
+
+## 14. Referencias normativas y cautelas
+
+Las siguientes referencias orientan el estudio y deben verificarse en su versión vigente y ámbito concreto antes de convertirlas en reglas automáticas:
+
+- Resolución 235/2005 del MFP: base de las Normas Cubanas de Información Financiera. https://www.cibercuba.com/s/gacetaoficial/resolucion-235-de-2005-de-ministerio-de-finanzas-y-precios
+- Resolución 494/2016 del MFP: clasificador de cuentas para actividad empresarial, unidades presupuestadas de tratamiento especial y sector cooperativo. https://www.cibercuba.com/s/gacetaoficial/resolucion-494-de-2016-de-ministerio-de-finanzas-y-precios
+- Resolución 407/2019 del MFP: modificaciones al nomenclador y al uso/contenido de determinadas cuentas aprobado por la Resolución 494/2016. https://www.cibercuba.com/s/gacetaoficial/resolucion-407-de-2019-de-ministerio-de-finanzas-y-precios
+- Resolución 14/2007 del MFP: modelos y datos obligatorios de registros contables SC-5-01 a SC-5-05, incluidos Mayor, Submayor, Registro de Operaciones y Comprobante de Operaciones. Su vigencia y relación con disposiciones posteriores deben confirmarse antes de fijar formatos. https://www.cibercuba.com/s/gacetaoficial/resolucion-14-de-2007-de-ministerio-de-finanzas-y-precios
+- Resolución 351/2021 del MFP: dispone que las MIPYMES apliquen las Normas Cubanas de Información Financiera y utilicen el nomenclador e instrumentos contables aprobados para la actividad empresarial. No se extrapolará su régimen particular a otros sujetos. https://www.cibercuba.com/s/gacetaoficial/resolucion-351-de-2021-de-ministerio-de-finanzas-y-precios
+
+La Resolución 14/2007 ofrece un antecedente concreto de campos y controles documentales, pero no se presupone que sus formularios físicos deban reproducirse literalmente en una interfaz moderna. La solución deberá conservar la información obligatoria que resulte vigente y permitir su representación digital y exportación conforme al procedimiento de la entidad.
+
+Antes de fijar plantillas oficiales, cuentas obligatorias, estados financieros, numeraciones y reglas automáticas, se verificará el texto consolidado de las normas y sus modificaciones, el sujeto económico al que aplican y la documentación interna aprobada por la entidad. Este documento no declara a ContaMovil ++ certificado ni sustituye un dictamen contable o jurídico.
+
+## 15. Decisiones que siguen abiertas
+
+- Perfil exacto de la primera entidad piloto y su nomenclador vigente.
+- Versiones consolidadas de las normas contables y modelos aplicables a ese perfil.
+- Estructura de comprobantes y numeración aprobada por la entidad.
+- Política de fechas, períodos, cierres y reaperturas.
+- Catálogo inicial de dimensiones y análisis obligatorios.
+- Política de monedas, tasas, redondeo y diferencias de cambio.
+- Reglas de contabilización de cada flujo operativo y responsables de aprobación.
+- Estados financieros y proformas que se exigirán en la primera versión.
+- Requisitos documentales, retención y firma/autorización.
+- Alcance del registro descentralizado de UEB y su conciliación con la empresa.
+
+El cierre de estas decisiones requiere documentación de la entidad piloto y validación profesional. No bloquea el diseño del dominio común, pero sí la codificación de reglas contables definitivas.
