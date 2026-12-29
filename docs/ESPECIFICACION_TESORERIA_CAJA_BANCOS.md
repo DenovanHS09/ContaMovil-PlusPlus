@@ -250,3 +250,26 @@ El cierre de período verificará sesiones abiertas, depósitos en tránsito, mo
 - Operaciones permitidas sin conexión y su confirmación posterior.
 
 La especificación permite prototipos con datos sintéticos y contratos neutrales. No autoriza conexión bancaria real ni automatización de asientos hasta validar el perfil y la seguridad del piloto.
+
+## 16. Controles internos derivados del PCI No. 4
+
+La operación de Tesorería deberá configurarse conforme al procedimiento interno aprobado por la entidad y a los controles del PCI No. 4 (Resolución 268/2018). Se aplican, según el perfil y las excepciones autorizadas:
+
+- El custodio del efectivo no será la misma persona que aprueba y contabiliza las operaciones cuando existan condiciones para separar funciones.
+- Cada fondo de caja tendrá autorización, cuantía, moneda, custodio y vigencia documentados.
+- Se conservará registro diario de cobros y pagos, arqueos sorpresivos al menos mensuales y arqueo al cierre de mes, con acta y testigo cuando corresponda.
+- Los cobros en efectivo se depositarán a más tardar el siguiente día hábil bancario, salvo período autorizado o modalidad de recogida contratada; el sistema alertará sobre vencimientos y documentará excepciones.
+- Los cobros recibidos no se utilizarán para pagos menores salvo autorización bancaria aplicable.
+- La conciliación bancaria será mensual y conservará evidencia, responsable y partidas pendientes.
+- Los cheques y transferencias emitidos mantendrán estados de emisión, carga bancaria, caducidad y cancelación.
+
+La matriz completa y las decisiones pendientes se encuentran en [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md). Los plazos y excepciones no se convertirán en constantes universales sin validación del procedimiento de la entidad.
+
+### 16.1 Pruebas adicionales
+
+1. Un custodio no aprueba ni contabiliza su propio movimiento cuando se exige segregación.
+2. Una caja sin autorización vigente no puede abrirse con fondo operativo.
+3. Se genera evidencia de arqueo sorpresivo y mensual.
+4. El sistema alerta sobre efectivo no depositado dentro del plazo aplicable.
+5. Una excepción de depósito requiere documento y aprobación.
+6. Una conciliación bancaria mensual conserva extracto y responsable.
