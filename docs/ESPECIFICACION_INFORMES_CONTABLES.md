@@ -188,3 +188,47 @@ Su aplicación debe revisarse frente al Decreto-Ley 120/2026 y las disposiciones
 La consolidación no combinará los mayores individuales en un solo libro ni eliminará registros fuente. Operará sobre estados aprobados, políticas homogéneas, correspondencias verificadas y operaciones recíprocas identificables. Las eliminaciones de saldos y transacciones internas quedarán en una capa de consolidación con referencias a los registros originales, ajustes, aprobaciones y versión del proceso.
 
 Decisiones pendientes: perfil de entidad, proformas obligatorias, períodos y fechas de emisión, monedas, dimensiones analíticas, formatos de exportación, firmas/sellos, conservación y facultades para informes por unidad o consolidación.
+
+
+## 14. SIEN 2026–2027 y catálogo de proformas
+
+La Resolución 24/2026 de la ONEI aprueba el Subsistema de Información Estadística Nacional para el período 2026–2027. Sus anexos incluyen formularios estadísticos y registros administrativos de los organismos, entre ellos proformas del MFP. Los centros informantes deben conservar durante cinco años los formularios que contienen la información reportada para su verificación.
+
+El Anexo II identifica proformas de estados financieros con periodicidad mensual. Entre las relacionadas con el perfil empresarial aparecen:
+
+- 5920-04 Estado de Situación.
+- 5921-04 Estado de Rendimiento Financiero.
+- 5922-04 Estado de Rendimiento Financiero de la actividad de seguro y reaseguro.
+- 5924-04 Estado de Gastos por Elementos.
+- 5925-04 Estado de Inversiones.
+- 5926-04 Estado de Valor Agregado Bruto.
+- 5927-00 Proforma de pagos a personas naturales y otras formas de gestión.
+
+Para la actividad presupuestada aparecen proformas 5910-05 a 5916-05, con estados de situación, rendimiento financiero, inversiones, disponibilidad y gastos por partidas/actividad; además de 5917-00 para pagos a personas naturales y otras formas de gestión. Para contratos de asociación económica internacional se listan proformas 6001-00 a 6005-00 con periodicidad trimestral. El Anexo I también incluye el formulario 5941-01, Indicadores seleccionados de la contabilidad, con periodicidad anual, y el formulario 5909-00, Distribución de las Utilidades, igualmente anual.
+
+Esta relación es un catálogo estadístico vigente para el período 2026–2027, no una instrucción de que todas las entidades deban emitir todas las proformas. El sistema seleccionará formularios por sujeto, actividad, convenio informativo, alcance y período. La configuración conservará código, versión, periodicidad, instrucciones metodológicas, destinatario, fecha de vigencia y evidencia de aplicabilidad.
+
+### 14.1 Conservación y exportación
+
+- Los formularios efectivamente reportados deberán poder conservarse por el plazo de cinco años establecido en la Resolución 24/2026, cuando el sujeto esté alcanzado.
+- Se conservarán versión, fecha, parámetros, usuario, aprobación, contenido emitido y evidencia de entrega/recepción.
+- El sistema diferenciará la proforma contable, el formulario estadístico y la exportación técnica; pueden compartir datos, pero no son el mismo objeto.
+- Los informes se generarán desde registros conciliados y correspondencias aprobadas; no se crearán saldos nuevos por preparar un formulario.
+- Las instrucciones metodológicas de ONEI podrán actualizarse y se versionarán sin reescribir formularios ya reportados.
+
+### 14.2 SIGELITE y mecanismo de intercambio
+
+El PCI No. 4 aprobado por la Resolución 268/2018 menciona la exportación al sistema SIGELITE de la ONEI. La Resolución 24/2026 aprueba el SIEN 2026–2027 y sus formularios, pero las fuentes revisadas no permiten confirmar si SIGELITE continúa siendo el mecanismo técnico vigente para todos los sujetos ni cuál es su formato de intercambio actual.
+
+Por tanto, no se implementará un formato, endpoint o integración de SIGELITE por suposición. Se solicitarán a la ONEI y a la entidad piloto el convenio informativo, las instrucciones metodológicas, el software/versión vigente, el formato de datos, el canal de entrega, los controles y las reglas de validación. Mientras tanto, se diseñará una capa de exportación desacoplada y versionada, preparada para los esquemas oficiales que se confirmen.
+
+### 14.3 Criterios de aceptación
+
+1. El catálogo de formularios distingue perfil empresarial, presupuestado y asociación económica internacional.
+2. La aplicación no ofrece formularios fuera del alcance del sujeto sin advertencia y validación.
+3. La periodicidad mensual, trimestral o anual se configura según el formulario aplicable.
+4. Un cambio de formulario o instrucción genera nueva versión sin modificar el historial ya reportado.
+5. Los datos exportados concilian con las proformas y cuentas de origen.
+6. La conservación de formularios reportados respeta el plazo y evidencia exigidos.
+7. La exportación estadística no modifica apuntes ni saldos.
+8. La integración con SIGELITE solo se activa después de validar especificación y canal oficiales.
