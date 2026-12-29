@@ -12047,4 +12047,6 @@ Por tanto, el respaldo empresarial y la protección operativa del dispositivo se
 
 Se ha corregido además el criterio técnico de respaldo: no se asumirá que la Online Backup API genérica de SQLite funciona directamente sobre SQLCipher; se validará el mecanismo propio de exportación de SQLCipher y su integración exacta con Room.
 
+La revisión del código de PR #1 confirmó que la clave SQLCipher está protegida mediante Android Keystore y que su archivo de clave se guarda en el directorio excluido de respaldos. El manifiesto también deshabilita el respaldo automático. Por ello, el mecanismo actual protege el uso local, pero no ofrece por sí solo una copia portable de la base cifrada. El detalle está documentado en la sección 49 del plan de red local.
+
 Estas conclusiones no implican que la función de respaldo esté implementada. PR #1 permanece intacta; los cambios necesarios se especificarán y probarán antes de modificar la fundación Android.
