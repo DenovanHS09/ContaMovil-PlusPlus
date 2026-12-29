@@ -12008,6 +12008,10 @@ El cierre de esta fase no significa que el producto esté implementado, certific
 
 
 
+## 19. Especificación funcional del nomenclador de cuentas
+
+La importación y exportación del plan de cuentas se desarrolla en [Especificación funcional del nomenclador de cuentas](ESPECIFICACION_NOMENCLADOR_CUENTAS.md). El formato CSV conserva códigos como texto, jerarquías y vigencias; la importación incluye vista previa, validación, detección de conflictos, protección de cuentas con movimientos, aplicación atómica, auditoría y exportación reproducible. No incorpora un catálogo oficial universal ni modifica saldos o asientos históricos. La plantilla normativa concreta permanece sujeta a validación de la entidad piloto.
+
 ## 20. Plan específico de arquitectura de red local
 
 El estudio técnico de la modalidad multiusuario se desarrolla en el documento complementario [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md), que ya contiene 57 secciones de investigación y diseño. Además de topologías, comunicación, persistencia, concurrencia, respaldo y recuperación, desarrolla conexión y reconexión, emparejamiento, certificados, autenticación, usuarios, dispositivos, sesiones, roles, permisos, auditoría, modelo de amenazas, contratos administrativos, operación desconectada, selección de motores, cifrado por modalidad y migración de datos. La documentación define requisitos, recomendaciones y pruebas, pero no equivale a una arquitectura de producción validada. Permanecen pendientes la selección tecnológica definitiva, el perfil del primer piloto, las pruebas físicas y de seguridad, y la aprobación expresa de las decisiones que afecten alcance, costos o despliegue.
@@ -12104,12 +12108,6 @@ Se mantiene pendiente decidir si el primer piloto alojará una o varias organiza
 
 Las pruebas propuestas incluyen facultades vencidas, aislamiento entre unidades, transferencias internas, reorganizaciones, traspaso de activos y saldos, consolidación y conservación de referencias históricas. La validez jurídica y el tratamiento contable deberán ser confirmados por especialistas y por la entidad piloto.
 
-
-
-
-### Especificación del nomenclador de cuentas
-
-La importación y exportación del plan de cuentas se desarrolla en [Especificación funcional del nomenclador de cuentas contables](ESPECIFICACION_NOMENCLADOR_CUENTAS.md). El formato CSV conserva códigos como texto, jerarquías y vigencias; la importación incluye vista previa, validación, detección de conflictos, protección de cuentas con movimientos, aplicación atómica, auditoría y exportación reproducible. No incorpora un catálogo oficial universal ni modifica saldos o asientos históricos. La plantilla normativa concreta permanece sujeta a validación de la entidad piloto.
 
 ## 26. Diseño del núcleo de Contabilidad General
 
