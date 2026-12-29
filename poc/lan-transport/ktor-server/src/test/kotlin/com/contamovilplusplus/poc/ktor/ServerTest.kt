@@ -9,6 +9,9 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.server.testing.testApplication
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
@@ -67,7 +70,64 @@ class ServerTest {
     }
 
     @Test
-    fun concurrentRetriesCreateOnlyOneOperation() {
+    fun rejectsBodiesLargerThan64KiB() = testApplication {
+        application { module(OperationStore()) }
+
+        val body = """{"payload":"x"}""" + " ".repeat(64 * 1024)
+
+        val response = client.post("/v1/operations") {
+            header("Idempotency-Key", "large-body-key")
+            contentType(ContentType.Application.Json)
+            setBody(body)
+        }
+
+        assertEquals(HttpStatusCode.PayloadTooLarge, response.status)
+        assertContains(response.bodyAsText(), "request_too_large")
+    }
+
+    @Test
+    fun acceptsBodyAtExactly64KiB() = testApplication {
+        application { module(OperationStore()) }
+
+        val prefix = """{"payload":"x"}"""
+        val body = prefix + " ".repeat(64 * 1024 - prefix.toByteArray(Charsets.UTF_8).size)
+
+        val response = client.post("/v1/operations") {
+            header("Idempotency-Key", "boundary-body-key")
+            contentType(ContentType.Application.Json)
+            setBody(body)
+        }
+
+        assertEquals(HttpStatusCode.Created, response.status)
+    }
+
+    @Test
+    fun concurrentHttpRetriesCreateOnlyOneOperation() = testApplication {
+        val store = OperationStore()
+        application { module(store) }
+
+        val responses = coroutineScope {
+            (1..32).map {
+                async {
+                    client.post("/v1/operations") {
+                        header("Idempotency-Key", "concurrent-http-key")
+                        contentType(ContentType.Application.Json)
+                        setBody("""{"payload":"same-payload"}""")
+                    }
+                }
+            }.awaitAll()
+        }
+
+        assertEquals(1, responses.count { it.status == HttpStatusCode.Created })
+        assertEquals(31, responses.count { it.status == HttpStatusCode.OK })
+        val ids = responses.map {
+            Regex("\"operationId\":\"([^\"]+)\"").find(it.bodyAsText())!!.groupValues[1]
+        }.distinct()
+        assertEquals(1, ids.size)
+    }
+
+    @Test
+    fun concurrentRetriesCreateOnlyOneOperationInStore() {
         val store = OperationStore()
         val executor = Executors.newFixedThreadPool(8)
         try {
