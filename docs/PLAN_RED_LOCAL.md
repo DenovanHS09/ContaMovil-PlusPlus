@@ -2445,7 +2445,7 @@ La arquitectura de referencia recomendada para seguir diseñando es:
 - Windows individual: no fijar todavía motor ni empaquetado; deberá cumplir los mismos contratos de dominio.
 - Clientes: nunca compartir archivos de base de datos ni conectarse directamente al motor central.
 
-Esta recomendación no selecciona definitivamente PostgreSQL ni obliga a dos motores en la versión final. La decisión requiere perfil del piloto, prototipo y mediciones. Se mantiene abierta la comparación de costo de mantener dos adaptadores frente a reutilizar un único motor cuando sea viable.
+Esta recomendación no selecciona definitivamente PostgreSQL ni obliga a dos motores en la versión final. La decisión requiere perfil del piloto, prototipo y mediciones. Se mantiene abierta la comparación de costo de mantener dos adaptadores frente a reutilizar un único motor cuando sea viable. Además, la Resolución 166/2017, Anexo No. 4, incluye el cambio de gestor de base de datos entre los supuestos de cambio de versión mayor. Si una versión ya certificada incorpora posteriormente un nuevo motor central o sustituye el motor de persistencia, deberá evaluarse con la autoridad certificadora si el cambio exige nueva certificación. Por ello conviene resolver la arquitectura de persistencia antes de presentar la primera versión a certificación; no se interpretará que dos adaptadores previstos desde el diseño inicial tengan automáticamente el mismo tratamiento que una sustitución posterior.
 
 ## 52. Contratos de persistencia y dominio independientes del motor
 
