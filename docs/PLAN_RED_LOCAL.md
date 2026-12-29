@@ -451,3 +451,65 @@ Las respuestas tendrán códigos estables, identificador de correlación y mensa
 
 Las notificaciones en tiempo real podrán informar que existen cambios, pero no serán la fuente de verdad. Si un cliente pierde una notificación, podrá recuperar el estado mediante consultas autenticadas. WebSocket u otro canal persistente será complementario a los comandos transaccionales y no podrá confirmar operaciones por sí solo.
 
+
+
+## 22. Evaluación específica de Android como nodo servidor
+
+Android servidor seguirá siendo una modalidad experimental hasta superar pruebas físicas prolongadas. Un servicio en primer plano mejora la visibilidad y continuidad de una tarea iniciada por el usuario, pero no convierte el teléfono en un servidor administrado con disponibilidad garantizada.
+
+Condiciones conocidas que deben reflejarse en el diseño:
+- Desde Android 12, las aplicaciones que apuntan a API 31 o superior tienen restricciones para iniciar servicios en primer plano cuando están en segundo plano, salvo excepciones definidas por el sistema.
+- Desde Android 14, los servicios en primer plano deben declarar el tipo apropiado y los permisos específicos correspondientes.
+- El servicio deberá iniciarse mediante una acción explícita y visible del usuario/administrador, mantener notificación persistente cuando corresponda y ofrecer controles claros de estado y detención.
+- El sistema deberá recuperarse de reinicio, cierre del proceso, pérdida de Wi-Fi, ahorro de batería y restricciones del fabricante; no se asumirá que todos esos eventos permiten recuperación automática.
+- La aplicación deberá advertir que detener el servicio, apagar el dispositivo o perder conectividad interrumpe el acceso de los demás clientes.
+- No se recomendará esta modalidad para una instalación que requiera disponibilidad continua, salvo que el dispositivo, su alimentación y las pruebas operativas justifiquen esa decisión.
+
+Para clientes Android que se conecten a un servidor LAN, el acceso a la red local deberá adaptarse al nivel de SDK objetivo. Android 17 (API 37) requiere declarar y solicitar el permiso de tiempo de ejecución `ACCESS_LOCAL_NETWORK` para aplicaciones que apunten a API 37 o superior y accedan a dispositivos de la LAN. La denegación o revocación deberá producir un estado explicativo y permitir reintentar después de conceder el permiso.
+
+El descubrimiento automático (por ejemplo, mDNS) también está sujeto a las restricciones de acceso LAN. Por ello, la conexión manual mediante dirección/nombre del servidor seguirá siendo una alternativa, aunque no elimina la necesidad del permiso cuando la aplicación accede directamente a la LAN.
+
+Estas restricciones se verificarán con el SDK objetivo real y en dispositivos físicos. No se diseñará la función suponiendo que el comportamiento de una versión Android antigua será idéntico al de Android 17.
+
+## 23. Cifrado en reposo y protección de respaldos
+
+El cifrado de comunicaciones y el cifrado de datos almacenados son controles diferentes y ambos deberán cubrirse.
+
+### 23.1 Datos almacenados en el servidor
+
+Si se selecciona PostgreSQL, TLS protegerá la comunicación entre clientes y servidor, pero no cifrará por sí solo los archivos de la base de datos cuando están almacenados. Se evaluará cifrado de volumen o disco completo en el sistema operativo del servidor, con protección y recuperación de claves.
+
+En Windows se estudiará BitLocker cuando esté disponible en la edición y hardware elegidos. En Linux se evaluarán mecanismos de cifrado de bloque/volumen como LUKS. La selección final dependerá de la plataforma mínima del servidor, administración, arranque, recuperación y facilidad de soporte.
+
+El cifrado de volumen protege principalmente ante pérdida o robo del equipo o de sus unidades cuando están apagadas. No sustituye permisos estrictos, seguridad del sistema operativo, autenticación de base de datos ni protección frente a un administrador o proceso comprometido mientras el volumen está desbloqueado.
+
+### 23.2 Tráfico y autenticación
+
+Las conexiones de clientes deberán exigir TLS. Se estudiará autenticación SCRAM para credenciales PostgreSQL y, si el modelo de emparejamiento lo justifica, certificados de cliente además de la verificación del certificado del servidor.
+
+No se enviarán contraseñas ni tokens en texto claro. Los secretos no se registrarán en logs ni se incluirán en respaldos de configuración sin protección.
+
+### 23.3 Respaldos cifrados
+
+Todo respaldo que salga del volumen protegido deberá cifrarse antes de almacenarse o transportarse. La clave de cifrado del respaldo deberá gestionarse separadamente del archivo respaldado, con procedimiento de recuperación y rotación documentados.
+
+La restauración deberá poder realizarse sin depender de la cuenta personal de un desarrollador ni de un servicio de nube. La pérdida de la clave de recuperación debe considerarse un riesgo de pérdida irreversible de datos y probarse el procedimiento de custodia.
+
+### 23.4 Estrategias de respaldo PostgreSQL
+
+Se distinguirán:
+- Exportaciones lógicas (por ejemplo, pg_dump), útiles para exportar una base de datos y coherentes aunque existan usuarios trabajando; no son por sí solas la estrategia completa de respaldo continuo de un servidor de producción.
+- Copias base del clúster mediante pg_basebackup, que pueden realizarse mientras el servidor está en uso.
+- Archivado continuo de WAL junto con una copia base, cuando los objetivos RPO/RTO justifiquen recuperación a un punto en el tiempo.
+
+No se impondrá desde el primer piloto una arquitectura de archivado continuo si el tamaño y el nivel de servicio no la justifican. Sí se exigirá un respaldo automatizable, cifrado, verificable y con restauración ensayada. La política deberá definir frecuencia, retención, destino externo, espacio necesario y tiempo de recuperación.
+
+### 23.5 Pruebas obligatorias
+
+- Restaurar un respaldo cifrado en un equipo distinto.
+- Verificar que una copia robada o extraída del medio no pueda abrirse sin la clave.
+- Comprobar recuperación si se pierde el equipo servidor.
+- Comprobar custodia y recuperación de las claves sin almacenarlas junto al respaldo.
+- Verificar que los respaldos no contengan sesiones, tokens o secretos operativos innecesarios.
+- Medir duración y espacio de copia/restauración con volúmenes representativos.
+
