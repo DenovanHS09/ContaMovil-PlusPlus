@@ -12245,3 +12245,10 @@ La rama experimental `foundation/poc-lan-transport` superó la ejecución **Andr
 La prueba de ejecución Java 8 se realizó en un runner Linux de GitHub Actions. No demuestra compatibilidad con Windows 7/x86 ni con la Toshiba NB305. Tampoco valida TLS, autenticación de producción, persistencia duradera, comunicación LAN entre dispositivos, recuperación, carga sostenida o seguridad. Los prototipos permanecen experimentales, usan datos sintéticos y no han sido integrados a la aplicación.
 
 El resultado habilita continuar la comparación técnica, no seleccionar una tecnología definitiva ni aprobar la implementación multiusuario. La descripción detallada y las limitaciones se registran en [Plan de arquitectura para red local multiusuario, sección 65](PLAN_RED_LOCAL.md#65-resultado-de-ci-de-los-prototipos-de-transporte-lan). La rama experimental no se fusiona ni se abre como PR de producto por este resultado.
+
+
+## 30. Revisión de equivalencia de los prototipos LAN
+
+La inspección estática posterior a la primera CI encontró diferencias que deben resolverse antes de comparar rendimiento: Ktor rechaza campos JSON desconocidos, mientras que el servidor JDK no los rechaza expresamente; el servidor JDK limita el cuerpo a 64 KiB y el controlador Ktor no muestra un límite equivalente antes de deserializar; y las pruebas paralelas actuales ejercitan el almacén en memoria, no solicitudes HTTP concurrentes. Ambos prototipos pierden sus registros al reiniciar y carecen de TLS y autenticación.
+
+Estos hallazgos no invalidan la CI superada, pero impiden considerar equivalentes los contratos o medirlos como alternativas ya comparables. La siguiente iteración priorizará validación común de entradas, límites de cuerpo y pruebas concurrentes de extremo a extremo. Se mantiene la escucha en loopback y el uso exclusivo de datos sintéticos. Véase [Plan de arquitectura para red local multiusuario, sección 66](PLAN_RED_LOCAL.md#66-revisión-estática-posterior-a-la-primera-ci-de-transporte).
