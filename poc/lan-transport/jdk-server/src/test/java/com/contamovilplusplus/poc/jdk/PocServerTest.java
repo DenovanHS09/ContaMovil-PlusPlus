@@ -9,6 +9,14 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.HashSet;
+import java.util.Set;
 import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -48,6 +56,34 @@ class PocServerTest {
         assertEquals(200, replay.status);
         assertTrue(replay.body.contains("\"replayed\":true"));
         assertEquals(409, conflict.status);
+    }
+
+    @Test
+    void concurrentRetriesCreateOnlyOneOperation() throws Exception {
+        OperationStore store = new OperationStore();
+        ExecutorService executor = Executors.newFixedThreadPool(8);
+        try {
+            List<Callable<OperationStore.Submission>> tasks = new ArrayList<Callable<OperationStore.Submission>>();
+            for (int index = 0; index < 32; index++) {
+                tasks.add(() -> store.submit("concurrent-key", "same-payload"));
+            }
+
+            List<Future<OperationStore.Submission>> futures = executor.invokeAll(tasks);
+            int created = 0;
+            Set<String> operationIds = new HashSet<String>();
+            for (Future<OperationStore.Submission> future : futures) {
+                OperationStore.Submission result = future.get();
+                if (result.getKind() == OperationStore.Kind.CREATED) {
+                    created++;
+                }
+                operationIds.add(result.getOperation().getOperationId());
+            }
+
+            assertEquals(1, created);
+            assertEquals(1, operationIds.size());
+        } finally {
+            executor.shutdownNow();
+        }
     }
 
     @Test
