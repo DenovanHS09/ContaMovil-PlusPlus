@@ -710,3 +710,133 @@ Las cuentas exactas de control se asignarán desde el nomenclador aprobado para 
 ### 29.3 Puerta de especificación por flujo
 
 Antes de implementar cada integración se preparará una ficha que incluya: evento de origen, propietario, precondiciones, contrato, regla, cuentas/perfil, dimensiones, fechas, moneda, estados, autorización, asiento esperado aprobado, conciliación, reverso, errores, idempotencia y pruebas de reconexión. El flujo no se considerará listo si falta alguno de estos elementos que sea aplicable.
+
+## 20. Modelo lógico de registros contables
+
+Esta sección traduce el modelo funcional a entidades y relaciones independientes del motor de base de datos. No prescribe tablas SQL ni una tecnología concreta.
+
+### 20.1 Identidad y organización
+
+- Organización contable: persona jurídica propietaria del libro, perfil normativo y moneda aplicable.
+- Unidad contable: unidad habilitada dentro de la organización, con fundamento, alcance y vigencia. No equivale automáticamente a una UEB.
+- Dimensión contable: dimensión analítica tipada y configurable.
+- Período y calendario contable: fechas, estado, responsables, frecuencia y reglas de cierre.
+
+Toda entidad tendrá identificador interno estable. El código visible podrá cambiar mediante versionado sin alterar referencias históricas.
+
+### 20.2 Catálogo
+
+- Catálogo de cuentas: versión, perfil normativo, sujeto, vigencia, fuente y aprobación.
+- Cuenta: identidad estable dentro de la organización.
+- Versión de cuenta: código, nombre, jerarquía, naturaleza, imputabilidad, vigencia y requisitos analíticos.
+- Correspondencia de cuentas: relación entre versiones, perfiles o sistemas, con tipo y autorización.
+- Importación de cuentas: archivo, huella, versión base, solicitante, aprobador, resumen y resultado.
+
+Separar la identidad de la cuenta de sus versiones permite conservar movimientos históricos aunque cambie el código o denominación. Las versiones no podrán solaparse de forma contradictoria.
+
+### 20.3 Documentos y asientos
+
+- Comprobante contable: cabecera, tipo, numeración, fechas, concepto, organización, período, estado, autor, aprobador y soporte.
+- Asiento: unidad equilibrada, moneda, fecha efectiva, período, estado y referencia al comprobante.
+- Apunte: cuenta y versión, lado Debe/Haber, importe exacto, moneda, tasa/base de conversión y dimensiones.
+- Vínculo de origen: referencia al documento/operación y dominio propietario.
+- Evidencia documental: referencia segura al soporte, evitando duplicaciones innecesarias.
+- Relación entre asientos: reverso, ajuste, reclasificación, sustitución o cierre.
+
+El asiento y sus líneas se confirman como unidad. Una vez contabilizados son inmutables; una edición de metadatos no podrá alterar la sustancia económica.
+
+### 20.4 Reglas y solicitudes
+
+- Regla de contabilización y versión: condiciones, cuentas, fórmulas, dimensiones, vigencia, perfil, fuente y aprobaciones.
+- Solicitud de contabilización: identificador, clave idempotente, organización, tipo de hecho, origen, versión de origen, fechas y estado.
+- Resultado: asiento creado, versión de regla y mensajes de validación.
+- Intento técnico: reintentos sin duplicar el hecho contable.
+- Aprobación: responsable, decisión, alcance y evidencia.
+
+La regla y su versión quedarán referenciadas de forma inmutable en el resultado. Una regla nueva no recalculará resultados históricos.
+
+### 20.5 Auditoría y saldos derivados
+
+- Evento de auditoría: actor, acción, objeto, fecha, motivo, contexto, resultado y referencias.
+- Proyección de saldo: saldo calculado por cuenta, período, moneda y dimensiones.
+- Ejecución de conciliación y diferencias: fuentes, período, resultado, importe, cuenta, auxiliar, documento, causa y responsable.
+
+Los saldos materializados son proyecciones reconstruibles desde los asientos contabilizados. No se editarán directamente. La auditoría de cambios de reglas, catálogo, período, asientos y conciliaciones tendrá protección y retención propias.
+
+## 21. Invariantes de integridad del núcleo
+
+1. Cada asiento pertenece a una sola organización contable y un período.
+2. Cada línea utiliza una cuenta imputable y una versión vigente para la fecha efectiva, salvo excepción documentada.
+3. Un asiento contabilizado tiene líneas válidas y total Debe igual a total Haber en la base de contabilización definida.
+4. No se mezclan monedas sin indicar tasas, bases y reglas de conversión.
+5. Ninguna línea puede tener simultáneamente importes Debe y Haber positivos.
+6. Los importes son decimales exactos y respetan escala y redondeo del perfil.
+7. La numeración es única dentro del ámbito configurado; los números anulados permanecen trazables.
+8. La clave idempotente no puede producir dos resultados contables distintos.
+9. Un asiento contabilizado no puede eliminarse ni actualizarse mediante operaciones ordinarias.
+10. El reverso conserva vínculo al original y no supera su importe/cantidad reversible.
+11. Una solicitud no puede referenciar una operación fuente inexistente o cancelada.
+12. Una operación origen no se contabiliza dos veces por distintas rutas de integración.
+13. Una cuenta con movimientos conserva identidad e historial aunque se desactive o cambie su presentación.
+14. Un cierre no se confirma si fallan conciliaciones obligatorias o quedan bloqueos definidos por política.
+15. Toda excepción requiere autorización explícita y auditoría.
+16. Los datos de dos organizaciones jurídicas no se mezclan en un asiento; las operaciones intercompañía se representan mediante registros recíprocos separados.
+
+## 22. Numeración y documentos anulados
+
+La numeración visible se configurará por organización, tipo de comprobante y período o ejercicio, según norma y procedimiento interno. El identificador técnico no dependerá de la numeración visible.
+
+La reserva y confirmación del número deberán ser transaccionales o recuperables para evitar duplicados. Si un borrador consume un número y luego se cancela, se conservará la marca de anulación y el motivo cuando proceda. No se reutilizarán números anulados. La aplicación deberá explicar los huecos mediante estado y auditoría. No se reiniciará la numeración por mes o ejercicio sin regla aprobada para ese tipo de comprobante.
+
+## 23. Saldos iniciales y migración de apertura
+
+La apertura contable será un proceso controlado, distinto de la importación del nomenclador. Su expediente incluirá:
+
+- Fecha de corte y período inicial.
+- Organización y unidades incluidas.
+- Balance de comprobación de origen aprobado.
+- Cuentas de origen/destino con correspondencias validadas.
+- Saldos por cuenta, moneda y dimensiones requeridas.
+- Auxiliares de clientes/proveedores por documento, vencimiento y saldo.
+- Existencias por producto, almacén, lote y método de valoración.
+- Saldos de caja/bancos y conciliaciones disponibles.
+- Activos y depreciación acumulada cuando entren en alcance.
+- Operaciones pendientes, anticipos, documentos en tránsito y diferencias.
+- Responsables de preparación, revisión y autorización.
+- Archivos originales, huellas y mapeos conservados.
+
+No se cargarán solo saldos globales si el perfil requiere auxiliares por tercero/documento o si ello rompe la conciliación futura.
+
+### 23.1 Controles de aceptación de apertura
+
+- El balance de apertura cuadra y está aprobado.
+- Los auxiliares concilian con sus cuentas de control.
+- Existencias físicas/valoradas concilian con la información aprobada.
+- Los saldos bancarios enlazan con conciliaciones y extractos disponibles.
+- No se importan duplicados de documentos u operaciones.
+- Cada diferencia tiene explicación, responsable y tratamiento acordado.
+- La apertura queda bloqueada después de aceptarse; las correcciones posteriores se hacen mediante asientos/ajustes trazables.
+- El resultado puede reconstruirse y auditarse desde el expediente.
+
+## 24. Versionado de políticas contables
+
+La organización tendrá un conjunto de políticas versionado que identifique perfil normativo, moneda, calendario, método de valoración, catálogo y proformas, reglas de contabilización, redondeo, roles y autorizaciones, vigencia y acto/documento que lo autoriza.
+
+Un cambio genera nueva versión y puede requerir análisis de impacto. Una actualización no alterará resultados históricos sin un proceso explícito de corrección o reexpresión validado.
+
+## 25. Pruebas de persistencia y concurrencia
+
+El contrato de dominio deberá superar pruebas independientes del motor:
+
+- Guardar y recuperar un asiento sin pérdida de precisión ni orden de líneas.
+- Rechazar asientos desequilibrados al confirmar.
+- Impedir doble numeración bajo concurrencia.
+- Impedir doble contabilización de una clave idempotente bajo solicitudes simultáneas.
+- Rechazar actualización si cambió la versión esperada del catálogo, regla o período.
+- Mantener atomicidad entre cabecera, líneas, vínculos de origen, resultado idempotente y auditoría.
+- Recuperar solicitudes confirmadas cuya respuesta se perdió.
+- Restaurar respaldos y reconstruir proyecciones de saldos.
+- Ejecutar migraciones de esquema sin alterar asientos históricos.
+- Conciliar proyecciones con el libro de apuntes tras reconstrucción.
+
+La selección de transacciones, bloqueos, índices y proyecciones se definirá en la especificación técnica para el motor seleccionado. Las pruebas semánticas serán comunes a la modalidad individual y multiusuario.
