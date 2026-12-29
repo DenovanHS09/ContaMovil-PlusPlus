@@ -59,6 +59,15 @@ class PocServerTest {
     }
 
     @Test
+    void rejectsUnknownJsonFields() throws Exception {
+        Response response = request("POST", "/v1/operations", "unknown-field-key",
+                "{\"payload\":\"synthetic\",\"unexpected\":true}");
+
+        assertEquals(400, response.status);
+        assertTrue(response.body.contains("invalid_request"));
+    }
+
+    @Test
     void concurrentRetriesCreateOnlyOneOperation() throws Exception {
         OperationStore store = new OperationStore();
         ExecutorService executor = Executors.newFixedThreadPool(8);
