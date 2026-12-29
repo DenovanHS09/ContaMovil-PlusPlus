@@ -3103,3 +3103,16 @@ El trabajo Android de la misma ejecución también compiló, ejecutó las prueba
 **Alcance y límites:** el smoke test de Java 8 se ejecutó en Linux, no en Windows 7 ni en Windows x86. Los servidores se iniciaron en loopback (`127.0.0.1`); no se probaron clientes físicos, Wi-Fi/Ethernet, TLS, autenticación de producción, persistencia duradera, concurrencia entre procesos, recuperación tras reinicio ni carga sostenida. Los datos fueron sintéticos y los almacenes del prototipo son experimentales. La ejecución no demuestra que Ktor sea superior al servidor JDK ni que cualquiera de ellos esté listo para producción.
 
 **Conclusión:** ambos transportes superan la primera comprobación automatizada y pueden continuar a pruebas comparativas controladas. Se mantienen abiertas la tecnología definitiva, topología, persistencia, seguridad y compatibilidad Windows. La rama experimental `foundation/poc-lan-transport` no se integra ni se convierte en PR de producto por este resultado.
+
+
+## 66. Revisión estática posterior a la primera CI de transporte
+
+La inspección de los controladores y pruebas de ambos prototipos después de la ejecución CI #72 identifica los siguientes puntos antes de comparar rendimiento:
+
+1. **Contrato JSON no completamente equivalente:** Ktor configura `ignoreUnknownKeys = false`; el servidor JDK extrae `payload` y no rechaza explícitamente propiedades adicionales. Una misma solicitud con campos desconocidos puede tener resultados distintos. Debe alinearse el comportamiento y añadirse una prueba contractual en ambos servidores.
+2. **Límite de cuerpo:** el servidor JDK limita el cuerpo HTTP a 64 KiB antes de parsearlo. En el controlador Ktor revisado no aparece un límite equivalente explícito previo a la deserialización. Debe definirse un límite común y probar cuerpos mayores y solicitudes sin `Content-Length` antes de exponer el servicio a una LAN.
+3. **Cobertura de concurrencia:** ambos proyectos prueban la atomicidad de `OperationStore` con solicitudes paralelas a la clase de almacenamiento; las pruebas de integración HTTP verifican reintento secuencial. Falta una prueba de concurrencia simultánea a los endpoints.
+4. **Persistencia:** los dos almacenes son mapas en memoria; un reinicio elimina todas las operaciones. No permiten evaluar recuperación ni durabilidad.
+5. **Seguridad:** no hay autenticación ni TLS. La escucha predeterminada en loopback debe conservarse mientras continúen estas limitaciones.
+
+Estos puntos son hallazgos de inspección estática del código, no fallos observados en producción. La siguiente iteración del prototipo debe priorizar equivalencia del contrato y límites de entrada; las pruebas de rendimiento se posponen hasta que ambos servidores ejecuten el mismo conjunto de casos. No se modifican aún los contratos del producto ni la arquitectura aprobada.
