@@ -2777,3 +2777,70 @@ La Resolución 337/2020 modificó el apartado segundo de la Resolución 235/2005
 9. Los cambios de ubicación, traslado de servidor o copia externa quedan auditados.
 
 El requisito territorial deberá validarse jurídicamente para el sujeto, la naturaleza de los datos y la modalidad de explotación. No se extrapolará automáticamente a todos los países ni a todos los usuarios de ContaMovil ++.
+
+
+## 59. Protocolo de validación del equipo de laboratorio Toshiba NB305
+
+El Toshiba NB305 informado por el usuario se considera exclusivamente un equipo de laboratorio experimental, no un servidor de producción ni una referencia para fijar los requisitos mínimos del producto.
+
+### 59.1 Datos conocidos y límites
+
+- Modelo: Toshiba NB305.
+- Procesador: Intel Atom N455.
+- Gráficos: Intel GMA 3150.
+- Memoria: 1 GB RAM.
+- Almacenamiento: HDD de 250 GB; espacio libre estimado de aproximadamente 40 GB, pendiente de verificación.
+- Sistema: Windows 7 SP1 de 32 bits.
+- Conectividad: puerto Ethernet y adaptador TP-LINK USB compacto cuyo modelo y controlador todavía no se conocen.
+
+No se presupone que el adaptador TP-LINK tenga controlador compatible con Windows 7 x86, que el HDD esté en buen estado ni que el equipo pueda sostener un servicio continuo.
+
+### 59.2 Reglas de seguridad antes de cualquier prueba
+
+1. No instalar servicios, runtimes, controladores, bases de datos ni actualizaciones sin autorización y procedimiento acordado.
+2. No exponer Windows 7 a Internet ni utilizarlo para almacenar datos reales de la empresa.
+3. Utilizar exclusivamente datos sintéticos y una red de laboratorio aislada.
+4. Conservar la configuración original y documentar cualquier cambio autorizado.
+5. No cambiar particiones, sistema de archivos, firewall ni configuración de arranque durante la fase de inspección.
+6. No presentar la Toshiba como equipo apto para producción por el mero hecho de completar una prueba de conectividad.
+
+### 59.3 Inspección previa no invasiva
+
+Antes de instalar o ejecutar un prototipo se deberá registrar:
+
+- Espacio libre real y sistema de archivos.
+- Estado SMART del HDD, si existe herramienta compatible y puede consultarse sin modificarlo.
+- Memoria disponible tras iniciar Windows y consumo en reposo.
+- Procesos y servicios que consumen memoria de forma persistente.
+- Estado de la interfaz Ethernet y velocidad negociada.
+- Modelo exacto del TP-LINK, identificador de hardware y disponibilidad de controlador Windows 7 x86.
+- Estado del firewall y perfiles de red.
+- Temperatura, estabilidad y posibles errores del sistema bajo una carga ligera.
+
+Si la comprobación exige instalar una herramienta, se solicitará autorización antes de hacerlo; se preferirán las utilidades ya disponibles en el sistema.
+
+### 59.4 Pruebas de laboratorio propuestas
+
+Con el equipo y la red preparados, y solo tras autorizar las operaciones necesarias, se evaluarán:
+
+- Inicio y parada controlados del prototipo.
+- Consumo de RAM/CPU en reposo y bajo solicitudes.
+- Comunicación Android ↔ servidor con mensajes JSON sintéticos.
+- Autenticación experimental sin credenciales reales.
+- Reintentos idempotentes y respuesta tras pérdida de conexión.
+- Reconexión, solicitudes pendientes y recuperación del estado.
+- Latencia local, concurrencia y estabilidad durante sesiones de prueba.
+- Reinicio inesperado y recuperación sin duplicar operaciones.
+- Funcionamiento por Ethernet y, si el controlador lo permite, mediante el adaptador TP-LINK.
+
+El protocolo registrará versiones, configuración, carga, métricas y limitaciones. Una prueba satisfactoria en Windows 7 no validará la seguridad ni la compatibilidad de producción.
+
+### 59.5 Límites de interpretación
+
+- La Toshiba no fija la plataforma mínima de Windows para ContaMovil ++.
+- Windows 7 está fuera de soporte de seguridad y no será recomendado como servidor de una instalación empresarial real.
+- El equipo puede servir para validar contratos HTTP/JSON, recuperación e idempotencia bajo recursos limitados, pero no para aprobar PostgreSQL, Ktor, ASP.NET Core ni otra tecnología como elección definitiva.
+- El prototipo ligero de Java 8 x86, si se evalúa, será únicamente una herramienta experimental y no se convertirá en base del producto sin pruebas y decisión arquitectónica.
+- HTTP sin cifrado solo se tolerará para pruebas con datos sintéticos en una red aislada; cualquier credencial o dato real requiere un canal seguro y plataforma mantenida.
+
+La inspección física, instalación de software y modificación de configuración quedan fuera de esta etapa documental y requerirán autorización específica antes de ejecutarse.
