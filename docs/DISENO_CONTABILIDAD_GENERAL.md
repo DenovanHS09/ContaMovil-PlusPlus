@@ -18,7 +18,7 @@ Quedan fuera de este documento la definición final de todas las cuentas, tasas,
 
 ## 2. Principios contables y de integridad
 
-1. **Registro equilibrado:** todo asiento contabilizado debe tener total Debe igual a total Haber en cada moneda funcional y conforme a las reglas de conversión aplicables.
+1. **Registro equilibrado:** todo asiento contabilizado debe tener total Debe igual a total Haber en la moneda de registro contable de la entidad. En operaciones multimoneda, los importes originales y las conversiones se conservan por separado; no se exige que cada moneda de origen se equilibre por sí sola cuando el asiento se expresa en una moneda de registro común.
 2. **No edición silenciosa:** un asiento contabilizado no se elimina ni se modifica directamente. Los errores se corrigen mediante reverso, ajuste o asiento sustituto autorizado.
 3. **Trazabilidad de origen:** cada asiento generado por un módulo debe identificar la operación, documento y regla que lo originaron.
 4. **Idempotencia:** una misma solicitud de contabilización no puede crear dos asientos por reintento, doble toque, reconexión o respuesta perdida.
