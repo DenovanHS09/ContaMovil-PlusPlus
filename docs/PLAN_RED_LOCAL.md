@@ -797,3 +797,68 @@ La arquitectura definitiva seguirá evaluándose entre Windows moderno y equipo 
 7. Preparar y probar el prototipo en un entorno moderno antes de copiarlo a la Toshiba.
 
 No se instalará ni modificará el equipo hasta completar estas comprobaciones y acordar el procedimiento de prueba.
+
+
+## 30. Alcance funcional de la primera prueba de concepto LAN
+
+La primera prueba de concepto tendrá como objetivo validar el recorrido básico entre un cliente Android y el servicio experimental alojado en la Toshiba NB305. No implementará módulos contables ni utilizará datos empresariales reales.
+
+### 30.1 Contrato mínimo de prueba
+
+Se utilizará HTTP con mensajes JSON y rutas versionadas bajo un prefijo de prueba. Las rutas iniciales propuestas son:
+
+| Método y ruta | Propósito | Resultado esperado |
+|---|---|---|
+| GET /api/v1/health | Comprobar que el servicio responde | Estado del servicio y versión del prototipo, sin revelar secretos |
+| POST /api/v1/test/session | Crear una sesión experimental | Identificador de sesión de prueba y permisos limitados |
+| GET /api/v1/test/info | Consultar información sintética | Respuesta JSON con datos de demostración |
+| POST /api/v1/test/operations | Enviar una operación sintética | Resultado definitivo y un identificador de operación |
+| GET /api/v1/test/operations/{id} | Consultar el resultado de una operación | Estado y resultado previamente registrados |
+
+Estas rutas son un contrato de laboratorio provisional, no la API pública definitiva. Los nombres, formatos y códigos de respuesta podrán cambiar después de evaluar la prueba.
+
+### 30.2 Idempotencia experimental
+
+Cada solicitud de escritura incluirá una clave de idempotencia estable. El servidor registrará la clave junto con el resultado de la operación en una unidad atómica.
+
+- Repetir la misma clave con el mismo contenido devolverá el resultado original sin ejecutar otra operación.
+- Repetir la misma clave con contenido diferente será rechazado como conflicto.
+- Si el cliente pierde la respuesta, consultará o repetirá la solicitud usando la misma clave.
+- La prueba verificará que solo exista un registro de operación para la misma clave.
+
+La demostración inicial podrá utilizar un almacenamiento de prueba sencillo en el propio proceso o un archivo local controlado, pero no se confundirá con la persistencia transaccional definitiva ni con la futura base contable.
+
+### 30.3 Autenticación y alcance de seguridad
+
+La primera fase de conectividad podrá utilizar únicamente datos sintéticos y una red aislada. No se introducirán contraseñas reales, tokens reutilizados ni información de entidades.
+
+Antes de probar credenciales o información sensible deberá configurarse HTTPS/TLS y validarse la identidad del servidor desde el cliente. La API HTTP integrada de Java ofrece una implementación sencilla de servidor y una variante HTTPS, pero la configuración de TLS, certificados, protocolos y suites criptográficas debe realizarse y probarse explícitamente.
+
+El prototipo no se considerará seguro para producción. La autenticación experimental deberá tener credenciales temporales, permisos mínimos, expiración y posibilidad de revocación.
+
+### 30.4 Secuencia de pruebas
+
+1. Iniciar el servicio en la Toshiba y comprobar que escucha en la interfaz de red LAN prevista.
+2. Consultar el endpoint de salud desde la propia Toshiba.
+3. Consultar el mismo endpoint desde un Android conectado a la misma red.
+4. Consultar información sintética.
+5. Crear una sesión de prueba y verificar el rechazo de una sesión inválida.
+6. Enviar una operación sintética y comprobar su resultado.
+7. Repetir la solicitud con la misma clave y contenido; confirmar que no se duplica.
+8. Repetir la clave con contenido distinto; confirmar que se rechaza.
+9. Interrumpir la conexión antes de recibir la respuesta y repetir con la misma clave.
+10. Reiniciar el servicio y comprobar qué datos de prueba sobreviven según el almacenamiento seleccionado.
+11. Repetir con dos clientes y observar consumo, latencia y errores.
+
+### 30.5 Límites de aprobación
+
+La prueba se considerará satisfactoria únicamente para demostrar conectividad y comportamiento básico de solicitudes. No demostrará por sí sola:
+- seguridad apta para producción;
+- concurrencia contable completa;
+- integridad de una base de datos empresarial;
+- respaldo y recuperación definitivos;
+- capacidad para una cantidad determinada de usuarios;
+- disponibilidad continua;
+- compatibilidad de Windows 7 como plataforma comercial.
+
+Los resultados y limitaciones se registrarán antes de decidir si se construye una prueba más avanzada en un entorno moderno.
