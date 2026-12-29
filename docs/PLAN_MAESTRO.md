@@ -12014,7 +12014,7 @@ La importación y exportación del plan de cuentas se desarrolla en [Especificac
 
 ## 20. Plan específico de arquitectura de red local
 
-El estudio técnico de la modalidad multiusuario se desarrolla en el documento complementario [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md), que ya contiene 63 secciones de investigación y diseño. Además de topologías, comunicación, persistencia, concurrencia, respaldo y recuperación, desarrolla conexión y reconexión, emparejamiento, certificados, autenticación, usuarios, dispositivos, sesiones, roles, permisos, auditoría, modelo de amenazas, contratos administrativos, operación desconectada, selección de motores, cifrado por modalidad, migración de datos y residencia territorial, idioma y moneda de los registros, además de la residencia territorial y del protocolo comparativo de prototipos, el perfil del Toshiba NB305, la secuencia de ensayo del laboratorio experimental y los controles de acceso y segregación derivados del PCI No. 4 (secciones 58–63). La documentación define requisitos, recomendaciones y pruebas, pero no equivale a una arquitectura de producción validada. Permanecen pendientes la selección tecnológica definitiva, el perfil del primer piloto, las pruebas físicas y de seguridad, y la aprobación expresa de las decisiones que afecten alcance, costos o despliegue.
+El estudio técnico de la modalidad multiusuario se desarrolla en el documento complementario [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md), que ya contiene 63 secciones de investigación y diseño. Además de topologías, comunicación, persistencia, concurrencia, respaldo y recuperación, desarrolla conexión y reconexión, emparejamiento, certificados, autenticación, usuarios, dispositivos, sesiones, roles, permisos, auditoría, modelo de amenazas, contratos administrativos, operación desconectada, selección de motores, cifrado por modalidad, migración de datos y residencia territorial, idioma y moneda de los registros, además de la residencia territorial, el protocolo comparativo de prototipos, el perfil del Toshiba NB305, la secuencia de ensayo del laboratorio experimental y los controles de acceso y segregación derivados del PCI No. 4 (secciones 58–63). La documentación define requisitos, recomendaciones y pruebas, pero no equivale a una arquitectura de producción validada. Permanecen pendientes la selección tecnológica definitiva, el perfil del primer piloto, las pruebas físicas y de seguridad, y la aprobación expresa de las decisiones que afecten alcance, costos o despliegue.
 
 
 
@@ -12157,10 +12157,10 @@ Se revisaron los documentos Markdown existentes en `docs/`, sus referencias rela
 - No se detectaron enlaces relativos a archivos inexistentes.
 - No se detectaron números de sección principal duplicados en los documentos revisados.
 - El Plan Maestro mantiene sus secciones de arquitectura LAN, continuidad, persistencia, modelo organizativo, nomenclador y Contabilidad General en una secuencia identificable.
-- El Plan de red local alcanza 62 secciones, incluido el protocolo de prototipos y laboratorio.
+- El Plan de red local alcanza 63 secciones, incluido el protocolo de prototipos, el laboratorio y los controles de acceso derivados del PCI No. 4.
 - El diseño del núcleo contable alcanza 40 secciones.
 - La especificación del motor de reglas contables contiene 15 secciones, con selección por ámbito, versionado, validación, simulación, aprobación, ejecución explicable y auditoría.
-- Las especificaciones de ventas, abastecimiento/recepción, inventario, Tesorería, nomenclador, apertura/asientos manuales, cierre e informes permanecen como documentos separados y enlazados para evitar concentrar reglas de todos los dominios en un único archivo.
+- Las especificaciones de ventas, abastecimiento/recepción, inventario, Tesorería, nomenclador, apertura/asientos manuales, cierre, informes, permisos, controles internos y validación del piloto permanecen como documentos separados y enlazados para evitar concentrar reglas de todos los dominios en un único archivo.
 
 ### 27.3. Correcciones de coherencia aplicadas
 
