@@ -225,3 +225,103 @@ Antes de fijar plantillas oficiales, cuentas obligatorias, estados financieros, 
 - Alcance del registro descentralizado de UEB y su conciliación con la empresa.
 
 El cierre de estas decisiones requiere documentación de la entidad piloto y validación profesional. No bloquea el diseño del dominio común, pero sí la codificación de reglas contables definitivas.
+
+
+## 16. Contrato entre los dominios operativos y Contabilidad General
+
+La integración contable se realizará mediante una solicitud de contabilización que comunique el hecho económico y sus referencias, no mediante escrituras directas de los módulos sobre el mayor.
+
+### 16.1 Datos mínimos de la solicitud
+
+El contrato conceptual deberá contemplar:
+
+- Identificador único de la solicitud y clave de idempotencia.
+- Identificador de la operación económica común.
+- Organización jurídica y unidad responsable.
+- Dominio, tipo de hecho y versión del contrato.
+- Identificador y tipo del documento de origen.
+- Fecha efectiva, fecha documental y período propuesto, si el origen lo conoce.
+- Moneda, importes exactos, cantidades y datos necesarios para aplicar la regla.
+- Tercero, producto, almacén, centro de costo u otras dimensiones cuando correspondan.
+- Evidencias y referencias documentales.
+- Usuario/servicio iniciador y contexto de autorización.
+- Versión esperada de la operación para detectar cambios concurrentes.
+
+La solicitud no debe enviar un asiento ya calculado por el módulo operativo como fuente de verdad. Podrá incluir una propuesta de contabilización o desglose informativo para revisión, pero el motor contable validará y aplicará la regla autorizada. Se exceptúan los comprobantes manuales creados dentro del propio dominio contable, sujetos a sus permisos y controles.
+
+### 16.2 Resultado y estados de comunicación
+
+El contrato distinguirá el estado de transporte del estado contable:
+
+| Resultado | Significado | Acción del dominio solicitante |
+|---|---|---|
+| Recibida | El servidor registró la solicitud, aún no significa contabilización | Consultar o esperar resultado |
+| En validación | Se están verificando regla, período, permisos y datos | No repetir con otra clave |
+| Requiere revisión | La regla exige intervención o hay advertencias bloqueantes | Presentar tarea de revisión |
+| Rechazada | La solicitud no cumple una regla o restricción | Corregir el origen o solicitar autorización válida |
+| Contabilizada | Existe asiento definitivo y referencia persistida | Marcar el efecto contable como confirmado |
+| Resultado desconocido | El cliente perdió la respuesta y no sabe si el servidor confirmó | Consultar/reintentar con la misma clave |
+| Revertida/compensada | Existe un registro posterior que compensa total o parcialmente | Conservar vínculo con el hecho original |
+
+El cliente nunca interpretará una desconexión, timeout o cierre de pantalla como rechazo ni como confirmación. Consultará el estado usando el mismo identificador idempotente.
+
+### 16.3 Idempotencia, concurrencia y recuperación
+
+La clave de idempotencia tendrá unicidad en el ámbito de la organización y del tipo de operación. El servidor conservará el resultado de la primera ejecución. Una repetición con la misma clave y los mismos datos devolverá el resultado original; una repetición con la misma clave y contenido incompatible se rechazará como conflicto.
+
+El motor comprobará que el documento de origen no haya sido contabilizado previamente, que la versión del hecho no haya cambiado y que las cantidades/importes disponibles sigan siendo válidos. La validación se repetirá en el punto de confirmación para evitar condiciones de carrera.
+
+La confirmación del efecto operativo y el asiento contable deberán tener un límite de consistencia explícito. Si residen bajo una misma autoridad transaccional, se confirmarán dentro de una unidad de trabajo coordinada. Si la implementación exige pasos recuperables, se registrará una operación pendiente con identificadores y compensaciones; nunca se mostrará éxito final mientras falte un efecto obligatorio. La tecnología concreta (transacción local, outbox/inbox u otro mecanismo) queda sujeta a la decisión de arquitectura.
+
+### 16.4 Errores de dominio
+
+Los errores deberán ser identificables y accionables, no mensajes genéricos. Categorías iniciales:
+
+- Organización o unidad no autorizada.
+- Documento inexistente, incompleto, cancelado o ya contabilizado.
+- Cuenta inexistente, no imputable, inactiva o fuera de vigencia.
+- Regla contable inexistente, ambigua o no vigente.
+- Período cerrado o no abierto para el tipo de operación.
+- Moneda o tasa de conversión no disponible.
+- Dimensión obligatoria ausente o incompatible.
+- Importe, cantidad o saldo insuficiente.
+- Conflicto de versión o concurrencia.
+- Usuario sin permiso de acción o alcance.
+- Evidencia documental obligatoria ausente.
+- Solicitud duplicada con datos diferentes.
+
+Cada respuesta conservará un código estable, el campo o referencia afectada, una explicación breve y la posibilidad de corrección cuando exista. Los mensajes no expondrán detalles internos, secretos ni datos de otras organizaciones.
+
+## 17. Patrones de contabilización que deberán especificarse
+
+No se fijan aquí cuentas ni asientos definitivos. Se establecen familias de patrones que deberán parametrizarse y validarse con el nomenclador, la política contable y el marco normativo del sujeto:
+
+| Patrón | Hecho de origen | Condición que debe resolver la regla |
+|---|---|---|
+| Reconocimiento de ingreso | Venta o prestación aceptada | Momento de reconocimiento, impuestos, descuentos, moneda y contraparte |
+| Reconocimiento de costo/consumo | Salida de inventario o consumo | Método de valoración, costo atribuible y momento de reconocimiento |
+| Nacimiento de obligación | Factura/recepción/gasto reconocido | Cuenta por pagar, cuenta transitoria, impuesto y conciliación con recepción |
+| Cobro o pago | Movimiento financiero aplicado | Cancelación total/parcial de obligación y tratamiento de anticipos/diferencias |
+| Devolución o nota de crédito | Documento compensatorio | Relación con origen, cantidades aceptadas, reembolso o crédito y reversos |
+| Ajuste de inventario | Diferencia autorizada de conteo | Causa, valoración, autorización y cuenta de contrapartida |
+| Movimiento entre cuentas financieras | Transferencia confirmada | Vincular salida/entrada sin crear ingreso o gasto duplicado |
+| Depreciación/amortización | Cálculo periódico aprobado | Política, vida útil, tasa, fecha de inicio, método y vigencia |
+| Reclasificación | Cambio justificado de clasificación | Período, motivo, autorización y conservación del saldo anterior |
+| Asiento de cierre | Cierre del período/ejercicio | Cuentas afectadas, reglas vigentes y validación de saldos previos |
+
+Para cada patrón se documentarán escenarios ordinarios, parciales, anulados, devueltos, con diferencias, con moneda extranjera, fuera de período y con fallos de conexión. Los ejemplos numéricos se prepararán después de obtener un nomenclador y procedimientos aprobados de la entidad piloto; no se inventarán cuentas ni tratamientos para completar una demostración.
+
+## 18. Puerta de preparación para especificación e implementación
+
+El núcleo podrá pasar de diseño a especificación técnica cuando:
+
+1. La entidad piloto haya identificado el perfil normativo y entregado su nomenclador/procedimientos vigentes.
+2. Un especialista haya validado comprobantes, numeración, fechas, períodos, dimensiones y estados.
+3. Los flujos prioritarios tengan una matriz origen → hecho económico → regla → asiento → auxiliar → informe.
+4. Los contratos de solicitud y resultado estén acordados por los dominios implicados.
+5. Se hayan definido las responsabilidades de aprobación y separación de funciones.
+6. Los casos de reverso, cierre, reconexión y restauración tengan resultados esperados.
+7. La arquitectura de persistencia garantice idempotencia y atomicidad en el límite elegido.
+8. Las pruebas contables de referencia tengan cifras esperadas aprobadas por el especialista.
+
+Hasta cumplir estas condiciones se puede avanzar en contratos neutrales y prototipos con datos sintéticos, pero no codificar reglas contables oficiales ni declarar que un asiento automático representa el tratamiento legal de una operación real.
