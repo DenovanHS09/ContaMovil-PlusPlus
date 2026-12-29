@@ -12050,3 +12050,18 @@ Se ha corregido además el criterio técnico de respaldo: no se asumirá que la 
 La revisión del código de PR #1 confirmó que la clave SQLCipher está protegida mediante Android Keystore y que su archivo de clave se guarda en el directorio excluido de respaldos. El manifiesto también deshabilita el respaldo automático. Por ello, el mecanismo actual protege el uso local, pero no ofrece por sí solo una copia portable de la base cifrada. El detalle está documentado en la sección 49 del plan de red local.
 
 Estas conclusiones no implican que la función de respaldo esté implementada. PR #1 permanece intacta; los cambios necesarios se especificarán y probarán antes de modificar la fundación Android.
+
+
+
+## 23. Operación sin conexión en instalaciones multiusuario
+
+La sección 50 del [Plan de arquitectura para red local multiusuario](PLAN_RED_LOCAL.md) desarrolla el comportamiento desconectado y la reconciliación. Se adopta como criterio de diseño que el cliente puede preparar trabajo local, pero no sustituye al servidor como autoridad de la instalación compartida.
+
+- Se distinguirán borrador local, solicitud enviada, resultado desconocido, rechazo, conflicto y operación confirmada.
+- La pérdida de respuesta se resolverá consultando o reintentando con la misma clave idempotente.
+- Las operaciones que afecten saldos, existencias, numeraciones, períodos, aprobaciones o efectos contables coordinados exigirán validación del servidor.
+- Al reconectar se comprobarán identidad, sesión, permisos, versiones y reglas vigentes antes de enviar borradores.
+- Los conflictos se presentarán para resolución; no se aplicará «última escritura gana».
+- El modo individual local seguirá siendo una modalidad independiente y no se confundirá con un cliente desconectado de una instalación multiusuario.
+
+El alcance de caché, tipos de borradores, vigencia, limpieza y confirmación por lotes permanece pendiente de especificación por dominio y de validación con el piloto. El criterio predeterminado será preparar sin conexión y confirmar en el servidor.
