@@ -209,3 +209,24 @@ No se programará un asiento universal de distribución de resultados. Las cuent
 - Autoridad que valida los procedimientos y su evidencia normativa.
 
 La especificación permite avanzar con contratos, estados, auditoría y pruebas sintéticas. Las reglas de cierre, asientos y proformas oficiales no se codificarán hasta la validación del perfil del piloto.
+
+## 13. Controles internos derivados del PCI No. 4
+
+El cierre contable deberá soportar los controles de la Resolución 268/2018 (PCI No. 4) y los procedimientos propios de la entidad:
+
+- Las operaciones se registrarán oportunamente, preferentemente en el momento en que se producen conforme al procedimiento aplicable.
+- El cierre se realizará dentro del calendario aprobado y conservará responsables, revisiones y aprobaciones.
+- Se emitirá balance de comprobación por cuentas y subcuentas al cierre de cada período, junto con las proformas aplicables.
+- Se conservará evidencia de revisión y firma/autorización del responsable contable en la forma validada para el sistema.
+- Las salvas periódicas de datos se ejecutarán conforme al plan de seguridad y registrarán resultado e integridad.
+- El cierre comprobará conciliaciones de caja/bancos, clientes, proveedores e inventarios, además de documentos pendientes de registro.
+
+La especificación transversal se encuentra en [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md). La aplicación no sustituye la firma, cuño, procedimiento interno ni responsabilidad de dirección que resulten exigibles.
+
+### 13.1 Pruebas adicionales
+
+1. El cierre detecta documentos primarios pendientes de registro.
+2. El balance de comprobación incluye cuentas y subcuentas y conserva su versión emitida.
+3. Las proformas generadas corresponden al perfil normativo y período.
+4. Las conciliaciones y arqueos pendientes aparecen como incidencias.
+5. Una salva periódica registra fecha, versión, resultado e integridad.
