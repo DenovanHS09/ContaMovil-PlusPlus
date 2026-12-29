@@ -59,8 +59,9 @@ La prueba debe construir los estados de forma controlada, usando copias descarta
 | S-10 | SQLite válido sin cifrar | Temporal corrupto | Presente | Descartar solo el temporal; permitir recuperación segura posterior |
 | S-11 | Cifrada | Clave con etiqueta/MAC incorrecta | Presente | Rechazar autenticación; no regenerar |
 | S-12 | Cifrada | Archivo de clave alterado | Presente | Rechazar integridad; conservar base y evidencia |
+| S-13 | Ausente o SQLite sin cifrar | Ausente | Alias huérfano presente | Verificar el flujo real de recuperación; el camino normal debe bloquear o ejecutar recuperación controlada tras comprobar el estado de la base, nunca borrar una clave sin diagnóstico |
 
-Las condiciones más importantes son S-02 y S-04: una base SQLite previa sin cifrar requiere una migración explícita, y perder la clave de una base cifrada no autoriza crear otra clave ni inicializar una base vacía sobre el mismo archivo.
+Las condiciones más importantes son S-02, S-04 y S-13: una base SQLite previa sin cifrar requiere migración explícita; perder la clave de una base cifrada no autoriza crear otra; y un alias huérfano debe tratarse mediante recuperación controlada, sin borrar datos ni material de seguridad por un camino no probado.
 
 ## 5. Interrupciones durante creación y apertura
 
