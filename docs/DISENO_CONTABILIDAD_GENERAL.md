@@ -69,7 +69,7 @@ El comprobante será la cabecera de control y explicación del registro. Deberá
 
 Un comprobante podrá contener uno o más asientos relacionados cuando la operación lo exija; cada asiento deberá equilibrarse por sí mismo. No se utilizará un comprobante genérico para ocultar hechos económicos distintos ni se confundirá el documento operativo con el comprobante contable.
 
-Cada apunte tendrá cuenta, lado Debe/Haber, importe, moneda, tasa y base de conversión cuando proceda, concepto, tercero o documento auxiliar si corresponde, y dimensiones analíticas configuradas. Los importes se almacenarán en forma exacta. El diseño permitirá información parcial y análisis de subcuentas sin convertir cada atributo en una cuenta contable.
+Cada apunte tendrá cuenta, lado Debe/Haber, importe en moneda funcional, importe original y moneda de origen cuando proceda, tasa y base de conversión, fecha/tipo/fuente de la tasa, concepto, tercero o documento auxiliar si corresponde, y dimensiones analíticas configuradas. Los importes se almacenarán en forma exacta. El diseño permitirá información parcial y análisis de subcuentas sin convertir cada atributo en una cuenta contable.
 
 ## 5. Plan de cuentas y nomencladores
 
@@ -218,7 +218,85 @@ La Resolución 235/2005 tampoco se utilizará como texto inalterado: la Resoluci
 
 Antes de fijar plantillas oficiales, cuentas obligatorias, estados financieros, numeraciones y reglas automáticas, se verificará el texto consolidado de las normas, el sujeto económico al que aplican y la documentación interna aprobada por la entidad. Este documento no declara a ContaMovil ++ certificado ni sustituye un dictamen contable o jurídico.
 
-## 15. Decisiones que siguen abiertas
+
+
+## 19. Monedas, tasas y precisión de los importes
+
+La moneda funcional, la moneda de presentación y la moneda original de una operación son conceptos distintos. El modelo deberá representar explícitamente:
+
+- Moneda funcional de la organización y su vigencia.
+- Moneda de presentación de los estados financieros cuando difiera de la funcional.
+- Moneda original de cada documento y apunte que proceda.
+- Importe original, tasa aplicada, importe convertido y regla de redondeo.
+- Fecha efectiva de la operación y fecha de la tasa.
+- Tipo de tasa (oficial, autorizada, contractual u otra categoría permitida), fuente y evidencia.
+- Diferencias de cambio realizadas y no realizadas, cuando resulten aplicables.
+- Política y perfil normativo que determinan el tratamiento.
+
+La tasa no será un número global que el usuario pueda cambiar retroactivamente. Cada contabilización conservará la tasa exacta aplicada y su origen. Una actualización de tasas no recalculará asientos históricos ya contabilizados. Las diferencias posteriores se reconocerán mediante procesos y reglas autorizados.
+
+El motor utilizará aritmética decimal exacta y una política explícita de escala y redondeo por moneda y operación. No se fijará una escala universal de dos decimales: la precisión de almacenamiento y la presentación podrán ser distintas y deberán respetar la moneda, el tipo de dato y la norma aplicable. Los redondeos se realizarán en puntos definidos y documentados (línea, documento, distribución o asiento) para evitar diferencias acumulativas.
+
+En la modalidad inicial cubana, el sistema no supondrá que toda entidad puede operar libremente en cualquier moneda ni que la NEC 8 sea una regla general. La moneda funcional y las operaciones en moneda extranjera se configurarán según el sujeto, las autorizaciones y la normativa vigente. Las conversiones históricas del proceso de ordenamiento monetario no se aplicarán automáticamente a operaciones actuales.
+
+**Pruebas necesarias:** importes con precisión superior a dos decimales, monedas distintas en un mismo documento, tasas con vigencias diferentes, pérdida de precisión en exportación/importación, diferencias por redondeo, reversos con tasa histórica y conciliación entre moneda original y funcional.
+
+## 20. Saldos iniciales, migración y puesta en marcha
+
+El inicio de operaciones del sistema no equivale a crear saldos arbitrarios. La carga inicial deberá ser un proceso controlado y conciliado:
+
+1. Definir fecha de corte y período inicial.
+2. Identificar entidad, unidades, cuentas, terceros, documentos abiertos, inventarios y saldos auxiliares.
+3. Recibir balances y submayores aprobados por la entidad, con evidencia de origen y responsable.
+4. Mapear el nomenclador anterior al plan de cuentas destino, conservando código y descripción originales.
+5. Validar que los saldos por cuenta y dimensión coincidan con los auxiliares y documentos pendientes.
+6. Registrar diferencias identificadas y resolverlas antes de habilitar la operación ordinaria.
+7. Generar comprobante de apertura o carga inicial, con trazabilidad a cada fichero y lote de origen.
+8. Bloquear la edición posterior de la carga confirmada; los errores se corregirán mediante ajustes autorizados.
+9. Obtener aceptación formal de los responsables de contabilidad y de la entidad piloto.
+10. Conservar copia íntegra de la fuente, informe de mapeo, resultados de validación y evidencia de aprobación.
+
+No se mezclarán saldos iniciales de organizaciones jurídicas diferentes ni se supondrá que una reorganización empresarial permite trasladar saldos sin acto y fecha efectiva. Los saldos de UEB, centros de costo y auxiliares se cargarán conforme a su naturaleza y facultades reales.
+
+La migración desde otra aplicación o desde registros manuales no será una simple importación CSV del plan de cuentas. Requiere conciliación de saldos, comprobantes pendientes, terceros, documentos, inventarios, numeraciones y períodos. El sistema conservará la referencia al origen y no declarará que los datos migrados fueron auditados por el mero hecho de superar validaciones técnicas.
+
+## 21. Comprobantes manuales y control de operaciones no integradas
+
+El sistema permitirá comprobantes manuales para hechos que no procedan de un módulo operativo, sin convertirlos en una vía para eludir los controles de los módulos integrados.
+
+Cada comprobante manual exigirá motivo, explicación, fecha efectiva, período, soporte adjunto o referencia documental, cuentas y dimensiones justificadas, usuario creador y autorizaciones configuradas. Podrá requerir preparación, revisión y aprobación por personas distintas. El administrador técnico no adquirirá automáticamente facultades para aprobar o contabilizar.
+
+El sistema distinguirá:
+- Asiento manual ordinario.
+- Asiento de ajuste.
+- Reclasificación.
+- Apertura o carga inicial.
+- Regularización de cierre.
+- Reverso o compensación.
+- Asiento generado por importación controlada.
+
+Cada tipo tendrá permisos, numeración, reglas de soporte y tratamiento de período. Se impedirán asientos manuales que alteren cuentas de control de submayores sin justificar y registrar el efecto de conciliación. Las importaciones de asientos deberán superar el mismo motor de validación, aprobación, idempotencia y auditoría que los comprobantes creados en pantalla.
+
+## 22. Correspondencia normativa y presentación de informes
+
+El plan de cuentas y las cuentas de la entidad no se vincularán a estados financieros mediante posiciones fijas incrustadas en el código. Se mantendrá una capa de correspondencia versionada entre cuentas/subcuentas, agrupaciones, líneas de estados financieros y notas explicativas.
+
+La correspondencia incluirá:
+- Perfil normativo y tipo de sujeto.
+- Informe/proforma y versión.
+- Cuenta, rango o condición de selección.
+- Signo y tratamiento de presentación.
+- Período de vigencia.
+- Fuente normativa y responsable de validación.
+- Reglas para desglose, compensación y operaciones relacionadas.
+
+Los informes publicados conservarán la versión de correspondencia utilizada y podrán reproducirse para períodos anteriores. Una modificación normativa o de plantilla afectará los períodos que correspondan según su vigencia; no alterará silenciosamente informes históricos cerrados.
+
+Se diferenciarán informes de gestión internos y estados financieros/proformas normativos. Un reporte visualmente parecido a una proforma oficial no se presentará como oficial hasta verificar formato, datos obligatorios, alcance del sujeto y autorización de uso.
+
+**Pruebas necesarias:** una misma cuenta mapeada de forma distinta según perfil normativo, cambio de proforma con fecha efectiva, cuenta nueva sin correspondencia, cuenta desactivada con saldo histórico, notas con desglose obligatorio y reproducción de un informe ya emitido.
+
+## 23. Decisiones que siguen abiertas
 
 - Perfil exacto de la primera entidad piloto y su nomenclador vigente.
 - Versiones consolidadas de las normas contables y modelos aplicables a ese perfil.
