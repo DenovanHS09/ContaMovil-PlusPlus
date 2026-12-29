@@ -648,3 +648,65 @@ La especificación detallada se realizará en este orden, atendiendo dependencia
 8. Flujos de activos fijos, nóminas y demás ampliaciones cuando se apruebe su alcance.
 
 Este orden es una recomendación de trabajo para reducir dependencias, no una aprobación para incorporar todos esos dominios en la primera entrega. Cada flujo requerirá su propia matriz de requisitos, decisiones pendientes, permisos, estados, efectos, reversos y pruebas antes de implementarse.
+
+
+## 21. Matriz de integración contable por flujo operativo
+
+Esta matriz traduce las operaciones descritas en el Plan Maestro a contratos de contabilización. No prescribe números de cuentas ni tratamientos definitivos; identifica qué hecho debe existir, qué debe validar el motor y qué conciliación debe poder demostrarse.
+
+| Dominio propietario | Hecho que puede solicitar contabilización | Datos de origen imprescindibles | Validaciones del núcleo | Resultado/relación contable |
+|---|---|---|---|---|
+| Ventas | Venta/factura emitida y reconocible | Factura, cliente, líneas, cantidades, descuentos, impuestos, moneda, entrega y fecha efectiva | Documento válido, regla vigente, período abierto, impuestos configurados, entrega/condición de reconocimiento | Asiento de ingreso e impuestos; derecho de cobro o liquidación inmediata según el hecho real |
+| Inventario + Ventas | Salida de productos vendida | Movimiento de salida, almacén, artículos, cantidades, costo y método de valoración | Existencia disponible, costo determinable, movimiento no duplicado, fecha de salida | Asiento de costo e inventario relacionado con la venta |
+| Cuentas por Cobrar | Cobro aplicado | Recibo, cliente, medio/cuenta financiera, distribución por documentos | Importe disponible, tercero coincidente, aplicaciones no excedidas, operación idempotente | Reducción del derecho de cobro y aumento del activo financiero o cuenta transitoria correspondiente |
+| Cuentas por Cobrar | Anticipo recibido no aplicado | Recibo, cliente, importe, moneda y medio | No asignar a factura inexistente; identificar crédito no aplicado | Reconocimiento del anticipo/crédito según perfil; posterior aplicación separada |
+| Compras/Recepción | Recepción aceptada de bienes | Documento de recepción, proveedor, artículos, cantidades aceptadas, ubicación, valoración provisional | Cantidades autorizadas, recepción no duplicada, condición aceptada, regla de reconocimiento | Reconocimiento de inventario y contrapartida transitoria u otra prevista por política |
+| Cuentas por Pagar | Factura de proveedor reconocida | Factura, proveedor, líneas, impuestos, recepción/orden relacionadas y vencimientos | Duplicado documental, coincidencia de tercero, tolerancias, período, soporte | Reconocimiento de obligación y diferencias/tributos que procedan |
+| Cuentas por Pagar | Pago aplicado | Orden/recibo de pago, proveedor, cuenta de salida, facturas y distribución | Fondos/medio confirmados, aplicación disponible, tercero y moneda compatibles | Reducción de obligación y disminución de fondos |
+| Compras/Inventario | Devolución a proveedor | Devolución física, recepción/factura origen, cantidades, condición y nota de crédito si existe | Cantidad reversible, existencia y valoración, documento fuente, autorización | Salida/reclasificación de inventario y efecto sobre obligación/crédito según documento |
+| Caja | Arqueo con diferencia aprobada | Sesión, efectivo esperado, conteo, moneda, responsable, motivo y autorización | Caja abierta/cerrada según flujo, recuento trazable, aprobación de diferencia | Ajuste explícito; nunca convertir diferencia automáticamente en venta |
+| Bancos | Comisión/interés bancario identificado | Extracto, línea, cuenta, fecha valor, importe, concepto y evidencia | Línea no contabilizada, cuenta bancaria válida, clasificación autorizada | Reconocimiento del gasto/ingreso o pasivo/activo correspondiente |
+| Bancos/Tesorería | Transferencia entre cuentas | Movimiento de salida, movimiento de entrada, cuentas y referencias comunes | Igualdad de importes/moneda o diferencias justificadas, origen/destino distintos, idempotencia | Reclasificación de fondos; no crea ingreso ni gasto |
+| Activos Fijos | Alta de activo reconocida | Acta/factura, identificación, costo, fecha disponible para uso, ubicación y responsable | Política de capitalización, soporte, clasificación, fecha de puesta en servicio | Reconocimiento del activo y contrapartida aplicable |
+| Activos Fijos | Depreciación/amortización periódica | Activo, base, método, vida útil/tasa, período y política vigente | Activo depreciable, período no procesado, método autorizado, cálculo reproducible | Gasto y depreciación/amortización acumulada |
+| Activos Fijos | Baja, venta o retiro | Acta, activo, causa, valor contable, contraprestación y autorización | Activo existente, no dado de baja, cálculo de resultado y documentación | Baja de costo y depreciación acumulada; reconocimiento del resultado según norma |
+| Gastos | Gasto devengado o pagado | Comprobante, proveedor/beneficiario, concepto, centro de costo, impuesto y medio | Evidencia, política de gasto/capitalización, tercero, período y autorización | Reconocimiento del gasto y pasivo o salida financiera |
+| Nóminas | Nómina aprobada | Período, trabajadores, devengos, deducciones, retenciones y totales | Integridad del lote, período, permisos, conciliación de importes | Reconocimiento de gasto/obligaciones; pagos posteriores liquidan pasivos |
+| Impuestos | Obligación tributaria determinada | Base, sujeto, impuesto, tasa, período, declaración y norma aplicable | Sujeto y obligación correctos, tasa/vigencia, base, redondeo y declaración conciliada | Reconocimiento de obligación/crédito fiscal; liquidación separada |
+| Costos/Producción | Consumo y terminación de producción | Orden/lote, materiales, cantidades, mano de obra, costos indirectos y método | Existencias, partes de producción, distribución autorizada, evitar doble carga | Transferencia entre inventario de materiales, producción en proceso y producción terminada |
+| Contabilidad General | Asiento manual autorizado | Comprobante, explicación, soporte, cuentas, dimensiones y aprobaciones | Permiso, período, equilibrio, cuentas imputables y análisis obligatorio | Asiento contabilizado con identidad, auditoría y soporte |
+
+### 21.1 Reglas de integración que se aplican a todos los flujos
+
+1. Un documento fuente no puede producir dos veces el mismo efecto contable para el mismo evento y versión.
+2. Una misma operación puede originar varios asientos legítimos, pero cada uno tendrá finalidad, regla, momento y referencia diferenciados.
+3. Los documentos comerciales, movimientos físicos, movimientos financieros y asientos son objetos distintos; sus estados no se copiarán entre sí.
+4. El costo de inventario y el ingreso por venta son efectos distintos; la entrega física y la facturación pueden tener fechas distintas.
+5. El cobro/pago liquida derechos u obligaciones existentes; no vuelve a reconocer el ingreso, gasto o inventario ya reconocido.
+6. Los anticipos, depósitos, fondos en tránsito y cobros/pagos no aplicados conservarán su naturaleza y no se forzarán a facturas inexistentes.
+7. Una transferencia entre fondos propios no se clasificará como ingreso o gasto por el solo hecho de generar dos movimientos.
+8. Los impuestos y tasas se calcularán con perfil, sujeto, hecho imponible, tasa y vigencia explícitos; no se asumirán por nombre del producto ni por una tabla global no validada.
+9. Los hechos que se reconozcan en un período diferente al de su documento conservarán ambas fechas y el fundamento de la imputación.
+10. Las operaciones entre unidades de una misma persona jurídica se diferenciarán de operaciones entre entidades jurídicas; la eliminación en consolidación nunca borrará el asiento fuente.
+11. Los lotes de contabilización conservarán detalle de cada documento y permitirán rastrear el asiento resumen hasta sus componentes.
+12. Toda reversión física, financiera o contable tendrá su propio evento y vínculo; no se presumirá que revertir un asiento revierte automáticamente inventario o dinero.
+
+### 21.2 Matriz de conciliación obligatoria
+
+| Subsistema/auxiliar | Cuenta(s) de control del mayor | Clave de conciliación | Incidencia que debe detectarse |
+|---|---|---|---|
+| Cuentas por cobrar | Cuentas de derechos de cobro aplicables | Tercero + documento + moneda + organización | Saldo auxiliar sin asiento, asiento sin documento o diferencia de aplicaciones |
+| Cuentas por pagar | Cuentas de obligaciones aplicables | Proveedor + documento + moneda + organización | Obligación sin factura/soporte o pago aplicado en exceso |
+| Inventarios | Cuentas de inventario y cuentas transitorias aplicables | Producto + almacén + lote + valoración + período | Diferencia de cantidad/valor entre submayor y mayor |
+| Caja | Cuentas de efectivo | Caja + sesión + moneda | Efectivo esperado distinto del contado o saldo contable |
+| Bancos | Cuentas bancarias | Cuenta + movimiento + fecha valor + moneda | Movimiento no conciliado, duplicado o comisión sin clasificar |
+| Activos fijos | Costo, depreciación acumulada y deterioro aplicables | Activo + componente + ubicación + período | Ficha auxiliar y saldo contable no coincidentes |
+| Nómina | Obligaciones laborales, retenciones y gastos aplicables | Trabajador/lote + concepto + período | Total de nómina distinto de obligaciones y pagos |
+| Producción/costos | Producción en proceso, inventario terminado y cuentas de costo | Orden/lote + centro de costo + período | Costos no distribuidos, duplicados o producción sin respaldo |
+| Impuestos | Cuentas fiscales aplicables | Impuesto + período + declaración + sujeto | Diferencia entre libros, declaración y pagos |
+
+Las cuentas exactas de control se asignarán desde el nomenclador aprobado para cada perfil. La conciliación debe permitir tanto diferencias de tiempo legítimas como errores reales, distinguiéndolos mediante estados y antigüedad.
+
+### 21.3 Puerta de especificación por flujo
+
+Antes de implementar cada integración se preparará una ficha que incluya: evento de origen, propietario, precondiciones, contrato, regla, cuentas/perfil, dimensiones, fechas, moneda, estados, autorización, asiento esperado aprobado, conciliación, reverso, errores, idempotencia y pruebas de reconexión. El flujo no se considerará listo si falta alguno de estos elementos que sea aplicable.
