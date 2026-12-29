@@ -97,7 +97,7 @@ La vista previa indicará que aún no se han modificado datos. Cancelar no tendr
 | Diferencia | Resultado |
 |---|---|
 | Cuenta nueva válida | Alta en nueva versión |
-| Cambio de nombre/descrición | Cambio versionado |
+| Cambio de nombre/descripción | Cambio versionado |
 | Cambio de código sin movimientos ni dependencias | Revisión y correspondencia |
 | Cambio de código con movimientos | Bloqueo; crear sucesora y migración controlada |
 | Cuenta ausente en el CSV | No se elimina automáticamente |
@@ -151,4 +151,28 @@ Por defecto, la importación será atómica: ante errores bloqueantes no se apli
 - Condiciones de distribución de plantillas oficiales.
 
 El contrato de intercambio puede especificarse e implementarse de forma neutral. Los códigos y plantillas oficiales permanecen fuera de producción hasta validación del perfil de la entidad.
+
+
+
+## 12. Versionado del contrato y control de concurrencia
+
+La versión inicial del esquema CSV se identificará con un código estable (por ejemplo, contamovil-chart-v1). El identificador definitivo se congelará junto con los dominios permitidos y las reglas de compatibilidad.
+
+La importación será una propuesta de nueva versión, no una edición directa del catálogo activo. El plan vigente continuará disponible mientras se analiza y aprueba el archivo. Antes de aplicar, el servidor comprobará que la versión base del catálogo no haya cambiado desde la vista previa; si cambió, la propuesta quedará obsoleta y deberá recalcularse.
+
+La aplicación de una versión nueva será atómica. Se conservarán la versión anterior, el archivo fuente o paquete, su huella, el resumen de diferencias, aprobaciones y resultado. Una importación idéntica no deberá generar versiones duplicadas innecesarias.
+
+Cada asiento conservará la identidad de la cuenta y la versión del plan utilizadas al contabilizar. Los informes históricos no sustituirán códigos antiguos por los actuales sin mostrar la correspondencia aplicable al período.
+
+## 13. Sucesión de cuentas y migración entre planes
+
+Una cuenta con movimientos no se borrará, fusionará, reclasificará ni cambiará de identidad automáticamente. Si debe sustituirse, se creará una cuenta sucesora y una relación explícita con fecha efectiva, motivo, aprobador y tipo de correspondencia. Los apuntes históricos no se trasladarán silenciosamente.
+
+La migración entre planes es un proceso distinto de importar CSV: requiere copia de seguridad, mapeo, validación, vista previa, conciliación de saldos y auxiliares, aprobación, aplicación y pruebas de informes históricos. La importación de un catálogo nunca modifica movimientos contables.
+
+## 14. Rendimiento y equivalencia de modalidades
+
+El análisis, validación y vista previa deberán ejecutarse sin bloquear la interfaz ni superar los límites de memoria acordados para ARM32. Se establecerán límites de tamaño, filas, longitud de campos y tiempo de procesamiento mediante pruebas con catálogos representativos.
+
+La misma batería de validaciones deberá producir resultados equivalentes en Android individual y en el servidor de red local. La autoridad final de aplicación en red local corresponde al servidor; una propuesta preparada con una versión obsoleta no podrá confirmarse.
 
