@@ -963,42 +963,41 @@ La presencia de una norma en el mismo Manual de Normas Cubanas de Información F
 Cada referencia normativa tendrá un estado: localizada, texto íntegro revisado, ámbito identificado, cadena de modificaciones pendiente, vigencia confirmada por especialista o no aplicable. El sistema y la documentación del proyecto no usarán la etiqueta «vigente» basándose únicamente en que una copia se encuentre publicada en un repositorio. Se conservará el enlace a la Gaceta, identificador GOC, fecha, páginas, anexos y fecha de última revisión.
 
 
-## 19. Actualización del mapa normativo y requisitos de registro
 
-La revisión de las publicaciones consultadas obliga a tratar las normas base como un conjunto de disposiciones modificadas, no como textos aislados:
+## 37. Requisitos de conservación, idioma y moneda
 
-- **Resolución 235/2005:** continúa siendo referencia estructural de las Normas Cubanas de Información Financiera, pero su contenido ha recibido modificaciones. La Resolución 337/2020 modificó su apartado segundo y sustituyó la NEC 8 y la NCC 6 en el contexto del ordenamiento monetario; la Resolución 51/2021 introdujo ajustes posteriores relacionados con tasas máximas de depreciación para sujetos específicos. Por tanto, la aplicación debe basarse en el texto vigente y las normas específicas aplicables al sujeto y operación.
-- **Resolución 494/2016:** aprobó el clasificador empresarial y cooperativo, pero no debe cargarse como una tabla inmutable. La Resolución 407/2019 modificó disposiciones de la 494 y de la 498/2016; la Resolución 166/2021 modificó el uso y contenido del rango de cuentas 865–866. Se deberán rastrear también otras modificaciones posteriores antes de distribuir una plantilla inicial.
-- **Resolución 14/2007:** identifica datos obligatorios para los modelos SC-5-01 a SC-5-05, incluidos Mayor, Submayor y Comprobante de Operaciones. Su texto describe el uso de estos modelos en sistemas manuales o computarizados. La adopción de esos datos en la aplicación debe verificarse contra el marco de control interno vigente y no limitarse a copiar formularios físicos.
-- **Resolución 351/2021:** establece para las MIPYMES la aplicación de las Normas Cubanas de Información Financiera, el uso del nomenclador e instrumentos aprobados para la actividad empresarial y la certificación de los sistemas TIC contables utilizados por ellas. Su alcance específico no se trasladará automáticamente a otros sujetos, sin perjuicio de las exigencias generales de certificación que correspondan.
-- **NEC 17, modificación 1, aprobada por Resolución 373/2025:** se aplica a las operaciones desde el 18 de diciembre de 2025 y sustituye la Resolución 113/2023. Su alcance se limita a las operaciones con moneda extranjera resultantes del mercado cambiario comprendidas por la norma. No equivale a una política universal de contabilización de cualquier operación en divisas.
+La modificación de la Resolución 235/2005 por la Resolución 337/2020 dispone, para los libros de contabilidad, registros y documentación probatoria comprendidos en su ámbito, que se lleven en territorio nacional y en idioma español; establece el peso cubano como moneda de presentación de los estados financieros y de registro de las operaciones, valorado nominalmente, y el tratamiento de moneda extranjera según la tasa y norma contable correspondiente. Prevé un régimen particular para usuarios y concesionarios radicados en la Zona Especial de Desarrollo Mariel. La Resolución 51/2021 introdujo ajustes posteriores sobre tasas máximas de depreciación para sujetos específicos.
 
-### 19.1 Requisitos de conservación, idioma y moneda
+Estas disposiciones se convierten en condiciones de diseño que deberán validarse jurídicamente para el perfil concreto:
 
-La modificación de la Resolución 235/2005 por la Resolución 337/2020 dispone, para los libros de contabilidad, registros y documentación probatoria comprendidos en su ámbito, que se lleven en territorio nacional y en idioma español; establece el peso cubano como moneda de presentación de los estados financieros y de registro de las operaciones, valorado nominalmente, y el tratamiento de moneda extranjera según la tasa y norma contable correspondiente. Prevé un régimen particular para usuarios y concesionarios radicados en la Zona Especial de Desarrollo Mariel.
+- La ubicación del nodo autoritativo, los respaldos, la exportación documental y cualquier proveedor externo deben someterse a revisión antes de seleccionar una ubicación o servicio fuera del país.
+- Los libros, documentos e informes oficiales deberán poder emitirse en español.
+- El modelo monetario distinguirá moneda de operación, moneda funcional cuando corresponda y moneda de presentación; conservará importe original, tasa, fuente, fecha y método de conversión.
+- Las operaciones en moneda extranjera se resolverán mediante la norma específica aplicable al sujeto, segmento y fecha. La NEC 17, modificación 1, aprobada por Resolución 373/2025 y aplicable desde el 18 de diciembre de 2025, se limita a las operaciones comprendidas en su objeto; no constituye una política universal para toda operación en divisas.
+- Las excepciones autorizadas se modelarán como perfiles con evidencia, alcance y vigencia, nunca como cambios manuales que alteren el significado histórico.
 
-Estas disposiciones deberán convertirse en requisitos de configuración y cumplimiento para el perfil cubano, después de validar su vigencia y alcance actual. En particular:
+La restricción territorial es un punto de control jurídico y de arquitectura. No se seleccionará nube ni replicación transfronteriza para registros contables del perfil cubano sin verificar primero el marco vigente y obtener la autorización que corresponda.
 
-- La ubicación de los datos y respaldos, alojamiento del nodo autoritativo y exportación documental deberán someterse a revisión jurídica antes de elegir un servicio externo o una ubicación fuera del país.
-- Los documentos, libros e informes oficiales deberán poder emitirse en español.
-- El modelo de importes deberá separar moneda de la operación, moneda funcional cuando corresponda y moneda de presentación; conservar tasa, fuente, fecha y método de conversión.
-- Las operaciones en moneda extranjera se resolverán por la norma específica aplicable al sujeto, segmento y fecha; no se aplicará una tasa única global ni se presumirá que la NEC 17 cubre toda operación en divisas.
-- Las excepciones autorizadas deberán modelarse como perfiles y facultades con evidencia, no como cambios manuales que alteren el significado histórico de los datos.
+## 38. Registro de verificación normativa previa a la codificación
 
-La restricción territorial es un punto de control jurídico y de arquitectura. No se seleccionará un proveedor de nube ni se diseñará una replicación transfronteriza para registros contables cubanos sin verificar primero la normativa vigente y obtener la autorización correspondiente.
+La matriz de investigación del núcleo contable deberá mantener, para cada referencia:
 
-## 20. Matriz de validación normativa previa a la codificación
-
-| Materia | Referencia inicial | Validación necesaria |
+| Materia | Referencias iniciales | Validación necesaria |
 |---|---|---|
-| Marco general de información financiera | Resolución 235/2005 y modificaciones | Texto consolidado y normas generales/específicas vigentes |
-| Nomenclador empresarial | Resolución 494/2016, 407/2019 y 166/2021 | Todas las modificaciones posteriores y perfil del sujeto |
-| Comprobantes y registros | Resolución 14/2007 | Vigencia, control interno actual y campos obligatorios |
-| Estados financieros | Resolución 498/2016 y modificaciones | Proformas vigentes por tipo de entidad y cambios posteriores |
-| MIPYMES | Resolución 351/2021 | Aplicación exclusiva al sujeto MIPYME y relación con certificación |
+| Marco general de información financiera | Resolución 235/2005 y modificaciones, incluida 337/2020 y 51/2021 | Texto consolidado, sujeto, normas generales/específicas vigentes |
+| Nomenclador empresarial | Resolución 494/2016, 407/2019, 166/2021 y disposiciones posteriores | Cadena de modificaciones, efecto de derogaciones y perfil del sujeto |
+| Comprobantes y registros | Resolución 14/2007 | Vigencia, relación con control interno actual y campos obligatorios |
+| Estados financieros | Resolución 498/2016 y modificaciones, incluida 224/2021 cuando aplique | Proformas vigentes por sujeto y período |
+| MIPYMES | Resolución 351/2021 | Alcance específico y relación con certificación |
 | Moneda extranjera | NCC 6, NEC 8, NEC 17 y modificaciones aplicables | Sujeto, segmento, fecha, tasa, moneda funcional y presentación |
-| Depreciación/amortización | Normas contables y fiscales aplicables, incluida política de entidad | Método, tasas, vidas útiles y diferencias contables/fiscales |
-| Registros y soportes digitales | Resolución 14/2007 y marco de control/certificación TIC | Requisitos de conservación, integridad, firma, trazas y exportación |
-| Residencia de datos y documentos | Resolución 337/2020 modificatoria de la 235/2005 | Alcance territorial actual y excepciones aplicables |
+| Depreciación/amortización | Normas contables y fiscales aplicables y política de entidad | Método, tasas, vida útil y diferencias contables/fiscales |
+| Registros y soportes digitales | Resolución 14/2007 y marco de control/certificación TIC | Conservación, integridad, firma, trazas, exportación y residencia |
+| Residencia de datos y documentos | Resolución 337/2020 modificatoria de la 235/2005 | Alcance territorial actual y excepciones |
 
-Esta matriz es una guía de investigación, no una certificación de vigencia. La revisión normativa deberá conservar para cada regla: norma, artículo/apartado, Gaceta y fecha de publicación, fecha de aplicación, sujeto alcanzado, modificaciones/derogaciones, interpretación aprobada y responsable de validación.
+El registro de cada norma tendrá estado de verificación: localizada, texto íntegro revisado, ámbito identificado, cadena de modificaciones pendiente, vigencia confirmada por especialista o no aplicable. Se conservará identificador GOC, Gaceta, fecha, páginas, anexos, disposiciones modificatorias/derogatorias, fecha de aplicación y responsable de validación.
+
+La Resolución 166/2021 requiere especial cautela: modificó el uso y contenido del rango 865–866 del Anexo 2 de la Resolución 494/2016, además del Clasificador por Objeto del Gasto de la Resolución 497/2016; la Resolución 39/2023 derogó expresamente las resoluciones 497/2016 y 166/2021 al aprobar un nuevo clasificador presupuestario. El efecto de esa derogación sobre la modificación que 166/2021 introdujo en el clasificador de cuentas de la 494/2016 debe resolverse mediante texto consolidado o criterio jurídico. Por ello no se publicará una plantilla oficial con el contenido de esas cuentas como definitivamente confirmado.
+
+La Resolución 14/2007 identifica datos obligatorios para los modelos SC-5-01 a SC-5-05, incluidos Mayor, Submayor y Comprobante de Operaciones. Su texto describe el uso de estos modelos en sistemas manuales o computarizados; la representación digital debe conservar los datos obligatorios que sigan vigentes sin reproducir necesariamente los formularios físicos.
+
+Esta matriz es una guía de investigación, no una certificación de vigencia ni un dictamen jurídico. Ninguna regla contable oficial se codificará basándose solo en que una copia de la norma esté disponible en un repositorio.
