@@ -480,6 +480,25 @@ Las fuentes de esta matriz son copias o transcripciones de publicaciones de Gace
 
 
 
+
+### 23.4 Resolución 268/2018 MFP: Procedimiento de Control Interno No. 4
+
+La Resolución 268/2018 aprueba el PCI No. 4, integrado al Manual de Normas de Control Interno. Su alcance declarado incluye entidades de actividad presupuestada y no presupuestada, incluidas cooperativas agropecuarias y no agropecuarias radicadas en el territorio nacional. Dispone que cada entidad diseñe sus propios procedimientos de control interno en correspondencia con el procedimiento aprobado.
+
+El PCI No. 4 contiene controles por subsistema: efectivo en caja y banco, cuentas por cobrar, inventarios, activos fijos, cuentas por pagar, nóminas y Contabilidad General. Entre los requisitos transversales identificados figuran documentos primarios confiables y autorizados, actualización oportuna, uso correcto de cuentas, funciones con contrapartida, credenciales individuales, acceso por módulos, certificación del sistema según disposiciones vigentes, exportación estadística, restricción de acceso directo a bases de datos y emisión de balance de comprobación y proformas al cierre.
+
+Consecuencias para el diseño:
+
+- La segregación de funciones deberá poder configurarse y comprobarse; no bastará con una lista genérica de roles.
+- La custodia de caja, la autorización, la contabilización y la revisión de arqueos serán responsabilidades diferenciables.
+- El sistema soportará arqueos sorpresivos, conciliaciones de caja/bancos, control de documentos, vencimientos, expedientes y saldos auxiliares.
+- Los usuarios funcionales operarán por la aplicación; no se les entregarán credenciales ni acceso directo a la base de datos.
+- Se deberán conservar evidencias de cierre, balance de comprobación, proformas, salvas y revisiones.
+- El requisito de exportar a SIGELITE requiere confirmar con la ONEI y la entidad piloto el formato y mecanismo vigente; no se codificará una integración basada en un formato histórico no verificado.
+
+El detalle de los controles y su correspondencia con capacidades del producto se desarrolla en [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md). La norma exige que la entidad diseñe sus procedimientos propios: la aplicación debe permitir configurarlos y evidenciarlos, no imponer un único procedimiento operativo a todos los sujetos.
+
+
 ## 24. Hallazgos normativos concretos para el diseño de datos
 
 La revisión de los textos publicados permite precisar requisitos de configuración, sin convertirlos todavía en reglas contables completas.
@@ -1020,7 +1039,7 @@ La matriz de investigación del núcleo contable deberá mantener, para cada ref
 | MIPYMES | Resolución 351/2021 | Alcance específico y relación con certificación |
 | Moneda extranjera | NCC 6, NEC 8, NEC 17 y modificaciones aplicables | Sujeto, segmento, fecha, tasa, moneda funcional y presentación |
 | Depreciación/amortización | Normas contables y fiscales aplicables y política de entidad | Método, tasas, vida útil y diferencias contables/fiscales |
-| Registros y soportes digitales | Resolución 14/2007 y marco de control/certificación TIC | Conservación, integridad, firma, trazas, exportación y residencia |
+| Registros y soportes digitales | Resolución 14/2007, Resolución 268/2018 (PCI No. 4) y marco de control/certificación TIC | Conservación, integridad, firma, trazas, exportación estadística, acceso a la base de datos y residencia |
 | Residencia de datos y documentos | Resolución 337/2020 modificatoria de la 235/2005 | Alcance territorial actual y excepciones |
 
 El registro de cada norma tendrá estado de verificación: localizada, texto íntegro revisado, ámbito identificado, cadena de modificaciones pendiente, vigencia confirmada por especialista o no aplicable. Se conservará identificador GOC, Gaceta, fecha, páginas, anexos, disposiciones modificatorias/derogatorias, fecha de aplicación y responsable de validación.
