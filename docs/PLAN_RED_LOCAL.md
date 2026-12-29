@@ -1695,7 +1695,7 @@ La política de conservación, exportación, protección contra alteración y ac
 9. Ninguna respuesta o registro expone contraseñas, tokens o claves privadas.
 10. Las operaciones administrativas reintentadas no producen duplicados.
 
-El diseño de estas entidades y transiciones se validará junto con el modelo general de datos y el sistema de auditoría de ContaMovil ++ antes de implementarlo.
+El diseño de estas entidades y transiciones se validará junto con el modelo general de datos y el sistema de auditoría de ContaMovil ++ antes de implementarlo. La autorización funcional de las operaciones contables se complementa con [Especificación de permisos y segregación de funciones contables](ESPECIFICACION_PERMISOS_CONTABLES.md), que define permisos por acción y alcance, separación de funciones y aprobaciones específicas.
 
 
 ## 40. Objetivos de recuperación y continuidad del servicio
