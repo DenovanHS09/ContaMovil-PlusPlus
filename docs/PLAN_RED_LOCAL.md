@@ -2266,3 +2266,138 @@ Antes de implementar respaldo y restauración deberán definirse y probarse:
 - Pruebas de integridad, migraciones y rendimiento ARM32.
 
 La incorporación de estos requisitos se realizará en una propuesta de implementación independiente, preservando la PR #1 hasta que el usuario autorice cambios sobre la fundación.
+
+
+## 50. Operación desconectada y cola local segura
+
+El modo multiusuario conservará capacidad de preparación local, pero el servidor seguirá siendo la única autoridad para confirmar operaciones compartidas. La desconexión no convertirá automáticamente a cada cliente en una autoridad contable independiente.
+
+### 50.1 Tres situaciones que no deben confundirse
+
+1. **Borrador local no enviado:** el usuario prepara o edita información mientras no hay conexión. No existe todavía una operación registrada en el servidor.
+2. **Solicitud enviada, resultado desconocido:** el cliente transmitió una operación y perdió la respuesta. No puede asumir que falló ni crear una nueva intención; debe consultar o repetir la misma solicitud idempotente.
+3. **Operación confirmada:** el servidor confirmó el resultado durable y devolvió su identificador y estado definitivo.
+
+La interfaz, los registros y los reportes deberán distinguir claramente estos estados. Un borrador local nunca aparecerá como asiento, venta, cobro, pago o movimiento confirmado.
+
+### 50.2 Operaciones permitidas sin conexión
+
+Se evaluarán estas capacidades:
+
+- Consultar datos previamente almacenados en caché, si el perfil de seguridad permite conservarlos localmente.
+- Mostrar fecha de última actualización y advertir que el contenido puede estar desactualizado.
+- Crear borradores locales de documentos y formularios.
+- Guardar notas o propuestas de trabajo que no alteren saldos ni existencias.
+- Revisar documentos previamente descargados, respetando las restricciones de acceso y conservación.
+- Preparar una solicitud que será revisada y enviada al restablecerse la conexión.
+
+No se confirmarán sin servidor operaciones que dependan de recursos compartidos, secuencias, existencias, saldos, períodos, aprobaciones, permisos vigentes o efectos contables coordinados.
+
+### 50.3 Operaciones que exigirán autoridad del servidor
+
+Salvo que un futuro diseño de dominio aprobado establezca una excepción explícita, exigirán conexión y validación en línea:
+
+- Contabilizar, aprobar, anular o revertir operaciones.
+- Confirmar ventas, cobros, pagos y movimientos que afecten saldos compartidos.
+- Consumir o reservar existencias compartidas.
+- Asignar números o códigos oficiales de documentos.
+- Cerrar o reabrir períodos.
+- Cambiar roles, permisos, usuarios o dispositivos.
+- Ejecutar operaciones que impliquen efectos obligatorios en más de un módulo.
+- Confirmar una operación cuya vigencia dependa del estado actual del servidor.
+
+La aplicación podrá preparar el borrador correspondiente, pero no simular una confirmación.
+
+### 50.4 Estados del trabajo local
+
+Se propone este ciclo:
+
+| Estado | Significado | Acción permitida |
+|---|---|---|
+| Borrador local | Contenido guardado solo en el dispositivo | Editar, cancelar o preparar envío |
+| Pendiente de revisión | Requiere reconexión o validación del usuario | Revisar antes de enviar |
+| Enviado | Solicitud transmitida al servidor | Consultar resultado |
+| En procesamiento | El servidor recibió la solicitud y aún no terminó | Esperar o consultar |
+| Confirmado | El servidor confirmó y persistió | Consultar; no reenviar como nueva intención |
+| Rechazado | El servidor denegó la operación | Corregir o iniciar otra intención |
+| Conflicto | La versión o el estado compartido cambió | Comparar y resolver con el usuario |
+| Resultado desconocido | Se perdió la respuesta y no se conoce el resultado | Consultar/reintentar con la misma clave |
+| Cancelado localmente | El usuario descartó el borrador antes de enviarlo | No se transmite |
+
+El estado local «enviado» no significa que el servidor haya confirmado. La única fuente de confirmación es la respuesta autoritativa del servidor o una consulta posterior que recupere el resultado persistido.
+
+### 50.5 Datos mínimos de un borrador desconectado
+
+Cada borrador conservará, como mínimo:
+
+- Identificador local único.
+- Tipo de documento o intención.
+- Usuario y dispositivo que lo prepararon, si se conocen.
+- Fecha local de creación y última modificación.
+- Versión de contrato y de aplicación.
+- Referencias y versiones de los datos de origen que el usuario consultó.
+- Estado local y motivo de pendiente/conflicto.
+- Clave idempotente que se utilizará cuando la intención se envíe por primera vez.
+
+La clave idempotente se mantendrá estable durante los reintentos de una misma solicitud. Si el usuario modifica sustancialmente el contenido después de un rechazo o conflicto, se generará una nueva intención conforme a reglas explícitas, conservando la relación histórica con el borrador anterior.
+
+### 50.6 Reconciliación al reconectar
+
+1. Restablecer y validar la identidad del servidor.
+2. Reautenticar al usuario si su sesión expiró o fue revocada.
+3. Actualizar permisos y alcances efectivos.
+4. Consultar versiones actuales de los registros referenciados.
+5. Mostrar al usuario borradores que requieren revisión.
+6. Revalidar períodos, numeraciones, saldos, existencias y reglas vigentes.
+7. Enviar únicamente las solicitudes que el usuario confirme y que sigan siendo válidas.
+8. Resolver conflictos sin sobrescritura automática.
+9. Guardar el resultado definitivo y su correlación.
+10. Conservar evidencia del rechazo, conflicto o confirmación.
+
+La cola no ejecutará automáticamente operaciones sensibles solo porque la red vuelva a estar disponible.
+
+### 50.7 Caché y privacidad
+
+- La caché local tendrá alcance limitado por usuario, dispositivo y permisos.
+- Se definirán categorías de datos que pueden consultarse desconectadas y su vigencia máxima.
+- Los datos sensibles almacenados localmente permanecerán cifrados.
+- Cerrar sesión, revocar el dispositivo o cambiar de usuario activará la política de limpieza o bloqueo de caché correspondiente.
+- La aplicación indicará la fecha de actualización y no presentará datos obsoletos como estado actual.
+- El servidor no confiará en la autorización almacenada en caché para confirmar una operación.
+- La pérdida de conexión no ampliará privilegios ni habilitará acceso a información que el cliente no tenía permiso de consultar.
+
+### 50.8 Separación del modo individual
+
+El modo individual local y el cliente desconectado de una instalación multiusuario son modalidades diferentes:
+
+- En modo individual, la instalación local es la autoridad de sus propios datos y aplica sus propias reglas.
+- En modo multiusuario, el cliente desconectado no se convierte en autoridad de la instalación compartida.
+- El cambio entre modalidades requerirá migración y activación explícitas.
+- No se fusionarán automáticamente operaciones creadas de forma independiente en dos instalaciones.
+
+### 50.9 Pruebas de aceptación
+
+1. Crear y guardar un borrador sin conexión.
+2. Comprobar que el borrador no aparece como documento confirmado en el servidor.
+3. Modificar en otro cliente el documento de origen y comprobar el conflicto al reconectar.
+4. Cambiar permisos o desactivar al usuario mientras permanece desconectado.
+5. Reconectar con sesión expirada y exigir autenticación.
+6. Perder la respuesta de una solicitud ya enviada y recuperar su resultado con la misma clave.
+7. Confirmar que el reintento no duplica efectos.
+8. Volver a conectar con una IP distinta y validar identidad criptográfica del servidor.
+9. Revocar un dispositivo y comprobar que la caché y la sesión obedecen la política.
+10. Verificar que los datos obsoletos se identifican como tales.
+11. Comprobar que operaciones contables y de recursos compartidos no se confirman fuera del servidor.
+12. Verificar que la operación en modo individual no se confunde con la cola de un cliente multiusuario.
+
+### 50.10 Decisiones pendientes
+
+- Catálogo de consultas disponibles sin conexión.
+- Tipos de borrador permitidos por dominio.
+- Vigencia de caché y política de limpieza.
+- Si el envío tras reconexión requerirá confirmación por cada borrador o por lotes.
+- Tratamiento de borradores de usuarios suspendidos o dispositivos revocados.
+- Límites de almacenamiento local y exportación de borradores.
+- Excepciones de dominio que puedan requerir reglas offline especiales.
+
+El principio predeterminado será conservador: preparar sin conexión, confirmar en el servidor.
