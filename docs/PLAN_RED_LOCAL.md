@@ -862,3 +862,107 @@ La prueba se considerará satisfactoria únicamente para demostrar conectividad 
 - compatibilidad de Windows 7 como plataforma comercial.
 
 Los resultados y limitaciones se registrarán antes de decidir si se construye una prueba más avanzada en un entorno moderno.
+
+
+## 31. Estructura interna del prototipo de servidor
+
+La prueba de concepto se organizará como una aplicación pequeña e independiente. Su objetivo será validar responsabilidades y contratos de comunicación, no anticipar toda la arquitectura interna de ContaMovil ++ ni convertirse directamente en el servidor de producción.
+
+### 31.1 Componentes propuestos
+
+| Componente | Responsabilidad |
+|---|---|
+| `ServerMain` | Punto de entrada; carga configuración, construye servicios, inicia el servidor y coordina el apagado ordenado. |
+| `ServerConfig` | Define dirección de escucha, puerto, límites de solicitudes, ubicación de datos y parámetros del laboratorio. |
+| `HttpServerBootstrap` | Configura el servidor HTTP/HTTPS y registra las rutas disponibles. |
+| `HealthHandler` | Atiende la comprobación de disponibilidad sin revelar información sensible. |
+| `TestInfoHandler` | Devuelve únicamente información sintética de demostración. |
+| `SessionHandler` y `SessionService` | Crean, validan, expiran y revocan sesiones temporales con permisos mínimos. |
+| `OperationHandler` | Recibe solicitudes, valida el formato y traduce el resultado del servicio a una respuesta HTTP. |
+| `OperationService` | Aplica las reglas de la prueba, controla idempotencia y coordina el registro del resultado. |
+| `OperationRepository` | Define cómo guardar y consultar operaciones sin acoplar las reglas al tipo de almacenamiento. |
+| `JsonCodec` | Convierte JSON a modelos de prueba y viceversa, con validación de tipos y campos permitidos. |
+| `RequestValidator` | Comprueba tamaño, campos obligatorios, longitudes, valores admitidos y versión del contrato. |
+| `AuditLogger` | Registra inicio, parada, errores y resultados técnicos sin escribir contraseñas, tokens ni secretos. |
+
+Los nombres son una propuesta de organización, no una obligación de utilizar exactamente esas clases. Se mantendrá una separación clara entre transporte HTTP, reglas de la prueba y almacenamiento.
+
+### 31.2 Recorrido de una solicitud
+
+1. El cliente Android envía una solicitud a una ruta conocida.
+2. El servidor comprueba método, ruta, tamaño y estructura básica.
+3. Si la ruta requiere sesión, se valida su vigencia y permiso.
+4. El controlador entrega los datos ya validados al servicio correspondiente.
+5. Para una escritura, `OperationService` comprueba la clave de idempotencia y el contenido asociado.
+6. El repositorio registra el resultado conforme a la modalidad de almacenamiento activa.
+7. El servidor devuelve el resultado y el identificador de operación; los errores se expresan con códigos y mensajes controlados.
+
+Los controladores no contendrán reglas de negocio ni escribirán directamente en archivos. El almacenamiento no decidirá permisos ni interpretará solicitudes HTTP.
+
+### 31.3 Organización del proyecto
+
+Se propone una estructura sencilla, adecuada para Java 8 y sin framework web pesado:
+
+```text
+server-poc/
+  src/
+    main/
+      java/
+        .../
+          ServerMain.java
+          config/
+          http/
+            handlers/
+          session/
+          operation/
+          storage/
+          json/
+          validation/
+          logging/
+      resources/
+  data/                 (datos locales de prueba, fuera del paquete)
+  README.md
+```
+
+La ubicación exacta de paquetes y archivos se fijará al preparar el proyecto. Los datos de ejecución y registros no se mezclarán con el código fuente ni se incluirán accidentalmente en el paquete distribuible.
+
+### 31.4 Almacenamiento por etapas
+
+Para evitar complejidad prematura, la prueba avanzará en dos fases:
+
+- **Fase de conectividad:** repositorio en memoria para verificar rutas, respuestas, sesiones y comportamiento básico. Los datos se perderán al detener el proceso; esto se indicará claramente.
+- **Fase de recuperación:** repositorio local basado en un registro de operaciones de prueba, escrito de forma controlada y sincronizada con el almacenamiento antes de confirmar la respuesta. Al iniciar, el servidor reconstruirá el estado válido y detectará un registro final incompleto o dañado.
+
+La segunda fase permitirá probar reinicios e idempotencia persistente sin compartir archivos por red ni introducir todavía una base de datos empresarial. Se documentarán sus límites; no se considerará equivalente a PostgreSQL, a una base contable ni a un sistema de respaldo de producción.
+
+### 31.5 Límites técnicos y protección
+
+- El servidor escuchará únicamente en la interfaz LAN prevista para el laboratorio, no en interfaces públicas.
+- Se limitarán el tamaño del cuerpo, la cantidad de campos y la longitud de textos para evitar solicitudes desproporcionadas.
+- Se rechazarán rutas, métodos, tipos de contenido y versiones no admitidos.
+- Las sesiones serán temporales, revocables y de alcance mínimo.
+- Los registros excluirán credenciales, tokens, claves de idempotencia sensibles y contenido privado.
+- No se implementará criptografía propia ni se aceptarán certificados sin validar su identidad.
+- HTTP sin TLS solo se permitirá para la etapa aislada de conectividad con datos sintéticos. Las pruebas de autenticación deberán realizarse con TLS configurado y validado.
+- La configuración permitirá apagar el servicio limpiamente y cerrar los recursos abiertos.
+
+### 31.6 Pruebas del prototipo
+
+Cada componente tendrá pruebas pequeñas antes de probar la comunicación real. Como mínimo:
+
+1. Inicio, parada y reinicio del servidor.
+2. Ruta inexistente, método incorrecto y JSON inválido.
+3. Solicitudes demasiado grandes y campos fuera de límites.
+4. Sesión válida, expirada, revocada y sin permisos.
+5. Primera operación y repetición con la misma clave y contenido.
+6. Misma clave con contenido diferente.
+7. Interrupción durante escritura y recuperación del registro al reiniciar.
+8. Dos solicitudes simultáneas con la misma clave.
+9. Error interno sin exponer rutas locales, secretos ni trazas al cliente.
+10. Consumo de memoria y CPU en la Toshiba bajo una carga pequeña.
+
+### 31.7 Criterio para pasar a implementación
+
+Primero se preparará y probará el prototipo en un equipo moderno. Solo después de verificar empaquetado, compatibilidad del runtime x86, consumo y conectividad se copiará a la Toshiba. No se instalará software ni se cambiará la configuración del equipo hasta acordar esa prueba.
+
+Esta estructura no selecciona definitivamente Java, HTTP, el formato de almacenamiento ni la arquitectura del servidor de producción. Su finalidad es obtener evidencia práctica con el menor costo y riesgo posibles.
