@@ -12121,7 +12121,7 @@ Se fijan como principios de diseño que:
 - Cada asiento contabilizado debe estar equilibrado, ser inmutable y mantener trazabilidad hasta la operación de origen y la versión de regla utilizada.
 - La contabilización debe ser idempotente y transaccional, con autoridad central en la modalidad multiusuario.
 - Las correcciones se registran mediante reversos, ajustes o documentos compensatorios relacionados, no mediante borrado o edición silenciosa.
-- El plan de cuentas es configurable por organización y perfil normativo. La importación CSV debe validar y previsualizar cambios, y proteger cuentas con movimientos. Su contrato, formato, versionado, resolución de conflictos, exportación y criterios de aceptación se detallan en [Especificación funcional: nomencladores y planes de cuentas CSV](ESPECIFICACION_PLAN_CUENTAS_CSV.md).
+- El plan de cuentas es configurable por organización y perfil normativo. La importación CSV debe validar y previsualizar cambios, y proteger cuentas con movimientos. Su contrato, formato, versionado, resolución de conflictos, exportación y criterios de aceptación se detallan en [Especificación funcional del nomenclador de cuentas](ESPECIFICACION_NOMENCLADOR_CUENTAS.md).
 - Los submayores pertenecen a sus dominios propietarios y deben conciliarse con las cuentas de control del mayor.
 - Las reglas contables y fiscales requieren vigencia, fuente, perfil de aplicación y validación profesional; no se codificarán como automatismos universales.
 
