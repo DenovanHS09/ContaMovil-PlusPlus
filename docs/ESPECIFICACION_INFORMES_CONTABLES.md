@@ -174,6 +174,7 @@ El diseño de informes deberá relacionarse, como mínimo, con:
 - Resolución 235/2005 y sus modificaciones: marco general de Normas Cubanas de Información Financiera.
 - Resolución 498/2016 y sus modificaciones, incluida la Resolución 407/2019 y la Resolución 224/2021: proformas de estados financieros para los sujetos y perfiles alcanzados.
 - Resolución 14/2007: datos obligatorios de modelos de registros SC-5-01 a SC-5-05, sujetos a verificación de vigencia.
+- Resolución 268/2018 MFP (PCI No. 4): requiere al cierre de cada período balance de comprobación por cuentas/subcuentas, firmado por el responsable contable, y las proformas correspondientes; la evidencia digital aceptable debe validarse con la entidad.
 - Resoluciones 120/2021 y 121/2021: normas y proformas de estados financieros consolidados para los supuestos que regulan.
 - Normas específicas de revelación y disposiciones posteriores aplicables a cada tipo de entidad.
 
