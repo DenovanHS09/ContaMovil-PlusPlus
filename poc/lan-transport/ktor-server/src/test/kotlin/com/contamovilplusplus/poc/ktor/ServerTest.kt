@@ -53,6 +53,20 @@ class ServerTest {
     }
 
     @Test
+    fun rejectsUnknownJsonFields() = testApplication {
+        application { module(OperationStore()) }
+
+        val response = client.post("/v1/operations") {
+            header("Idempotency-Key", "unknown-field-key")
+            contentType(ContentType.Application.Json)
+            setBody("""{"payload":"synthetic","unexpected":true}""")
+        }
+
+        assertEquals(HttpStatusCode.BadRequest, response.status)
+        assertContains(response.bodyAsText(), "invalid_request")
+    }
+
+    @Test
     fun concurrentRetriesCreateOnlyOneOperation() {
         val store = OperationStore()
         val executor = Executors.newFixedThreadPool(8)
