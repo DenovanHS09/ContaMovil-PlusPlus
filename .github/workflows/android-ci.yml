@@ -46,3 +46,63 @@ jobs:
         run: |
           unzip -l app/build/outputs/apk/debug/app-debug.apk
           unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -q "lib/armeabi-v7a/libsqlcipher.so"
+
+  lan-transport-poc:
+    name: LAN transport prototypes (JDK 8 runtime)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 for build
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Test prototypes and create distributions
+        run: ./gradlew --no-daemon -p poc/lan-transport test :ktor-server:installDist :jdk-server:installDist
+
+      - name: Set up JDK 8 for runtime compatibility smoke tests
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+
+      - name: Smoke test Ktor and JDK HttpServer on Java 8
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          POC_HOST=127.0.0.1 POC_PORT=18081 ./poc/lan-transport/ktor-server/build/install/ktor-server/bin/ktor-server > /tmp/ktor-poc.log 2>&1 &
+          KTOR_PID=$!
+          trap 'kill "$KTOR_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18081/health >/tmp/ktor-health.json; then break; fi
+            sleep 1
+          done
+          grep -q "ktor-netty" /tmp/ktor-health.json
+          curl -fsS -X POST http://127.0.0.1:18081/v1/operations -H "Content-Type: application/json" -H "Idempotency-Key: ci-ktor" -d '{"payload":"synthetic"}' | grep -q '"replayed":false'
+          curl -fsS -X POST http://127.0.0.1:18081/v1/operations -H "Content-Type: application/json" -H "Idempotency-Key: ci-ktor" -d '{"payload":"synthetic"}' | grep -q '"replayed":true'
+          kill "$KTOR_PID"
+          wait "$KTOR_PID" || true
+          trap - EXIT
+
+          POC_HOST=127.0.0.1 POC_PORT=18082 ./poc/lan-transport/jdk-server/build/install/jdk-server/bin/jdk-server > /tmp/jdk-poc.log 2>&1 &
+          JDK_PID=$!
+          trap 'kill "$JDK_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18082/health >/tmp/jdk-health.json; then break; fi
+            sleep 1
+          done
+          grep -q "jdk-httpserver" /tmp/jdk-health.json
+          curl -fsS -X POST http://127.0.0.1:18082/v1/operations -H "Content-Type: application/json" -H "Idempotency-Key: ci-jdk" -d '{"payload":"synthetic"}' | grep -q '"replayed":false'
+          curl -fsS -X POST http://127.0.0.1:18082/v1/operations -H "Content-Type: application/json" -H "Idempotency-Key: ci-jdk" -d '{"payload":"synthetic"}' | grep -q '"replayed":true'
+          kill "$JDK_PID"
+          wait "$JDK_PID" || true
+          trap - EXIT
