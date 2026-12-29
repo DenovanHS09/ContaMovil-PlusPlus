@@ -3004,11 +3004,11 @@ El laboratorio se considera útil cuando:
 La conclusión de laboratorio no autoriza modificar equipos reales, adoptar una plataforma de producción ni declarar certificada la solución.
 
 
-## 60. Controles de acceso y separación de funciones derivados del PCI No. 4
+## 63. Controles de acceso y separación de funciones derivados del PCI No. 4
 
 La Resolución 268/2018 del MFP, mediante el Procedimiento de Control Interno No. 4, establece controles por subsistema y requisitos generales para sistemas contables soportados en TIC. La arquitectura LAN deberá permitir que cada entidad configure sus propios procedimientos, roles y evidencias.
 
-### 60.1 Acceso funcional frente a acceso a datos
+### 63.1 Acceso funcional frente a acceso a datos
 
 - Los usuarios de Contabilidad, Tesorería, Inventario, Facturación y otras áreas operarán exclusivamente mediante interfaces y servicios autorizados.
 - Ningún usuario funcional recibirá credenciales directas del motor de base de datos.
@@ -3017,7 +3017,7 @@ La Resolución 268/2018 del MFP, mediante el Procedimiento de Control Interno No
 - Los accesos a soporte, mantenimiento y diagnóstico serán temporales, mínimos, auditados y sin exposición innecesaria de contenido contable.
 - En modalidad individual Android no se expondrán archivos de base de datos ni claves a usuarios o aplicaciones externas.
 
-### 60.2 Credenciales y segregación
+### 63.2 Credenciales y segregación
 
 - Cada persona tendrá credenciales individuales; no se permitirán cuentas compartidas de cajero, almacén, facturación o contabilidad.
 - Los permisos se definirán por módulo, acción y alcance de organización/unidad/cuenta/período.
@@ -3026,14 +3026,14 @@ La Resolución 268/2018 del MFP, mediante el Procedimiento de Control Interno No
 - Los cambios de rol, sustituciones y delegaciones tendrán vigencia y auditoría.
 - Las credenciales revocadas, dispositivos suspendidos y sesiones invalidadas no se reactivarán por restaurar una copia.
 
-### 60.3 Evidencia, respaldo y exportación
+### 63.3 Evidencia, respaldo y exportación
 
 - Las acciones de cierre, arqueo, conciliación, diferencias, aprobaciones y exportaciones conservarán responsable, fecha, alcance y resultado.
 - El balance de comprobación y las proformas podrán generarse por período, cuentas/subcuentas y versión de política, con evidencia de revisión y firma/autorización según el procedimiento validado.
 - Las salvas periódicas tendrán registro de ejecución, integridad, destino autorizado y resultado de restauración cuando se pruebe.
 - La exportación a SIGELITE mencionada por el PCI No. 4 se tratará como requisito pendiente de verificación con ONEI: no se implementará un formato ni endpoint supuesto. Se diseñará una capa de exportación estadística desacoplada del libro contable y versionada por el esquema oficial que se confirme.
 
-### 60.4 Pruebas de aceptación de arquitectura
+### 63.4 Pruebas de aceptación de arquitectura
 
 1. Un usuario funcional no puede conectarse directamente al motor de datos.
 2. Las credenciales de persistencia no aparecen en clientes Android ni Windows.
