@@ -328,3 +328,54 @@ El núcleo podrá pasar de diseño a especificación técnica cuando:
 8. Las pruebas contables de referencia tengan cifras esperadas aprobadas por el especialista.
 
 Hasta cumplir estas condiciones se puede avanzar en contratos neutrales y prototipos con datos sintéticos, pero no codificar reglas contables oficiales ni declarar que un asiento automático representa el tratamiento legal de una operación real.
+
+
+## 19. Matriz normativa preliminar y efectos sobre el diseño
+
+La revisión de fuentes añade precisiones importantes a la sección normativa. La Resolución 235/2005 no debe tratarse como un texto aislado e inalterado: constituye la base de las Normas Cubanas de Información Financiera, pero ha recibido modificaciones y normas complementarias. El sistema deberá mantener un registro de normas por versión, fecha de publicación, vigencia, ámbito subjetivo, materia regulada, modificaciones, derogaciones y evidencia consultada.
+
+| Referencia | Alcance identificado en las fuentes consultadas | Consecuencia de diseño | Estado de verificación |
+|---|---|---|---|
+| Resolución 235/2005 MFP | Base de las Normas Cubanas de Información Financiera | Perfiles normativos versionados; no codificar una norma general como única regla | Texto base localizado; modificaciones deben consolidarse |
+| Resolución 494/2016 MFP | Clasificador de cuentas para actividad empresarial, unidades presupuestadas con tratamiento especial y sector cooperativo | Plantilla versionada por ámbito; conservar uso y contenido de cuentas | Texto y anexos localizados |
+| Resolución 407/2019 MFP | Modifica el marco del clasificador 494/2016 y aspectos de proformas | No distribuir el catálogo 494 como si estuviera intacto; incorporar modificaciones verificadas | Texto localizado; revisar cadena de cambios posteriores |
+| Resolución 14/2007 MFP | Datos obligatorios para modelos SC-5-01 a SC-5-05; la norma indica uso obligatorio para las entidades dentro de su alcance | La interfaz digital debe conservar los datos obligatorios del Mayor, Submayor, Análisis de Gastos, Registro de Operaciones y Comprobante de Operaciones | Texto y campos localizados; confirmar vigencia y adecuaciones posteriores |
+| Resolución 100/2018 MFP | Renovación del Comité de Normas Cubanas de Contabilidad y modificación del apartado sexto de la Resolución 235 | Las interpretaciones/procedimientos contables tienen carácter de documentos técnicos según la redacción modificada; registrar también documentos técnicos aplicables | Texto localizado; no constituye por sí misma una regla de contabilización |
+| Resolución 337/2020 MFP | Modifica la Resolución 235, incluyendo disposiciones de moneda de registro/presentación y sustituye normas sobre moneda extranjera | Modelo monetario configurable por perfil; separar moneda funcional, de registro y de presentación cuando corresponda | Texto localizado en Gaceta 2020; alcance específico pendiente de análisis completo |
+| Resolución 351/2021 MFP | Dispone que las MIPYMES apliquen las NCIF y establece elementos específicos para ese sujeto | Perfil MIPYME separado; no extrapolar sus excepciones ni cuentas a empresa estatal | Texto localizado; alcance subjetivo claro |
+| Resolución 373/2025 MFP | Modificación 1 de NEC 17 para operaciones con moneda extranjera resultantes del mercado cambiario; aplicación limitada a sujetos/segmentos definidos | Regla especializada con condición de elegibilidad, segmento y vigencia; no aplicar universalmente a todas las transacciones en divisas | Publicación 2026 localizada; revisar anexos y condiciones por entidad |
+
+### 19.1 Datos mínimos derivados de los modelos de control
+
+Los modelos SC-5-01 a SC-5-05 son antecedentes de datos y control, no una obligación de reproducir formularios en papel en cada pantalla. Como mínimo, el diseño deberá mapear:
+
+- Mayor (SC-5-01): entidad, cuenta control, fecha, clave/número del comprobante, explicación, débitos, créditos, diferencia/saldo y datos de habilitación/autorización que resulten exigibles.
+- Submayor (SC-5-02): cuenta control, subcuenta/elemento analizado, documento, fecha, importe y saldo, conforme al modelo aplicable.
+- Análisis de Gastos (SC-5-03): cuenta, elemento de gasto y análisis requerido por la entidad.
+- Registro de Operaciones (SC-5-04): entidad, folio, fecha, identificación del documento, cuenta/subcuenta, elemento y valor.
+- Comprobante de Operaciones (SC-5-05): entidad, cuentas/subcuentas, importes y justificación/evidencia de la operación, además de los restantes datos obligatorios del anexo.
+
+El mapeo definitivo se completará desde los anexos íntegros y las normas de control interno vigentes para el sujeto. Los campos de papel como folio, firma o cuño se representarán mediante controles digitales equivalentes únicamente cuando el procedimiento y la autoridad competente lo permitan; no se presume que una marca visual en la aplicación sustituya una firma o habilitación legal.
+
+### 19.2 Tratamiento monetario
+
+El núcleo no asumirá que todas las entidades utilizan siempre una única moneda funcional o de registro. La Resolución 235 y sus modificaciones contienen reglas de moneda de presentación y registro; además existen normas específicas para determinados segmentos y operaciones. Cada perfil deberá declarar las monedas autorizadas y las normas aplicables.
+
+El modelo deberá distinguir, cuando corresponda:
+
+- Moneda de la operación/documento.
+- Moneda funcional de la entidad.
+- Moneda de registro contable.
+- Moneda de presentación de estados financieros.
+- Tasa aplicada, fecha de tasa, fuente y tipo de cambio.
+- Importe original, importe convertido y diferencia reconocida.
+
+No se incorporará una tasa fija ni una conversión automática genérica. La selección de tasa, reconocimiento de diferencias y reexpresión dependen de la norma y autorización aplicables a la operación y a la entidad. Los importes originales y convertidos se conservarán con precisión exacta y trazabilidad.
+
+### 19.3 Registro de normas y reglas
+
+Cada regla contable deberá poder enlazarse a una o varias referencias normativas, a una política interna aprobada o a una decisión profesional documentada. El registro de normas almacenará identificador, organismo, número/año, publicación, fecha de vigencia, alcance, anexos, modificaciones, derogaciones, documento fuente y fecha de revisión.
+
+Una norma nueva no cambiará por sí sola los asientos históricos. Su incorporación requerirá análisis de impacto, determinación de entidades afectadas, fecha de aplicación, reglas nuevas, migraciones si proceden, pruebas de regresión y aprobación responsable.
+
+Las fuentes de esta matriz son copias o transcripciones de publicaciones de Gaceta Oficial y repositorios que reproducen dichas publicaciones. Se priorizará la Gaceta Oficial y documentación del organismo emisor para la consolidación jurídica final. Las referencias localizadas incluyen la Resolución 235/2005, la Gaceta Extraordinaria 39/2016 con la Resolución 494/2016, la Resolución 407/2019, la Resolución 14/2007, la Resolución 100/2018, la modificación monetaria de 2020, la Resolución 351/2021 y la Resolución 373/2025. Su inclusión no certifica vigencia integral ni sustituye revisión jurídica.
