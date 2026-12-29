@@ -94,9 +94,17 @@ public final class PocServer implements AutoCloseable {
             return;
         }
 
+        final String body;
+        try {
+            body = readBody(exchange.getRequestBody());
+        } catch (IOException exception) {
+            sendError(exchange, 413, "request_too_large", "Request body exceeds the 64 KiB prototype limit.");
+            return;
+        }
+
         final JsonObject request;
         try {
-            JsonElement parsed = JsonParser.parseString(readBody(exchange.getRequestBody()));
+            JsonElement parsed = JsonParser.parseString(body);
             if (!parsed.isJsonObject()) {
                 sendError(exchange, 400, "invalid_request", "A JSON object is required.");
                 return;
