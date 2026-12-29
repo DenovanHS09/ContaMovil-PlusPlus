@@ -160,109 +160,11 @@ Cada prueba verificará documento fuente, estados, cantidades, saldos auxiliares
 No se detiene el diseño por estas decisiones: se mantienen explícitamente configurables o pendientes y se avanza con contratos neutrales. No se codificará una regla real hasta recibir su fuente y validación.
 
 
+
 ## 8. Apertura de saldos y migración inicial
 
-La apertura constituye una operación de corte y reconocimiento inicial, no una suma manual de saldos sin procedencia. Debe realizarse una sola vez por organización, fecha de corte y versión de migración, con aprobación y posibilidad de auditoría.
-
-### 8.1 Fuentes y componentes
-
-La carga podrá incluir, según el alcance real de la entidad:
-
-- Saldos por cuenta y subcuenta del balance de comprobación aprobado.
-- Saldos auxiliares detallados de clientes y documentos por cobrar.
-- Saldos auxiliares de proveedores y documentos por pagar.
-- Existencias por producto, almacén, ubicación, lote, unidad y valoración.
-- Saldos por caja y cuenta bancaria, con conciliaciones y partidas pendientes.
-- Activos fijos, costo, depreciación acumulada, fecha de puesta en servicio y vida útil restante.
-- Anticipos, cobros/pagos no aplicados, obligaciones y documentos en tránsito.
-- Saldos patrimoniales, resultados acumulados y otros componentes de apertura aprobados.
-
-No se cargarán módulos o componentes que no formen parte del alcance de implantación, pero toda cuenta de control que se abra deberá contar con un auxiliar o una justificación documentada de por qué no requiere desglose.
-
-### 8.2 Proceso de apertura
-
-1. Identificar la organización jurídica y el período de corte.
-2. Obtener exportación de saldos y auxiliares del sistema de origen, con responsable y fecha.
-3. Conservar copia íntegra e inalterada de los archivos recibidos.
-4. Validar estructura, moneda, códigos, duplicados, jerarquías, fechas, documentos y consistencia de unidades.
-5. Mapear cuentas y dimensiones de origen al nomenclador adoptado, sin perder códigos ni descripción original.
-6. Cargar en un área de preparación no contabilizada y presentar vista previa de altas, diferencias, saldos sin correspondencia y documentos incompletos.
-7. Conciliar total Debe/Haber y comparar cada cuenta de control con sus auxiliares.
-8. Conciliar inventario físico/valorado, bancos, caja, clientes, proveedores y documentos pendientes según los módulos activados.
-9. Resolver o aceptar formalmente diferencias, identificando responsables y evidencia.
-10. Obtener aprobación de apertura por los responsables designados.
-11. Generar un comprobante de apertura con referencias al lote de migración, archivos, mapeo y aprobaciones.
-12. Contabilizar de forma atómica y bloquear una segunda ejecución de la misma apertura.
-13. Emitir balance, auxiliares y acta de apertura para revisión y archivo.
-
-### 8.3 Controles y prohibiciones
-
-- No se permitirá que el usuario escriba un saldo inicial directamente en la ficha de una cuenta o tercero.
-- No se considerará válida una apertura solo porque el total Debe coincida con el total Haber; también deben conciliarse auxiliares y documentos.
-- No se ocultarán diferencias en una cuenta puente sin responsable, causa, antigüedad, plan de resolución y aprobación.
-- No se inventarán documentos individuales para justificar un saldo agregado cuando el origen solo aporta un total; se registrará el nivel real de detalle y su limitación.
-- La fecha de corte, el sistema origen, el método de conversión, el mapeo y los criterios de valoración quedarán documentados.
-- Una corrección posterior a la apertura se realizará mediante ajuste o reverso autorizado, no modificando la importación ya contabilizada.
-
-### 8.4 Criterios de aceptación
-
-1. El lote de apertura conserva el archivo fuente y su huella de integridad.
-2. Los códigos originales y su mapeo se pueden reconstruir.
-3. El balance de apertura cuadra y las diferencias están explicadas.
-4. Las cuentas de control concilian con los auxiliares cargados.
-5. Las existencias coinciden con el inventario aprobado en cantidad y valoración.
-6. Los saldos bancarios distinguen saldo contable y partidas conciliatorias.
-7. Los documentos por cobrar/pagar conservan tercero, número, fecha, vencimiento, moneda y saldo.
-8. La misma apertura no puede contabilizarse dos veces por reintento.
-9. Un lote rechazado no deja saldos parciales contabilizados.
-10. Una corrección posterior conserva el registro original y su relación con el ajuste.
+La apertura inicial, el arrastre de ejercicios y la migración de saldos tienen especificación propia en [Especificación funcional: apertura de saldos y comprobantes manuales](ESPECIFICACION_APERTURA_Y_ASIENTO_MANUAL.md), secciones 1–4, 6–8. Esta matriz conserva únicamente el vínculo de integración: la carga de saldos no sustituye a los auxiliares propietarios, debe conciliar cuentas de control, documentos, inventarios y fondos, y solo se confirma mediante un lote aprobado e idempotente.
 
 ## 9. Asientos manuales, comprobantes y autorizaciones
 
-El asiento manual será una capacidad controlada del núcleo contable, destinada a operaciones que no provengan de un módulo operativo o a ajustes autorizados. No se utilizará como atajo para corregir datos de ventas, inventario, caja, bancos, clientes o proveedores.
-
-### 9.1 Preparación y validación
-
-El usuario autorizado prepara un comprobante con:
-
-- Organización, unidad y período.
-- Tipo/clave y número según la secuencia aprobada.
-- Fecha del hecho, fecha documental y fecha de registro cuando sean diferentes.
-- Concepto específico, explicación y motivo.
-- Cuentas y subcuentas imputables.
-- Importes Debe/Haber, moneda y tasa/base cuando proceda.
-- Tercero, documento, centro de costo y dimensiones exigidas por cuenta.
-- Documentos justificativos adjuntos o referencias a expediente.
-- Usuario preparador y versión del borrador.
-
-El sistema calcula los totales, muestra el descuadre si existe y valida cuentas, período, dimensiones, monedas, permisos y documentos. No permitirá contabilizar si el asiento no está equilibrado o si falta una dimensión obligatoria.
-
-### 9.2 Revisión, aprobación y contabilización
-
-La entidad definirá umbrales y separación de funciones. El preparador no podrá aprobar su propio comprobante cuando la política requiera independencia. El aprobador verá el detalle, soporte, justificación, reglas y efectos antes de aprobar.
-
-Tras la aprobación, el servicio contable volverá a validar período, permisos, versión de cuentas y concurrencia. La numeración definitiva se asignará en el momento de contabilización para evitar reservas ambiguas. Si la normativa o procedimiento interno exige numeración previa, se conservarán las reservas, anulaciones y huecos con evidencia.
-
-### 9.3 Corrección y auditoría
-
-- Un borrador puede editarse antes de su aprobación, conservando historial de cambios según la política.
-- Un comprobante aprobado pero no contabilizado puede volver a revisión mediante flujo autorizado.
-- Un comprobante contabilizado no puede editarse ni eliminarse.
-- Los errores posteriores se corrigen con reverso, ajuste o asiento sustituto enlazado.
-- Los asientos recurrentes o plantillas solo proponen líneas; cada ejecución valida período, importes, cuentas, vigencia y autorización.
-- La auditoría registra quién preparó, revisó, aprobó, contabilizó, revirtió o modificó reglas, con fechas, motivo y referencia.
-
-### 9.4 Casos de prueba
-
-1. Asiento equilibrado con todas las dimensiones obligatorias.
-2. Asiento descuadrado y rechazo con detalle de diferencia.
-3. Cuenta agrupadora o inactiva seleccionada.
-4. Cuenta válida pero fuera de vigencia.
-5. Período cerrado o en cierre provisional.
-6. Preparador intenta aprobar su propio comprobante bajo segregación obligatoria.
-7. Cambio de permisos después de preparar y antes de contabilizar.
-8. Dos usuarios intentan obtener el siguiente número simultáneamente.
-9. Pérdida de conexión después de confirmar y reintento idempotente.
-10. Reverso de asiento contabilizado con motivo y referencia.
-11. Intento de editar o eliminar asiento contabilizado.
-12. Comprobante con adjunto faltante o evidencia no accesible.
+El comprobante manual ordinario y sus controles se detallan en [Especificación funcional: apertura de saldos y comprobantes manuales](ESPECIFICACION_APERTURA_Y_ASIENTO_MANUAL.md), secciones 2, 5, 7 y 8. El asiento manual no será una vía para duplicar hechos de módulos operativos ni para editar saldos; requiere soporte, período válido, cuentas imputables, equilibrio, permisos, revisión/aprobación y trazabilidad. Los asientos contabilizados se corrigen mediante reversos o ajustes relacionados.
