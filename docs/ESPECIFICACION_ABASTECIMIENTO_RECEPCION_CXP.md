@@ -217,3 +217,25 @@ La conciliación distinguirá diferencias temporales, diferencias justificadas y
 - Reglas de valoración de inventario y costo.
 - Numeración, conservación y requisitos de firma/evidencia.
 - Roles, segregación y límites por monto.
+
+## 15. Controles internos derivados del PCI No. 4
+
+El flujo de abastecimiento, recepción y cuentas por pagar deberá soportar el PCI No. 4 (Resolución 268/2018) y el procedimiento interno de la entidad:
+
+- Separar abastecimiento/compra, recepción física, autorización del pago y ejecución/firma del pago cuando existan condiciones.
+- La recepción registrará lo realmente contado, medido o pesado; diferencias de cantidad, calidad o precio generarán reclamación y seguimiento.
+- La obligación se respaldará con factura, recepción cuando corresponda, contrato/referencia y reclamación.
+- Los submayores de proveedores y documentos se conciliarán mensualmente con las cuentas de control.
+- Un documento pagado conservará número de cheque/transferencia y fecha para evitar doble pago.
+- Devoluciones y reclamaciones se vincularán al proveedor y al documento origen.
+- Anticipos y efectos por pagar conservarán análisis, vencimiento y liquidación.
+
+La matriz transversal está en [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md). No se asumirá que el producto debe incorporar un módulo independiente de Compras para satisfacer estos controles.
+
+### 15.1 Pruebas adicionales
+
+1. Una misma persona no puede completar todos los pasos de compra, recepción, autorización y pago si la política exige separación.
+2. Una factura no se paga sin recepción/soporte requerido.
+3. Una factura pagada no puede volver a pagarse sin una operación compensatoria autorizada.
+4. Los auxiliares de proveedores concilian con las cuentas de control.
+5. Una diferencia de recepción conserva reclamación, responsable y resultado.
