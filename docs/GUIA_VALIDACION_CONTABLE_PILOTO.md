@@ -30,6 +30,7 @@ Solicitar o consultar, con versión y fecha:
 - Calendario contable, fechas de corte, cierre mensual/anual y reapertura.
 - Matriz de funciones, roles, firmas y niveles de aprobación.
 - Procedimiento de Control Interno propio de la entidad y su correspondencia con la Resolución 268/2018 (PCI No. 4), incluyendo controles compensatorios cuando no sea posible separar todas las funciones.
+- Convenio informativo con la ONEI, formularios SIEN 2026–2027 aplicables, instrucciones metodológicas, periodicidad, modalidad de entrega y confirmación del canal técnico (SIGELITE u otro).
 - Normas específicas y disposiciones internas que modifiquen los procedimientos generales.
 - Actos administrativos que acrediten autorizaciones especiales o descentralización.
 
@@ -102,6 +103,7 @@ Para un período de muestra, comprobar:
 - Ajustes, provisiones y asientos de cierre.
 - Estados financieros y notas aplicables.
 - Evidencia de revisión, aprobación y emisión.
+- Formularios SIEN aplicables y sus datos reportados; comprobar su conservación durante cinco años conforme a la Resolución ONEI 24/2026 cuando la entidad sea centro informante.
 - Tratamiento de operaciones posteriores y reapertura.
 
 Los informes oficiales solo se habilitarán cuando se valide la proforma, sus cuentas, notas, periodicidad y destinatarios.
@@ -159,5 +161,6 @@ El perfil contable de la primera entidad piloto estará listo para especificaci�
 8. Se acuerden informes y requisitos documentales.
 9. Se aprueben los casos de prueba de aceptación.
 10. Se resuelvan las condiciones de seguridad, residencia y operación de la instalación.
+11. Se confirme el conjunto de formularios SIEN aplicables, su periodicidad, el mecanismo oficial de entrega y la conservación documental exigida.
 
 La falta de validación de una regla no bloquea la arquitectura común: esa regla permanecerá deshabilitada o configurable hasta que exista evidencia y aprobación suficiente.
