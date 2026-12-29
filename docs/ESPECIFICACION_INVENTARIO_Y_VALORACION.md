@@ -198,3 +198,26 @@ Las diferencias se clasificarán por cantidad, valoración, tiempo, documento y 
 - Cuentas de control, subcuentas y dimensiones.
 - Frecuencia de contabilización y conciliación.
 - Reglas para operaciones entre UEB y entre personas jurídicas.
+
+## 13. Controles internos derivados del PCI No. 4
+
+La gestión de inventario deberá permitir que la entidad cumpla su procedimiento interno y los controles del PCI No. 4 (Resolución 268/2018):
+
+- El acceso a almacenes y la autorización de movimientos se limitarán a personal facultado.
+- El personal custodio del almacén no tendrá acceso directo a libros oficiales ni a submayores contables.
+- Las entradas, salidas, ajustes y traslados se registrarán desde documentos primarios valorados y autorizados.
+- La recepción se basará en cantidades y calidades realmente recibidas; las diferencias contra factura generarán reclamación.
+- Los movimientos se anotarán oportunamente y se facilitará conciliación física diaria cuando corresponda.
+- Los conteos rotativos y físicos conservarán plan, responsables, actas y diferencias.
+- Los submayores se conciliarán periódicamente con las cuentas de control.
+- Los inventarios en consignación, depósito, lento movimiento u ociosos se identificarán separadamente.
+
+La especificación transversal está en [Especificación de controles internos de los subsistemas contables](ESPECIFICACION_CONTROL_INTERNO_CONTABLE.md). La periodicidad exacta de conteos y conciliaciones se configurará según el procedimiento de la entidad y la norma aplicable.
+
+### 13.1 Pruebas adicionales
+
+1. Un usuario de almacén no puede consultar ni modificar el mayor o submayor contable.
+2. Una recepción registra cantidades aceptadas físicamente, no solo las facturadas.
+3. Una diferencia de calidad/cantidad crea expediente y bloquea el cierre de recepción hasta su tratamiento.
+4. Un conteo genera acta, diferencia, investigación y aprobación.
+5. La conciliación muestra diferencias entre existencia física, submayor y mayor.
