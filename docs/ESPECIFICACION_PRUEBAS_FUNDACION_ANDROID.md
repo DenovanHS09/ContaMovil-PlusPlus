@@ -39,6 +39,7 @@ Las pruebas de JVM no sustituyen pruebas Android del Keystore. La compilación y
 | DB-06 | Inspección del archivo de base | No contiene cabecera SQLite en texto claro |
 | DB-07 | Reinicio normal del dispositivo | La aplicación recupera la clave desde Keystore y abre la base |
 | DB-08 | Permisos del directorio y archivos | Solo el contexto privado de la aplicación puede acceder |
+| DB-09 | Existe una base SQLite previa sin cifrar y no hay clave protegida | Bloquear la apertura y no generar una clave nueva hasta ejecutar una migración explícita y verificada |
 
 ## 4. Estados de consistencia de clave y base
 
@@ -47,19 +48,19 @@ La prueba debe construir los estados de forma controlada, usando copias descarta
 | Estado | Archivo DB | Archivo clave | Alias Keystore | Comportamiento esperado |
 |---|---|---|---|---|
 | S-01 | Ausente | Ausente | Ausente | Permitir inicialización limpia |
-| S-02 | SQLite sin cifrar válido | Ausente | Ausente | Solo permitir conversión mediante flujo explícito y seguro |
+| S-02 | SQLite sin cifrar válido | Ausente | Ausente | Bloquear la apertura; no generar una clave nueva hasta implementar y autorizar un flujo explícito de conversión |
 | S-03 | Cifrada | Presente y válido | Presente | Abrir con clave existente |
 | S-04 | Cifrada | Ausente | Ausente | Bloquear; nunca crear clave nueva ni sobrescribir |
 | S-05 | Cifrada | Presente | Ausente | Bloquear; no eliminar ni recrear |
 | S-06 | Cifrada | Ausente | Presente | Bloquear por estado inconsistente |
 | S-07 | Archivo vacío | Ausente | Ausente | Tratar como estado desconocido; no asumir base nueva |
 | S-08 | Archivo truncado | Ausente | Ausente | Bloquear; conservar evidencia |
-| S-09 | SQLite válido sin cifrar | Temporal válido | Presente | Recuperar solo si la lógica de interrupción lo permite y sin destruir datos |
+| S-09 | SQLite válido sin cifrar | Temporal válido | Presente | No asumir que es una creación interrumpida: demostrar que no existen datos previos y que la conversión es explícita; de lo contrario, bloquear |
 | S-10 | SQLite válido sin cifrar | Temporal corrupto | Presente | Descartar solo el temporal; permitir recuperación segura posterior |
 | S-11 | Cifrada | Clave con etiqueta/MAC incorrecta | Presente | Rechazar autenticación; no regenerar |
 | S-12 | Cifrada | Archivo de clave alterado | Presente | Rechazar integridad; conservar base y evidencia |
 
-La condición más importante es S-04: perder la clave de una base cifrada no autoriza crear otra clave ni inicializar una base vacía sobre el mismo archivo.
+Las condiciones más importantes son S-02 y S-04: una base SQLite previa sin cifrar requiere una migración explícita, y perder la clave de una base cifrada no autoriza crear otra clave ni inicializar una base vacía sobre el mismo archivo.
 
 ## 5. Interrupciones durante creación y apertura
 
